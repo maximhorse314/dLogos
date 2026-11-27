@@ -1,0 +1,88 @@
+[
+  {
+    "podcastSlug": "pbd-podcast-9997d141",
+    "episodeGuid": "6680f718-526e-4158-aef1-bfc19627ca73",
+    "title": "Ex-Anthropic Whistleblower Suspects Chinese Spies Inside America’s AI Labs",
+    "audioUrl": "https://traffic.megaphone.fm/APO4489878165.mp3",
+    "publishedAt": "2026-10-06T15:08:12Z",
+    "format": "interview",
+    "speakers": [
+      {
+        "name": "Patrick Bet-David",
+        "role": "host",
+        "profileSlug": "patrick-bet-david-6a87b6"
+      },
+      {
+        "name": "Jacob Coxon",
+        "role": "guest",
+        "profileSlug": "jacob-coxon-7905ba"
+      }
+    ],
+    "labelledBy": "UNVERIFIED-draft (Claude from RSS + dlogos.xyz search; a person must verify every speaker and slug)",
+    "labelledAt": "2026-10-07"
+  },
+  {
+    "podcastSlug": "pbd-podcast-9997d141",
+    "episodeGuid": "e0b12d6e-4e05-4af2-a85a-e55e6c4daea4",
+    "title": "Nike in Freefall, OpenAI Fires Spies, & G7 Dumps 100M Barrels | PBD #867",
+    "audioUrl": "https://traffic.megaphone.fm/APO5677429546.mp3",
+    "publishedAt": "2026-10-05T17:20:49Z",
+    "format": "panel",
+    "speakers": [
+      {
+        "name": "Patrick Bet-David",
+        "role": "host",
+        "profileSlug": "patrick-bet-david-6a87b6"
+      },
+      {
+        "name": "Tom Ellsworth",
+        "role": "panelist",
+        "profileSlug": null
+      },
+      {
+        "name": "Adam Sosnick",
+        "role": "panelist",
+        "profileSlug": null
+      },
+      {
+        "name": "Vincent Oshana",
+        "role": "panelist",
+        "profileSlug": null
+      }
+    ],
+    "labelledBy": "UNVERIFIED-draft (Claude from RSS + dlogos.xyz search; a person must verify every speaker and slug)",
+    "labelledAt": "2026-10-07"
+  },
+  {
+    "podcastSlug": "pbd-podcast-9997d141",
+    "episodeGuid": "24342e01-f29f-4fe2-b7f7-cc80eb430e27",
+    "title": "Cornell Case Reopened, Tel Aviv Plane Attack & Jobs Report Update | PBD Podcast #866",
+    "audioUrl": "https://traffic.megaphone.fm/APO3084191620.mp3",
+    "publishedAt": "2026-10-02T19:06:14Z",
+    "format": "panel",
+    "speakers": [
+      {
+        "name": "Patrick Bet-David",
+        "role": "host",
+        "profileSlug": "patrick-bet-david-6a87b6"
+      },
+      {
+        "name": "Tom Ellsworth",
+        "role": "panelist",
+        "profileSlug": null
+      },
+      {
+        "name": "Adam Sosnick",
+        "role": "panelist",
+        "profileSlug": null
+      },
+      {
+        "name": "Vincent Oshana",
+        "role": "panelist",
+        "profileSlug": null
+      }
+    ],
+    "labelledBy": "UNVERIFIED-draft (Claude from RSS + dlogos.xyz search; a person must verify every speaker and slug)",
+    "labelledAt": "2026-10-07"
+  }
+]

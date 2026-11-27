@@ -1,0 +1,32 @@
+{
+  "posts": [
+    {
+      "slug": "what-is-audience-driven-podcasting",
+      "title": "What is <em>audience-driven</em> podcasting?",
+      "description": "A definition, framework, and field guide for the new model where fans actively shape the conversations they want to hear — and the data that makes it work.",
+      "author_name": "Brian — Co-founder, dLogos",
+      "category": { "name": "Frameworks", "slug": "frameworks", "sort_order": 1 },
+      "tags": [
+        { "name": "Brand World", "slug": "brand-world" },
+        { "name": "Framework", "slug": "framework" }
+      ],
+      "content_file": "what-is-audience-driven-podcasting.html",
+      "meta_title": "What is audience-driven podcasting? — dLogos",
+      "status": "draft"
+    },
+    {
+      "slug": "dj-the-zeitgeist",
+      "title": "DJing the <em>zeitgeist</em>",
+      "description": "A manifesto on the discipline of reading the cultural moment and giving the audience a structured place to put its signal — before the conversation it wants disappears.",
+      "author_name": "Brian — Co-founder, dLogos",
+      "category": { "name": "Manifesto", "slug": "manifesto", "sort_order": 2 },
+      "tags": [
+        { "name": "Brand World", "slug": "brand-world" },
+        { "name": "Manifesto", "slug": "manifesto" }
+      ],
+      "content_file": "dj-the-zeitgeist.html",
+      "meta_title": "DJing the zeitgeist — dLogos",
+      "status": "draft"
+    }
+  ]
+}

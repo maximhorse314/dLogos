@@ -1,0 +1,550 @@
+<!-- @screen name="dLogos — Clickable App" -->
+<style>
+  /* Layout scaffolding unique to the app shell; component classes come from the kit */
+  #view { min-height: calc(100vh - 60px); }
+  .app-container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+  .backchip { display: inline-flex; align-items: center; gap: 6px; font-family: var(--dld-font-display); font-weight: 500; font-size: 13px;
+    color: var(--dld-text-mute); padding: 6px 10px; border-radius: 8px; cursor: pointer; }
+  .backchip:hover { background: var(--dld-surface-deep); color: var(--dld-text); }
+  .crumbs { display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--dld-text-mute); margin: 16px 0 0; flex-wrap: wrap; }
+  .crumbs a { cursor: pointer; }
+  .crumbs a:hover { color: var(--dld-primary); }
+  .grid-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+  .grid-2 { display: grid; grid-template-columns: minmax(0,1fr) 340px; gap: 28px; align-items: start; }
+  .clickable { cursor: pointer; }
+  .hero { padding: 52px 0 32px; }
+  .hero .type-h1 { max-width: 720px; }
+  .stat-row { display: flex; gap: 36px; flex-wrap: wrap; margin-top: 28px; }
+  .stat-row .st .n { font-family: var(--dld-font-display); font-weight: 700; font-size: 28px; }
+  .stat-row .st .l { font-size: 12px; color: var(--dld-text-mute); margin-top: 2px; }
+  .band { border-radius: 18px; padding: 26px 30px; }
+  .spot { border-radius: 18px; background: linear-gradient(135deg,#1E1252,#311C83 78%,#45278f); color: #fff; padding: 30px 34px; position: relative; overflow: hidden; }
+  .spot::after { content:""; position:absolute; right:-70px; top:-70px; width:300px; height:300px; border-radius:50%; background: radial-gradient(circle, rgba(255,204,95,.2), transparent 65%); }
+  .list-row { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-top: 1px solid var(--dld-rule); }
+  .list-row:first-child { border-top: none; }
+  .sec { margin: 40px 0; }
+  .sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 16px; flex-wrap: wrap; }
+  .aside-sticky { position: sticky; top: 76px; display: flex; flex-direction: column; gap: 14px; }
+  .rblock { padding: 30px 0; border-top: 1px solid var(--dld-rule); }
+  .upvote { display:flex; flex-direction:column; align-items:center; gap:2px; min-width:44px; padding:7px 0; border-radius:9px; background:#fff; box-shadow: inset 0 0 0 1px var(--dld-border); font-family: var(--dld-font-display); font-weight:700; font-size:13px; color: var(--dld-text-soft); transition: all .15s; }
+  .upvote:hover { box-shadow: inset 0 0 0 1px #a78bfa; color: var(--dld-primary); }
+  .upvote.voted { background: rgba(130,107,255,.1); color: var(--dld-primary); box-shadow: inset 0 0 0 1px rgba(130,107,255,.35); }
+  .chip { font-family: var(--dld-font-display); font-weight: 500; font-size: 13px; padding: 7px 13px; border-radius: 9999px; background: #fff; box-shadow: inset 0 0 0 1px var(--dld-border); color: var(--dld-text-soft); cursor: pointer; transition: all .15s; }
+  .chip.on { background: #14121F; color: #fff; box-shadow: none; }
+  .pick { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 16px 10px 13px; border-radius: 14px; background: #fff; border: 1.5px solid var(--dld-border); cursor: pointer; transition: all .16s; text-align: center; }
+  .pick:hover { border-color: #a78bfa; transform: translateY(-2px); }
+  .pick.sel { border-color: var(--dld-primary); box-shadow: 0 0 0 3px rgba(130,107,255,.16); background: #faf8ff; }
+  .pick .pk-name { font-family: var(--dld-font-display); font-weight: 600; font-size: 13px; line-height: 1.2; }
+  .pick .pk-sub { font-size: 10.5px; color: var(--dld-text-mute); }
+  .amt { font-family: var(--dld-font-display); font-weight: 700; font-size: 15px; padding: 11px 18px; border-radius: 11px; background: #fff; box-shadow: inset 0 0 0 1px var(--dld-border); cursor: pointer; transition: all .15s; }
+  .amt.on { background: #14121F; color: #FFCC5F; box-shadow: 0 0 0 3px rgba(255,204,95,.25); }
+  .flow-wrap { max-width: 780px; margin: 0 auto; padding: 34px 0 90px; }
+  #view { padding-bottom: 60px; }
+  html.mobile .grid-2 { grid-template-columns: 1fr; }
+  html.mobile .aside-sticky { position: static; }
+  html.mobile .app-container { padding: 0 18px; }
+</style>
+
+<div class="app-shell" id="shell">
+  <nav class="rail-nav" id="rail"></nav>
+  <div class="main-col">
+    <header class="topnav" id="topnav"></header>
+    <main id="view"></main>
+  </div>
+</div>
+
+<script>
+(function () {
+  const L = window.LIB;
+  const { C, DB, fmtN, fmtK, fmtUsd, icon, goldRing, tealHex, podMark, orgSeal, podShort, sparkSvg, sourceMix, capitalRow, pledgeMeter, heatChip, roomCard, chiron, startLiveToasts, showToast, wireVotes } = L;
+  const shell = document.getElementById("shell");
+  const view = document.getElementById("view");
+  const rail = document.getElementById("rail");
+  const topnav = document.getElementById("topnav");
+
+  /* ---------------- shell chrome ---------------- */
+  const RAIL = [["explore","Explore","compass"],["speakers","Speakers","mic"],["shows","Shows","tv"],["trending","Trending","trend"],["home","Your activity","activity"]];
+  const railKey = (r) => ({ explore:"explore", shows:"shows", podcast:"shows", speakers:"speakers", speaker:"speakers", home:"home", trending:"trending", polls:"trending", causes:"trending" }[r] || "");
+  function paintRail(route) {
+    const active = railKey(route);
+    rail.innerHTML =
+      `<div style="font-family:var(--dld-font-display);font-weight:700;font-size:17px;color:var(--dld-primary);margin-bottom:10px;cursor:pointer" data-go="explore">d</div>` +
+      RAIL.map(([id,label,ic]) => `<button class="rail-btn ${id===active?"active":""}" data-label="${label}" data-go="${id}">${icon(ic,19)}</button>`).join("") +
+      `<div class="rail-divider"></div>` +
+      `<button class="rail-btn rail-cta" data-label="Start a campaign" data-go="start">${icon("plus",19,2.2)}</button>` +
+      `<div class="mla"></div>` +
+      `<button class="rail-btn" data-label="Host Studio" data-go="host" style="margin-bottom:6px">${icon("tv",18)}</button>` +
+      `<button class="rail-btn" data-label="Settings" data-go="settings">${icon("activity",18)}</button>`;
+  }
+  function paintTop() {
+    topnav.innerHTML =
+      `<span style="font-family:var(--dld-font-display);font-weight:700;font-size:16px;cursor:pointer" data-go="explore">dLogos</span>` +
+      `<span class="backchip" id="backchip" style="display:none"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg> Back</span>` +
+      `<div class="search" data-act="search">${icon("search",15,2)} Search rooms, speakers, shows… <span class="kbd"><span>⌘</span><span>K</span></span></div>` +
+      `<span class="badge badge-live mla clickable" data-go="explore"><span class="live-dot" style="width:6px;height:6px"></span> ${C.campaigns.length} live rooms</span>` +
+      `<button class="rail-btn" style="width:36px;height:36px" data-go="notifications">${icon("bell",17)}</button>` +
+      `<span class="clickable" data-go="home">${tealHex("PR",32)}</span>`;
+    const bc = document.getElementById("backchip");
+    if (bc) bc.style.display = hist.length > 1 ? "inline-flex" : "none";
+    bc && bc.addEventListener("click", back);
+  }
+
+  /* ---------------- router ---------------- */
+  let hist = [];
+  let cur = null;
+  let lastId = null;
+  const state = {};
+  function parse(route) { const i = route.indexOf(":"); return i < 0 ? [route, null] : [route.slice(0,i), route.slice(i+1)]; }
+  function go(route) { if (cur === route) return; hist.push(route); render(route); }
+  function back() { if (hist.length > 1) { hist.pop(); render(hist[hist.length-1]); } }
+  function rerender() { render(cur, true); }
+  function render(route, keepScroll) {
+    cur = route;
+    const [id, param] = parse(route);
+    if (id !== lastId) {
+      if (id === "start") state.startInit = false;
+      if (id === "onboarding") state.onb = null;
+      if (id === "votepledge") state.vpInit = false;
+    }
+    lastId = id;
+    const scr = S[id] || S.explore;
+    paintRail(id); paintTop();
+    view.innerHTML = `<div class="app-container">${scr.render(param)}</div>`;
+    if (scr.after) scr.after(param);
+    if (!keepScroll) { view.scrollTop = 0; window.scrollTo(0,0); }
+    document.querySelectorAll(".poll-option[data-pct]").forEach(o => { const f = o.querySelector(".po-fill"); if (f) requestAnimationFrame(() => setTimeout(() => f.style.width = o.dataset.pct + "%", 60)); });
+    document.querySelectorAll("[data-countup]").forEach(el => { const to=+el.dataset.countup, t0=performance.now(); const step=(t)=>{const p=Math.min(1,(t-t0)/900),e=1-Math.pow(1-p,3);el.textContent=Math.round(to*e).toLocaleString("en-US");if(p<1)requestAnimationFrame(step);};requestAnimationFrame(step); });
+  }
+
+  /* ---------------- global interaction delegation ---------------- */
+  shell.addEventListener("click", (e) => {
+    const goEl = e.target.closest("[data-go]");
+    if (goEl) { go(goEl.dataset.go); return; }
+    const card = e.target.closest(".room-card, [data-room-nav]");
+    if (card && !e.target.closest("button")) { go("room:" + (card.dataset.room || card.dataset.roomNav)); return; }
+    const up = e.target.closest(".js-up");
+    if (up && !up.classList.contains("voted")) { up.classList.add("voted"); const v=up.querySelector(".uv"); if(v) v.textContent = +up.dataset.votes + 1; return; }
+    const po = e.target.closest(".poll-option");
+    if (po) { po.closest(".poll").querySelectorAll(".poll-option").forEach(x=>x.classList.remove("chosen")); po.classList.add("chosen"); showToast("Vote counted"); return; }
+    const fo = e.target.closest(".js-follow");
+    if (fo) { fo.querySelector(".lbl").textContent = "Following ✓"; showToast("Following — updates land in your dashboard"); return; }
+    const sw = e.target.closest(".switch.js-sw");
+    if (sw) { sw.classList.toggle("on"); return; }
+    const boost = e.target.closest(".js-boost");
+    if (boost) { go("pledge"); return; }
+    const share = e.target.closest(".js-share, .js-copy");
+    if (share) { showToast("Copied — take it to your corner of the internet"); return; }
+    const act = e.target.closest("[data-act]");
+    if (act) { handleAct(act.dataset.act, act); return; }
+  });
+  function handleAct(a, el) {
+    if (a === "search") { showToast("Search is decorative in the prototype"); return; }
+    if (a.startsWith("toast:")) { showToast(a.slice(6)); return; }
+    if (a.startsWith("state:")) { const p = a.split(":"); state[p[1]] = p.slice(2).join(":"); rerender(); return; }
+    if (a.startsWith("flow-vp:")) { state.vpStep = +a.split(":")[1]; rerender(); return; }
+    if (a === "onb-toggle") { const set = state.onb[el.dataset.set]; const v = el.dataset.id; if (set.has(v)) { set.delete(v); el.classList.remove("sel"); } else { set.add(v); el.classList.add("sel"); } const c=view.querySelector("[data-count='"+el.dataset.set+"']"); if(c) c.textContent = set.size + (el.dataset.set==="topics"?" backed":" selected"); return; }
+    if (a === "onb-next") { state.onbStep = el.dataset.to; rerender(); return; }
+    if (a === "flow-next") { state.flowStep = +el.dataset.to; rerender(); return; }
+    if (a === "amt") { el.parentElement.querySelectorAll(".amt").forEach(x=>x.classList.remove("on")); el.classList.add("on"); state.amt = el.textContent; return; }
+    if (a === "sign") { showToast("Signature added — this room just got louder"); const b=el.querySelector(".lbl"); if(b){b.innerHTML=icon("check",14,2.4)+" Signed"; el.classList.remove("btn-primary");el.classList.add("btn-teal");} return; }
+  }
+  /* vote buttons on cards still increment */
+  wireVotes();
+
+  /* ---------------- device toggle (wired) ---------------- */
+  (function deviceToggle(){
+    const pill = document.createElement("div"); pill.className="device-toggle";
+    pill.innerHTML = `<button class="on" data-m="desktop">Desktop</button><button data-m="mobile">Mobile</button>`;
+    document.body.appendChild(pill);
+    const bar = document.createElement("nav"); bar.className="mob-tabbar";
+    bar.innerHTML = [["explore","Explore","compass"],["speakers","Speakers","mic"],["start","","plus"],["trending","Trending","trend"],["home","You","activity"]]
+      .map(([r,l,ic]) => l===""?`<button class="tb-cta" data-go="${r}">${icon(ic,20,2.2)}</button>`:`<button data-go="${r}">${icon(ic,19)}<span>${l}</span></button>`).join("");
+    document.body.appendChild(bar);
+    pill.addEventListener("click",(e)=>{const b=e.target.closest("button[data-m]");if(!b)return;pill.querySelectorAll("button").forEach(x=>x.classList.remove("on"));b.classList.add("on");document.documentElement.classList.toggle("mobile",b.dataset.m==="mobile");});
+  })();
+
+  /* ---------------- helpers for screens ---------------- */
+  const crumb = (parts) => `<div class="crumbs">${parts.map((p,i)=> i<parts.length-1 ? `<a data-go="${p[1]}">${p[0]}</a><span>›</span>` : `<span style="color:var(--dld-text-soft);font-weight:500">${p[0]}</span>`).join("")}</div>`;
+  const podQueue = (pid) => (C.nextGuests[pid]||[]).map(id=>DB.campaign(id));
+  const guestRooms = (gid) => C.campaigns.filter(c=>c.guest===gid).map(c=>DB.resolve(c));
+  const capOf = (rooms) => rooms.reduce((s,c)=>s+c.pledgedUsd+c.boostUsd,0);
+  const fan = (id) => C.fans.find(f=>f.id===id);
+
+  /* ================= SCREENS ================= */
+  const S = {};
+
+  S.explore = { render() {
+    const order={surging:0,"closing-in":1,spotlight:2,steady:3,early:4};
+    const rooms = DB.campaigns().sort((a,b)=>order[a.status]-order[b.status]);
+    const sp = DB.campaigns().find(c=>c.spotlight);
+    const totV = C.campaigns.reduce((s,c)=>s+c.votes,0), totU = C.campaigns.reduce((s,c)=>s+c.pledgedUsd+c.boostUsd,0);
+    const cats = ["All",...new Set(C.podcasts.flatMap(p=>p.categories))]; const active = state.expCat||"All";
+    return `
+      <section class="hero">
+        <div class="eyebrow" style="margin-bottom:14px">Fan-run campaign rooms · live now</div>
+        <h1 class="type-h1">The internet decides<br>who talks next.</h1>
+        <p class="type-subheadline" style="max-width:600px;margin-top:16px;color:var(--dld-text-soft)">Nominate a guest, sign in public, put conditional money on the table. When a room gets loud enough, the episode gets booked.</p>
+        <div class="row gap12" style="margin-top:24px"><button class="btn btn-lg btn-primary" data-go="start"><span class="gleam"></span><span class="lbl">Start a campaign</span></button><button class="btn btn-lg btn-ghost" data-go="shows"><span class="lbl">Browse the shows →</span></button></div>
+        <div style="margin-top:12px"><span class="type-linkS clickable" data-go="onboarding">New here? Take the 60-second tour →</span></div>
+        <div class="row gap8 wrap" style="margin-top:22px">${[["shows","Shows"],["speakers","Speakers"],["topics","Topics"],["episodes","Episodes"],["orgs","Orgs"],["causes","Causes"],["polls","Polls"]].map(([r,l])=>`<button class="chip" data-go="${r}">${l}</button>`).join("")}</div>
+        <div class="stat-row">
+          <div class="st"><div class="n tnum" data-countup="${totV}">0</div><div class="l">public signatures live</div></div>
+          <div class="st"><div class="n tnum">${C.campaigns.length}</div><div class="l">rooms open now</div></div>
+          <div class="st"><div class="n tnum" style="color:#946c12">${fmtUsd(totU)}</div><div class="l">pledged if episodes air</div></div>
+          <div class="st"><div class="n tnum clickable" data-go="causes">${C.causes.length}</div><div class="l">causes funded by rooms</div></div>
+        </div>
+      </section>
+      <section class="sec">
+        <div class="spot clickable" data-go="room:${sp.id}">
+          <div class="row gap10" style="margin-bottom:16px;position:relative;z-index:1"><span class="badge" style="background:rgba(255,255,255,.14);color:#fff">Spotlight room</span><span class="badge" style="background:rgba(255,204,95,.18);color:#FFD880">${fmtUsd(sp.pledgedUsd+sp.boostUsd)} on the table</span></div>
+          <div style="position:relative;z-index:1"><div class="row gap12" style="margin-bottom:8px">${goldRing(sp.g.initials,52)}<div><div style="font-family:var(--dld-font-display);font-weight:700;font-size:20px">${sp.g.name} → ${sp.p.name}</div><div style="font-size:13px;color:rgba(255,255,255,.6)">${sp.g.bio}</div></div></div>
+          <p style="font-family:var(--dld-font-serif);font-style:italic;font-size:22px;line-height:1.35;margin-top:8px;max-width:560px">“Would you debate Peter Schiff live on this show?”</p></div>
+        </div>
+      </section>
+      <section class="sec">
+        <div class="sec-head"><div><div class="eyebrow" style="margin-bottom:7px">Live campaigns · synced from Orchestrator</div><h2 class="sec-title">Rooms heating up</h2></div><span class="type-linkS clickable" data-go="shows">All shows →</span></div>
+        <div class="row gap8 wrap" style="margin-bottom:18px">${cats.map(c=>`<button class="chip ${c===active?"on":""}" data-act="state:expCat:${c}">${c}</button>`).join("")}</div>
+        <div class="grid-cards">${rooms.filter(c=>active==="All"||c.p.categories.includes(active)).map(roomCard).join("")}</div>
+      </section>
+      <section class="sec">
+        <div class="sec-head"><div><div class="eyebrow" style="margin-bottom:7px">Conversation with consequences</div><h2 class="sec-title">Causes funded by rooms</h2></div><span class="type-linkS clickable" data-go="causes">All causes →</span></div>
+        <div class="grid-3">${C.causes.slice(0,3).map(cz=>`<div class="card card-hover clickable" data-go="causes" style="padding:16px;display:flex;gap:12px;align-items:flex-start"><div style="font-size:22px;width:40px;height:40px;border-radius:10px;background:var(--dld-news-wash);display:flex;align-items:center;justify-content:center">${cz.icon}</div><div><div style="font-family:var(--dld-font-display);font-weight:600;font-size:14.5px">${cz.name}</div><div class="type-captionS" style="color:var(--dld-text-mute);margin-top:2px">${cz.blurb}</div><span class="badge badge-gold" style="height:22px;font-size:11px;margin-top:8px">${fmtUsd(cz.raisedUsd)} raised</span></div></div>`).join("")}</div>
+      </section>
+      <section class="sec"><div class="card-ink band row" style="gap:24px;flex-wrap:wrap"><div style="flex:1;min-width:260px"><div class="eyebrow" style="color:rgba(255,255,255,.55);margin-bottom:8px">Your turn</div><div class="type-h4" style="color:#fff">Someone you'd cross the internet to hear?</div></div><button class="btn btn-lg btn-gold" data-go="start"><span class="gleam"></span><span class="lbl">Start a campaign</span></button></div></section>`;
+  }};
+
+  S.shows = { render() {
+    const key = state.showsSort || "votes";
+    const shows = [...C.podcasts].sort((a,b)=>b[key]-a[key]);
+    return crumb([["Explore","explore"],["Shows"]]) + `
+      <div class="sec-head" style="margin-top:16px"><div><div class="eyebrow" style="margin-bottom:7px">Shows</div><h2 class="sec-title">Every show has a queue. The crowd writes it.</h2></div>
+        <div class="tabs">${[["votes","Hottest"],["nominations","Most nominated"],["followers","Biggest crowd"]].map(([k,l])=>`<button class="tab ${key===k?"active":""}" data-act="state:showsSort:${k}">${l}</button>`).join("")}</div></div>
+      <div class="grid-cards">${shows.map(p=>{const q=podQueue(p.id),cap=capOf(q),top=q[0];return `<div class="card card-hover clickable" data-go="podcast:${p.id}" style="padding:20px;display:flex;flex-direction:column;gap:12px">
+        <div class="row gap12">${podMark(podShort(p),56,14)}<div style="flex:1;min-width:0"><div style="font-family:var(--dld-font-display);font-weight:600;font-size:16px;line-height:1.2">${p.name}</div><div class="type-captionS" style="color:var(--dld-text-mute)">${p.host} · ${p.categories.slice(0,2).join(" · ")}</div></div><button class="btn btn-xs btn-teal js-follow"><span class="lbl">Follow</span></button></div>
+        <div class="capital-row"><span class="cap teal"><strong>${fmtN(p.votes)}</strong> signatures</span><span class="cap"><strong>${fmtN(p.nominations)}</strong> noms</span>${cap?`<span class="cap gold"><strong>${fmtUsd(cap)}</strong> riding</span>`:""}</div>
+        ${top?`<div class="row gap8" style="padding:10px 12px;border-radius:11px;background:var(--dld-surface-deep)"><span class="mono-label">Next up</span>${goldRing(top.g.initials,26)}<span style="font-family:var(--dld-font-display);font-weight:600;font-size:12.5px;flex:1">${top.g.name}</span><span class="tnum type-captionS" style="color:var(--dld-text-mute)">${fmtN(top.votes)} ✍</span></div>`:""}</div>`;}).join("")}</div>`;
+  }};
+
+  S.podcast = { render(pid) {
+    const P = DB.podcasts[pid] || DB.podcasts.jre; const rooms = podQueue(P.id); const cap = capOf(rooms);
+    return crumb([["Explore","explore"],["Shows","shows"],[P.name]]) + `
+      <div class="row" style="gap:22px;align-items:flex-start;flex-wrap:wrap;padding:24px 0">
+        ${podMark(podShort(P),96,20)}
+        <div style="flex:1;min-width:280px"><div class="row gap10" style="flex-wrap:wrap"><h1 class="type-h4">${P.name}</h1><span class="badge badge-live"><span class="live-dot" style="width:6px;height:6px"></span> ${rooms.length} live rooms</span></div>
+        <div style="font-size:14px;color:var(--dld-text-mute);margin-top:6px">hosted by <strong style="font-family:var(--dld-font-display);color:var(--dld-text-soft)">${P.host}</strong> · <span class="serif-italic">${P.tagline}</span></div>
+        <div class="row gap8" style="margin-top:10px;flex-wrap:wrap">${P.categories.map(c=>`<span class="badge badge-tag">${c}</span>`).join("")}</div></div>
+        <div class="col gap10" style="align-items:flex-end"><button class="btn btn-md btn-teal js-follow"><span class="lbl">Follow show</span></button><button class="btn btn-md btn-dark" data-go="start"><span class="lbl">Start a campaign here</span></button></div>
+      </div>
+      <div class="sec-head"><div><div class="eyebrow" style="margin-bottom:7px">Next guests · ranked by the crowd</div><h2 class="sec-title">The queue</h2></div></div>
+      <div class="card" style="padding:4px 0">${rooms.map((c,i)=>`<div class="list-row room-card clickable" data-room="${c.id}"><span class="mono-label" style="width:20px">${i+1}</span>${goldRing(c.g.initials,46)}
+        <div style="flex:1;min-width:180px"><div class="row gap8"><span style="font-family:var(--dld-font-display);font-weight:600;font-size:15px">${c.g.name}</span>${heatChip(c)}</div>
+        <div class="bar" style="max-width:320px;margin-top:6px"><div class="fill" style="width:${Math.min(100,Math.round(c.votes/c.goal*100))}%"></div></div>
+        <div class="row gap10" style="margin-top:5px;font-size:12px;color:var(--dld-text-mute)"><span class="tnum">${fmtN(c.votes)} / ${fmtN(c.goal)}</span><span style="color:#946c12;font-weight:600">${fmtUsd(c.pledgedUsd+c.boostUsd)} riding</span></div></div>
+        <div style="min-width:120px">${sourceMix(c)}</div><button class="btn btn-sm btn-primary js-vote" data-room="${c.id}"><span class="gleam"></span><span class="lbl">Sign</span></button></div>`).join("")}</div>`;
+  }};
+
+  S.speakers = { render() {
+    const tags = ["All",...new Set(C.guests.flatMap(g=>g.tags))]; const active = state.spTag||"All";
+    const guests = C.guests.filter(g=>active==="All"||g.tags.includes(active));
+    return crumb([["Explore","explore"],["Speakers"]]) + `
+      <div class="sec-head" style="margin-top:16px"><div><div class="eyebrow" style="margin-bottom:7px">Speakers</div><h2 class="sec-title">The people the internet wants on the mic.</h2></div><button class="btn btn-md btn-dark" data-go="start"><span class="lbl">Nominate someone</span></button></div>
+      <div class="row gap8 wrap" style="margin-bottom:20px">${tags.map(t=>`<button class="chip ${t===active?"on":""}" data-act="state:spTag:${t}">${t}</button>`).join("")}</div>
+      <div class="grid-3">${guests.map(g=>{const rooms=guestRooms(g.id),v=rooms.reduce((s,c)=>s+c.votes,0),top=rooms.sort((a,b)=>b.votes-a.votes)[0];return `<div class="card card-hover clickable" data-go="speaker:${g.id}" style="padding:20px;display:flex;flex-direction:column;gap:11px">
+        <div class="row gap12">${goldRing(g.initials,54)}<div style="flex:1;min-width:0"><div style="font-family:var(--dld-font-display);font-weight:600;font-size:16px">${g.name}</div><div class="type-captionS" style="color:var(--dld-text-mute)">${g.handle}</div></div>${top?heatChip(top):""}</div>
+        <p class="type-bodyS" style="color:var(--dld-text-soft);min-height:38px">${g.bio}</p>
+        <div class="row gap6 wrap">${g.tags.map(t=>`<span class="badge badge-tag" style="height:22px;font-size:11px">${t}</span>`).join("")}</div>
+        <div class="capital-row"><span class="cap teal"><strong>${fmtN(v)}</strong> want them</span><span class="cap"><strong>${rooms.length}</strong> room${rooms.length!==1?"s":""}</span></div></div>`;}).join("")}</div>`;
+  }};
+
+  S.speaker = { render(gid) {
+    const g = DB.guests[gid] || DB.guests.saylor; const rooms = guestRooms(g.id);
+    const v = rooms.reduce((s,c)=>s+c.votes,0), cap = capOf(rooms);
+    const topics = C.topics.filter(t=>rooms.find(r=>r.id===t.campaign));
+    const notIn = C.podcasts.filter(p=>!rooms.find(r=>r.podcast===p.id)).slice(0,4);
+    return crumb([["Explore","explore"],["Speakers","speakers"],[g.name]]) + `
+      <div class="row" style="gap:22px;align-items:flex-start;flex-wrap:wrap;padding:24px 0">${goldRing(g.initials,96)}
+        <div style="flex:1;min-width:280px"><div class="row gap10" style="flex-wrap:wrap"><h1 style="font-family:var(--dld-font-display);font-weight:600;font-size:32px;letter-spacing:-.015em">${g.name}</h1><span class="node-chip node-speaker">Speaker</span></div>
+        <div class="type-captionS" style="color:var(--dld-text-mute);margin-top:2px">${g.handle} · unclaimed profile</div>
+        <p class="type-bodyM" style="color:var(--dld-text-soft);margin-top:10px;max-width:540px">${g.bio}</p>
+        <div class="capital-row" style="margin-top:12px"><span class="cap teal"><strong>${fmtN(v)}</strong> fans want him</span><span class="cap"><strong>${rooms.length}</strong> live room${rooms.length!==1?"s":""}</span><span class="cap gold"><strong>${fmtUsd(cap)}</strong> conditional</span></div></div>
+        <div class="col gap10" style="align-items:flex-end"><button class="btn btn-md btn-teal js-follow"><span class="lbl">Follow</span></button><button class="btn btn-md btn-dark" data-go="start"><span class="lbl">Nominate elsewhere</span></button></div></div>
+      <div class="grid-2">
+        <div>
+          <section><div class="eyebrow" style="margin-bottom:6px">Live now</div><h2 class="sec-title" style="margin-bottom:14px">His rooms</h2>
+          ${rooms.map(c=>`<div class="card card-hover room-card clickable" data-room="${c.id}" style="padding:18px;margin-bottom:12px"><div class="row gap12" style="margin-bottom:12px">${podMark(podShort(c.p),44)}<div style="flex:1"><div style="font-family:var(--dld-font-display);font-weight:600;font-size:15.5px">→ ${c.p.name}</div><div class="type-captionS" style="color:var(--dld-text-mute)">hosted by ${c.p.host}</div></div>${heatChip(c)}</div>${pledgeMeter(c,{pulse:c.spotlight})}<div class="row" style="justify-content:space-between;margin-top:12px">${sourceMix(c)}<button class="btn btn-sm btn-primary js-vote" data-room="${c.id}"><span class="gleam"></span><span class="lbl">Add signature</span></button></div></div>`).join("")}</section>
+          <section class="rblock"><div class="eyebrow" style="margin-bottom:6px">Expand the map</div><h2 class="sec-title" style="margin-bottom:12px">Which mic should be next?</h2>
+          <div class="grid-3">${notIn.map(p=>`<div class="card clickable" data-act="toast:Room drafted — make the case to launch it" style="padding:13px 14px;display:flex;gap:10px;align-items:center;border:1.5px dashed var(--dld-rule-strong)">${podMark(podShort(p),36,10)}<div style="flex:1"><div style="font-family:var(--dld-font-display);font-weight:600;font-size:12.5px;line-height:1.2">${p.name}</div><div class="type-captionS" style="color:var(--dld-text-mute)">open a room</div></div>${icon("plus",15,2.2)}</div>`).join("")}</div></section>
+          <section class="rblock"><div class="eyebrow" style="margin-bottom:6px">What the crowd would ask</div><h2 class="sec-title" style="margin-bottom:10px">Topics with momentum</h2>
+          ${topics.map(t=>`<div class="row gap12 clickable" data-go="topic:${t.id}" style="padding:12px 0;border-top:1px solid var(--dld-rule)"><span class="badge ${t.type==="question"?"badge-violet":"badge-tag"}" style="height:22px;font-size:10.5px">${t.type}</span><span style="flex:1;font-size:14px;font-weight:500">${t.text}</span><span class="tnum type-captionS" style="color:var(--dld-text-mute)">${fmtN(t.votes)}</span></div>`).join("")}</section>
+        </div>
+        <aside class="aside-sticky"><div class="card card-ink" style="padding:18px"><div class="mono-label" style="color:rgba(255,255,255,.5);margin-bottom:8px">Are you ${g.name}?</div><p class="type-bodyS" style="color:rgba(255,255,255,.75);margin-bottom:12px">Claim this profile to see the demand map or accept the invite.</p><button class="btn btn-sm btn-gold" style="width:100%" data-act="toast:Claim request sent"><span class="gleam"></span><span class="lbl">Claim profile</span></button></div></aside>
+      </div>`;
+  }};
+
+  S.room = { render(rid) {
+    const c = DB.campaign(rid) || DB.campaign("lily4liberty-jre");
+    const topics = C.topics.filter(t=>t.campaign===c.id);
+    const pledges = C.pledges.filter(p=>p.campaign===c.id);
+    const signals = C.omniSignals.filter(s=>s.campaign===c.id);
+    const org = C.orgs.find(o=>o.campaignsBacked.includes(c.id));
+    return crumb([["Explore","explore"],[c.p.name,"podcast:"+c.podcast],[c.g.name]]) + `
+      <div class="row" style="gap:20px;align-items:flex-start;flex-wrap:wrap;padding:20px 0">${goldRing(c.g.initials,84)}
+        <div style="flex:1;min-width:280px"><div class="row gap10" style="flex-wrap:wrap"><h1 style="font-family:var(--dld-font-display);font-weight:600;font-size:34px;letter-spacing:-.015em">${c.g.name}</h1><span class="node-chip node-speaker">Speaker</span>${c.cz?`<span class="badge badge-clay" style="height:24px">${c.cz.icon} ${c.cz.name}</span>`:""}</div>
+        <div class="row gap8" style="margin-top:6px;font-size:14.5px;color:var(--dld-text-mute)">nominated for ${podMark(podShort(c.p),24,7)} <span style="font-family:var(--dld-font-display);font-weight:600;color:var(--dld-text-soft);cursor:pointer" data-go="podcast:${c.podcast}">${c.p.name}</span></div>
+        <p class="type-bodyM" style="color:var(--dld-text-soft);margin-top:10px;max-width:560px">${c.g.bio}</p>
+        <div class="row gap14" style="margin-top:12px;flex-wrap:wrap">${heatChip(c)}<span class="since-pill">+38 today</span></div></div></div>
+      <div class="grid-2">
+        <div>
+          <section class="rblock" style="border-top:none;padding-top:10px"><div class="eyebrow" style="margin-bottom:12px">The case · written by the room</div>
+          <p style="font-family:var(--dld-font-serif);font-style:italic;font-size:23px;line-height:1.5;color:var(--dld-text);max-width:640px;margin-bottom:16px">“Rogan's audience is exactly who should hear how it starts.”</p>
+          <p style="font-size:16.5px;line-height:1.75;color:var(--dld-text-soft);max-width:640px">${fmtN(c.votes)} people have signed to put this conversation in front of the world's largest podcast audience. The room wants the long version — and the hard questions.</p>
+          <div class="row gap8" style="flex-wrap:wrap;margin-top:14px">${c.catalysts.map(k=>`<span class="badge badge-news">⚡ ${k}</span>`).join("")}</div></section>
+          <section class="rblock"><div class="sec-head"><div><div class="eyebrow" style="margin-bottom:7px">Shape the conversation</div><h2 class="sec-title">Topics &amp; questions</h2></div></div>
+          ${topics.map(t=>`<div class="row gap12" style="padding:14px 0;border-top:1px solid var(--dld-rule)"><button class="upvote js-up" data-votes="${t.votes}">${icon("up",13,2.4)}<span class="uv tnum">${t.votes}</span></button><div style="flex:1"><div class="clickable" data-go="topic:${t.id}" style="font-size:15px;font-weight:500;line-height:1.45">${t.text}</div><div class="row gap10" style="margin-top:5px"><span class="node-chip ${t.type==="question"?"node-host":"node-sponsor"}" style="text-transform:none;letter-spacing:.02em">${t.type}</span><span class="type-captionS clickable" data-go="topic:${t.id}" style="color:var(--dld-text-mute)">${t.comments} comments</span></div></div></div>`).join("")}</section>
+          <section class="rblock"><div class="eyebrow" style="margin-bottom:6px">Skin in the game</div><h2 class="sec-title" style="margin-bottom:4px">Capital on the table</h2><p class="type-bodyS" style="color:var(--dld-text-mute);margin-bottom:14px">Charged only if the episode airs.${c.cz?` A slice routes to <strong style="color:var(--dld-clay-deep)">${c.cz.icon} ${c.cz.name}</strong>.`:""}</p>
+          ${pledges.map(p=>{const who=p.org?C.orgs.find(o=>o.id===p.org):fan(p.fan);return `<div class="row gap12" style="padding:11px 0;border-top:1px solid var(--dld-rule);align-items:center">${p.org?orgSeal(who.initials,30):tealHex(who.initials,28)}<span style="font-family:var(--dld-font-display);font-weight:600;font-size:13.5px">${who.name}</span>${p.type==="boost"?'<span class="badge badge-gold" style="height:20px;font-size:10.5px">BOOST</span>':""}<span class="type-captionS" style="color:var(--dld-text-mute);flex:1">${p.note||"Conditional pledge"}</span><span class="tnum" style="font-family:var(--dld-font-display);font-weight:700">${fmtUsd(p.amountUsd)}</span></div>`;}).join("")}</section>
+          <section class="rblock"><div class="eyebrow" style="margin-bottom:6px">The internet is talking</div><h2 class="sec-title" style="margin-bottom:12px">Omni-channel signals</h2>
+          <div class="col gap10" style="max-width:600px">${signals.map(s=>{const cls=s.platform==="x"?"x":s.platform==="reddit"?"reddit":"youtube",mark=s.platform==="x"?"𝕏":s.platform==="reddit"?"r/":"▶",eng=Object.entries(s.engagement).map(([k,v])=>`${fmtN(v)} ${k}`).join(" · ");return `<div class="signal"><div class="sg-src ${cls}">${mark}</div><div><div class="sg-text"><strong>${s.author}</strong> — ${s.text}</div><div class="sg-meta"><span>${eng}</span><span>${s.at}</span></div></div></div>`;}).join("")}</div></section>
+        </div>
+        <aside class="aside-sticky">
+          <div class="card" style="padding:20px">${pledgeMeter(c,{pulse:true})}<button class="btn btn-lg btn-primary" data-go="votepledge:${c.id}" style="width:100%;margin-top:16px"><span class="gleam"></span><span class="lbl">Add your signature</span></button>
+          <div class="row gap8" style="margin-top:10px"><button class="btn btn-sm btn-gold" style="flex:1" data-go="pledge"><span class="gleam"></span><span class="lbl">${icon("zap",13,2)} Pledge</span></button><button class="btn btn-sm btn-secondary js-share" style="flex:1"><span class="lbl">${icon("share",13,2)} Share</span></button></div></div>
+          <div class="card card-paper" style="padding:16px"><div class="mono-label" style="margin-bottom:10px">Room vitals</div><div class="row" style="justify-content:space-between;margin-bottom:8px"><span class="type-bodyS" style="color:var(--dld-text-mute)">Momentum</span>${sparkSvg(c.momentum,110,30)}</div>
+          <div class="row" style="justify-content:space-between;padding:7px 0;border-top:1px solid var(--dld-rule)"><span class="type-bodyS" style="color:var(--dld-text-mute)">Signatures</span><strong class="tnum" style="font-family:var(--dld-font-display)">${fmtN(c.votes)}</strong></div>
+          <div class="row" style="justify-content:space-between;padding:7px 0;border-top:1px solid var(--dld-rule)"><span class="type-bodyS" style="color:var(--dld-text-mute)">Conditional capital</span><strong class="tnum" style="font-family:var(--dld-font-display);color:#946c12">${fmtUsd(c.pledgedUsd+c.boostUsd)}</strong></div></div>
+          <button class="btn btn-md btn-dark" style="width:100%" data-go="shaper:${c.id}"><span class="lbl">Shape the episode →</span></button>
+        </aside>
+      </div>`;
+  }};
+
+  S.topics = { render() {
+    const f = state.topFilter||"all";
+    const topics = [...C.topics].filter(t=>f==="all"||t.type===f).sort((a,b)=>b.votes-a.votes);
+    return crumb([["Explore","explore"],["Topics"]]) + `
+      <div class="sec-head" style="margin-top:16px"><div><div class="eyebrow" style="margin-bottom:7px">Topics &amp; questions</div><h2 class="sec-title">What should actually get asked?</h2></div>
+      <div class="tabs">${[["all","Trending"],["question","Questions"],["statement","Statements"]].map(([k,l])=>`<button class="tab ${f===k?"active":""}" data-act="state:topFilter:${k}">${l}</button>`).join("")}</div></div>
+      <div class="card" style="padding:6px 18px">${topics.map(t=>{const c=DB.campaign(t.campaign);return `<div class="row gap12" style="padding:15px 0;border-top:1px solid var(--dld-rule)"><button class="upvote js-up" data-votes="${t.votes}">${icon("up",13,2.4)}<span class="uv tnum">${t.votes}</span></button><div style="flex:1;min-width:0"><div class="clickable" data-go="topic:${t.id}" style="font-size:15px;font-weight:500;line-height:1.45">${t.text}</div><div class="row gap8" style="margin-top:5px;flex-wrap:wrap"><span class="node-chip ${t.type==="question"?"node-host":"node-sponsor"}" style="text-transform:none;letter-spacing:.02em">${t.type}</span><span class="clickable" data-go="room:${c.id}">${goldRing(c.g.initials,18,7)}</span><span class="type-captionS" style="font-family:var(--dld-font-display);font-weight:600">${c.g.name}</span><span class="type-captionS" style="color:var(--dld-text-mute)">· ${t.comments} comments</span></div></div><button class="btn btn-xs btn-ghost" data-go="topic:${t.id}"><span class="lbl">Open →</span></button></div>`;}).join("")}</div>`;
+  }};
+
+  S.topic = { render(tid) {
+    const t = C.topics.find(x=>x.id===tid) || C.topics[0]; const c = DB.campaign(t.campaign);
+    const related = C.topics.filter(x=>x.campaign===c.id && x.id!==t.id);
+    return crumb([["Topics","topics"],[c.g.name+" room","room:"+c.id],["This question"]]) + `
+      <div class="row gap8" style="margin:16px 0 12px"><span class="node-chip node-host" style="text-transform:none;letter-spacing:.02em">question</span><span class="badge badge-gold" style="height:24px">#1 in the room</span></div>
+      <h1 class="serif-italic" style="font-size:32px;line-height:1.35;margin-bottom:16px">“${t.text}”</h1>
+      <div class="row gap12" style="flex-wrap:wrap;margin-bottom:22px"><button class="upvote js-up" data-votes="${t.votes}" style="min-width:62px;padding:12px 0;font-size:18px">${icon("up",17,2.4)}<span class="uv tnum">${t.votes}</span></button>
+      <div style="flex:1;min-width:240px"><div class="row gap8 clickable" data-go="room:${c.id}">${goldRing(c.g.initials,34)}<div><div style="font-family:var(--dld-font-display);font-weight:600;font-size:14px">for ${c.g.name} → ${c.p.name}</div><div class="type-captionS" style="color:var(--dld-text-mute)">room at ${fmtN(c.votes)} signatures</div></div></div></div>
+      <button class="btn btn-md btn-dark js-share"><span class="lbl">${icon("share",14,2)} Rally this question</span></button></div>
+      <div class="eyebrow" style="margin:20px 0 4px">The thread · ${t.comments} comments</div>
+      ${[["f3","Wrote this after her testimony clip. It's a checklist, not a history lesson."],["f8","Push past the standard answer — ask about the neighbor-reporting-neighbor mechanics."],["f10","Pair it with the social-credit question and it's a full segment."]].map(([fid,txt])=>{const f=fan(fid);return `<div class="row gap12" style="padding:16px 0;border-top:1px solid var(--dld-rule)">${tealHex(f.initials,32)}<div style="flex:1"><div class="row gap8"><span style="font-family:var(--dld-font-display);font-weight:600;font-size:13.5px">${f.name}</span><span class="type-captionS" style="color:var(--dld-text-mute)">${f.city}</span></div><p style="font-size:14px;line-height:1.55;color:var(--dld-text-soft);margin-top:5px">${txt}</p></div></div>`;}).join("")}
+      <div class="eyebrow" style="margin:28px 0 10px">More from this room</div>
+      ${related.map(r=>`<div class="row gap12 clickable" data-go="topic:${r.id}" style="padding:12px 0;border-top:1px solid var(--dld-rule)"><span class="badge ${r.type==="question"?"badge-violet":"badge-tag"}" style="height:22px;font-size:10.5px">${r.type}</span><span style="flex:1;font-size:14px;font-weight:500">${r.text}</span><span class="tnum type-captionS" style="color:var(--dld-text-mute)">${fmtN(r.votes)}</span></div>`).join("")}`;
+  }};
+
+  S.episodes = { render() {
+    const pods=[...new Set(C.episodes.map(e=>e.podcast))]; const f=state.epPod||"all";
+    const eps = C.episodes.filter(e=>f==="all"||e.podcast===f);
+    return crumb([["Explore","explore"],["Episodes"]]) + `
+      <div class="sec-head" style="margin-top:16px"><div><div class="eyebrow" style="margin-bottom:7px">Episodes</div><h2 class="sec-title">Booked by the crowd. Receipts included.</h2></div>
+      <div class="tabs"><button class="tab ${f==="all"?"active":""}" data-act="state:epPod:all">All shows</button>${pods.map(id=>`<button class="tab ${f===id?"active":""}" data-act="state:epPod:${id}">${podShort(DB.podcasts[id])}</button>`).join("")}</div></div>
+      <div class="grid-cards">${eps.map(e=>{const p=DB.podcasts[e.podcast];return `<div class="card card-hover clickable" data-go="episode:${e.id}" style="padding:20px;display:flex;flex-direction:column;gap:12px"><div class="row gap12">${podMark(podShort(p),48,12)}<div style="flex:1;min-width:0"><div style="font-family:var(--dld-font-display);font-weight:600;font-size:15.5px;line-height:1.3">${e.title}</div><div class="type-captionS" style="color:var(--dld-text-mute);margin-top:3px">${p.name} · ${e.durationMin} min · aired ${e.publishedAt}</div></div><span class="badge badge-gold" style="height:22px;font-size:10px">★ ${e.rating}</span></div>
+        <div class="row gap6 wrap">${e.aiTakeaways.slice(0,2).map(t=>`<span class="badge badge-news" style="height:22px;font-size:10.5px">${t}</span>`).join("")}</div>
+        <div class="capital-row"><span class="cap teal"><strong>${fmtN(e.fromCampaign.votes)}</strong> votes booked it</span><span class="cap gold"><strong>${fmtUsd(e.fromCampaign.pledgedUsd)}</strong> released</span></div></div>`;}).join("")}</div>`;
+  }};
+
+  S.episode = { render(eid) {
+    const e = C.episodes.find(x=>x.id===eid) || C.episodes[0]; const p = DB.podcasts[e.podcast];
+    const bars = Array.from({length:56},(_,i)=>{const h=8+Math.abs(Math.sin(i*1.7))*30;return `<span style="height:${h}px;width:3px;border-radius:2px;background:${i<18?"#FFCC5F":"rgba(255,255,255,.25)"}"></span>`;}).join("");
+    return crumb([["Episodes","episodes"],[p.name],["Sarah Paine"]]) + `
+      <div class="row gap8" style="margin:16px 0 10px;flex-wrap:wrap"><span class="badge badge-gold">CAMPAIGN → EPISODE</span><span class="badge badge-live">Fact-checked automatically</span></div>
+      <h1 class="type-h3" style="margin-bottom:8px">${e.title}</h1>
+      <div class="type-bodyS" style="color:var(--dld-text-mute);margin-bottom:18px">${p.name} · ${e.durationMin} min · aired ${e.publishedAt} · ★ ${e.rating}</div>
+      <div class="row gap14" style="border-radius:16px;background:#14121F;padding:20px 22px;margin-bottom:26px"><button class="play-btn" style="width:46px;height:46px;border-radius:50%;background:#FFCC5F;color:#14121F;display:flex;align-items:center;justify-content:center;flex-shrink:0" data-act="toast:Playing — waveform is decorative here">${icon("tv",20,2.2)}</button><div style="display:flex;align-items:flex-end;gap:2px;height:44px;flex:1">${bars}</div></div>
+      <div class="grid-2">
+        <div>
+          <section><div class="eyebrow" style="margin-bottom:8px">AI summary</div><p class="serif-italic" style="font-size:19px;line-height:1.5;color:var(--dld-text-soft)">“Why do empires keep misreading their neighbors? The room's questions steer the back half.”</p><div class="row gap8 wrap" style="margin-top:12px">${e.aiTakeaways.map(t=>`<span class="badge badge-news">${t}</span>`).join("")}</div></section>
+          <section class="rblock"><div class="eyebrow" style="margin-bottom:8px">Chapters</div>${e.chapters.map((ch,i)=>`<div class="row gap12 clickable" data-act="toast:Jumped to chapter" style="padding:11px 0;border-top:1px solid var(--dld-rule)"><span class="mono-label" style="min-width:52px">${["00:00","31:20","1:04:9","1:58:2"][i]||"—"}</span><span style="flex:1;font-size:14.5px;font-weight:500">${ch}</span>${i===3?'<span class="badge badge-violet" style="height:20px;font-size:10px">FAN TOPICS</span>':""}</div>`).join("")}</section>
+        </div>
+        <aside class="aside-sticky"><div class="card" style="padding:18px"><div class="mono-label" style="margin-bottom:10px">How this happened</div>
+          <div class="col gap10" style="font-size:13px;color:var(--dld-text-soft)"><span class="row gap8">${icon("check",14,2.4)} <span><strong class="tnum">${fmtN(e.fromCampaign.votes)}</strong> fans signed the room</span></span><span class="row gap8">${icon("zap",14,2)} <span><strong class="tnum" style="color:#946c12">${fmtUsd(e.fromCampaign.pledgedUsd)}</strong> conditional capital</span></span><span class="row gap8">${icon("mic",14,2)} <span>booked in <strong>${e.fromCampaign.daysToBook} days</strong></span></span></div>
+          <button class="btn btn-sm btn-secondary" style="width:100%;margin-top:12px" data-go="episodes"><span class="lbl">More booked episodes →</span></button></div></aside>
+      </div>`;
+  }};
+
+  S.orgs = { render() {
+    return crumb([["Explore","explore"],["Organizations"]]) + `
+      <div class="sec-head" style="margin-top:16px"><div><div class="eyebrow" style="margin-bottom:7px">Organizations</div><h2 class="sec-title">Fans are loud. Orgs are undeniable.</h2></div><button class="btn btn-md btn-dark" data-act="toast:Org creation flow"><span class="lbl">Start an org</span></button></div>
+      <div class="grid-3">${C.orgs.map(o=>{const rooms=o.campaignsBacked.map(id=>DB.campaign(id));const cz=o.cause?DB.causes[o.cause]:null;return `<div class="card card-hover clickable" data-go="org:${o.id}" style="padding:22px;display:flex;flex-direction:column;gap:12px"><div class="row gap12">${orgSeal(o.initials,52)}<div style="flex:1;min-width:0"><div style="font-family:var(--dld-font-display);font-weight:600;font-size:16.5px">${o.name}</div><div class="type-captionS" style="color:var(--dld-text-mute)">${fmtN(o.members)} members</div></div>${cz?`<span style="font-size:20px">${cz.icon}</span>`:""}</div><p class="serif-italic" style="font-size:15px;line-height:1.45;color:var(--dld-text-soft)">“${o.mission}”</p><div class="capital-row"><span class="cap gold"><strong>${fmtUsd(o.pooledUsd)}</strong> pooled</span><span class="cap teal"><strong>${rooms.length}</strong> backed</span></div></div>`;}).join("")}</div>`;
+  }};
+
+  S.org = { render(oid) {
+    const o = C.orgs.find(x=>x.id===oid) || C.orgs[0]; const rooms = o.campaignsBacked.map(id=>DB.campaign(id));
+    return crumb([["Orgs","orgs"],[o.name]]) + `
+      <div class="row" style="gap:22px;align-items:flex-start;flex-wrap:wrap;padding:24px 0">${orgSeal(o.initials,84)}<div style="flex:1;min-width:280px"><div class="row gap10" style="flex-wrap:wrap"><h1 style="font-family:var(--dld-font-display);font-weight:600;font-size:32px;letter-spacing:-.015em">${o.name}</h1><span class="node-chip node-sponsor">Sponsor org</span></div><p class="serif-italic" style="font-size:18px;color:var(--dld-text-soft);margin-top:8px;max-width:540px">“${o.mission}”</p><div class="capital-row" style="margin-top:12px"><span class="cap"><strong>${fmtN(o.members)}</strong> members</span><span class="cap gold"><strong>${fmtUsd(o.pooledUsd)}</strong> pooled</span><span class="cap teal"><strong>${rooms.length}</strong> rooms</span></div></div><button class="btn btn-md btn-clay js-follow"><span class="lbl">Join the org</span></button></div>
+      <div class="grid-2"><div><section><div class="eyebrow" style="margin-bottom:6px">Where the pool points</div><h2 class="sec-title" style="margin-bottom:14px">Rooms we're backing</h2>
+      ${rooms.map(c=>`<div class="card card-hover room-card clickable" data-room="${c.id}" style="padding:18px;margin-bottom:12px"><div class="row gap12" style="margin-bottom:12px">${goldRing(c.g.initials,44)}<div style="flex:1"><div style="font-family:var(--dld-font-display);font-weight:600;font-size:15.5px">${c.g.name} → ${c.p.name}</div><div class="type-captionS" style="color:var(--dld-text-mute)">boosted · matching fan pledges</div></div><span class="badge badge-gold" style="height:24px">SPONSOR</span></div>${pledgeMeter(c,{pulse:false})}</div>`).join("")}</section></div>
+      <aside class="aside-sticky"><div class="card" style="padding:18px;background:#14121F;color:#fff"><div class="mono-label" style="color:rgba(255,255,255,.5);margin-bottom:6px">Treasury</div><div class="tnum gold-text" style="font-family:var(--dld-font-display);font-weight:700;font-size:32px">${fmtUsd(o.pooledUsd)}</div><div class="type-captionS" style="color:rgba(255,255,255,.55);margin-top:4px">${fmtN(o.members)} members</div></div></aside></div>`;
+  }};
+
+  S.polls = { render() {
+    const KIND=(p)=>p.options[0].campaign?["pk-guest","Next guest","rgba(255,204,95,.2)","#946c12"]:p.options[0].cause?["pk-cause","Cause routing","var(--dld-clay-wash)","var(--dld-clay-deep)"]:["pk-format","Format call","rgba(130,107,255,.13)","#5b3fd6"];
+    const scope=(p)=>p.scope==="global"?"Platform-wide":(DB.podcasts[p.scope]?DB.podcasts[p.scope].name:(DB.campaign(p.scope)?DB.campaign(p.scope).g.name+" room":p.scope));
+    return crumb([["Explore","explore"],["Polls"]]) + `
+      <div style="margin-top:16px"><div class="eyebrow" style="margin-bottom:8px">One tap. Real consequences.</div><h2 class="sec-title" style="margin-bottom:6px">Polls — the easiest way to move a room.</h2><p class="type-bodyM" style="color:var(--dld-text-soft);max-width:520px;margin-bottom:22px">Which guest gets the push. Where the cause slice goes. What format the episode takes.</p></div>
+      <div class="grid-3">${C.polls.map(p=>{const[,label,bg,fg]=KIND(p);return `<div class="card" style="padding:18px"><div class="row gap8" style="margin-bottom:10px"><span style="font-family:var(--dld-font-display);font-weight:700;font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:3px 9px;border-radius:6px;background:${bg};color:${fg}">${label}</span><span class="type-captionS mla" style="color:var(--dld-text-mute)">${scope(p)}</span></div><div class="type-h6" style="margin-bottom:14px">${p.question}</div><div class="poll">${p.options.map((o,i)=>{const g=o.campaign?DB.campaign(o.campaign).g:null,cz=o.cause?DB.causes[o.cause]:null;return `<button class="poll-option ${i===0?"leading":""}" data-pct="${o.pct}"><span class="po-fill"></span><span class="po-label">${g?goldRing(g.initials,22,8):cz?`<span style="font-size:16px">${cz.icon}</span>`:""} ${o.label}</span><span class="po-pct">${o.pct}%</span></button>`;}).join("")}</div><div class="poll-meta" style="margin-top:12px"><span class="row gap6"><span class="live-dot" style="width:6px;height:6px"></span> ${fmtN(p.votes)} votes</span><span>·</span><span>closes ${p.closesAt}</span></div></div>`;}).join("")}</div>`;
+  }};
+
+  S.causes = { render() {
+    const total=C.causes.reduce((s,cz)=>s+cz.raisedUsd,0); const top=[...C.causes].sort((a,b)=>b.raisedUsd-a.raisedUsd)[0]; const topRooms=C.campaigns.filter(c=>c.cause===top.id).map(c=>DB.resolve(c));
+    return crumb([["Explore","explore"],["Causes"]]) + `
+      <div class="sec-head" style="margin-top:16px"><div><div class="eyebrow" style="margin-bottom:8px">Conversation with consequences</div><h2 class="sec-title">Every episode funds something bigger.</h2></div><div class="card card-paper" style="padding:14px 18px"><div class="mono-label" style="margin-bottom:4px">Routed to date</div><div class="tnum gold-text" style="font-family:var(--dld-font-display);font-weight:700;font-size:26px">${fmtUsd(total)}</div></div></div>
+      <div class="spot" style="margin-bottom:30px"><div class="row gap10" style="margin-bottom:14px;position:relative;z-index:1"><span class="badge" style="background:rgba(255,255,255,.14);color:#fff">Cause spotlight</span><span class="badge" style="background:rgba(255,204,95,.18);color:#FFD880">${fmtUsd(top.raisedUsd)} routed</span></div><div style="position:relative;z-index:1"><div class="type-h4" style="color:#fff">${top.icon} ${top.name}</div><p style="font-family:var(--dld-font-serif);font-style:italic;font-size:19px;line-height:1.45;color:rgba(255,255,255,.85);margin-top:10px;max-width:480px">“${top.blurb}”</p>
+      <div class="row gap8 wrap" style="margin-top:14px">${topRooms.map(c=>`<span class="badge clickable" data-go="room:${c.id}" style="background:rgba(255,255,255,.1);color:#fff">${c.g.name} →</span>`).join("")}</div></div></div>
+      <div class="grid-3">${C.causes.map(cz=>{const rooms=C.campaigns.filter(c=>c.cause===cz.id).length;return `<div class="card card-hover" style="padding:20px;display:flex;flex-direction:column;gap:10px"><div class="row gap12"><div style="width:46px;height:46px;border-radius:12px;background:var(--dld-news-wash);display:flex;align-items:center;justify-content:center;font-size:24px">${cz.icon}</div><div style="flex:1"><div style="font-family:var(--dld-font-display);font-weight:600;font-size:15.5px">${cz.name}</div><div class="tnum type-captionS" style="color:#946c12;font-weight:600">${fmtUsd(cz.raisedUsd)} routed</div></div></div><p class="type-bodyS" style="color:var(--dld-text-soft)">${cz.blurb}</p><div class="bar"><div class="fill clay" style="width:${Math.min(100,Math.round(cz.raisedUsd/12000*100))}%"></div></div><div class="row" style="justify-content:space-between;margin-top:2px"><span class="type-captionS" style="color:var(--dld-text-mute)">${rooms?rooms+" room"+(rooms>1?"s":"")+" backing":"awaiting its first room"}</span><button class="btn btn-xs btn-clay js-follow"><span class="lbl">Follow</span></button></div></div>`;}).join("")}</div>`;
+  }};
+  S.trending = S.polls;
+
+  S.pledge = { render() {
+    const c = DB.campaign("saylor-jre"); const all = C.pledges.map(p=>({...p,c:DB.campaign(p.campaign)}));
+    return crumb([["Explore","explore"],["Pledge"]]) + `
+      <div style="margin-top:16px"><div class="eyebrow" style="margin-bottom:8px">Conditional capital</div><h2 class="sec-title" style="margin-bottom:6px">Money that only moves if the conversation happens.</h2><p class="type-bodyL" style="color:var(--dld-text-soft);max-width:560px;margin-bottom:24px">Pledge to a room. If the episode airs, you're charged and it releases. If it never airs, you never pay.</p></div>
+      <div class="grid-2"><div><div class="eyebrow" style="margin-bottom:6px">Public, like everything here</div><h2 class="sec-title" style="margin-bottom:12px">The capital ledger</h2>
+      <div class="card" style="padding:6px 16px 12px">${all.slice(0,9).map(p=>{const who=p.org?C.orgs.find(o=>o.id===p.org):fan(p.fan);return `<div class="row gap12" style="padding:11px 0;border-top:1px solid var(--dld-rule);align-items:center">${p.org?orgSeal(who.initials,28):tealHex(who.initials,26)}<span style="font-family:var(--dld-font-display);font-weight:600;font-size:13px">${who.name}</span>${p.type==="boost"?'<span class="badge badge-gold" style="height:19px;font-size:10px">BOOST</span>':""}<span class="type-captionS clickable" data-go="room:${p.campaign}" style="color:var(--dld-text-mute);flex:1">→ ${p.c.g.name} · ${podShort(p.c.p)}</span><span class="tnum" style="font-family:var(--dld-font-display);font-weight:700">${fmtUsd(p.amountUsd)}</span></div>`;}).join("")}</div></div>
+      <aside class="aside-sticky"><div class="card" style="padding:20px"><div class="mono-label" style="margin-bottom:12px">Pledge to a room</div><div class="row gap10" style="margin-bottom:14px">${goldRing(c.g.initials,44)}<div style="flex:1"><div style="font-family:var(--dld-font-display);font-weight:600;font-size:14.5px">${c.g.name} → ${podShort(c.p)}</div><div class="type-captionS" style="color:var(--dld-text-mute)">spotlight room</div></div></div>${pledgeMeter(c,{pulse:false})}
+      <div class="row gap8 wrap" style="margin:16px 0 12px">${["$25","$50","$100","$250"].map((a,i)=>`<button class="amt ${i===1?"on":""}" data-act="amt">${a}</button>`).join("")}</div>
+      <button class="btn btn-lg btn-gold" style="width:100%" data-act="toast:Pledge active — charged only if it airs"><span class="gleam"></span><span class="lbl">${icon("zap",15,2)} Pledge — only if it airs</span></button></div></aside></div>`;
+  }};
+
+  S.notifications = { render() {
+    const IC={milestone:["milestone","flame"],boost:["boost","zap"],"pledge-confirm":["pledge","check"],poll:["poll","trend"],"episode-live":["episode","mic"],"topic-reply":["social","msg"],"org-invite":["social","plus"],streak:["milestone","flame"]};
+    return crumb([["Your activity","home"],["Notifications"]]) + `
+      <div class="sec-head" style="margin-top:16px"><div><div class="eyebrow" style="margin-bottom:8px">Notifications</div><h2 class="type-h4">The rooms kept moving.</h2></div><button class="btn btn-sm btn-ghost" data-act="toast:All caught up"><span class="lbl">Mark all read</span></button></div>
+      <div class="card" style="padding:10px 12px;max-width:720px">${C.notifications.map(n=>{const[cls,ic]=IC[n.kind]||["social","bell"];const dest=n.campaign?"room:"+n.campaign:n.episode?"episode:"+n.episode:n.poll?"polls":n.org?"org:"+n.org:n.topic?"topic:"+n.topic:"home";return `<div class="notif ${n.unread?"unread":""} clickable" data-go="${dest}"><div class="nf-icon ${cls}">${icon(ic,15,2)}</div><div style="flex:1"><div class="nf-text">${n.text}</div><div class="nf-time">${n.at.slice(5,10).replace("-","/")}</div></div></div>`;}).join("")}</div>`;
+  }};
+
+  S.settings = { render() {
+    const me = fan(C.me.fan);
+    return crumb([["Your activity","home"],["Settings"]]) + `
+      <div style="max-width:720px"><div class="eyebrow" style="margin:16px 0 8px">Settings</div><h1 class="type-h4" style="margin-bottom:22px">Your corner, your rules.</h1>
+      <section class="card" style="padding:18px;margin-bottom:22px"><div class="mono-label" style="margin-bottom:12px">Identity</div><div class="row gap14" style="flex-wrap:wrap">${tealHex(me.initials,56)}<div style="flex:1;min-width:220px"><label class="field-label">Display name</label><input class="field" value="${me.name}" style="margin-bottom:10px"><label class="field-label">Handle</label><input class="field" value="${me.handle}"></div></div>
+      <div class="row gap12" style="padding:12px 0;border-top:1px solid var(--dld-rule);margin-top:14px;align-items:center"><span style="flex:1;font-size:13.5px">Show my name on public signatures</span><span class="switch on js-sw"></span></div></section>
+      <section class="card" style="padding:18px;margin-bottom:22px"><div class="mono-label" style="margin-bottom:12px">Pledging defaults</div><label class="field-label" style="margin-bottom:8px">Default pledge amount</label><div class="row gap8 wrap" style="margin-bottom:14px">${["$25","$50","$100","$250"].map((a,i)=>`<button class="amt ${i===1?"on":""}" data-act="amt">${a}</button>`).join("")}</div>
+      <div class="row gap12" style="padding:12px 0;border-top:1px solid var(--dld-rule);align-items:center"><span style="flex:1;font-size:13.5px">Pledge window <span class="type-captionS" style="color:var(--dld-text-mute)">— charged only if it airs within…</span></span><span class="badge badge-tag" style="height:24px">6 months</span></div></section>
+      <div class="row" style="justify-content:flex-end;gap:10px"><button class="btn btn-md btn-ghost" data-go="home"><span class="lbl">Discard</span></button><button class="btn btn-md btn-primary" data-act="toast:Saved — your corner is up to date"><span class="gleam"></span><span class="lbl">Save changes</span></button></div></div>`;
+  }};
+
+  S.home = { render() {
+    const me=C.me, meFan=fan(me.fan), first=meFan.name.split(" ")[0];
+    const ep=C.episodes.find(e=>e.id===me.impact.bookedExample);
+    const statusChip=(c)=>c.status==="closing-in"?'<span class="badge badge-violet" style="height:22px;font-size:11px">closing in</span>':c.status==="surging"?'<span class="badge badge-clay" style="height:22px;font-size:11px">surging</span>':'<span class="badge badge-tag" style="height:22px;font-size:11px">'+c.status+"</span>";
+    return `
+      <div class="row gap18" style="padding:30px 0 20px;align-items:center;flex-wrap:wrap">${tealHex(meFan.initials,56)}<div style="flex:1;min-width:240px"><div class="row gap10" style="flex-wrap:wrap"><h1 class="type-h4">Evening, ${first}.</h1><span class="since-pill">${me.impact.streakWeeks}-week streak</span><span class="badge badge-gold" style="height:24px">${me.impact.rankLine}</span></div><p class="type-bodyS" style="color:var(--dld-text-mute);margin-top:4px">Your votes are moving rooms. Here's the needle you've pushed.</p></div></div>
+      <div class="card" style="display:flex;gap:30px;flex-wrap:wrap;padding:18px 22px;margin-bottom:18px"><div><div class="tnum" style="font-family:var(--dld-font-display);font-weight:700;font-size:24px" data-countup="${me.impact.rallied}">0</div><div style="font-size:11.5px;color:var(--dld-text-mute);margin-top:2px">people you've rallied</div></div><div><div class="tnum" style="font-family:var(--dld-font-display);font-weight:700;font-size:24px">${me.impact.roomsBooked}</div><div style="font-size:11.5px;color:var(--dld-text-mute);margin-top:2px">room → booked</div></div><div><div class="tnum" style="font-family:var(--dld-font-display);font-weight:700;font-size:24px;color:#946c12">${fmtUsd(me.impact.totalPledgedUsd)}</div><div style="font-size:11.5px;color:var(--dld-text-mute);margin-top:2px">capital riding</div></div><div><div class="tnum" style="font-family:var(--dld-font-display);font-weight:700;font-size:24px">${me.impact.sharesDriven}</div><div style="font-size:11.5px;color:var(--dld-text-mute);margin-top:2px">signatures via shares</div></div></div>
+      <div class="band clickable" data-go="episode:${ep.id}" style="background:linear-gradient(120deg,#FFEECA,#FFF7E8 60%,#fff);border:1px solid rgba(234,182,85,.4);display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:24px"><span style="font-size:30px">🏆</span><div style="flex:1;min-width:260px"><div style="font-family:var(--dld-font-display);font-weight:600;font-size:15.5px">It happened: ${ep.title}</div><div class="type-captionS" style="color:#946c12;margin-top:3px">You voted ${ep.fromCampaign.daysToBook} days before it aired · ${fmtN(ep.fromCampaign.votes)} fans got it booked</div></div><button class="btn btn-sm btn-dark"><span class="lbl">Listen →</span></button></div>
+      <div class="sec-head"><h2 class="sec-title">Rooms you're shaping</h2><span class="type-linkS clickable" data-go="explore">Explore more →</span></div>
+      <div class="card" style="padding:6px 0">${me.votes.map(vv=>{const c=DB.campaign(vv.campaign),pct=Math.min(100,Math.round(c.votes/c.goal*100));return `<div class="list-row room-card clickable" data-room="${c.id}">${goldRing(c.g.initials,42)}<div style="flex:1;min-width:180px"><div class="row gap8"><span style="font-family:var(--dld-font-display);font-weight:600;font-size:14px">${c.g.name} → ${podShort(c.p)}</span>${statusChip(c)}</div><div class="bar" style="max-width:300px;margin-top:7px"><div class="fill" style="width:${pct}%"></div></div><div class="row gap10" style="margin-top:5px;font-size:11.5px;color:var(--dld-text-mute)"><span class="tnum">${fmtN(c.votes)} / ${fmtN(c.goal)}</span><span class="since-pill" style="font-size:10.5px;padding:1px 8px">+${vv.sinceDelta} since you left</span></div></div><button class="btn btn-xs btn-secondary js-share"><span class="lbl">${icon("share",11,2)} Nudge</span></button></div>`;}).join("")}</div>
+      <div class="sec-head" style="margin-top:24px"><h2 class="sec-title">Suggested for you</h2></div>
+      <div class="grid-cards">${me.suggestions.campaigns.map(id=>roomCard(DB.campaign(id))).join("")}</div>`;
+  }};
+
+  /* ---- flows ---- */
+  S.onboarding = { render() {
+    if (!state.onb) { state.onb = { shows:new Set(["jre"]), guests:new Set(), causes:new Set(), topics:new Set() }; state.onbStep = "welcome"; }
+    const step = state.onbStep; const s = state.onb;
+    const stepper = (idx) => `<div class="stepper" style="margin-bottom:26px">${["Shows","Guests","Causes","Topics"].map((l,i)=>`<div class="step ${i===idx?"active":i<idx?"done":""}"><span class="step-num">${i<idx?icon("check",12,3):i+1}</span><span class="step-lbl">${l}</span></div>${i<3?'<div class="step-link"></div>':""}`).join("")}</div>`;
+    const wrap = (inner) => `<div class="flow-wrap">${inner}</div>`;
+    if (step==="welcome") return wrap(`<div style="text-align:center;padding:40px 0 20px"><div class="eyebrow" style="margin-bottom:14px">Welcome to dLogos</div><h1 class="type-h2">Shape the conversations<br>you actually want to hear.</h1><p class="type-subheadline" style="color:var(--dld-text-soft);margin:16px auto 0;max-width:520px">Tell us your shows, your people, your causes — we'll drop you into the rooms where your vote moves the needle.</p><button class="btn btn-lg btn-primary" data-act="onb-next" data-to="shows" style="margin-top:28px"><span class="gleam"></span><span class="lbl">Set up my corner — 60 seconds</span></button></div>`);
+    if (step==="shows") return wrap(stepper(0)+`<div class="eyebrow" style="margin-bottom:6px">Step 1 of 4</div><div class="type-h4" style="margin-bottom:4px">Which shows are yours?</div><p class="type-bodyS" style="color:var(--dld-text-mute);margin-bottom:18px">We'll watch their guest queues for you.</p><div class="grid-3">${C.podcasts.map(p=>`<div class="pick ${s.shows.has(p.id)?"sel":""}" data-act="onb-toggle" data-set="shows" data-id="${p.id}">${podMark(podShort(p),52,13)}<span class="pk-name">${p.name}</span><span class="pk-sub">${fmtN(p.followers)} fans</span></div>`).join("")}</div><div class="row" style="margin-top:24px;align-items:center"><span class="mono-label" data-count="shows">${s.shows.size} selected</span><button class="btn btn-md btn-primary mla" data-act="onb-next" data-to="guests"><span class="gleam"></span><span class="lbl">Next: Guests</span></button></div>`);
+    if (step==="guests") return wrap(stepper(1)+`<div class="eyebrow" style="margin-bottom:6px">Step 2 of 4</div><div class="type-h4" style="margin-bottom:4px">Who do you want on the mic?</div><p class="type-bodyS" style="color:var(--dld-text-mute);margin-bottom:18px">Their live rooms come with you.</p><div class="grid-3">${C.guests.map(g=>`<div class="pick ${s.guests.has(g.id)?"sel":""}" data-act="onb-toggle" data-set="guests" data-id="${g.id}">${goldRing(g.initials,52)}<span class="pk-name">${g.name}</span><span class="pk-sub">${g.tags.slice(0,2).join(" · ")}</span></div>`).join("")}</div><div class="row" style="margin-top:24px;align-items:center"><span class="mono-label" data-count="guests">${s.guests.size} selected</span><button class="btn btn-md btn-primary mla" data-act="onb-next" data-to="causes"><span class="gleam"></span><span class="lbl">Next: Causes</span></button></div>`);
+    if (step==="causes") return wrap(stepper(2)+`<div class="eyebrow" style="margin-bottom:6px">Step 3 of 4</div><div class="type-h4" style="margin-bottom:4px">Conversation with consequences.</div><p class="type-bodyS" style="color:var(--dld-text-mute);margin-bottom:18px">A slice of released pledges routes to causes.</p><div class="grid-3">${C.causes.map(cz=>`<div class="pick ${s.causes.has(cz.id)?"sel":""}" data-act="onb-toggle" data-set="causes" data-id="${cz.id}"><span style="font-size:30px">${cz.icon}</span><span class="pk-name">${cz.name}</span></div>`).join("")}</div><div class="row" style="margin-top:24px;align-items:center"><span class="mono-label" data-count="causes">${s.causes.size} selected</span><button class="btn btn-md btn-primary mla" data-act="onb-next" data-to="topics"><span class="gleam"></span><span class="lbl">Next: Topics</span></button></div>`);
+    if (step==="topics") return wrap(stepper(3)+`<div class="eyebrow" style="margin-bottom:6px">Step 4 of 4</div><div class="type-h4" style="margin-bottom:4px">What should actually get asked?</div><p class="type-bodyS" style="color:var(--dld-text-mute);margin-bottom:18px">Back a few questions — topic votes shape real episode plans.</p>${C.topics.slice(0,6).map(t=>{const c=DB.campaign(t.campaign);return `<div class="pick ${s.topics.has(t.id)?"sel":""}" data-act="onb-toggle" data-set="topics" data-id="${t.id}" style="flex-direction:row;text-align:left;gap:12px;margin-bottom:10px">${goldRing(c.g.initials,34)}<div style="flex:1"><div style="font-size:14px;font-weight:500;line-height:1.4">${t.text}</div><div class="type-captionS" style="color:var(--dld-text-mute);margin-top:3px">for ${c.g.name} · ${fmtN(t.votes)} votes</div></div></div>`;}).join("")}<div class="row" style="margin-top:20px;align-items:center"><span class="mono-label" data-count="topics">${s.topics.size} backed</span><button class="btn btn-md btn-primary mla" data-act="onb-next" data-to="done"><span class="gleam"></span><span class="lbl">Finish setup</span></button></div>`);
+    return wrap(`<div style="text-align:center;padding:24px 0"><div style="font-size:38px;margin-bottom:8px">🎙️</div><div class="type-h4">Your corner is set, and it's already moving.</div><p class="type-bodyS" style="color:var(--dld-text-mute);margin-top:8px">${s.shows.size} shows · ${s.guests.size} guests · ${s.causes.size} causes · ${s.topics.size} topics backed.</p><div class="row gap10" style="justify-content:center;margin-top:20px"><button class="btn btn-md btn-primary" data-go="home"><span class="gleam"></span><span class="lbl">Go to my dashboard</span></button><button class="btn btn-md btn-ghost" data-go="explore"><span class="lbl">Explore rooms</span></button></div></div>`);
+  }};
+
+  S.start = { render() {
+    if (state.flowStep==null || cur!=="start") { /* keep */ }
+    if (!state.startInit) { state.startInit=true; state.flowStep=0; }
+    const step = state.flowStep||0;
+    const steps=["Who","Which show","The case","Launch"];
+    const stepper=`<div class="stepper" style="margin-bottom:26px">${steps.map((l,i)=>`<div class="step ${i===step?"active":i<step?"done":""}"><span class="step-num">${i<step?icon("check",12,3):i+1}</span><span class="step-lbl">${l}</span></div>${i<3?'<div class="step-link"></div>':""}`).join("")}</div>`;
+    const guests=["vaclavsmil","karlfriston","leemonbaird","shreyasdoshi","anandmahindra","lily4liberty"];
+    let body="";
+    if (step===0) body=`<div class="type-h5" style="margin-bottom:4px">Who should be on the mic?</div><p class="type-bodyS" style="color:var(--dld-text-mute);margin-bottom:14px">Anyone with something to say.</p><input class="field" placeholder="Name or @handle" style="margin-bottom:14px"><div class="grid-3">${guests.map(id=>{const g=DB.guests[id];return `<div class="pick" data-act="flow-next" data-to="1">${goldRing(g.initials,48)}<span class="pk-name">${g.name}</span><span class="pk-sub">${g.tags.slice(0,2).join(" · ")}</span></div>`;}).join("")}</div>`;
+    else if (step===1) body=`<div class="type-h5" style="margin-bottom:4px">Which mic should it be?</div><p class="type-bodyS" style="color:var(--dld-text-mute);margin-bottom:14px">Pick the show whose audience needs this.</p><div class="grid-3">${C.podcasts.map(p=>`<div class="pick" data-act="flow-next" data-to="2">${podMark(podShort(p),48,12)}<span class="pk-name">${p.name}</span><span class="pk-sub">${fmtN(p.followers)} fans</span></div>`).join("")}</div><div class="row" style="margin-top:20px"><button class="btn btn-md btn-ghost" data-act="flow-next" data-to="0"><span class="lbl">Back</span></button></div>`;
+    else if (step===2) body=`<div class="type-h5" style="margin-bottom:4px">Make the opening argument.</div><p class="type-bodyS" style="color:var(--dld-text-mute);margin-bottom:14px">One honest paragraph. The room sharpens it after launch.</p><textarea class="field" placeholder="Why this guest, why this show, why now…" style="min-height:120px;margin-bottom:16px"></textarea><div class="row gap10"><button class="btn btn-md btn-ghost" data-act="flow-next" data-to="1"><span class="lbl">Back</span></button><button class="btn btn-md btn-primary mla" data-act="flow-next" data-to="3"><span class="gleam"></span><span class="lbl">Preview launch</span></button></div>`;
+    else body=`<div class="type-h5" style="margin-bottom:4px">Ready to go live.</div><p class="type-bodyS" style="color:var(--dld-text-mute);margin-bottom:16px">You'll be the room's first activist — signature #1.</p><div class="card card-paper" style="padding:16px;margin-bottom:16px"><div class="col gap8" style="font-size:13.5px;color:var(--dld-text-soft)"><span class="row gap8">${icon("check",14,2.4)} Room page goes live with your case</span><span class="row gap8">${icon("check",14,2.4)} Share cards auto-generated</span><span class="row gap8">${icon("check",14,2.4)} Vote + pledge meters start at zero</span></div></div><div class="row gap10"><button class="btn btn-md btn-ghost" data-act="flow-next" data-to="2"><span class="lbl">Back</span></button><button class="btn btn-lg btn-primary mla" data-go="room:vaclavsmil-dwarkesh" style="flex:1"><span class="gleam"></span><span class="lbl">Open the room 🎙</span></button></div>`;
+    return `<div class="flow-wrap"><div class="eyebrow" style="margin-bottom:8px">Start a campaign</div><div class="type-h3" style="margin-bottom:20px">Open a room. Bring the crowd.</div>${stepper}${body}</div>`;
+  }, after() { if (cur!=="start") state.startInit=false; } };
+
+  S.votepledge = { render(rid) {
+    const c = DB.campaign(rid) || DB.campaign("saylor-jre");
+    if (!state.vpInit || state.vpRoom!==rid) { state.vpInit=true; state.vpRoom=rid; state.vpStep=0; }
+    const step=state.vpStep;
+    const steps=["Vote","Rally","Pledge"];
+    const stepper=`<div class="stepper" style="margin-bottom:28px">${steps.map((l,i)=>`<div class="step ${i===step?"active":i<step?"done":""}"><span class="step-num">${i<step?icon("check",12,3):i+1}</span><span class="step-lbl">${l}</span></div>${i<2?'<div class="step-link"></div>':""}`).join("")}</div>`;
+    let body="";
+    if (step===0) body=`<div class="card" style="padding:26px"><div class="row gap14" style="align-items:flex-start;flex-wrap:wrap">${goldRing(c.g.initials,64)}<div style="flex:1;min-width:240px"><div class="type-h5">${c.g.name} → ${c.p.name}</div><div class="type-bodyS" style="color:var(--dld-text-mute);margin-top:3px">${c.g.bio}</div></div></div><div style="margin:20px 0">${pledgeMeter(c,{pulse:true})}</div><button class="btn btn-lg btn-primary" style="width:100%" data-act="flow-vp:1"><span class="gleam"></span><span class="lbl">Add your signature — become #${fmtN(c.votes+1)}</span></button><p style="font-size:12px;color:var(--dld-text-mute);text-align:center;margin-top:10px">Public, like signing a petition.</p></div>`;
+    else if (step===1) body=`<div class="eyebrow" style="margin-bottom:8px">You're in — now rally</div><div class="type-h4" style="margin-bottom:4px">Make your card.</div><p class="type-bodyS" style="color:var(--dld-text-mute);margin-bottom:20px">Pick a look, post it wherever. We hand you the asset.</p><div class="card" style="padding:20px;background:linear-gradient(150deg,#1E1252,#311C83 70%);color:#fff"><div style="font-family:var(--dld-font-display);font-weight:700;font-size:56px;color:#a78bfa;line-height:1">${fmtN(c.votes+1)}</div><div style="height:6px;border-radius:9999px;background:rgba(255,255,255,.14);margin:12px 0;overflow:hidden"><span style="display:block;height:100%;width:67%;background:linear-gradient(90deg,#7963F5,#a78bfa)"></span></div><div style="font-family:var(--dld-font-serif);font-style:italic;font-size:20px">${fmtN(c.votes+1)} fans want this conversation</div></div><div class="row gap10" style="margin-top:18px"><button class="btn btn-md btn-dark" style="flex:1" data-act="flow-vp:2"><span class="lbl">${icon("share",14,2)} Copy card + continue</span></button><button class="btn btn-md btn-ghost" data-act="flow-vp:2"><span class="lbl">Skip</span></button></div>`;
+    else if (step===2) body=`<div class="eyebrow" style="margin-bottom:8px">The strongest signal</div><div class="type-h4" style="margin-bottom:4px">Put money where your curiosity is.</div><p class="type-bodyS" style="color:var(--dld-text-mute);margin-bottom:20px">Charged only if the episode airs within 6 months.</p><div class="card" style="padding:24px"><div class="row gap10 wrap" style="margin-bottom:16px">${["$25","$50","$100","$250"].map((a,i)=>`<button class="amt ${i===1?"on":""}" data-act="amt">${a}</button>`).join("")}</div><div class="row gap10"><button class="btn btn-lg btn-gold" style="flex:1" data-act="flow-vp:3"><span class="gleam"></span><span class="lbl">${icon("zap",15,2)} Pledge — only if it airs</span></button><button class="btn btn-lg btn-ghost" data-act="flow-vp:3"><span class="lbl">Maybe later</span></button></div></div>`;
+    else body=`<div class="card" style="padding:28px;text-align:center"><div style="font-size:40px;margin-bottom:8px">🎙️</div><div class="type-h4" style="margin-bottom:6px">That's the full loop.</div><p class="type-bodyS" style="color:var(--dld-text-mute)">Signature #${fmtN(c.votes+1)} — the room felt all of it.</p><div class="row gap10" style="justify-content:center;margin-top:16px"><button class="btn btn-md btn-primary" data-go="room:${c.id}"><span class="lbl">Back to the room</span></button><button class="btn btn-md btn-ghost" data-go="explore"><span class="lbl">Find another room</span></button></div></div><div class="eyebrow" style="margin:26px 0 12px;text-align:center">Keep the streak — rooms you'd like</div><div class="grid-cards">${C.me.suggestions.campaigns.map(id=>roomCard(DB.campaign(id))).join("")}</div>`;
+    return `<div class="flow-wrap">${stepper}${body}</div>`;
+  }, after() { if (cur.split(":")[0]!=="votepledge") state.vpInit=false; } };
+
+  S.shaper = { render(rid) {
+    const c = DB.campaign(rid) || DB.campaign("lily4liberty-jre");
+    const topics=C.topics.filter(t=>t.campaign===c.id).sort((a,b)=>b.votes-a.votes);
+    return crumb([["Explore","explore"],[c.p.name,"podcast:"+c.podcast],[c.g.name,"room:"+c.id],["Shaper"]]) + `
+      <div class="row" style="gap:20px;align-items:flex-start;flex-wrap:wrap;padding:20px 0">${goldRing(c.g.initials,66)}<div style="flex:1;min-width:280px"><div class="row gap10" style="flex-wrap:wrap"><h1 class="type-h4">Shape the episode</h1><span class="badge badge-live"><span class="live-dot" style="width:6px;height:6px"></span> Booking confirmed</span></div><div style="font-size:14px;color:var(--dld-text-mute);margin-top:5px"><strong style="font-family:var(--dld-font-display);color:var(--dld-text-soft)">${c.g.name} → ${c.p.name}</strong> · records Aug 2 · the crowd got this booked</div></div>
+      <div style="display:flex;gap:10px">${[["18","days"],["06","hrs"],["42","min"]].map(([n,l])=>`<div style="text-align:center;background:#14121F;color:#fff;border-radius:10px;padding:8px 12px;min-width:54px"><div style="font-family:var(--dld-font-display);font-weight:700;font-size:20px;color:#FFCC5F">${n}</div><div style="font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.55)">${l}</div></div>`).join("")}</div></div>
+      <div class="sec-head"><div><div class="eyebrow" style="margin-bottom:6px">Vote-ranked · updates live</div><h2 class="sec-title">Segment board</h2></div></div>
+      <div class="card" style="padding:4px 0">${topics.map((t,i)=>`<div class="list-row" style="${i===0?"background:linear-gradient(90deg,rgba(255,238,202,.5),transparent);border-radius:10px":""}"><span class="mono-label" style="width:18px">${i+1}</span><button class="upvote js-up" data-votes="${t.votes}">${icon("up",12,2.4)}<span class="uv tnum">${t.votes}</span></button><div style="flex:1;min-width:180px"><div style="font-size:14px;font-weight:500;line-height:1.4">${t.text}</div><div class="row gap8" style="margin-top:3px"><span class="node-chip ${t.type==="question"?"node-host":"node-sponsor"}" style="text-transform:none;letter-spacing:.02em">${t.type}</span>${i===0?`<span class="badge badge-gold" style="height:20px;font-size:10.5px">🔒 LOCKED — ${fmtUsd(500)} pledged</span>`:`<span class="type-captionS" style="color:var(--dld-text-mute)">${t.comments} comments</span>`}</div></div>${i!==0?`<button class="btn btn-xs btn-gold" data-act="toast:Segment pledge started"><span class="gleam"></span><span class="lbl">${icon("zap",11,2)} Lock it</span></button>`:""}</div>`).join("")}</div>`;
+  }};
+
+  S.host = { render() {
+    const P=DB.podcasts.jre, rooms=podQueue(P.id), cap=capOf(rooms), overlaps={"richardheart-jre":71,"lily4liberty-jre":64,"saylor-jre":58};
+    return `<div class="row gap18" style="padding:28px 0 20px;align-items:center;flex-wrap:wrap">${podMark(podShort(P),72,16)}<div style="flex:1;min-width:260px"><div class="row gap10" style="flex-wrap:wrap"><h1 class="type-h4">Host Studio</h1><span class="badge badge-live">${icon("check",12,2.6)} Verified host · ${P.name}</span></div><p class="type-bodyS" style="color:var(--dld-text-mute);margin-top:5px">Your audience has been busy. Here's what they want — and what they'll fund.</p></div><div class="card card-paper" style="padding:12px 18px;text-align:right"><div class="mono-label">On the table for you</div><div class="tnum gold-text" style="font-family:var(--dld-font-display);font-weight:700;font-size:26px">${fmtUsd(cap)}</div></div></div>
+      <div class="tabs" style="margin-bottom:20px;border-bottom:1px solid var(--dld-rule);padding-bottom:8px"><button class="tab active">Demand</button><button class="tab" data-go="manage">Manage page</button><button class="tab" data-go="hostdash">Analytics</button><button class="tab" data-go="widget">Widget</button></div>
+      <div class="eyebrow" style="margin-bottom:6px">Ranked by your actual audience</div><h2 class="sec-title" style="margin-bottom:12px">The demand board</h2>
+      <div class="card" style="padding:4px 0">${rooms.map(c=>`<div class="list-row room-card clickable" data-room="${c.id}">${goldRing(c.g.initials,46)}<div style="flex:1;min-width:200px"><div class="row gap8"><span style="font-family:var(--dld-font-display);font-weight:600;font-size:15px">${c.g.name}</span><span class="badge badge-vote" style="height:20px;font-size:10.5px">${fmtN(c.votes)} signatures</span></div><div class="row gap12" style="margin-top:5px;font-size:12px;color:var(--dld-text-mute)"><span style="color:#946c12;font-weight:600">${fmtUsd(c.pledgedUsd+c.boostUsd)} conditional</span><span>${C.topics.filter(t=>t.campaign===c.id).length} crowd topics</span></div></div><div style="min-width:92px;text-align:center"><div class="tnum" style="font-family:var(--dld-font-display);font-weight:700;font-size:17px;color:var(--dld-teal-deep)">${overlaps[c.id]||44}%</div><div style="font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--dld-text-mute)">overlap</div></div><button class="btn btn-xs btn-primary" data-act="toast:Marked open — outreach drafted, private until you send"><span class="gleam"></span><span class="lbl">Open to it</span></button></div>`).join("")}</div>`;
+  }};
+
+  S.manage = { render() {
+    const P=DB.podcasts.jre, rooms=podQueue(P.id);
+    const SEC=[["The queue","crowd-ranked guest rooms",true],["Booked by the crowd","campaign → episode receipts",true],["Community polls","format + push votes",true],["Trending topics","cross-room questions",true],["Sponsor strip","org sponsors on the page",false]];
+    return crumb([["Host Studio","host"],["Manage page"]]) + `
+      <div class="row gap14" style="margin:20px 0 24px;flex-wrap:wrap">${podMark(podShort(P),56,13)}<div style="flex:1;min-width:240px"><h1 class="type-h4">Manage your show page</h1><p class="type-bodyS" style="color:var(--dld-text-mute);margin-top:4px">Sections, moderation, and your team.</p></div></div>
+      <section class="card" style="padding:18px;margin-bottom:22px"><div class="mono-label" style="margin-bottom:6px">Page sections · drag to reorder</div>${SEC.map(([n,s,on])=>`<div class="list-row"><span style="color:var(--dld-text-mute);cursor:grab;letter-spacing:2px">⋮⋮</span><div style="flex:1"><div style="font-family:var(--dld-font-display);font-weight:600;font-size:14px">${n}</div><div class="type-captionS" style="color:var(--dld-text-mute)">${s}</div></div><span class="switch ${on?"on":""} js-sw"></span></div>`).join("")}</section>
+      <section class="card" style="padding:18px;margin-bottom:22px"><div class="mono-label" style="margin-bottom:6px">Queue moderation</div>${rooms.map((c,i)=>`<div class="list-row">${goldRing(c.g.initials,34)}<div style="flex:1"><div style="font-family:var(--dld-font-display);font-weight:600;font-size:13.5px">${c.g.name} <span class="tnum type-captionS" style="color:var(--dld-text-mute)">· ${fmtN(c.votes)} ✍</span></div></div><button class="btn btn-xs ${i===0?"btn-gold":"btn-ghost"}" data-act="toast:Pinned"><span class="lbl">${i===0?"📌 Pinned":"Pin"}</span></button></div>`).join("")}</section>
+      <section class="card" style="padding:18px;border-color:rgba(239,68,68,.3)"><div class="mono-label" style="color:var(--dld-destructive);margin-bottom:8px">Danger zone</div><div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:10px"><div><div style="font-family:var(--dld-font-display);font-weight:600;font-size:13.5px">Release the claim</div><div class="type-captionS" style="color:var(--dld-text-mute)">The page reverts to community-run.</div></div><button class="btn btn-sm btn-ghost" style="color:var(--dld-destructive)" data-act="toast:Confirm release in the real app"><span class="lbl">Release…</span></button></div></section>`;
+  }};
+
+  S.hostdash = { render() {
+    const P=DB.podcasts.jre, rooms=podQueue(P.id), cap=capOf(rooms), ep=C.episodes.find(e=>e.podcast===P.id);
+    const avg=k=>Math.round(rooms.reduce((s,c)=>s+c.voteSources[k],0)/rooms.length);
+    return crumb([["Host Studio","host"],["Analytics"]]) + `
+      <div class="row gap14" style="margin:20px 0 22px;flex-wrap:wrap">${podMark(podShort(P),52,12)}<div style="flex:1;min-width:240px"><h1 class="type-h4">Demand analytics</h1><p class="type-bodyS" style="color:var(--dld-text-mute);margin-top:4px">What your audience is telling you.</p></div></div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:26px">${[[P.votes,"signatures all-time",""],[fmtUsd(cap),"conditional capital","#946c12"],["+412","signatures this month",""],["64%","avg audience overlap","var(--dld-teal-deep)"]].map(([n,l,col])=>`<div class="card" style="padding:16px 18px"><div class="tnum" style="font-family:var(--dld-font-display);font-weight:700;font-size:26px;${col?"color:"+col:""}">${n}</div><div style="font-size:11.5px;color:var(--dld-text-mute);margin-top:2px">${l}</div></div>`).join("")}</div>
+      <div class="grid-2"><div><section class="card" style="padding:18px;margin-bottom:18px"><div class="mono-label" style="margin-bottom:12px">Signatures · last 12 weeks</div>${sparkSvg(rooms[0].momentum.map((v,i)=>rooms.reduce((s,c)=>s+(c.momentum[i]||0),0)),560,90,"#7C3AED","rgba(124,58,237,.08)")}</section>
+      <section class="card clickable" data-go="episode:${ep.id}" style="padding:18px"><div class="mono-label" style="margin-bottom:10px">Campaign → episode performance</div><div class="row gap12" style="flex-wrap:wrap">${podMark(podShort(P),44)}<div style="flex:1;min-width:220px"><div style="font-family:var(--dld-font-display);font-weight:600;font-size:14.5px">${ep.title}</div><div class="type-captionS" style="color:var(--dld-text-mute)">booked from a ${fmtN(ep.fromCampaign.votes)}-signature room</div></div></div><div class="capital-row" style="margin-top:12px"><span class="cap teal"><strong>${fmtN(ep.momentsShared)}</strong> moments</span><span class="cap gold"><strong>${fmtUsd(ep.fromCampaign.pledgedUsd)}</strong> released</span></div></section></div>
+      <aside class="aside-sticky"><div class="card" style="padding:16px"><div class="mono-label" style="margin-bottom:10px">Where demand comes from</div>${sourceMix({voteSources:{x:avg("x"),youtube:avg("youtube"),reddit:avg("reddit"),direct:avg("direct")}})}</div></aside></div>`;
+  }};
+
+  S.widget = { render() {
+    const c=DB.campaign("saylor-jre");
+    return crumb([["Host Studio","host"],["Widget"]]) + `
+      <div style="margin-top:16px"><div class="eyebrow" style="margin-bottom:8px">The widget</div><h2 class="sec-title" style="margin-bottom:6px">The room goes where your people are.</h2><p class="type-bodyL" style="color:var(--dld-text-soft);max-width:560px;margin-bottom:24px">Embed a live campaign on any site. Fans sign right there; the meter moves everywhere at once.</p></div>
+      <div class="grid-2"><div><div class="mono-label" style="margin-bottom:10px">Drop-in embed</div><div style="border-radius:12px;background:#14121F;color:#E0C995;padding:16px 18px;font-family:ui-monospace,Menlo,monospace;font-size:12px;line-height:1.6;white-space:pre">&lt;script src="https://dlogos.xyz/widget.js"
+        data-room="<span style="color:#5EEAD4">saylor-jre</span>"&gt;
+&lt;/script&gt;</div>
+      <div class="mono-label" style="margin:20px 0 10px">Where it lives</div><div class="row gap8 wrap">${["📰 Substack footers","🌳 Linktree","📝 Blogs","🎪 Discords","🎙 Show notes"].map(x=>`<span class="chip">${x}</span>`).join("")}</div></div>
+      <aside><div class="mono-label" style="margin-bottom:12px">Live preview — try the vote</div><div class="widget-frame" style="margin:0"><div class="wf-body"><div class="row gap10" style="margin-bottom:12px">${goldRing(c.g.initials,40)}<div style="flex:1;min-width:0"><div style="font-family:var(--dld-font-display);font-weight:600;font-size:14.5px">${c.g.name} → ${podShort(c.p)}</div><div class="type-captionS" style="color:var(--dld-text-mute)">Fan-run campaign room</div></div><span class="live-dot"></span></div><div style="margin-bottom:12px">${pledgeMeter(c,{pulse:false})}</div><button class="btn btn-sm btn-primary js-vote" data-room="${c.id}" style="width:100%"><span class="gleam"></span><span class="lbl">Add your signature</span></button></div><div class="wf-foot"><span class="wf-brand">d<span>Logos</span></span><span class="type-captionS" style="color:var(--dld-text-mute)">${fmtUsd(c.pledgedUsd+c.boostUsd)} riding</span></div></div></aside></div>`;
+  }};
+
+  /* ---------------- boot ---------------- */
+  document.body.insertAdjacentHTML("beforeend", chiron());
+  startLiveToasts(C.pledges.filter(p=>p.fan).map(p=>{const f=fan(p.fan),c=DB.campaign(p.campaign);return {initials:f.initials,text:`<strong>${f.name.split(" ")[0]}</strong> pledged ${fmtUsd(p.amountUsd)} → ${c.g.name}`};}));
+  render("explore");
+  hist = ["explore"];
+})();
+</script>

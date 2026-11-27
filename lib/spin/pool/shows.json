@@ -1,0 +1,1057 @@
+{
+  "generatedAt": "2026-09-21T04:06:27Z",
+  "shows": [
+    {
+      "key": "jre",
+      "name": "The Joe Rogan Experience",
+      "host": "Joe Rogan",
+      "imageUrl": "https://megaphone.imgix.net/podcasts/8e5bcebc-ca16-11ee-89f0-0fa0b9bdfc7c/image/11f568857987283428d892402e623b21.jpg?ixlib=rails-4.3.1&max-w=3000&max-h=3000&fit=crop&auto=format,compress",
+      "dlogosId": "23bc333e-295a-48d9-b873-0e3d5e882f95",
+      "dlogosSlug": "the-joe-rogan-experience-684639a4",
+      "itunesId": 360084272,
+      "lanes": [
+        "culture",
+        "politics"
+      ],
+      "prodCategories": [
+        "Film & Media",
+        "Politics",
+        "Philosophy",
+        "Fitness & Performance",
+        "Drug Policy & Psychedelics"
+      ]
+    },
+    {
+      "key": "lex-fridman",
+      "name": "Lex Fridman Podcast",
+      "host": "Lex Fridman",
+      "imageUrl": "https://lexfridman.com/wordpress/wp-content/uploads/powerpress/artwork_3000-230.png",
+      "dlogosId": "04b431d8-07d7-4490-a4ad-12dd37299e5e",
+      "dlogosSlug": "lex-fridman-podcast-680cae3c",
+      "itunesId": 1434243584,
+      "lanes": [
+        "tech",
+        "science"
+      ],
+      "prodCategories": [
+        "technology",
+        "science",
+        "society",
+        "culture",
+        "philosophy"
+      ]
+    },
+    {
+      "key": "call-her-daddy",
+      "name": "Call Her Daddy",
+      "host": "Alex Cooper",
+      "imageUrl": "https://image.simplecastcdn.com/images/8436e3c1-2479-4466-ac48-fa58259960bb/332db50f-ffde-4cac-9096-536fc9b28683/3000x3000/sxm-cover-call-her-daddy-r2025-3000x3000-final.jpg?aid=rss_feed",
+      "dlogosId": "d997d84d-dec0-4125-a06a-6ea557b1cc0d",
+      "dlogosSlug": "call-her-daddy-60984bec",
+      "itunesId": 1418960261,
+      "lanes": [
+        "culture"
+      ],
+      "prodCategories": [
+        "Psychology",
+        "Mental Health",
+        "Social Movements",
+        "Media & Journalism"
+      ]
+    },
+    {
+      "key": "theo-von",
+      "name": "This Past Weekend w/ Theo Von",
+      "host": "Theo Von",
+      "imageUrl": "https://megaphone.imgix.net/podcasts/77b32ce4-b2db-11ed-9447-83efd7382a7a/image/image.jpg?ixlib=rails-4.3.1&max-w=3000&max-h=3000&fit=crop&auto=format,compress",
+      "dlogosId": "b577d40c-f492-4fdb-923c-0f8ea278774d",
+      "dlogosSlug": "this-past-weekend-w-theo-von-a03c56f0",
+      "itunesId": 1190981360,
+      "lanes": [
+        "comedy"
+      ],
+      "prodCategories": [
+        "Film & Media",
+        "Media & Journalism",
+        "Psychology",
+        "Mental Health"
+      ]
+    },
+    {
+      "key": "all-in",
+      "name": "All-In",
+      "host": "Chamath Palihapitiya, Jason Calacanis, David Sacks, David Friedberg",
+      "imageUrl": "https://static.libsyn.com/p/assets/a/9/c/b/a9cb4d1dadb1ea21/all-in_logo.png",
+      "dlogosId": "5a58277f-1a16-462a-8818-f1df3f8f04c8",
+      "dlogosSlug": "all-in-with-chamath-jason-sacks-friedberg-161a84b4",
+      "itunesId": 1502871393,
+      "lanes": [
+        "tech",
+        "business"
+      ],
+      "prodCategories": [
+        "technology",
+        "business",
+        "entrepreneurship"
+      ]
+    },
+    {
+      "key": "diary-of-a-ceo",
+      "name": "The Diary Of A CEO",
+      "host": "Steven Bartlett",
+      "imageUrl": "https://assets.flightcast.com/workspaces/edpmsc3wdznn1aa2txug5e3p/podcasts/xmsftuzjjykcmqwolaqn6mdn/cs9v0tiwz4lv6yfo3vt6q6dx.png",
+      "dlogosId": "c51f2469-6304-4043-94aa-23a395e7f637",
+      "dlogosSlug": "the-diary-of-a-ceo-with-steven-bartlett-7543dd3d",
+      "itunesId": 1291423644,
+      "lanes": [
+        "business"
+      ],
+      "prodCategories": [
+        "Entrepreneurship",
+        "Management & Leadership",
+        "Biography",
+        "Psychology"
+      ]
+    },
+    {
+      "key": "huberman-lab",
+      "name": "Huberman Lab",
+      "host": "Andrew Huberman",
+      "imageUrl": "https://megaphone.imgix.net/podcasts/042e6144-725e-11ec-a75d-c38f702aecad/image/ee4f0b7b466ca35620792970d9bce2d2.jpg?ixlib=rails-4.3.1&max-w=3000&max-h=3000&fit=crop&auto=format,compress",
+      "dlogosId": "28328e68-7c35-418c-a724-d2835e038050",
+      "dlogosSlug": "huberman-lab-c20a88e5",
+      "itunesId": 1545953110,
+      "lanes": [
+        "science"
+      ],
+      "prodCategories": [
+        "Neuroscience",
+        "Psychology",
+        "Mental Health",
+        "Fitness & Performance"
+      ]
+    },
+    {
+      "key": "dwarkesh",
+      "name": "Dwarkesh Podcast",
+      "host": "Dwarkesh Patel",
+      "imageUrl": "https://substackcdn.com/feed/podcast/69345/db6ef1755a45c6e0e7a478f6dbe68984.jpg",
+      "dlogosId": "91c6cb3d-7014-4805-b7ba-5dd022bb5a34",
+      "dlogosSlug": "dwarkesh-podcast-417b8c2c",
+      "itunesId": 1516093381,
+      "lanes": [
+        "tech",
+        "science"
+      ],
+      "prodCategories": [
+        "Artificial Intelligence",
+        "Biotechnology",
+        "Futurism",
+        "Startups",
+        "Physics"
+      ]
+    },
+    {
+      "key": "hard-fork",
+      "name": "Hard Fork",
+      "host": "Kevin Roose, Casey Newton",
+      "imageUrl": "https://image.simplecastcdn.com/images/4105a47a-42e5-4ccc-887a-832af7989986/23965394-f5e4-4fdb-b150-639f4910353e/3000x3000/nyt-hf-album-art-3000-2.jpg?aid=rss_feed",
+      "dlogosId": "171f7f01-6812-4925-92ba-3aa0c43a90de",
+      "dlogosSlug": "hard-fork-5daf0ed6",
+      "itunesId": 1528594034,
+      "lanes": [
+        "tech"
+      ],
+      "prodCategories": [
+        "technology"
+      ]
+    },
+    {
+      "key": "acquired",
+      "name": "Acquired",
+      "host": "Ben Gilbert, David Rosenthal",
+      "imageUrl": "https://pbs.twimg.com/profile_images/2041919555933761539/i5Oyiaji.jpg",
+      "dlogosId": "1322c12a-426d-4fd1-a396-84cf26593e03",
+      "dlogosSlug": "acquired-3077f110",
+      "itunesId": 1050462261,
+      "lanes": [
+        "tech",
+        "business"
+      ],
+      "prodCategories": [
+        "technology",
+        "business",
+        "investing"
+      ]
+    },
+    {
+      "key": "smartless",
+      "name": "SmartLess",
+      "host": "Jason Bateman, Sean Hayes, Will Arnett",
+      "imageUrl": "https://image.simplecastcdn.com/images/8436e3c1-2479-4466-ac48-fa58259960bb/0156216b-cc03-4f2c-9fcc-03fd38a2f4e0/3000x3000/sxm-cover-smartless-r2025-3000x3000-final.jpg?aid=rss_feed",
+      "dlogosId": "d7519372-4a37-49f1-961b-a77151171e15",
+      "dlogosSlug": "smartless-24a2a20e",
+      "itunesId": 1521578868,
+      "lanes": [
+        "comedy"
+      ],
+      "prodCategories": [
+        "Film & Media",
+        "Biography",
+        "Philosophy",
+        "Psychology"
+      ]
+    },
+    {
+      "key": "armchair-expert",
+      "name": "Armchair Expert",
+      "host": "Dax Shepard, Monica Padman",
+      "imageUrl": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo/1982340/1982340-1561837466018-6f8d498c298d7.jpg",
+      "dlogosId": "8322f722-83be-45b7-964f-c0b0a91d13e3",
+      "dlogosSlug": "armchair-expert-55ce2dcf",
+      "itunesId": 1471469906,
+      "lanes": [
+        "comedy",
+        "culture"
+      ],
+      "prodCategories": [
+        "sports"
+      ]
+    },
+    {
+      "key": "conan",
+      "name": "Conan O'Brien Needs A Friend",
+      "host": "Conan O'Brien",
+      "imageUrl": "https://image.simplecastcdn.com/images/8436e3c1-2479-4466-ac48-fa58259960bb/371e5714-91ee-4e31-9ef3-cdd31ebfb9f5/3000x3000/conanobrienneedsafriend-keyart-sxm-3000x3000.jpg?aid=rss_feed",
+      "dlogosId": "3fa75854-cb7c-4c5c-89fc-b611aaa202ae",
+      "dlogosSlug": "conan-o-brien-needs-a-friend-060c116e",
+      "itunesId": 1438054347,
+      "lanes": [
+        "comedy"
+      ],
+      "prodCategories": [
+        "comedy"
+      ]
+    },
+    {
+      "key": "new-heights",
+      "name": "New Heights",
+      "host": "Jason Kelce, Travis Kelce",
+      "imageUrl": "https://content.production.cdn.art19.com/images/8f/6a/26/71/8f6a2671-5907-4791-88ea-60cb5c73d9f3/7e97782f09c92d1b3991c6d821850cb676effeb3aaa7730ccca729b1da9a38a1937e3f57170e5ac5459f156cf86449a3de57034755a909b4327f4983cd7f775d.jpeg",
+      "dlogosId": "d8e5b747-ee65-4873-82b7-c29d4c37fef1",
+      "dlogosSlug": "new-heights-with-jason-travis-kelce-a661bdc1",
+      "itunesId": 1643745036,
+      "lanes": [
+        "sports"
+      ],
+      "prodCategories": [
+        "Fitness & Performance",
+        "Media & Journalism",
+        "Film & Media"
+      ]
+    },
+    {
+      "key": "wtf-nikhil-kamath",
+      "name": "WTF is with Nikhil Kamath",
+      "host": "Nikhil Kamath",
+      "imageUrl": "https://files.hubhopper.com/podcast/464742/1400x1400/wtf-is-with-nikhil-kamath.jpeg?v=1749706130344399221",
+      "dlogosId": "ccaae783-42be-4dd6-81a9-651b0c67e2c6",
+      "dlogosSlug": "wtf-is-with-nikhil-kamath-7a0d3fa2",
+      "itunesId": 1677107935,
+      "lanes": [
+        "business"
+      ],
+      "prodCategories": [
+        "Entrepreneurship",
+        "Philosophy",
+        "Psychology",
+        "Energy Technology",
+        "Media & Journalism"
+      ]
+    },
+    {
+      "key": "relentless",
+      "name": "Relentless",
+      "host": "Ti Morse",
+      "imageUrl": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/38153890/38153890-1756152524931-48ddce309cd09.jpg",
+      "dlogosId": "6a53b3c0-e4b5-4e69-b7e0-9f4221629435",
+      "dlogosSlug": "relentless-147d8514",
+      "itunesId": 1693907693,
+      "lanes": [
+        "business"
+      ],
+      "prodCategories": [
+        "Entrepreneurship",
+        "Management & Leadership",
+        "Startups",
+        "Venture Capital"
+      ]
+    },
+    {
+      "key": "tucker-carlson",
+      "name": "The Tucker Carlson Show",
+      "host": "Tucker Carlson",
+      "imageUrl": "https://megaphone.imgix.net/podcasts/d49d875e-88b1-11ee-bf49-4fc1a951b0d3/image/ffa3607b1efa2f98145bfc877e1313b9.jpg?ixlib=rails-4.3.1&max-w=3000&max-h=3000&fit=crop&auto=format,compress",
+      "dlogosId": "b0e47931-213c-4ec8-ad9b-954fb9937475",
+      "dlogosSlug": "the-tucker-carlson-show-cd0e8b6f",
+      "itunesId": 1719657632,
+      "lanes": [
+        "politics"
+      ],
+      "prodCategories": [
+        "news"
+      ]
+    },
+    {
+      "key": "flagrant",
+      "name": "Flagrant",
+      "host": "Andrew Schulz, Akaash Singh",
+      "imageUrl": "https://megaphone.imgix.net/podcasts/0adac72a-8012-11ef-9b16-bffe28b27ef7/image/a28722346545275a63ffbf14f1ab6097.png?ixlib=rails-4.3.1&max-w=3000&max-h=3000&fit=crop&auto=format,compress",
+      "dlogosId": "3d554b70-605d-44d3-978f-ffe1aabbaf38",
+      "dlogosSlug": "andrew-schulz-s-flagrant-with-akaash-singh-d29aa1f5",
+      "itunesId": 1288641267,
+      "lanes": [
+        "comedy"
+      ],
+      "prodCategories": [
+        "Media & Journalism",
+        "Film & Media",
+        "Politics",
+        "Social Movements"
+      ]
+    },
+    {
+      "key": "ezra-klein",
+      "name": "The Ezra Klein Show",
+      "host": "Ezra Klein",
+      "imageUrl": "https://image.simplecastcdn.com/images/52528093-7778-44d3-b188-e2a3c58e2a2b/05b8e014-5152-4854-8fcb-c4a9d3da2114/3000x3000/nyt-ezraklein-albumartwork-3000px-2.jpg?aid=rss_feed",
+      "dlogosId": "9983dc36-277f-4f3c-b269-98628d3443c5",
+      "dlogosSlug": "the-ezra-klein-show-732002e1",
+      "itunesId": 1548604447,
+      "lanes": [
+        "politics"
+      ],
+      "prodCategories": [
+        "Politics",
+        "Policy",
+        "Economics",
+        "Philosophy",
+        "Drug Policy & Psychedelics"
+      ]
+    },
+    {
+      "key": "shawn-ryan",
+      "name": "Shawn Ryan Show",
+      "host": "Shawn Ryan",
+      "imageUrl": "https://megaphone.imgix.net/podcasts/c8f5c08a-65ec-11ed-9372-0ba8e8e7be01/image/db5ccecdf2c7562d03db681d37d4c9b1.jpg?ixlib=rails-4.3.1&max-w=3000&max-h=3000&fit=crop&auto=format,compress",
+      "dlogosId": "064e0bdf-1015-4bda-ba75-739099ee7ba8",
+      "dlogosSlug": "shawn-ryan-show-7940235c",
+      "itunesId": 1492492083,
+      "lanes": [
+        "politics"
+      ],
+      "prodCategories": [
+        "Biography",
+        "Philosophy",
+        "National Security",
+        "History"
+      ]
+    },
+    {
+      "key": "modern-wisdom",
+      "name": "Modern Wisdom",
+      "host": "Chris Williamson",
+      "imageUrl": "https://megaphone.imgix.net/podcasts/a62f84c0-f8b6-11ed-a4fc-fb9e7841d45b/image/76ed638554a4be965517200d1cd5f30d.jpg?ixlib=rails-4.3.1&max-w=3000&max-h=3000&fit=crop&auto=format,compress",
+      "dlogosId": "6c588857-c2bf-4ad6-b6b9-26a6ab02a666",
+      "dlogosSlug": "modern-wisdom-5552fbe3",
+      "itunesId": 1347973549,
+      "lanes": [
+        "science"
+      ],
+      "prodCategories": [
+        "Philosophy",
+        "Psychology",
+        "Fitness & Performance",
+        "Mental Health"
+      ]
+    },
+    {
+      "key": "on-purpose",
+      "name": "On Purpose with Jay Shetty",
+      "host": "Jay Shetty",
+      "imageUrl": "https://www.omnycontent.com/d/programs/e73c998e-6e60-432f-8610-ae210140c5b1/32f1779e-bc01-4d36-89e6-afcb01070c82/image.jpg?t=1749760216&size=Large",
+      "dlogosId": "567fb21d-f527-4a5d-ab1a-db6cd2e64343",
+      "dlogosSlug": "on-purpose-with-jay-shetty-02b43a42",
+      "itunesId": 1599152501,
+      "lanes": [
+        "culture"
+      ],
+      "prodCategories": [
+        "health",
+        "fitness",
+        "mental",
+        "business"
+      ]
+    },
+    {
+      "key": "good-hang",
+      "name": "Good Hang with Amy Poehler",
+      "host": "Amy Poehler",
+      "imageUrl": "https://megaphone.imgix.net/podcasts/aa039a8e-de63-11ef-a44c-17dcb97c571d/image/337db77bb7b720e20cc16ab35a34118e.jpg?ixlib=rails-4.3.1&max-w=3000&max-h=3000&fit=crop&auto=format,compress",
+      "dlogosId": "157a477e-eed5-4c7a-ba58-9d45241e6bae",
+      "dlogosSlug": "good-hang-with-amy-poehler-4325c415",
+      "itunesId": 1795483480,
+      "lanes": [
+        "comedy"
+      ],
+      "prodCategories": [
+        "Film & Media",
+        "Music",
+        "Mental Health"
+      ]
+    },
+    {
+      "key": "club-shay-shay",
+      "name": "Club Shay Shay",
+      "host": "Shannon Sharpe",
+      "imageUrl": "https://www.omnycontent.com/d/programs/e73c998e-6e60-432f-8610-ae210140c5b1/817afed1-6d6f-4567-815b-b06c00f6ca9b/image.jpg?t=1756840492&size=Large",
+      "dlogosId": "4c2c4bb2-906a-42ba-a316-a3f215e4bc91",
+      "dlogosSlug": "club-shay-shay-f8c1aeb3",
+      "itunesId": 1531023690,
+      "lanes": [
+        "sports"
+      ],
+      "prodCategories": [
+        "sports",
+        "football",
+        "news"
+      ]
+    },
+    {
+      "key": "leading",
+      "name": "The Rest Is Politics: Leading",
+      "host": "Alastair Campbell, Rory Stewart",
+      "imageUrl": "https://megaphone.imgix.net/podcasts/f416b74a-2425-11ee-962c-67efcc0de41e/image/34586e60ef28dfd87288f74da377d966.png?ixlib=rails-4.3.1&max-w=3000&max-h=3000&fit=crop&auto=format,compress",
+      "dlogosId": "83dea04a-8f66-4f66-ad13-4e4f67fb7411",
+      "dlogosSlug": "the-rest-is-politics-leading-11abfe74",
+      "itunesId": 1665265193,
+      "lanes": [
+        "politics"
+      ],
+      "prodCategories": [
+        "news",
+        "politics",
+        "government"
+      ]
+    },
+    {
+      "key": "pardon-my-take",
+      "name": "Pardon My Take",
+      "host": "Big Cat, PFT Commenter",
+      "imageUrl": "https://chumley.barstoolsports.com/union/2024/02/21/PMT-DK.994e7478.jpg?crop=3000%3A3000%2Csmart",
+      "dlogosId": "2a32f8fb-8956-42c3-b7f3-be5141412ee0",
+      "dlogosSlug": "pardon-my-take-9187a005",
+      "itunesId": 1089022756,
+      "lanes": [
+        "sports"
+      ],
+      "prodCategories": [
+        "Media & Journalism",
+        "Film & Media",
+        "Fitness & Performance"
+      ]
+    },
+    {
+      "key": "bill-simmons",
+      "name": "The Bill Simmons Podcast",
+      "host": "Bill Simmons",
+      "imageUrl": "https://megaphone.imgix.net/podcasts/ca047470-781a-11ea-9a10-cfa05a5eeb3b/image/adeaf1874b5905e45cdda5b8a8c218f9.jpg?ixlib=rails-4.3.1&max-w=3000&max-h=3000&fit=crop&auto=format,compress",
+      "dlogosId": "4476a4ee-65b8-4353-9ec8-37650e89f478",
+      "dlogosSlug": "the-bill-simmons-podcast-396e4752",
+      "itunesId": 1043699613,
+      "lanes": [
+        "sports"
+      ],
+      "prodCategories": [
+        "Media & Journalism",
+        "Film & Media",
+        "Fitness & Performance"
+      ]
+    },
+    {
+      "key": "pat-mcafee",
+      "name": "The Pat McAfee Show",
+      "host": "Pat McAfee",
+      "imageUrl": "https://megaphone.imgix.net/podcasts/e824c298-4364-11ee-8960-135281030851/image/3861089e955c446c6c139cbf9a0fdd56.jpg?ixlib=rails-4.3.1&max-w=3000&max-h=3000&fit=crop&auto=format%2Ccompress",
+      "dlogosId": "da7952c5-8907-4479-82ff-f159318e6e00",
+      "dlogosSlug": "the-pat-mcafee-show-09a83150",
+      "itunesId": 1134713453,
+      "lanes": [
+        "sports"
+      ],
+      "prodCategories": [
+        "Media & Journalism",
+        "Fitness & Performance",
+        "Mental Health"
+      ]
+    },
+    {
+      "key": "mind-the-game",
+      "name": "Mind the Game",
+      "host": "LeBron James, Steve Nash",
+      "imageUrl": "https://content.production.cdn.art19.com/images/a5/f8/64/7c/a5f8647c-72cc-4717-9d39-0db56560cc57/a8674e1a4e4d8e070870fc67a98d9c705c69dd996f31282c91479f29707d5cd5615fb369bce56745676f8c1cb22c1119bd0fa8466713f6dbc99a7dd936235d81.jpeg",
+      "dlogosId": "f77d3bb7-47c1-4028-b234-ffeb825eacbb",
+      "dlogosSlug": "mind-the-game-90c5c15b",
+      "itunesId": 1736431000,
+      "lanes": [
+        "sports"
+      ],
+      "prodCategories": [
+        "sports"
+      ]
+    },
+    {
+      "key": "nightcap",
+      "name": "Nightcap",
+      "host": "Shannon Sharpe, Chad Johnson",
+      "imageUrl": "https://www.omnycontent.com/d/programs/e73c998e-6e60-432f-8610-ae210140c5b1/6ced0da2-f257-4234-bf7c-b07601488685/image.jpg?t=1756840522&size=Large",
+      "dlogosId": "127f09ec-54a9-49c2-bfc0-2d767d6e7ccc",
+      "dlogosSlug": "nightcap-674ce315",
+      "itunesId": 1706534198,
+      "lanes": [
+        "sports"
+      ],
+      "prodCategories": [
+        "sports"
+      ]
+    },
+    {
+      "key": "dan-patrick",
+      "name": "The Dan Patrick Show",
+      "host": "Dan Patrick",
+      "imageUrl": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/2c906e2b-2518-466c-a457-ae320005bafb/4818243e-950b-4fc4-8a22-ae320005bb09/image.jpg?t=1758907311&size=Large",
+      "dlogosId": "b8e1e53b-893c-4b8e-b35c-18bdcd4f9fd5",
+      "dlogosSlug": "the-dan-patrick-show-de66d2d1",
+      "itunesId": 279241099,
+      "lanes": [
+        "sports"
+      ],
+      "prodCategories": [
+        "sports",
+        "comedy",
+        "society",
+        "culture"
+      ]
+    },
+    {
+      "key": "first-take",
+      "name": "First Take",
+      "host": "Stephen A. Smith",
+      "imageUrl": "https://megaphone.imgix.net/podcasts/8ce96fda-5ffd-11ea-b60f-070fea25dfc4/image/880717897532bb52222336320421966b.jpg?ixlib=rails-4.3.1&max-w=3000&max-h=3000&fit=crop&auto=format,compress",
+      "dlogosId": "89ecb1b4-2316-4c54-ab4f-b54091b8b1f6",
+      "dlogosSlug": "first-take-953700a3",
+      "itunesId": 428989929,
+      "lanes": [
+        "sports"
+      ],
+      "prodCategories": [
+        "sports"
+      ]
+    },
+    {
+      "key": "colin-cowherd",
+      "name": "The Colin Cowherd Podcast",
+      "host": "Colin Cowherd",
+      "imageUrl": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/4013d28e-5f67-4885-bff1-ae3300346830/e829cf60-fc06-4d61-8691-ae330034683e/image.jpg?t=1756904754&size=Large",
+      "dlogosId": "5b4a3f0c-f618-4f28-9840-7db0f886a3d0",
+      "dlogosSlug": "the-colin-cowherd-podcast-cc0f260b",
+      "itunesId": 1551365571,
+      "lanes": [
+        "sports"
+      ],
+      "prodCategories": [
+        "sports",
+        "news"
+      ]
+    },
+    {
+      "key": "bad-friends",
+      "name": "Bad Friends",
+      "host": "Bobby Lee, Andrew Santino",
+      "imageUrl": "https://megaphone.imgix.net/podcasts/7ff4ef6e-e6b7-11ec-a598-dbd652a3d5be/image/709d771dd0b04ce8.jpeg?ixlib=rails-4.3.1&max-w=3000&max-h=3000&fit=crop&auto=format,compress",
+      "dlogosId": "7848b6c8-5656-4c6d-95bf-217ab6d7facb",
+      "dlogosSlug": "bad-friends-0b6380b6",
+      "itunesId": 1496265971,
+      "lanes": [
+        "comedy"
+      ],
+      "prodCategories": [
+        "Film & Media",
+        "Psychology",
+        "Mental Health"
+      ]
+    },
+    {
+      "key": "kill-tony",
+      "name": "KILL TONY",
+      "host": "Tony Hinchcliffe",
+      "imageUrl": "https://megaphone.imgix.net/podcasts/0e93cde2-9672-11ee-9c08-efd392b695bc/image/KILL_TONY_COVER_ART_3000x3000.jpg?ixlib=rails-4.3.1&max-w=3000&max-h=3000&fit=crop&auto=format,compress",
+      "dlogosId": "20000cb2-a3d4-445d-8ac1-5e8bbb20e96c",
+      "dlogosSlug": "kill-tony-a54e6c64",
+      "itunesId": 1042361179,
+      "lanes": [
+        "comedy"
+      ],
+      "prodCategories": [
+        "Film & Media",
+        "Music",
+        "Art & Design"
+      ]
+    },
+    {
+      "key": "2-bears-1-cave",
+      "name": "2 Bears, 1 Cave with Tom Segura & Bert Kreischer",
+      "host": "Tom Segura, Bert Kreischer",
+      "imageUrl": "https://megaphone.imgix.net/podcasts/e9f18e7c-99ee-11ee-808c-53c3935fe2f7/image/2bears1cave-cover-1400x1400.jpg?ixlib=rails-4.3.1&max-w=3000&max-h=3000&fit=crop&auto=format,compress",
+      "dlogosId": "169bca1f-f8d7-4b7b-b703-ce9c2bb5da83",
+      "dlogosSlug": "2-bears-1-cave-with-tom-segura-bert-kreischer-91c3d6f9",
+      "itunesId": 1468013270,
+      "lanes": [
+        "comedy"
+      ],
+      "prodCategories": [
+        "Film & Media",
+        "Media & Journalism",
+        "Psychology",
+        "Mental Health"
+      ]
+    },
+    {
+      "key": "lennys-podcast",
+      "name": "Lenny's Podcast: Product | Career | Growth",
+      "host": "Lenny Rachitsky",
+      "imageUrl": "https://substackcdn.com/feed/podcast/10845/6f98962f26f1b886bac3a845bb7ee00b.jpg",
+      "dlogosId": "cd4d034f-b4f3-495d-a6e9-cd72cd771bf8",
+      "dlogosSlug": "lenny-s-podcast-product-career-growth-200b77c7",
+      "itunesId": 1627920305,
+      "lanes": [
+        "tech"
+      ],
+      "prodCategories": [
+        "Entrepreneurship",
+        "Product & Design",
+        "Management & Leadership",
+        "Startups"
+      ]
+    },
+    {
+      "key": "decoder",
+      "name": "Decoder with Nilay Patel",
+      "host": "Nilay Patel",
+      "imageUrl": "https://megaphone.imgix.net/podcasts/5c6a4f4a-e69c-11e8-8066-17a10182e4c8/image/The_Verge_Decoder_Tileart_3000.jpg?ixlib=rails-4.3.1&max-w=3000&max-h=3000&fit=crop&auto=format,compress",
+      "dlogosId": "0522da52-006f-49a1-82b5-a7b34677476d",
+      "dlogosSlug": "decoder-with-nilay-patel-4f694bf0",
+      "itunesId": 1011668648,
+      "lanes": [
+        "tech"
+      ],
+      "prodCategories": [
+        "business",
+        "technology"
+      ]
+    },
+    {
+      "key": "a16z",
+      "name": "a16z Podcast",
+      "host": "Andreessen Horowitz",
+      "imageUrl": "https://image.simplecastcdn.com/images/38c671cb-f233-4f8b-884e-e3c7bd47db16/6deeb595-a193-49cd-935a-29e8ba5d9784/3000x3000/the-future-podcast-fa.jpg?aid=rss_feed",
+      "dlogosId": "92ee7007-1502-4894-8fd1-b14a66af79d0",
+      "dlogosSlug": "a16z-podcast-51d267a1",
+      "itunesId": 842818711,
+      "lanes": [
+        "tech"
+      ],
+      "prodCategories": [
+        "technology",
+        "business",
+        "entrepreneurship",
+        "science"
+      ]
+    },
+    {
+      "key": "no-priors",
+      "name": "No Priors: Artificial Intelligence | Technology | Startups",
+      "host": "Elad Gil, Sarah Guo",
+      "imageUrl": "https://megaphone.imgix.net/podcasts/803e0244-9d0f-11ed-923a-4bb54bf77468/image/NO_PRIORS_ALBUM_and_PROFILE_PIC-01.jpg?ixlib=rails-4.3.1&max-w=3000&max-h=3000&fit=crop&auto=format,compress",
+      "dlogosId": "8cce9e6f-00c3-4fed-9c80-b429e099f6b2",
+      "dlogosSlug": "no-priors-artificial-intelligence-technology-startups-e1668052",
+      "itunesId": 1668002688,
+      "lanes": [
+        "tech"
+      ],
+      "prodCategories": [
+        "technology",
+        "business",
+        "entrepreneurship",
+        "science"
+      ]
+    },
+    {
+      "key": "my-first-million",
+      "name": "My First Million",
+      "host": "Sam Parr, Shaan Puri",
+      "imageUrl": "https://megaphone.imgix.net/podcasts/39846662-79ea-11eb-9b06-a75ddc4bddcc/image/39f8195a6d8978d0a7bd9c7d7b3fba2d.png?ixlib=rails-4.3.1&max-w=3000&max-h=3000&fit=crop&auto=format,compress",
+      "dlogosId": "6319a43f-cfe1-4341-b21f-924ecd3d91dc",
+      "dlogosSlug": "my-first-million-661bb811",
+      "itunesId": 1469759170,
+      "lanes": [
+        "business"
+      ],
+      "prodCategories": [
+        "business"
+      ]
+    },
+    {
+      "key": "how-i-built-this",
+      "name": "How I Built This with Guy Raz",
+      "host": "Guy Raz",
+      "imageUrl": "https://content.production.cdn.art19.com/images/56/ae/46/57/56ae4657-2aa7-4cfc-8ddf-9be24410d5ed/a42755c24a721ea0aaed99c400150d8e67da266430f4bf312684a4bd64e5a1b2f4be14f56746ce0633855e356d7a41a0973d96be2dd0f1d4a174bbe7f456aa4e.jpeg",
+      "dlogosId": "30654280-f317-476d-8616-97865c159cc4",
+      "dlogosSlug": "how-i-built-this-with-guy-raz-2a04e8f3",
+      "itunesId": 1150510297,
+      "lanes": [
+        "business"
+      ],
+      "prodCategories": [
+        "business"
+      ]
+    },
+    {
+      "key": "founders",
+      "name": "Founders",
+      "host": "David Senra",
+      "imageUrl": "https://megaphone.imgix.net/podcasts/0fe786f2-3d92-11f0-8fb0-e778594b8bf8/image/dbdde9e1d5e90fb45cbd31b16f1ad253.jpg?ixlib=rails-4.3.1&max-w=3000&max-h=3000&fit=crop&auto=format,compress",
+      "dlogosId": "c27999b7-f4b4-4e31-9f0f-58242c247cb7",
+      "dlogosSlug": "founders-a497e445",
+      "itunesId": 1141877104,
+      "lanes": [
+        "business"
+      ],
+      "prodCategories": [
+        "business",
+        "entrepreneurship",
+        "history",
+        "technology"
+      ]
+    },
+    {
+      "key": "invest-like-the-best",
+      "name": "Invest Like the Best with Patrick O'Shaughnessy",
+      "host": "Patrick O'Shaughnessy",
+      "imageUrl": "https://megaphone.imgix.net/podcasts/ef669774-cccd-11ed-889b-c36caad6646f/image/5b0edcd1947fbc8f8c13b8ac444898d6.jpg?ixlib=rails-4.3.1&max-w=3000&max-h=3000&fit=crop&auto=format,compress",
+      "dlogosId": "ca79346b-ce2e-47a4-9d64-41528fc08f1a",
+      "dlogosSlug": "invest-like-the-best-with-patrick-o-shaughnessy-04bcd476",
+      "itunesId": 1154105909,
+      "lanes": [
+        "business"
+      ],
+      "prodCategories": [
+        "business",
+        "investing",
+        "technology"
+      ]
+    },
+    {
+      "key": "freakonomics",
+      "name": "Freakonomics Radio",
+      "host": "Stephen J. Dubner",
+      "imageUrl": "https://image.simplecastcdn.com/images/2be48404-a43c-4fa8-a32c-760a3216272e/fab1584e-8ea9-4efa-9650-5e595861b2cd/3000x3000/image.jpg?aid=rss_feed",
+      "dlogosId": "e165e84f-f5f9-482a-aefd-5fd939f412b2",
+      "dlogosSlug": "freakonomics-radio-56ea129a",
+      "itunesId": 354668519,
+      "lanes": [
+        "business",
+        "science"
+      ],
+      "prodCategories": [
+        "society",
+        "culture",
+        "documentary"
+      ]
+    },
+    {
+      "key": "breakfast-club",
+      "name": "The Breakfast Club",
+      "host": "DJ Envy, Jess Hilarious, Charlamagne Tha God",
+      "imageUrl": "https://www.omnycontent.com/d/programs/e73c998e-6e60-432f-8610-ae210140c5b1/a6620428-68fa-4b5d-a5af-ae33005f660f/image.jpg?t=1749760462&size=Large",
+      "dlogosId": "f6acd878-44a8-4c1e-af22-3dd7b7c7ede7",
+      "dlogosSlug": "the-breakfast-club-c066bf59",
+      "itunesId": 1232428553,
+      "lanes": [
+        "culture"
+      ],
+      "prodCategories": [
+        "comedy"
+      ]
+    },
+    {
+      "key": "drink-champs",
+      "name": "Drink Champs",
+      "host": "N.O.R.E., DJ EFN",
+      "imageUrl": "https://www.omnycontent.com/d/programs/e73c998e-6e60-432f-8610-ae210140c5b1/9ff2dac3-12fd-4561-b512-ae33005f64f5/image.jpg?t=1750703037&size=Large",
+      "dlogosId": "e5442b51-e9f3-45bb-afb8-4925a7952c0e",
+      "dlogosSlug": "drink-champs-5be8aaf1",
+      "itunesId": 1096830182,
+      "lanes": [
+        "culture"
+      ],
+      "prodCategories": [
+        "music",
+        "society",
+        "culture"
+      ]
+    },
+    {
+      "key": "hot-ones",
+      "name": "Hot Ones: The Classic Interviews",
+      "host": "Sean Evans",
+      "imageUrl": "https://assets.pippa.io/shows/61b775a1169562002fe950d0/show-cover.jpg",
+      "dlogosId": "672f63b3-d981-4ef4-a6c4-c4992d01cbaf",
+      "dlogosSlug": "hot-ones-the-classic-interviews-8910de64",
+      "itunesId": 1407056689,
+      "lanes": [
+        "culture"
+      ],
+      "prodCategories": [
+        "Film & Media",
+        "Music",
+        "Art & Design",
+        "Biography"
+      ]
+    },
+    {
+      "key": "impaulsive",
+      "name": "Impaulsive with Logan Paul",
+      "host": "Logan Paul",
+      "imageUrl": "https://content.production.cdn.art19.com/images/96/92/c9/9b/9692c99b-6c8b-407b-93ad-13e430743024/e5c4f344d56ffe14a5563db590865bb1257a6f818f37375fcf2fe31e0f6c19c0e7bd3594002a7c703b91e1bed8144e3df4a4657da8e0b299c3b6aa9ebd7d5e87.jpeg",
+      "dlogosId": "450ade11-8b38-41b0-a926-9e3ecd8f41a3",
+      "dlogosSlug": "impaulsive-with-logan-paul-965f7049",
+      "itunesId": 1442164847,
+      "lanes": [
+        "culture"
+      ],
+      "prodCategories": [
+        "comedy",
+        "society",
+        "culture"
+      ]
+    },
+    {
+      "key": "full-send",
+      "name": "FULL SEND PODCAST",
+      "host": "Nelk Boys",
+      "imageUrl": "https://megaphone.imgix.net/podcasts/5abaa74c-ea6a-11eb-8a7c-6b2de661990d/image/main-fullsendpodcast-logo-happydad.jpg?ixlib=rails-4.3.1&max-w=3000&max-h=3000&fit=crop&auto=format,compress",
+      "dlogosId": "2ab44d7e-52c1-414e-8980-6bccb6e5e040",
+      "dlogosSlug": "full-send-podcast-5cf8086e",
+      "itunesId": 1582758729,
+      "lanes": [
+        "culture"
+      ],
+      "prodCategories": [
+        "Film & Media",
+        "Media & Journalism",
+        "Biography",
+        "Music"
+      ]
+    },
+    {
+      "key": "american-life",
+      "name": "This American Life",
+      "host": "Ira Glass",
+      "imageUrl": "https://thisamericanlife.org/sites/all/themes/thislife/img/tal-logo-3000x3000.png",
+      "dlogosId": "a65f2ba1-07f0-4601-8f0c-cd34d10d3ea7",
+      "dlogosSlug": "this-american-life-a58fc4f6",
+      "itunesId": 201671138,
+      "lanes": [
+        "culture"
+      ],
+      "prodCategories": [
+        "society",
+        "culture",
+        "arts",
+        "news",
+        "politics"
+      ]
+    },
+    {
+      "key": "startalk",
+      "name": "StarTalk Radio",
+      "host": "Neil deGrasse Tyson",
+      "imageUrl": "https://image.simplecastcdn.com/images/5b7d8c77-15ba-4eff-a999-2e725db21db5/2b201827-3634-43a1-aa2d-394a4304280f/3000x3000/ii-lpimppkh1.jpg?aid=rss_feed",
+      "dlogosId": "1d8283f3-d5fa-4e28-a403-9a1698111382",
+      "dlogosSlug": "startalk-radio-b4e9dba5",
+      "itunesId": 325404506,
+      "lanes": [
+        "science"
+      ],
+      "prodCategories": [
+        "science",
+        "education"
+      ]
+    },
+    {
+      "key": "radiolab",
+      "name": "Radiolab",
+      "host": "Lulu Miller, Latif Nasser",
+      "imageUrl": "https://image.simplecastcdn.com/images/3b6088d3-ed01-4c8f-b0af-bcbd72035bcf/48797471-8a28-49e4-95aa-80a28ffa6d82/3000x3000/radiolab-branded-logo-1400x1400.jpg?aid=rss_feed",
+      "dlogosId": "38a88d69-10c9-4021-9107-d94bac31b039",
+      "dlogosSlug": "radiolab-90cdf8b0",
+      "itunesId": 152249110,
+      "lanes": [
+        "science"
+      ],
+      "prodCategories": [
+        "science",
+        "natural",
+        "society",
+        "culture",
+        "documentary",
+        "history"
+      ]
+    },
+    {
+      "key": "hidden-brain",
+      "name": "Hidden Brain",
+      "host": "Shankar Vedantam",
+      "imageUrl": "https://image.simplecastcdn.com/images/5b7d8c77-15ba-4eff-a999-2e725db21db5/5da6be39-fd7a-4d15-80cb-9b518d140957/3000x3000/hidden-brain-cover.jpg?aid=rss_feed",
+      "dlogosId": "8cfbea9d-4460-4052-84fc-ff25254f2dc1",
+      "dlogosSlug": "hidden-brain-599c170b",
+      "itunesId": 1028908750,
+      "lanes": [
+        "science"
+      ],
+      "prodCategories": [
+        "science",
+        "social",
+        "arts",
+        "performing"
+      ]
+    },
+    {
+      "key": "peter-attia",
+      "name": "The Peter Attia Drive",
+      "host": "Peter Attia",
+      "imageUrl": "https://static.libsyn.com/p/assets/e/d/6/0/ed60b3def918dca516c3140a3186d450/the_Drive_public.png",
+      "dlogosId": "2787e2d8-3901-4035-b680-8ef6afa53fe5",
+      "dlogosSlug": "the-peter-attia-drive-7431d53b",
+      "itunesId": 1400828889,
+      "lanes": [
+        "science"
+      ],
+      "prodCategories": [
+        "health",
+        "fitness"
+      ]
+    },
+    {
+      "key": "mindscape",
+      "name": "Sean Carroll's Mindscape",
+      "host": "Sean Carroll",
+      "imageUrl": "https://content.production.cdn.art19.com/images/33/9d/14/7c/339d147c-92a1-4845-b785-1533a47d5929/21d641ef836c48dff270cbede4360d187bdd6c56cb126be7d6f51078db34d4675527fa72e13c86bb573ec42c5d4fc493e18e7d95fec734ec77168fc379baefcf.jpeg",
+      "dlogosId": "eba7f167-0875-45ac-bee8-ea5b3728d750",
+      "dlogosSlug": "sean-carroll-s-mindscape-3b6d01b0",
+      "itunesId": 1406534739,
+      "lanes": [
+        "science"
+      ],
+      "prodCategories": [
+        "science",
+        "physics",
+        "society",
+        "culture",
+        "philosophy"
+      ]
+    },
+    {
+      "key": "pod-save-america",
+      "name": "Pod Save America",
+      "host": "Jon Favreau, Jon Lovett, Tommy Vietor, Dan Pfeiffer",
+      "imageUrl": "https://image.simplecastcdn.com/images/3b29236c-8a35-4012-9d27-62c02dd189a8/c750eec7-c202-404d-a5bc-eee317e2ce3d/3000x3000/uploads-2f1595947484360-nc4atf9w7ur-dbbaa7ee07a1ee325ec48d2e666ac261-2fpodsave100daysfinal1800.jpg?aid=rss_feed",
+      "dlogosId": "9d5472dc-c9df-4202-9c24-88a36f16cdc8",
+      "dlogosSlug": "pod-save-america-5973a335",
+      "itunesId": 1192761536,
+      "lanes": [
+        "politics"
+      ],
+      "prodCategories": [
+        "Politics",
+        "Policy",
+        "Democracy",
+        "Governance",
+        "Media & Journalism"
+      ]
+    },
+    {
+      "key": "ben-shapiro",
+      "name": "The Ben Shapiro Show",
+      "host": "Ben Shapiro",
+      "imageUrl": "https://megaphone.imgix.net/podcasts/26c74d9c-6c1f-11f0-9762-6f921fd7997d/image/15ccb975d7ccb9d78851fb77ab80df69.jpg?ixlib=rails-4.3.1&max-w=3000&max-h=3000&fit=crop&auto=format,compress",
+      "dlogosId": "eda79cfa-66a3-4592-b857-7871bbad30a0",
+      "dlogosSlug": "the-ben-shapiro-show-149946a6",
+      "itunesId": 1047335260,
+      "lanes": [
+        "politics"
+      ],
+      "prodCategories": [
+        "Politics",
+        "Media & Journalism",
+        "Policy",
+        "National Security"
+      ]
+    },
+    {
+      "key": "megyn-kelly",
+      "name": "The Megyn Kelly Show",
+      "host": "Megyn Kelly",
+      "imageUrl": "https://image.simplecastcdn.com/images/8436e3c1-2479-4466-ac48-fa58259960bb/4d49b5a1-3878-4266-ba82-205429a62699/3000x3000/sxm-cover-megyn-kelly-show-r2025-3000x3000-final.jpg?aid=rss_feed",
+      "dlogosId": "7027f7b2-0e6a-49fe-a677-727a15092f45",
+      "dlogosSlug": "the-megyn-kelly-show-f3b927a9",
+      "itunesId": 1532976305,
+      "lanes": [
+        "politics"
+      ],
+      "prodCategories": [
+        "Politics",
+        "Geopolitics",
+        "Law & Justice",
+        "Media & Journalism"
+      ]
+    },
+    {
+      "key": "breaking-points",
+      "name": "Breaking Points with Krystal and Saagar",
+      "host": "Krystal Ball, Saagar Enjeti",
+      "imageUrl": "https://www.omnycontent.com/d/programs/e73c998e-6e60-432f-8610-ae210140c5b1/e7fd5ae7-7621-4e41-9b85-b0ab0164b634/image.jpg?t=1749829710&size=Large",
+      "dlogosId": "d68a90a3-1aa3-4f9d-8846-2fda8ff43b08",
+      "dlogosSlug": "breaking-points-with-krystal-and-saagar-6e25eb4c",
+      "itunesId": 1570045623,
+      "lanes": [
+        "politics"
+      ],
+      "prodCategories": [
+        "news",
+        "politics",
+        "government",
+        "society",
+        "culture",
+        "philosophy"
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "title": "Hot Ones",
+      "reason": "The bare title 'Hot Ones' only returns fan/imposter feeds (a business podcast literally named 'The hot ones', 'Hot Ones & Talks', 'Not Very Hot Ones', 'The Kinda Hot Ones'). The genuine First We Feast show only appears under the archival title 'Hot Ones: The Classic Interviews' (slug hot-ones-the-classic-interviews-8910de64), whose description names the real host Sean Evans and the real format -- that variant was used instead and is included in shows[] under key 'hot-ones'."
+    }
+  ]
+}

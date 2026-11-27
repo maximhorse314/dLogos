@@ -1,0 +1,163 @@
+<!-- @screen name="Onboarding — Shows → Guests → Causes → Topics" -->
+<style>
+  .ob-wrap { max-width: 780px; margin: 0 auto; padding: 40px 24px 90px; }
+  section[data-scene] { display: none; }
+  section[data-scene].on { display: block; animation: fadeUp .5s cubic-bezier(.16,1,.3,1) both; }
+  .welcome { text-align: center; padding: 40px 0 20px; }
+  .pick-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  .pick { position: relative; display: flex; flex-direction: column; align-items: center; gap: 9px; padding: 18px 10px 14px;
+    border-radius: 14px; background: #fff; border: 1.5px solid var(--dld-border); cursor: pointer; transition: all .16s; text-align: center; }
+  .pick:hover { border-color: #a78bfa; transform: translateY(-2px); }
+  .pick.sel { border-color: var(--dld-primary); box-shadow: 0 0 0 3px rgba(130,107,255,.16); background: #faf8ff; }
+  .pick .pk-check { position: absolute; top: 8px; right: 8px; width: 20px; height: 20px; border-radius: 50%; background: var(--dld-primary);
+    color: #fff; display: none; align-items: center; justify-content: center; }
+  .pick.sel .pk-check { display: flex; }
+  .pick .pk-name { font-family: var(--dld-font-display); font-weight: 600; font-size: 13px; line-height: 1.25; }
+  .pick .pk-sub { font-size: 10.5px; color: var(--dld-text-mute); }
+  .topic-pick { display: flex; gap: 12px; padding: 13px 15px; border-radius: 12px; background: #fff; border: 1.5px solid var(--dld-border);
+    cursor: pointer; transition: all .15s; align-items: flex-start; margin-bottom: 10px; }
+  .topic-pick:hover { border-color: #a78bfa; }
+  .topic-pick.sel { border-color: var(--dld-primary); background: #faf8ff; box-shadow: 0 0 0 3px rgba(130,107,255,.14); }
+  .ob-foot { display: flex; align-items: center; gap: 12px; margin-top: 26px; }
+  .count-pill { font-family: var(--dld-font-display); font-weight: 600; font-size: 12px; color: var(--dld-text-mute); }
+  html.mobile .ob-wrap { padding: 24px 16px 100px; }
+  html.mobile .pick-grid { grid-template-columns: repeat(2, 1fr); }
+</style>
+
+<div class="app-shell">
+  <div id="rail"></div>
+  <div class="main-col">
+    <div id="top"></div>
+    <div class="ob-wrap">
+      <div class="stepper" id="stepper" style="margin-bottom:28px;display:none">
+        <div class="step"><span class="step-num">1</span><span class="step-lbl">Shows</span></div><div class="step-link"></div>
+        <div class="step"><span class="step-num">2</span><span class="step-lbl">Guests</span></div><div class="step-link"></div>
+        <div class="step"><span class="step-num">3</span><span class="step-lbl">Causes</span></div><div class="step-link"></div>
+        <div class="step"><span class="step-num">4</span><span class="step-lbl">Topics</span></div>
+      </div>
+      <section data-scene="welcome" class="on" id="sc-welcome"></section>
+      <section data-scene="shows" id="sc-shows"></section>
+      <section data-scene="guests" id="sc-guests"></section>
+      <section data-scene="causes" id="sc-causes"></section>
+      <section data-scene="topics" id="sc-topics"></section>
+      <section data-scene="done" id="sc-done"></section>
+    </div>
+  </div>
+</div>
+
+<script>
+  const { C, DB, fmtN, icon, railNav, topNav, goldRing, podMark, podShort, roomCard, showToast } = window.LIB;
+  const sel = { shows: new Set(["jre"]), guests: new Set(), causes: new Set(), topics: new Set() };
+
+  document.getElementById("rail").outerHTML = railNav("explore");
+  document.getElementById("top").outerHTML = topNav({});
+
+  document.getElementById("sc-welcome").innerHTML = `
+    <div class="welcome">
+      <div class="eyebrow" style="margin-bottom:14px">Welcome to dLogos</div>
+      <h1 class="type-h2">Shape the conversations<br>you actually want to hear.</h1>
+      <p class="type-subheadline" style="color:var(--dld-text-soft);margin:16px auto 0;max-width:520px">
+        Tell us your shows, your people, your causes — we'll drop you into the rooms where your vote moves the needle.
+      </p>
+      <div class="row gap12" style="justify-content:center;margin-top:28px">
+        <button class="btn btn-lg btn-primary js-start"><span class="gleam"></span><span class="lbl">Set up my corner — 60 seconds</span></button>
+      </div>
+      <p class="type-captionS" style="color:var(--dld-text-mute);margin-top:12px">4 quick picks · no wrong answers</p>
+    </div>`;
+
+  document.getElementById("sc-shows").innerHTML = `
+    <div class="eyebrow" style="margin-bottom:6px">Step 1 of 4</div>
+    <div class="type-h4" style="margin-bottom:4px">Which shows are yours?</div>
+    <p class="type-bodyS" style="color:var(--dld-text-mute);margin-bottom:18px">We'll watch their guest queues for you.</p>
+    <div class="pick-grid">
+      ${C.podcasts.map(p => `<div class="pick ${sel.shows.has(p.id) ? "sel" : ""}" data-set="shows" data-id="${p.id}">
+        <span class="pk-check">${icon("check", 12, 3)}</span>${podMark(podShort(p), 52, 13)}
+        <span class="pk-name">${p.name}</span><span class="pk-sub">${fmtN(p.followers)} fans · ${p.nominations} noms</span></div>`).join("")}
+    </div>
+    <div class="ob-foot"><span class="count-pill" data-count="shows">1 selected</span>
+      <button class="btn btn-md btn-primary mla js-next" data-to="guests"><span class="gleam"></span><span class="lbl">Next: Guests</span></button></div>`;
+
+  document.getElementById("sc-guests").innerHTML = `
+    <div class="eyebrow" style="margin-bottom:6px">Step 2 of 4</div>
+    <div class="type-h4" style="margin-bottom:4px">Who do you want on the mic?</div>
+    <p class="type-bodyS" style="color:var(--dld-text-mute);margin-bottom:18px">Pick a few — their live rooms come with you.</p>
+    <div class="pick-grid">
+      ${C.guests.map(g => `<div class="pick" data-set="guests" data-id="${g.id}">
+        <span class="pk-check">${icon("check", 12, 3)}</span>${goldRing(g.initials, 52)}
+        <span class="pk-name">${g.name}</span><span class="pk-sub">${g.tags.slice(0, 2).join(" · ")}</span></div>`).join("")}
+    </div>
+    <div class="ob-foot"><span class="count-pill" data-count="guests">0 selected</span>
+      <button class="btn btn-md btn-ghost mla js-next" data-to="causes"><span class="lbl">Skip</span></button>
+      <button class="btn btn-md btn-primary js-next" data-to="causes"><span class="gleam"></span><span class="lbl">Next: Causes</span></button></div>`;
+
+  document.getElementById("sc-causes").innerHTML = `
+    <div class="eyebrow" style="margin-bottom:6px">Step 3 of 4</div>
+    <div class="type-h4" style="margin-bottom:4px">Conversation with consequences.</div>
+    <p class="type-bodyS" style="color:var(--dld-text-mute);margin-bottom:18px">A slice of released pledges routes to causes. Which ones are yours?</p>
+    <div class="pick-grid">
+      ${C.causes.map(cz => `<div class="pick" data-set="causes" data-id="${cz.id}">
+        <span class="pk-check">${icon("check", 12, 3)}</span><span style="font-size:30px">${cz.icon}</span>
+        <span class="pk-name">${cz.name}</span><span class="pk-sub">${window.LIB.fmtUsd(cz.raisedUsd)} raised via rooms</span></div>`).join("")}
+    </div>
+    <div class="ob-foot"><span class="count-pill" data-count="causes">0 selected</span>
+      <button class="btn btn-md btn-ghost mla js-next" data-to="topics"><span class="lbl">Skip</span></button>
+      <button class="btn btn-md btn-primary js-next" data-to="topics"><span class="gleam"></span><span class="lbl">Next: Topics</span></button></div>`;
+
+  const topicPool = C.topics.slice(0, 6);
+  document.getElementById("sc-topics").innerHTML = `
+    <div class="eyebrow" style="margin-bottom:6px">Step 4 of 4</div>
+    <div class="type-h4" style="margin-bottom:4px">What should actually get asked?</div>
+    <p class="type-bodyS" style="color:var(--dld-text-mute);margin-bottom:18px">Back a few questions — topic votes shape real episode plans.</p>
+    ${topicPool.map(t => { const c = DB.campaign(t.campaign); return `
+      <div class="topic-pick" data-set="topics" data-id="${t.id}">
+        ${goldRing(c.g.initials, 34)}
+        <div style="flex:1"><div style="font-size:14px;font-weight:500;line-height:1.4">${t.text}</div>
+        <div class="type-captionS" style="color:var(--dld-text-mute);margin-top:3px">for ${c.g.name} → ${podShort(c.p)} · ${fmtN(t.votes)} votes</div></div>
+        <span class="pk-check" style="position:static">${icon("check", 12, 3)}</span>
+      </div>`; }).join("")}
+    <div class="ob-foot"><span class="count-pill" data-count="topics">0 backed</span>
+      <button class="btn btn-md btn-primary mla js-finish"><span class="gleam"></span><span class="lbl">Finish setup</span></button></div>`;
+
+  function renderDone() {
+    const firstGuest = [...sel.guests][0] || "saylor";
+    const room = C.campaigns.find(c => c.guest === firstGuest) || DB.campaign("saylor-jre");
+    document.getElementById("sc-done").innerHTML = `
+      <div style="text-align:center;padding:16px 0 22px">
+        <div style="font-size:38px;margin-bottom:8px">🎙️</div>
+        <div class="type-h4">Your corner is set, and it's already moving.</div>
+        <p class="type-bodyS" style="color:var(--dld-text-mute);margin-top:8px">
+          ${sel.shows.size} show${sel.shows.size !== 1 ? "s" : ""} · ${sel.guests.size} guest${sel.guests.size !== 1 ? "s" : ""} · ${sel.causes.size} cause${sel.causes.size !== 1 ? "s" : ""} · ${sel.topics.size} topic${sel.topics.size !== 1 ? "s" : ""} backed —
+          your dashboard is live and your first room is waiting.
+        </p>
+      </div>
+      <div class="eyebrow" style="margin-bottom:10px;text-align:center">Cast your first signature</div>
+      <div style="max-width:420px;margin:0 auto">${window.LIB.roomCard(DB.resolve(room))}</div>
+      <div class="row" style="justify-content:center;margin-top:18px">
+        <button class="btn btn-md btn-ghost"><span class="lbl">Take me to Explore →</span></button>
+      </div>`;
+  }
+
+  const order = ["welcome", "shows", "guests", "causes", "topics", "done"];
+  function go(name) {
+    document.querySelectorAll("[data-scene]").forEach(s => s.classList.toggle("on", s.dataset.scene === name));
+    const stepIdx = ["shows", "guests", "causes", "topics"].indexOf(name);
+    document.getElementById("stepper").style.display = stepIdx >= 0 ? "flex" : "none";
+    document.querySelectorAll("#stepper .step").forEach((st, i) => {
+      st.classList.toggle("active", i === stepIdx);
+      st.classList.toggle("done", i < stepIdx);
+      if (i < stepIdx) st.querySelector(".step-num").innerHTML = icon("check", 12, 3);
+    });
+    window.scrollTo({ top: 0 });
+  }
+  document.addEventListener("click", (e) => {
+    if (e.target.closest(".js-start")) go("shows");
+    const nx = e.target.closest(".js-next"); if (nx) go(nx.dataset.to);
+    if (e.target.closest(".js-finish")) { renderDone(); go("done"); showToast("Welcome in — your dashboard is live"); }
+    const pk = e.target.closest("[data-set]");
+    if (pk) { const set = sel[pk.dataset.set];
+      if (set.has(pk.dataset.id)) { set.delete(pk.dataset.id); pk.classList.remove("sel"); }
+      else { set.add(pk.dataset.id); pk.classList.add("sel"); }
+      const pill = document.querySelector(`[data-count="${pk.dataset.set}"]`);
+      if (pill) pill.textContent = `${set.size} ${pk.dataset.set === "topics" ? "backed" : "selected"}`; }
+  });
+</script>

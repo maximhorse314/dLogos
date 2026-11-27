@@ -1,0 +1,21 @@
+-- app_configs was created (20250601000022) before this project adopted the
+-- service-role-only convention for sensitive config tables (see
+-- web_people_searches, 20260703100000, for the same pattern). It never got
+-- RLS or a REVOKE, so under this project's blanket
+-- `ALTER DEFAULT PRIVILEGES ... GRANT ALL ON TABLES TO anon, authenticated`
+-- (20250320224025) it has been fully readable AND writable via the public
+-- anon key this whole time - including admin_management_disabled,
+-- ops_runner_seeding_debug, environment, and (as of this change)
+-- password_protection_enabled, which directly gates who gets past the
+-- site-wide password wall.
+--
+-- Every existing reader already uses the service-role key (Next app admin
+-- routes via requireAdmin's serviceClient, ops-runner's single service-role
+-- client, the nomination-milestone-email-sender edge function, the
+-- search-sync script) or runs as a SECURITY DEFINER trigger / table owner
+-- (call_petition_schedule_webhook, call_petition_sign_webhook, the pg_cron
+-- email-sender job) - none of those are affected by this. middleware.ts's
+-- password-protection read is being switched to the service-role client in
+-- this same change.
+REVOKE ALL ON public.app_configs FROM PUBLIC, anon, authenticated;
+GRANT ALL ON public.app_configs TO service_role;

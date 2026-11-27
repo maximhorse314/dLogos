@@ -1,0 +1,150 @@
+/*
+ * THE DASHBOARD'S SKELETONS (skeletons.tsx): what follows the fan's data reads the fit's variables
+ * (`_lib/skeletonFit.ts`), each defaulting to the reference fan's (the demo's Maya: two campaigns, two
+ * next actions, no episodes). The updates panel is a fixed frame (its own boundary), so it needs no fit.
+ * Classes are doubled where they override a region class of the same specificity (`.page`, `.statGrid`),
+ * so the outcome never depends on stylesheet order.
+ */
+
+/* A line box of --n lines, at the element's own line height. */
+.lines {
+  display: block;
+  height: calc(var(--n, 1) * 1lh);
+}
+
+/* What the fit sizes is not shown until the board's fit lands, so nothing painted is resized. */
+.fitted {
+  visibility: var(--hb-fit, hidden);
+}
+
+.title {
+  display: block;
+  height: calc(var(--hb-tm, 1) * 1lh);
+}
+
+@media (min-width: 640px) {
+  .title {
+    height: calc(var(--hb-td, 1) * 1lh);
+  }
+}
+
+.full.full {
+  display: var(--hb-full, flex);
+}
+
+.empty.empty {
+  display: var(--hb-empty, none);
+}
+
+.stats.stats {
+  display: var(--hb-stats, grid);
+}
+
+.episodes {
+  display: var(--hb-ep, none);
+}
+
+.more.more {
+  display: var(--hb-more, none);
+}
+
+/* Shown once the board's fit has landed (--hb-fit), so its box moves while nobody sees it. */
+.band.band {
+  visibility: var(--hb-fit, hidden);
+  display: var(--hb-bd, flex);
+}
+
+/* The reference fan's counts; the fit's rules show more or hide some. */
+.act:nth-child(n + 3),
+.card:nth-child(n + 3),
+.ep:nth-child(n + 2) {
+  display: none;
+}
+
+
+/* A phone: the labels wrap (one line from 640 px up), the cards are a rail of 82vw. */
+@media (max-width: 639.98px) {
+  .act:nth-child(1) .actLabel { --n: var(--a1, 1); }
+  .act:nth-child(2) .actLabel { --n: var(--a2, 1); }
+  .act:nth-child(3) .actLabel { --n: var(--a3, 1); }
+  .act:nth-child(4) .actLabel { --n: var(--a4, 1); }
+  .ep:nth-child(1) .epLabel { --n: var(--e1, 1); }
+  .ep:nth-child(2) .epLabel { --n: var(--e2, 1); }
+  .ep:nth-child(3) .epLabel { --n: var(--e3, 1); }
+  .ep:nth-child(4) .epLabel { --n: var(--e4, 1); }
+  .ep:nth-child(5) .epLabel { --n: var(--e5, 1); }
+  .ep:nth-child(6) .epLabel { --n: var(--e6, 1); }
+  .ep:nth-child(7) .epLabel { --n: var(--e7, 1); }
+  .ep:nth-child(8) .epLabel { --n: var(--e8, 1); }
+  .ep:nth-child(9) .epLabel { --n: var(--e9, 1); }
+  .ep:nth-child(10) .epLabel { --n: var(--e10, 1); }
+  .ep:nth-child(11) .epLabel { --n: var(--e11, 1); }
+  .ep:nth-child(12) .epLabel { --n: var(--e12, 1); }
+  .ep:nth-child(13) .epLabel { --n: var(--e13, 1); }
+  .ep:nth-child(14) .epLabel { --n: var(--e14, 1); }
+  .ep:nth-child(15) .epLabel { --n: var(--e15, 1); }
+  .ep:nth-child(16) .epLabel { --n: var(--e16, 1); }
+  .ep:nth-child(17) .epLabel { --n: var(--e17, 1); }
+  .ep:nth-child(18) .epLabel { --n: var(--e18, 1); }
+  .ep:nth-child(19) .epLabel { --n: var(--e19, 1); }
+  .ep:nth-child(20) .epLabel { --n: var(--e20, 1); }
+  .ep:nth-child(21) .epLabel { --n: var(--e21, 1); }
+  .ep:nth-child(22) .epLabel { --n: var(--e22, 1); }
+  .ep:nth-child(23) .epLabel { --n: var(--e23, 1); }
+  .ep:nth-child(24) .epLabel { --n: var(--e24, 1); }
+  .card:nth-child(1) .cardName { --n: var(--c1nm, 1); }
+  .card:nth-child(1) .cardShow { --n: var(--c1sm, 1); }
+  .card:nth-child(2) .cardName { --n: var(--c2nm, 1); }
+  .card:nth-child(2) .cardShow { --n: var(--c2sm, 1); }
+  .card:nth-child(3) .cardName { --n: var(--c3nm, 1); }
+  .card:nth-child(3) .cardShow { --n: var(--c3sm, 1); }
+  .card:nth-child(4) .cardName { --n: var(--c4nm, 1); }
+  .card:nth-child(4) .cardShow { --n: var(--c4sm, 1); }
+  .card:nth-child(5) .cardName { --n: var(--c5nm, 1); }
+  .card:nth-child(5) .cardShow { --n: var(--c5sm, 1); }
+  .card:nth-child(6) .cardName { --n: var(--c6nm, 1); }
+  .card:nth-child(6) .cardShow { --n: var(--c6sm, 1); }
+  .card:nth-child(7) .cardName { --n: var(--c7nm, 1); }
+  .card:nth-child(7) .cardShow { --n: var(--c7sm, 1); }
+  .card:nth-child(8) .cardName { --n: var(--c8nm, 1); }
+  .card:nth-child(8) .cardShow { --n: var(--c8sm, 1); }
+  .card:nth-child(9) .cardName { --n: var(--c9nm, 1); }
+  .card:nth-child(9) .cardShow { --n: var(--c9sm, 1); }
+  .card:nth-child(10) .cardName { --n: var(--c10nm, 1); }
+  .card:nth-child(10) .cardShow { --n: var(--c10sm, 1); }
+  .card:nth-child(11) .cardName { --n: var(--c11nm, 1); }
+  .card:nth-child(11) .cardShow { --n: var(--c11sm, 1); }
+  .card:nth-child(12) .cardName { --n: var(--c12nm, 1); }
+  .card:nth-child(12) .cardShow { --n: var(--c12sm, 1); }
+  .bandCard .cardName { --n: var(--bnm, 1); }
+  .bandCard .cardShow { --n: var(--bsm, 1); }
+}
+
+@media (min-width: 640px) {
+  .card:nth-child(1) .cardName { --n: var(--c1nd, 1); }
+  .card:nth-child(1) .cardShow { --n: var(--c1sd, 1); }
+  .card:nth-child(2) .cardName { --n: var(--c2nd, 1); }
+  .card:nth-child(2) .cardShow { --n: var(--c2sd, 1); }
+  .card:nth-child(3) .cardName { --n: var(--c3nd, 1); }
+  .card:nth-child(3) .cardShow { --n: var(--c3sd, 1); }
+  .card:nth-child(4) .cardName { --n: var(--c4nd, 1); }
+  .card:nth-child(4) .cardShow { --n: var(--c4sd, 1); }
+  .card:nth-child(5) .cardName { --n: var(--c5nd, 1); }
+  .card:nth-child(5) .cardShow { --n: var(--c5sd, 1); }
+  .card:nth-child(6) .cardName { --n: var(--c6nd, 1); }
+  .card:nth-child(6) .cardShow { --n: var(--c6sd, 1); }
+  .card:nth-child(7) .cardName { --n: var(--c7nd, 1); }
+  .card:nth-child(7) .cardShow { --n: var(--c7sd, 1); }
+  .card:nth-child(8) .cardName { --n: var(--c8nd, 1); }
+  .card:nth-child(8) .cardShow { --n: var(--c8sd, 1); }
+  .card:nth-child(9) .cardName { --n: var(--c9nd, 1); }
+  .card:nth-child(9) .cardShow { --n: var(--c9sd, 1); }
+  .card:nth-child(10) .cardName { --n: var(--c10nd, 1); }
+  .card:nth-child(10) .cardShow { --n: var(--c10sd, 1); }
+  .card:nth-child(11) .cardName { --n: var(--c11nd, 1); }
+  .card:nth-child(11) .cardShow { --n: var(--c11sd, 1); }
+  .card:nth-child(12) .cardName { --n: var(--c12nd, 1); }
+  .card:nth-child(12) .cardShow { --n: var(--c12sd, 1); }
+  .bandCard .cardName { --n: var(--bnd, 1); }
+  .bandCard .cardShow { --n: var(--bsd, 1); }
+}

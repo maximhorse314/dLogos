@@ -1,0 +1,93 @@
+/* The "pick your favorites" prompt. Reads the delphi page tokens (`explore.module.css` `.root`), so it follows the
+   page's light and dark sets on /explore, /speakers, /podcasts and the fan profile, which all wear that root. */
+
+.prompt {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin: 0 0 32px;
+  padding: 20px 64px 20px 24px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 16px;
+  background: var(--raised);
+  box-shadow: 0 16px 36px -24px var(--shadow-c);
+}
+
+/* What the button leads to: a fan of shows and guests. */
+.marks {
+  flex-shrink: 0;
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--gold-ink);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.line {
+  margin: 6px 0 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--body-c);
+}
+
+.actions {
+  flex-shrink: 0;
+}
+
+.close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  color: var(--ink-muted);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.close:hover {
+  background: var(--wash-strong);
+  color: var(--ink);
+}
+
+@media (max-width: 640px) {
+  .prompt {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    padding: 18px 52px 18px 18px;
+  }
+
+  .marks {
+    align-self: flex-start;
+  }
+
+  .title {
+    font-size: 19px;
+  }
+
+  .actions > * {
+    width: 100%;
+  }
+}

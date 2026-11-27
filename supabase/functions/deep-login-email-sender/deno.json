@@ -1,0 +1,17 @@
+{
+  "imports": {
+    "@supabase/functions-js/": "jsr:@supabase/functions-js@^0.3.1/",
+    "@supabase/supabase-js": "jsr:@supabase/supabase-js@^2.39.3",
+    "resend": "npm:resend@2.0.0",
+    "react": "npm:react@18.2.0",
+    "react-dom": "npm:react-dom@18.2.0",
+    "@react-email/components": "npm:@react-email/components@0.0.36"    
+  },
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "jsxImportSource": "react",
+    "strict": true,
+    "lib": ["deno.window", "dom"],
+    "types": ["react/jsx-runtime"]
+  }
+}

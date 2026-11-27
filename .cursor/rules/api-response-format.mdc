@@ -1,0 +1,77 @@
+---
+description: 
+globs: pages/api/v2/**/*.ts
+alwaysApply: false
+---
+# API Response Format Standards
+
+All API endpoints must follow these response format standards for consistency.
+
+## Response Structure
+
+Every API response should have the following structure:
+
+```json
+{
+  "success": boolean,   // true for successful requests, false for errors
+  "error": string|null, // null for successful requests, error message for failures
+  "data": object|null   // contains response data for successful requests, null for errors
+}
+```
+
+## Status Codes
+
+### Success Status Codes
+- `200`: OK - Request was successful and data is returned
+- `201`: Created - Resource was successfully created
+- `204`: No Content - Request was successful but no data to return
+
+### Error Status Codes
+- `400`: Bad Request - Invalid input parameters
+- `401`: Unauthorized - Authentication required or failed
+- `403`: Forbidden - User doesn't have permission
+- `404`: Not Found - Resource not found
+- `405`: Method Not Allowed - HTTP method not supported
+- `500`: Internal Server Error - Server-side error
+
+## Examples
+
+### Success Response Example
+```json
+{
+  "success": true,
+  "error": null,
+  "data": {
+    "notes": [
+      {
+        "id": "7f8d3a2e-5c1b-4f9a-b8e7-6d5a4c3b2a1",
+        "title": "Meeting Notes",
+        "content": "Discussed project timeline and deliverables",
+        "created_at": "2023-06-15T14:30:00Z"
+      }
+    ]
+  }
+}
+```
+
+### Error Response Example
+```json
+{
+  "success": false,
+  "error": "Missing required fields",
+  "data": null
+}
+```
+
+## Implementation Guidelines
+
+1. Always set HTTP status code appropriately using `res.status(code)`
+2. Always include all three fields (`success`, `error`, `data`) in every response
+3. For successful requests:
+   - Set `success` to `true`
+   - Set `error` to `null`
+   - Provide data as a nested object within the `data` field
+4. For failed requests:
+   - Set `success` to `false`
+   - Provide a clear error message in the `error` field
+   - Set `data` to `null`

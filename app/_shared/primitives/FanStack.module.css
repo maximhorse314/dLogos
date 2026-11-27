@@ -1,0 +1,100 @@
+/*
+ * The fan hexagon stack — `HexagonFanStack`'s declarations, as CSS keyed on
+ * STRUCTURE rather than per-element classes and inline styles. A board paints
+ * dozens of fans and every class or style attribute on a server-rendered
+ * element is paid twice (HTML + RSC payload): the fan used to carry six module
+ * classes and four inline styles, now it carries one class.
+ *
+ * - A fan's children, in order: gap mat, teal ring, core (initials + image),
+ *   tooltip. The "+N" hexagon (`.more`) has the first three.
+ * - Sizes come from variables the stack sets once (`FanStack.tsx`): width,
+ *   height, overlap, ring / core insets, initials font size.
+ * - The tooltip's `group-hover/fan` / `group-focus-visible/fan` are plain
+ *   `.fan:hover > …` rules because a CSS module hashes class names.
+ */
+
+.stack {
+  @apply flex items-center;
+}
+
+.fan,
+.more {
+  @apply relative shrink-0;
+  width: var(--fan-w);
+  height: var(--fan-h);
+  margin-left: var(--fan-overlap);
+}
+.fan:first-child,
+.more:first-child {
+  margin-left: 0;
+}
+
+.fan {
+  @apply rounded-[14px] outline-none transition-transform duration-300 ease-out hover:z-10 focus-visible:z-10 hover:-translate-y-[8%] focus-visible:-translate-y-[8%] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0d9488];
+}
+
+/* The three stacked hexagon layers: gap mat, teal ring, core. */
+.fan > :nth-child(-n + 3),
+.more > span {
+  @apply absolute;
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+}
+
+.fan > :nth-child(1),
+.more > :nth-child(1) {
+  @apply inset-0;
+  background: var(--fan-stack-gap, #fbf6f0);
+}
+
+.fan > :nth-child(2),
+.more > :nth-child(2) {
+  inset: var(--fan-ring);
+  background: linear-gradient(165deg, #5eead4 0%, #14b8a6 48%, #0d9488 100%);
+}
+
+.fan > :nth-child(3),
+.more > :nth-child(3) {
+  @apply flex items-center justify-center;
+  inset: var(--fan-core);
+  background: linear-gradient(150deg, #0f766e, #12403b);
+}
+/* The "+N" core has no `overflow-hidden` (the original's `overflowCore`). */
+.fan > :nth-child(3) {
+  @apply overflow-hidden;
+}
+
+.fan[data-private] > :nth-child(3) {
+  background:
+    repeating-linear-gradient(135deg, rgba(13, 148, 136, 0.3) 0 3px, rgba(13, 148, 136, 0) 3px 7px),
+    linear-gradient(150deg, #eefaf7, #cdeee8);
+}
+
+/* Initials, under the image. */
+.fan > :nth-child(3) > span,
+.more > :nth-child(3) > span {
+  @apply font-bold tracking-[0.04em];
+  font-size: var(--fan-font);
+  color: #d7fdf4;
+}
+.fan[data-private] > :nth-child(3) > span {
+  font-size: var(--fan-font-private);
+  color: #0d9488;
+}
+
+.fan > :nth-child(3) > img {
+  @apply absolute inset-0 h-full w-full object-cover;
+}
+
+/* Radix TooltipContent side="top" sideOffset={8}, as CSS. */
+.fan > :nth-child(4) {
+  @apply pointer-events-none absolute bottom-full left-1/2 z-50 mb-2 -translate-x-1/2 max-w-none whitespace-nowrap rounded-full border-0 bg-[#251633] px-3 py-1.5 text-[11.5px] font-semibold text-[#fbf6f0] opacity-0 transition-opacity duration-150;
+}
+.fan:hover > :nth-child(4),
+.fan:focus-visible > :nth-child(4) {
+  opacity: 1;
+}
+
+.fan > :nth-child(4) > b {
+  @apply font-bold;
+  color: #e3bd6a;
+}

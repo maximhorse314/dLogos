@@ -1,0 +1,453 @@
+/* ============================================================================
+ * Blog editorial prose styles.
+ *
+ * Scoped to elements inside `.blog-prose`. Authors write semantic HTML in
+ * post.content_html using these patterns:
+ *   <h2 id="..."><span class="num">§ 02 / Mechanics</span>Heading</h2>
+ *   <div class="bluf"><span class="bluf-label">In one paragraph</span>...</div>
+ *   <blockquote class="pull-quote">... <cite class="pull-quote-cite">— ...</cite></blockquote>
+ *   <hr class="section-rule" />
+ *   <div class="proof-callout">...</div>
+ *   <div class="compare-table">...</div>
+ *   <details class="faq-item"><summary>...</summary><div class="faq-answer">...</div></details>
+ *
+ * Tokens (theme-aware) are pulled from styles/global.css:
+ *   --dld-surface, --dld-surface-deep, --dld-text, --dld-text-soft,
+ *   --dld-text-mute, --dld-rule, --dld-violet, --dld-gold-2, --dld-deep-purple,
+ *   --dld-royal-purple.
+ * ========================================================================== */
+
+.blog-prose {
+  font-family: 'Author', 'Fraunces', Georgia, serif;
+  font-size: 19px;
+  line-height: 1.65;
+  color: rgb(var(--dld-text));
+  max-width: 680px;
+}
+
+.blog-prose p {
+  margin-bottom: 22px;
+  color: rgb(var(--dld-text));
+}
+.blog-prose p:first-of-type {
+  font-size: 21px;
+  line-height: 1.55;
+}
+.blog-prose p strong,
+.blog-prose strong {
+  font-weight: 600;
+  color: rgb(var(--dld-text));
+}
+.blog-prose a {
+  color: rgb(var(--dld-violet));
+  text-decoration: underline;
+  text-decoration-color: rgb(var(--dld-violet) / 0.22);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  transition: text-decoration-color 0.2s;
+}
+.blog-prose a:hover {
+  text-decoration-color: rgb(var(--dld-violet));
+}
+
+/* Drop cap on the very first paragraph */
+.blog-prose > p:first-of-type::first-letter {
+  font-family: 'Author', 'Fraunces', Georgia, serif;
+  font-weight: 600;
+  font-size: 72px;
+  line-height: 0.85;
+  float: left;
+  margin: 6px 10px 0 0;
+  color: rgb(var(--dld-royal-purple));
+}
+.dark .blog-prose > p:first-of-type::first-letter {
+  color: rgb(var(--dld-gold-2));
+}
+
+/* Skip drop cap when the first node is a BLUF callout */
+.blog-prose .bluf + p:first-of-type::first-letter {
+  font-size: inherit;
+  float: none;
+  margin: 0;
+  color: inherit;
+  font-weight: inherit;
+}
+
+/* H2 with numbered eyebrow */
+.blog-prose h2 {
+  font-family: 'Author', 'Fraunces', Georgia, serif;
+  font-weight: 600;
+  font-size: 36px;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: rgb(var(--dld-text));
+  margin: 64px 0 20px;
+  scroll-margin-top: 100px;
+}
+.blog-prose h2 .num {
+  font-family: ui-monospace, 'JetBrains Mono', monospace;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgb(var(--dld-violet));
+  display: block;
+  margin-bottom: 12px;
+  letter-spacing: 0.05em;
+}
+
+.blog-prose h3 {
+  font-family: 'Author', 'Fraunces', Georgia, serif;
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: rgb(var(--dld-text));
+  margin: 40px 0 14px;
+}
+.blog-prose h4 {
+  font-family: 'Author', 'Fraunces', Georgia, serif;
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 1.3;
+  color: rgb(var(--dld-text));
+  margin: 32px 0 10px;
+}
+
+.blog-prose ul,
+.blog-prose ol {
+  margin: 0 0 22px 1.25em;
+  color: rgb(var(--dld-text));
+}
+.blog-prose li {
+  margin-bottom: 8px;
+}
+
+/* BLUF callout */
+.blog-prose .bluf {
+  background: rgb(var(--dld-surface-deep));
+  border-left: 3px solid rgb(var(--dld-violet));
+  padding: 28px 32px;
+  border-radius: 0 12px 12px 0;
+  margin-bottom: 56px;
+  font-size: 19px;
+  line-height: 1.55;
+  color: rgb(var(--dld-text));
+}
+.blog-prose .bluf-label {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: rgb(var(--dld-violet));
+  margin-bottom: 10px;
+  display: block;
+}
+.blog-prose .bluf p {
+  margin-bottom: 0;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+/* Section divider with diamond */
+.blog-prose hr.section-rule {
+  border: none;
+  height: 1px;
+  background: rgb(var(--dld-rule) / 0.12);
+  margin: 56px 0;
+  position: relative;
+}
+.blog-prose hr.section-rule::after {
+  content: '◆';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: rgb(var(--dld-surface));
+  padding: 0 16px;
+  color: rgb(var(--dld-violet));
+  font-size: 10px;
+}
+
+/* Plain hr fallback */
+.blog-prose hr {
+  border: none;
+  height: 1px;
+  background: rgb(var(--dld-rule) / 0.12);
+  margin: 48px 0;
+}
+
+/* Pull quote */
+.blog-prose .pull-quote {
+  margin: 48px 0;
+  padding: 0 0 0 32px;
+  border-left: 3px solid rgb(var(--dld-gold-2));
+  font-family: 'Author', 'Fraunces', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 26px;
+  line-height: 1.4;
+  color: rgb(var(--dld-text));
+  letter-spacing: -0.01em;
+}
+.blog-prose .pull-quote-cite,
+.blog-prose .pull-quote cite {
+  display: block;
+  margin-top: 16px;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-style: normal;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgb(var(--dld-text-mute));
+  letter-spacing: 0.02em;
+}
+
+/* Comparison table */
+.blog-prose .compare-table {
+  margin: 40px 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 14px;
+  border: 1px solid rgb(var(--dld-rule) / 0.12);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.blog-prose .compare-row {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  border-bottom: 1px solid rgb(var(--dld-rule) / 0.12);
+}
+.blog-prose .compare-row:last-child { border-bottom: none; }
+.blog-prose .compare-row.header {
+  background: rgb(var(--dld-text));
+  color: rgb(var(--dld-surface));
+}
+.blog-prose .compare-row.header .compare-cell {
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-right: 1px solid rgb(255 255 255 / 0.1);
+}
+.blog-prose .compare-cell {
+  padding: 14px 16px;
+  border-right: 1px solid rgb(var(--dld-rule) / 0.12);
+}
+.blog-prose .compare-cell:last-child { border-right: none; }
+.blog-prose .compare-cell.label {
+  font-weight: 600;
+  color: rgb(var(--dld-text));
+}
+.blog-prose .compare-cell.dlogos {
+  background: rgb(var(--dld-violet) / 0.12);
+  color: rgb(var(--dld-text));
+  font-weight: 500;
+}
+.blog-prose .check { color: #16A34A; font-weight: 700; }
+.blog-prose .cross { color: #B91C1C; font-weight: 700; }
+.dark .blog-prose .check { color: #4ADE80; }
+.dark .blog-prose .cross { color: #F87171; }
+
+/* Stats / proof callout */
+.blog-prose .proof-callout {
+  margin: 56px 0;
+  padding: 32px;
+  background: linear-gradient(135deg, rgb(var(--dld-royal-purple)) 0%, rgb(var(--dld-deep-purple)) 100%);
+  border-radius: 16px;
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+.blog-prose .proof-callout::before {
+  content: '';
+  position: absolute;
+  top: -50%; right: -20%;
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, rgb(var(--dld-gold-2) / 0.15) 0%, transparent 70%);
+  pointer-events: none;
+}
+.blog-prose .proof-label {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: rgb(var(--dld-gold-2));
+  margin-bottom: 16px;
+  position: relative;
+}
+.blog-prose .proof-headline {
+  font-family: 'Author', 'Fraunces', Georgia, serif;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin-bottom: 24px;
+  color: white;
+  position: relative;
+}
+.blog-prose .proof-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  margin-bottom: 24px;
+  padding-top: 24px;
+  border-top: 1px solid rgb(255 255 255 / 0.15);
+  position: relative;
+}
+.blog-prose .stat-num {
+  font-family: 'Author', 'Fraunces', Georgia, serif;
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: white;
+}
+.blog-prose .stat-label {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 12px;
+  color: rgb(255 255 255 / 0.7);
+  margin-top: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.blog-prose .proof-link {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: rgb(var(--dld-gold-2));
+  text-decoration: none;
+  border-bottom: 1px solid rgb(var(--dld-gold-2));
+  padding-bottom: 2px;
+  position: relative;
+}
+
+/* FAQ accordion */
+.blog-prose .faq-list {
+  margin-top: 32px;
+}
+.blog-prose details.faq-item {
+  border-bottom: 1px solid rgb(var(--dld-rule) / 0.12);
+  padding: 24px 0;
+}
+.blog-prose details.faq-item:first-child {
+  border-top: 1px solid rgb(var(--dld-rule) / 0.12);
+}
+.blog-prose details.faq-item summary {
+  cursor: pointer;
+  font-family: 'Author', 'Fraunces', Georgia, serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: rgb(var(--dld-text));
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  letter-spacing: -0.01em;
+}
+.blog-prose details.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+.blog-prose details.faq-item summary::after {
+  content: '+';
+  font-family: 'Inter', system-ui, sans-serif;
+  font-weight: 300;
+  font-size: 28px;
+  color: rgb(var(--dld-violet));
+  transition: transform 0.2s;
+  flex-shrink: 0;
+  line-height: 1;
+}
+.blog-prose details.faq-item[open] summary::after {
+  transform: rotate(45deg);
+}
+.blog-prose details.faq-item .faq-answer {
+  margin-top: 16px;
+  color: rgb(var(--dld-text-soft));
+  font-size: 17px;
+  line-height: 1.6;
+}
+.blog-prose details.faq-item .faq-answer p {
+  margin-bottom: 12px;
+  font-size: inherit;
+  line-height: inherit;
+}
+.blog-prose details.faq-item .faq-answer p:last-child {
+  margin-bottom: 0;
+}
+
+/* Inline figures / images */
+.blog-prose img {
+  display: block;
+  border-radius: 12px;
+  margin: 32px 0;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+}
+.blog-prose figcaption {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 13px;
+  color: rgb(var(--dld-text-mute));
+  text-align: center;
+  margin-top: -16px;
+  margin-bottom: 32px;
+}
+
+/* Inline code */
+.blog-prose code {
+  font-family: ui-monospace, 'JetBrains Mono', monospace;
+  font-size: 0.9em;
+  background: rgb(var(--dld-violet) / 0.08);
+  color: rgb(var(--dld-violet));
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+.blog-prose pre {
+  background: rgb(var(--dld-surface-deep));
+  border: 1px solid rgb(var(--dld-rule) / 0.12);
+  border-radius: 12px;
+  padding: 18px 20px;
+  overflow-x: auto;
+  font-size: 14px;
+  line-height: 1.55;
+  margin: 24px 0;
+}
+.blog-prose pre code {
+  background: transparent;
+  color: rgb(var(--dld-text));
+  padding: 0;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .blog-prose {
+    font-size: 18px;
+  }
+  .blog-prose h2 {
+    font-size: 28px;
+  }
+  .blog-prose h3 {
+    font-size: 20px;
+  }
+  /* Comparison table: keep the full matrix intact and let it scroll
+     horizontally on small screens. Collapsing to a single column
+     detaches every value from its column header, making the
+     comparison unreadable. */
+  .blog-prose .compare-table {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .blog-prose .compare-row {
+    min-width: 600px;
+  }
+  .blog-prose .compare-cell {
+    padding: 12px 14px;
+  }
+  .blog-prose .proof-stats {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .blog-prose .pull-quote {
+    font-size: 22px;
+  }
+}

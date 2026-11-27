@@ -1,0 +1,782 @@
+/*
+ * Spin arena. Always dark, whatever the app theme says: a machine glows
+ * because the room around it does not. Gold is the person, violet is the
+ * show, the same two meanings those colours carry everywhere else in dLogos.
+ */
+
+/*
+ * Author, guaranteed. The site declares Author with `font-display: optional`
+ * (styles/fonts.css), which tells the browser to give up on a weight that is
+ * not there within ~100ms of first use and keep the fallback for the whole
+ * visit. The machine lives on Semibold, the one weight the site does not
+ * preload, so on anything but a fast connection it used to render in
+ * Helvetica. These are the same files under a Spin-only family name with
+ * `swap`: the fallback shows for a moment at worst, then Author, always.
+ */
+@font-face {
+  font-family: "Author Spin";
+  src: url("/fonts/Author/Author-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Author Spin";
+  src: url("/fonts/Author/Author-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Author Spin";
+  src: url("/fonts/Author/Author-Semibold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Author Spin";
+  src: url("/fonts/Author/Author-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+.arena {
+  font-family: "Author Spin", Author, sans-serif;
+  --win: min(clamp(116px, 33vw, 280px), 25dvh);
+  --gold-1: #947845;
+  --gold-2: #ffcc5f;
+  --gold-3: #e0c995;
+  --violet: #826bff;
+  --ink: #0b0814;
+  position: fixed;
+  inset: 0;
+  overflow: clip;
+  background: var(--ink);
+  /* The phone's tab bar under the machine (/spin mounts MobileTabBar): the room it takes (styles/app.css). */
+  --spin-tabs: var(--tab-bar-h, 0px);
+  color: #fff;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+/* The keyboard is up: the bar is behind it, so the machine takes its room back. */
+.arena[data-keyboard] {
+  --spin-tabs: 0px;
+}
+/* The machine and its button zone: between the header (3.5rem) and the tab bar. */
+.machine {
+  height: calc(100dvh - 3.5rem - var(--spin-tabs));
+}
+/* Sound: the bottom-right corner on a wide screen; on a phone the bottom is the tab bar's, so it sits in the
+   header beside the close button (right-5, 40px, an 8px gap). */
+.sound {
+  right: 20px;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 20px);
+}
+@media (max-width: 767.98px) {
+  .sound {
+    top: 8px;
+    right: 68px;
+    bottom: auto;
+  }
+}
+/* Some shared atoms (the reel labels, the share card preview) ask for Author by name. Inside the arena that means the swap copy. */
+.arena :global(.font-author) {
+  font-family: "Author Spin", Author, sans-serif;
+}
+
+/* Two rooms and the seam between them. */
+.glowLeft,
+.glowRight {
+  position: absolute;
+  top: -20%;
+  width: 70%;
+  height: 90%;
+  pointer-events: none;
+  filter: blur(40px);
+  transition: opacity 0.5s ease;
+}
+.glowLeft {
+  left: -20%;
+  background: radial-gradient(closest-side, rgba(255, 204, 95, 0.26), transparent 70%);
+}
+.glowRight {
+  right: -20%;
+  background: radial-gradient(closest-side, rgba(130, 107, 255, 0.34), transparent 70%);
+}
+.hot .glowLeft,
+.hot .glowRight {
+  opacity: 1;
+  animation: breathe 0.5s ease-in-out infinite alternate;
+}
+@keyframes breathe {
+  from { opacity: 0.75; }
+  to { opacity: 1; }
+}
+
+/* ── Windows ─────────────────────────────────────────────────────── */
+
+.window {
+  position: relative;
+  width: var(--win);
+  height: var(--win);
+  flex: 0 0 auto;
+}
+
+.ringGold {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  padding: 4px;
+  background: linear-gradient(90deg, var(--gold-1), var(--gold-2), var(--gold-3));
+  box-shadow: 0 0 60px -12px rgba(255, 204, 95, 0.55);
+}
+.ringGoldInner {
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+  padding: 4px;
+  background: var(--ink);
+  overflow: hidden;
+  position: relative;
+}
+.face {
+  position: absolute;
+  inset: 4px;
+  width: calc(100% - 8px);
+  height: calc(100% - 8px);
+  border-radius: 9999px;
+  object-fit: cover;
+  /* Press portraits are 3:4 with the face in the upper half; a centred crop would cut foreheads. */
+  object-position: 50% 16%;
+  opacity: 0;
+}
+/* At rest the faces change hands gently. During a pull they cut hard, so the ease only applies before it. */
+.faceSoft {
+  transition: opacity 0.5s ease;
+}
+.restIn {
+  animation: restIn 0.5s ease;
+}
+@keyframes restIn {
+  from { opacity: 0; transform: scale(1.04); }
+  to { opacity: 1; transform: scale(1); }
+}
+.faceOn {
+  opacity: 1;
+}
+.initials {
+  position: absolute;
+  inset: 4px;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(var(--win) * 0.3);
+  font-weight: 600;
+  opacity: 0;
+}
+.initialsGold {
+  background: linear-gradient(135deg, rgba(120, 53, 15, 0.5), rgba(146, 64, 14, 0.3));
+  color: var(--gold-2);
+}
+.initialsViolet {
+  background: linear-gradient(135deg, rgba(76, 29, 149, 0.55), rgba(109, 40, 217, 0.3));
+  color: #c4b5fd;
+}
+
+/* While the left reel runs, every cut pops. Two identical keyframes on
+   alternating classes, because re-adding a class whose animation is already
+   running does not restart it. */
+.spinningFaces {
+  filter: blur(1.2px) saturate(1.25) brightness(1.08);
+}
+.popA { animation: popA 70ms ease-out; }
+.popB { animation: popB 70ms ease-out; }
+@keyframes popA { from { transform: scale(1.09); } to { transform: scale(1); } }
+@keyframes popB { from { transform: scale(1.09); } to { transform: scale(1); } }
+
+.plateViolet {
+  position: absolute;
+  inset: 0;
+  border-radius: 22%;
+  padding: 4px;
+  background: linear-gradient(135deg, #a78bfa, #7c3aed, #6d28d9);
+  box-shadow: 0 0 60px -12px rgba(130, 107, 255, 0.7);
+}
+.plateVioletInner {
+  width: 100%;
+  height: 100%;
+  border-radius: 20%;
+  padding: 4px;
+  background: var(--ink);
+  overflow: hidden;
+  position: relative;
+}
+.drumClip {
+  position: absolute;
+  inset: 4px;
+  border-radius: 17%;
+  overflow: hidden;
+}
+.drumStrip {
+  display: flex;
+  flex-direction: column;
+  will-change: transform, filter;
+}
+.drumCell {
+  position: relative;
+  flex: 0 0 auto;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+}
+.drumCell img,
+.drumStill {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+/* easeOutCubic, the same curve the tick schedule is derived from. */
+.drumRun {
+  animation:
+    drum var(--dur) cubic-bezier(0.215, 0.61, 0.355, 1) forwards,
+    drumBlur var(--dur) linear forwards;
+}
+@keyframes drum {
+  from { transform: translateY(0); }
+  to { transform: translateY(var(--to)); }
+}
+@keyframes drumBlur {
+  0% { filter: blur(7px) brightness(1.15); }
+  60% { filter: blur(3.5px) brightness(1.08); }
+  92% { filter: blur(0.6px); }
+  100% { filter: none; }
+}
+
+/* A landing: the window punches and a flash leaves it. */
+.lockPunch { animation: lockPunch 0.42s cubic-bezier(0.2, 1.4, 0.3, 1); }
+@keyframes lockPunch {
+  0% { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+.flash {
+  position: absolute;
+  inset: -6px;
+  pointer-events: none;
+  opacity: 0;
+}
+.flashGold { border-radius: 9999px; border: 3px solid #fff; }
+.flashViolet { border-radius: 24%; border: 3px solid #fff; }
+.flashGo { animation: flash 0.55s ease-out; }
+@keyframes flash {
+  0% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.35); }
+}
+
+/* /spin at rest: the window opens its side's search (Reels `WindowSearch`). */
+.windowSearch {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.windowSearchGold { border-radius: 9999px; }
+.windowSearchViolet { border-radius: 22%; }
+.windowSearch:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+.windowSearchLens {
+  position: absolute;
+  right: 4%;
+  bottom: 4%;
+  display: flex;
+  width: 36px;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 9999px;
+  background: rgba(13, 10, 24, 0.78);
+  color: rgba(255, 255, 255, 0.85);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  transition: transform 120ms ease, border-color 160ms ease, color 160ms ease;
+}
+.windowSearch:hover .windowSearchLens { border-color: rgba(255, 255, 255, 0.5); color: #fff; }
+.windowSearch:active .windowSearchLens { transform: scale(0.92); }
+@media (prefers-reduced-motion: reduce) {
+  .windowSearchLens { transition: none; }
+}
+
+/* ── Seam ────────────────────────────────────────────────────────── */
+
+.seam {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  transform: translateX(-50%);
+  background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.16) 30%, rgba(255, 255, 255, 0.16) 60%, transparent);
+  pointer-events: none;
+}
+.seamFire {
+  animation: seamFire 0.5s ease-out;
+}
+@keyframes seamFire {
+  0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.9); background: #fff; width: 6px; }
+  100% { box-shadow: 0 0 80px 30px rgba(255, 255, 255, 0); }
+}
+
+/* ── The button ──────────────────────────────────────────────────── */
+
+.spinButton {
+  position: relative;
+  width: 116px;
+  height: 116px;
+  border-radius: 9999px;
+  border: none;
+  cursor: pointer;
+  color: #1a1206;
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: 0.08em;
+  background: radial-gradient(circle at 32% 28%, #fff1c4, var(--gold-2) 42%, #c58f2a 100%);
+  box-shadow:
+    0 10px 0 0 #7a5516,
+    0 22px 40px -8px rgba(255, 204, 95, 0.55),
+    inset 0 -6px 12px rgba(122, 85, 22, 0.45);
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+/* "SPIN AGAIN" on two lines, the same button in the same place. */
+.spinAgain {
+  font-size: 17px;
+  line-height: 1.08;
+  letter-spacing: 0.1em;
+}
+.spinButton:active:not(:disabled) {
+  transform: translateY(8px);
+  box-shadow:
+    0 2px 0 0 #7a5516,
+    0 8px 20px -8px rgba(255, 204, 95, 0.5),
+    inset 0 -3px 8px rgba(122, 85, 22, 0.45);
+}
+.spinButton:disabled {
+  cursor: default;
+  filter: saturate(0.5) brightness(0.7);
+  transform: translateY(8px);
+  box-shadow: 0 2px 0 0 #7a5516;
+}
+.spinButton:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 6px;
+}
+.spinPulse::after {
+  content: "";
+  position: absolute;
+  inset: -10px;
+  border-radius: 9999px;
+  border: 2px solid rgba(255, 204, 95, 0.7);
+  animation: pulseRing 1.6s ease-out infinite;
+  pointer-events: none;
+}
+@keyframes pulseRing {
+  0% { transform: scale(0.92); opacity: 0.9; }
+  100% { transform: scale(1.35); opacity: 0; }
+}
+
+.verdictButton {
+  height: 68px;
+  border: none;
+  border-radius: 9999px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: 0.01em;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s ease;
+}
+/* VOTE NOW: the same arcade button in the show's violet, for backing the pair that is on screen. It sits on the
+   Lock row, between the two Lock buttons, so it scales with the viewport: the gap between them is narrow on a phone. */
+.voteButton {
+  flex: none;
+  height: clamp(38px, 10.4vw, 52px);
+  padding: 0 clamp(11px, 3.4vw, 30px);
+  border: none;
+  border-radius: 9999px;
+  cursor: pointer;
+  color: #fff;
+  white-space: nowrap;
+  font-weight: 700;
+  font-size: clamp(11px, 3vw, 16px);
+  letter-spacing: 0.1em;
+  background: linear-gradient(180deg, #a594ff, var(--violet) 55%, #5b41d6);
+  box-shadow: 0 6px 0 0 #36258f, 0 16px 34px -10px rgba(130, 107, 255, 0.85);
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+.voteButton:active { transform: translateY(4px); box-shadow: 0 2px 0 0 #36258f; }
+.voteButton:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+
+.verdictButton:active { transform: translateY(5px); }
+/* Nothing to send yet: the same button, stepped back. */
+.verdictButton:disabled {
+  opacity: 0.42;
+  cursor: default;
+  transform: none;
+}
+.yesButton:disabled { box-shadow: 0 7px 0 0 #7a5516; }
+.verdictButton:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+.noButton {
+  color: #fff;
+  background: linear-gradient(180deg, #ff5a52, #e0231b);
+  box-shadow: 0 7px 0 0 #8f120d, 0 16px 30px -10px rgba(255, 59, 48, 0.6);
+}
+.noButton:active { box-shadow: 0 2px 0 0 #8f120d; }
+.yesButton {
+  color: #1a1206;
+  background: linear-gradient(180deg, #ffe08a, var(--gold-2) 55%, #e2a93a);
+  box-shadow: 0 7px 0 0 #7a5516, 0 18px 36px -10px rgba(255, 204, 95, 0.7);
+}
+.yesButton:active { box-shadow: 0 2px 0 0 #7a5516; }
+
+/* ── Stamp ───────────────────────────────────────────────────────── */
+
+.stamp {
+  font-size: clamp(64px, 17vw, 230px);
+  line-height: 0.9;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-shadow: 0 0 60px currentColor, 0 6px 0 rgba(0, 0, 0, 0.35);
+}
+.jackpotText {
+  background: linear-gradient(90deg, var(--gold-1), var(--gold-2), #fff1c4, var(--gold-2), var(--gold-1));
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(0 0 40px rgba(255, 204, 95, 0.7));
+  animation: shine 1.2s linear infinite;
+}
+@keyframes shine {
+  to { background-position: -200% 0; }
+}
+
+/* ── The room after a yes ─────────────────────────────────────────── */
+
+/* The fan wall: comments climb forever and fade out at both edges. The track
+   holds two copies of the list and moves up by exactly one of them. */
+.wall {
+  position: relative;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 16%, #000 82%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 16%, #000 82%, transparent);
+}
+
+.wallTrack {
+  display: flex;
+  flex-direction: column;
+  animation: wallClimb var(--wall-dur, 32s) linear infinite;
+  will-change: transform;
+}
+
+.wall:hover .wallTrack,
+.wall:active .wallTrack {
+  animation-play-state: paused;
+}
+
+/* The phone's wall is a real scroller a thumb can drag; the drift is driven from script (useAutoScroll). */
+.wallHand {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+}
+
+/* One copy's worth: -50% for two copies, a third for three. */
+@keyframes wallClimb {
+  to {
+    transform: translateY(var(--wall-shift, -50%));
+  }
+}
+
+/* The same track run backwards: the comments fall instead of climb. */
+.wallDown .wallTrack {
+  animation-direction: reverse;
+}
+
+/* Fan clips: a row to flick through, no scrollbar. */
+.clips {
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.clips::-webkit-scrollbar {
+  display: none;
+}
+
+/* Settings rows: the pictures run off both edges instead of stopping at them. */
+.rowFade {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+}
+
+/* The field has its own clear button; the browser's would be a second one. */
+.bareSearch::-webkit-search-cancel-button,
+.bareSearch::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wall {
+    overflow-y: auto;
+  }
+
+  .wallTrack {
+    animation: none;
+  }
+
+  .wallTrack > :not(:first-child) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arena *,
+  .arena *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0s !important;
+  }
+}
+
+/* ── Search skeletons ─────────────────────────────────────────────── */
+/* A tile's place while dLogos answers: a soft sheen drifting across, the machine's own easing. */
+.skeleton {
+  background: linear-gradient(100deg, rgba(255, 255, 255, 0.05) 30%, rgba(255, 255, 255, 0.15) 50%, rgba(255, 255, 255, 0.05) 70%);
+  background-size: 240% 100%;
+  animation: skeletonSheen 1.4s cubic-bezier(0.2, 0, 0, 1) infinite;
+}
+
+@keyframes skeletonSheen {
+  from {
+    background-position: 130% 0;
+  }
+  to {
+    background-position: -130% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+    background: rgba(255, 255, 255, 0.08);
+  }
+}
+
+/* ── A page's own Spin (SpinMini) ────────────────────────────────────
+ * The arena in a box: the same reels, buttons and stamp, sized for a module
+ * under a page's hero. Unlike /spin it wears the page's theme, on the page's
+ * own card surface (bg-white / dark:bg-gray-900), so it reads as part of the
+ * page rather than a dark box on paper. --ink is the room colour (on /spin the
+ * room is ink); the ring spacers read it, so they always match the room.
+ */
+.mini {
+  font-family: "Author Spin", Author, sans-serif;
+  --win: clamp(92px, 12.5vw, 150px);
+  --gold-1: #947845;
+  --gold-2: #ffcc5f;
+  --gold-3: #e0c995;
+  --violet: #826bff;
+  --ink: #faf7f2; /* bg-white */
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: var(--ink);
+  color: #1a1428; /* text-gray-900 */
+  -webkit-font-smoothing: antialiased;
+}
+:global(.dark) .mini {
+  --ink: #1a1428; /* dark:bg-gray-900 */
+  color: #fff;
+}
+.mini :global(.font-author) {
+  font-family: "Author Spin", Author, sans-serif;
+}
+/* Three columns on a wide page: the reels step down a little to give the words room. */
+@media (min-width: 1280px) {
+  .mini {
+    --win: 136px;
+  }
+}
+.mini .glowLeft,
+.mini .glowRight {
+  top: -50%;
+  width: 55%;
+  height: 160%;
+}
+/* On paper the two rooms are a warm wash, not a light in the dark. */
+.mini .glowLeft {
+  background: radial-gradient(closest-side, rgba(255, 204, 95, 0.22), transparent 70%);
+}
+.mini .glowRight {
+  background: radial-gradient(closest-side, rgba(130, 107, 255, 0.16), transparent 70%);
+}
+:global(.dark) .mini .glowLeft {
+  background: radial-gradient(closest-side, rgba(255, 204, 95, 0.2), transparent 70%);
+}
+:global(.dark) .mini .glowRight {
+  background: radial-gradient(closest-side, rgba(130, 107, 255, 0.3), transparent 70%);
+}
+.mini .initialsGold {
+  background: linear-gradient(135deg, #f7ecd4, #efe0bd);
+  color: var(--gold-1);
+}
+.mini .initialsViolet {
+  background: linear-gradient(135deg, #ede9fe, #ddd6fe);
+  color: #5b41d6;
+}
+:global(.dark) .mini .initialsGold {
+  background: linear-gradient(135deg, rgba(120, 53, 15, 0.5), rgba(146, 64, 14, 0.3));
+  color: var(--gold-2);
+}
+:global(.dark) .mini .initialsViolet {
+  background: linear-gradient(135deg, rgba(76, 29, 149, 0.55), rgba(109, 40, 217, 0.3));
+  color: #c4b5fd;
+}
+/* A white flash vanishes on paper: a landing flashes in its own side's colour. */
+.mini .flashGold {
+  border-color: var(--gold-2);
+}
+.mini .flashViolet {
+  border-color: #a78bfa;
+}
+.mini .spinButton:focus-visible,
+.mini .voteButton:focus-visible,
+.mini .verdictButton:focus-visible {
+  outline-color: var(--violet);
+}
+:global(.dark) .mini .spinButton:focus-visible,
+:global(.dark) .mini .voteButton:focus-visible,
+:global(.dark) .mini .verdictButton:focus-visible {
+  outline-color: #fff;
+}
+.mini .spinButton {
+  width: 88px;
+  height: 88px;
+  font-size: 17px;
+  box-shadow:
+    0 8px 0 0 #7a5516,
+    0 18px 32px -8px rgba(255, 204, 95, 0.55),
+    inset 0 -5px 10px rgba(122, 85, 22, 0.45);
+}
+.mini .spinAgain {
+  font-size: 13px;
+}
+.mini .spinButton:active:not(:disabled),
+.mini .spinButton:disabled {
+  transform: translateY(6px);
+}
+/* Waiting for faces: dimmed reads "off" in a dark room, but on paper the same filter reads as mud, so it fades. */
+.mini .spinButton:disabled {
+  filter: saturate(0.7);
+  opacity: 0.55;
+}
+:global(.dark) .mini .spinButton:disabled {
+  filter: saturate(0.5) brightness(0.7);
+  opacity: 1;
+}
+.mini .spinPulse::after {
+  inset: -8px;
+}
+.mini .verdictButton {
+  height: 52px;
+  font-size: 17px;
+}
+/* The page Spin's pass: the app's secondary fill (the nav's "Start a nomination") with the arcade lip for depth. */
+.mini .againButton {
+  color: #251633;
+  background: linear-gradient(180deg, #f6f0e8, #ebe2d6);
+  box-shadow: 0 7px 0 0 #d3c4b0, 0 16px 28px -14px rgba(37, 22, 51, 0.3);
+}
+.mini .againButton:hover { background: linear-gradient(180deg, #f1e9de, #e5dbcd); }
+.mini .againButton:active { box-shadow: 0 2px 0 0 #d3c4b0; }
+:global(.dark) .mini .againButton {
+  color: #f1ecf7;
+  background: linear-gradient(180deg, #2c2442, #221b33);
+  box-shadow: 0 7px 0 0 #0f0b19, 0 16px 28px -14px rgba(0, 0, 0, 0.7);
+}
+:global(.dark) .mini .againButton:hover { background: linear-gradient(180deg, #342b4d, #29213d); }
+:global(.dark) .mini .againButton:active { box-shadow: 0 2px 0 0 #0f0b19; }
+.mini .voteButton {
+  height: 44px;
+  padding: 0 20px;
+  font-size: 13px;
+}
+.mini .stamp {
+  font-size: clamp(52px, 8vw, 104px);
+  /* The verdict colours are neon, picked for a dark room: on paper the word needs an ink edge to read. */
+  -webkit-text-stroke: 3px #1a1428;
+  paint-order: stroke fill;
+  text-shadow: 0 5px 0 rgba(26, 20, 40, 0.18);
+}
+.mini .jackpotText {
+  text-shadow: none;
+}
+:global(.dark) .mini .stamp {
+  -webkit-text-stroke: 0;
+  text-shadow: 0 0 60px currentColor, 0 6px 0 rgba(0, 0, 0, 0.35);
+}
+:global(.dark) .mini .jackpotText {
+  text-shadow: none;
+}
+
+/* The share sheet a reveal opens. A page's Spin portals it to <body>, out of the machine's box, so it carries the
+   machine's tokens itself (on /spin it sits in the arena, where they agree). It follows the theme like the page's
+   Spin: the page's card surface in light, the arena's ink in dark. */
+.revealSheet {
+  font-family: "Author Spin", Author, sans-serif;
+  --gold-1: #947845;
+  --gold-2: #ffcc5f;
+  --gold-3: #e0c995;
+  --violet: #826bff;
+  -webkit-font-smoothing: antialiased;
+}
+.revealSheet .verdictButton:focus-visible {
+  outline-color: var(--violet);
+}
+:global(.dark) .revealSheet .verdictButton:focus-visible {
+  outline-color: #fff;
+}
+
+/* The vote waiting to go out: the bar empties as the send comes closer. */
+.sendBar {
+  height: 3px;
+  border-radius: 9999px;
+  background: rgba(26, 20, 40, 0.1);
+  overflow: hidden;
+}
+:global(.dark) .sendBar {
+  background: rgba(255, 255, 255, 0.12);
+}
+.sendBarFill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--gold-2), var(--violet));
+  transform-origin: left center;
+}
+.sendBarRun {
+  animation: sendBar var(--send-ms) linear forwards;
+}
+@keyframes sendBar {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sendBarRun { animation: none; }
+}

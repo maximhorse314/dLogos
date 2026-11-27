@@ -1,0 +1,102 @@
+<!-- @screen name="Polls — the easiest way to move a room" -->
+<style>
+  .pl-wrap { max-width: 1020px; margin: 0 auto; padding: 36px 24px 90px; }
+  .pl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 18px; }
+  .poll-kind { font-family: var(--dld-font-display); font-weight: 700; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; padding: 3px 9px; border-radius: 6px; }
+  .pk-guest { background: rgba(255,204,95,.2); color: #946c12; }
+  .pk-cause { background: var(--dld-clay-wash); color: var(--dld-clay-deep); }
+  .pk-format { background: rgba(130,107,255,.13); color: #5b3fd6; }
+  section.blk { margin-bottom: 30px; }
+  html.mobile .pl-wrap { padding: 22px 16px 100px; }
+  body { padding-bottom: 60px; }
+</style>
+
+<div class="app-shell">
+  <div id="rail"></div>
+  <div class="main-col">
+    <div id="top"></div>
+    <div class="pl-wrap">
+      <div class="row" style="justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;margin-bottom:8px">
+        <div>
+          <div class="eyebrow" style="margin-bottom:8px">One tap. Real consequences.</div>
+          <h1 class="type-h3">Polls — the easiest way<br>to move a room.</h1>
+          <p class="type-bodyM" style="color:var(--dld-text-soft);max-width:520px;margin-top:10px">Which guest gets the push. Where the cause slice goes. What format the episode takes. No essay required — just your call.</p>
+        </div>
+        <div class="card card-paper" style="padding:14px 18px">
+          <div class="mono-label" style="margin-bottom:4px">This week</div>
+          <div class="tnum" style="font-family:var(--dld-font-display);font-weight:700;font-size:24px">${"${fmtTotal}"}</div>
+          <div class="type-captionS" style="color:var(--dld-text-mute)">poll votes cast by fans</div>
+        </div>
+      </div>
+      <section class="blk"><div class="pl-grid" id="polls"></div></section>
+      <section class="blk" id="strip"></section>
+    </div>
+  </div>
+</div>
+
+<script>
+  const { C, DB, fmtN, icon, railNav, topNav, chiron, goldRing, showToast, startLiveToasts } = window.LIB;
+  document.getElementById("rail").outerHTML = railNav("trending");
+  document.getElementById("top").outerHTML = topNav({});
+
+  const KIND = (p) => p.options[0].campaign ? ["pk-guest", "Next guest"] : p.options[0].cause ? ["pk-cause", "Cause routing"] : ["pk-format", "Format call"];
+  const fmtTotal = fmtN(C.polls.reduce((s, p) => s + p.votes, 0));
+  document.querySelector(".card-paper .tnum").textContent = fmtTotal;
+
+  const scopeLabel = (p) => {
+    if (p.scope === "global") return "Platform-wide";
+    const pod = DB.podcasts[p.scope]; if (pod) return pod.name;
+    const camp = DB.campaign(p.scope); if (camp) return `${camp.g.name} room`;
+    return p.scope;
+  };
+
+  document.getElementById("polls").innerHTML = C.polls.map(p => {
+    const [cls, label] = KIND(p);
+    return `<div class="card" style="padding:18px">
+      <div class="row gap8" style="margin-bottom:10px">
+        <span class="poll-kind ${cls}">${label}</span>
+        <span class="type-captionS mla" style="color:var(--dld-text-mute)">${scopeLabel(p)}</span>
+      </div>
+      <div class="type-h6" style="margin-bottom:14px">${p.question}</div>
+      <div class="poll js-poll">
+        ${p.options.map((o, i) => {
+          const g = o.campaign ? DB.campaign(o.campaign).g : null;
+          const cz = o.cause ? DB.causes[o.cause] : null;
+          return `<button class="poll-option ${i === 0 ? "leading" : ""}" data-pct="${o.pct}"><span class="po-fill"></span>
+            <span class="po-label">${g ? goldRing(g.initials, 22, 8) : cz ? `<span style="font-size:16px">${cz.icon}</span>` : ""} ${o.label}</span>
+            <span class="po-pct">${o.pct}%</span></button>`;
+        }).join("")}
+      </div>
+      <div class="poll-meta" style="margin-top:12px">
+        <span class="row gap6"><span class="live-dot" style="width:6px;height:6px"></span> ${fmtN(p.votes)} votes</span>
+        <span>·</span><span>closes ${p.closesAt}</span>
+      </div>
+    </div>`;
+  }).join("");
+
+  document.getElementById("strip").innerHTML = `
+    <div class="card-ink" style="border-radius:18px;padding:26px 30px;display:flex;gap:20px;align-items:center;flex-wrap:wrap">
+      <div style="flex:1;min-width:260px">
+        <div class="eyebrow" style="color:rgba(255,255,255,.55);margin-bottom:6px">Room founders &amp; orgs</div>
+        <div class="type-h5" style="color:#fff">Ask your crowd anything.</div>
+        <p class="type-bodyS" style="color:rgba(255,255,255,.65);margin-top:6px;max-width:440px">Attach a poll to your room — guest priorities, cause routing, format calls. Results feed the host brief.</p>
+      </div>
+      <button class="btn btn-lg btn-gold"><span class="gleam"></span><span class="lbl">Start a poll</span></button>
+    </div>`;
+
+  /* interactions */
+  requestAnimationFrame(() => setTimeout(() => {
+    document.querySelectorAll(".poll-option").forEach(o => o.querySelector(".po-fill").style.width = o.dataset.pct + "%");
+  }, 180));
+  document.addEventListener("click", (e) => {
+    const o = e.target.closest(".poll-option"); if (!o) return;
+    o.closest(".js-poll").querySelectorAll(".poll-option").forEach(x => x.classList.remove("chosen"));
+    o.classList.add("chosen"); showToast("Vote counted — polls close with real consequences");
+  });
+  document.body.insertAdjacentHTML("beforeend", chiron());
+  startLiveToasts([
+    { initials: "HK", text: "<strong>Hana</strong> voted “debate format” on the Saylor poll" },
+    { initials: "TO", text: "<strong>Tom</strong> routed his slice to Climate & clean energy" },
+    { initials: "MW", text: "<strong>Marcus</strong> backed Richard Heart for the weekly push" },
+  ]);
+</script>

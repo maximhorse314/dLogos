@@ -1,0 +1,714 @@
+[
+  {
+    "name": "home",
+    "ua": "default",
+    "url": "/",
+    "status": 200,
+    "wordCount": 955,
+    "headingCount": 12,
+    "linkCount": 21,
+    "h1Count": 1,
+    "jsonLdTypes": [
+      "WebSite",
+      "Organization",
+      "SearchAction",
+      "EntryPoint",
+      "CollectionPage",
+      "ItemList",
+      "ListItem",
+      "PodcastSeries",
+      "InteractionCounter",
+      "Person"
+    ],
+    "failures": [
+      "forbidden matcher present: 0 Nominations 0 Votes",
+      "forbidden matcher present: localhost:3000"
+    ]
+  },
+  {
+    "name": "explore",
+    "ua": "default",
+    "url": "/explore",
+    "status": 200,
+    "wordCount": 647,
+    "headingCount": 11,
+    "linkCount": 25,
+    "h1Count": 1,
+    "jsonLdTypes": [
+      "WebSite",
+      "Organization",
+      "SearchAction",
+      "EntryPoint",
+      "CollectionPage",
+      "ItemList",
+      "ListItem",
+      "PodcastSeries",
+      "InteractionCounter"
+    ],
+    "failures": [
+      "forbidden matcher present: localhost:3000"
+    ]
+  },
+  {
+    "name": "podcasts-list",
+    "ua": "default",
+    "url": "/podcasts",
+    "status": 200,
+    "wordCount": 1045,
+    "headingCount": 10,
+    "linkCount": 21,
+    "h1Count": 1,
+    "jsonLdTypes": [
+      "CollectionPage",
+      "ItemList",
+      "ListItem",
+      "PodcastSeries",
+      "InteractionCounter"
+    ],
+    "failures": [
+      "forbidden matcher present: localhost:3000"
+    ]
+  },
+  {
+    "name": "podcast-dwarkesh",
+    "ua": "default",
+    "url": "/podcasts/dwarkesh-podcast-9e1ec162",
+    "status": 200,
+    "wordCount": 964,
+    "headingCount": 6,
+    "linkCount": 11,
+    "h1Count": 1,
+    "jsonLdTypes": [
+      "PodcastSeries",
+      "BreadcrumbList",
+      "ListItem",
+      "ItemList",
+      "Person",
+      "VoteAction",
+      "InteractionCounter",
+      "EntryPoint"
+    ],
+    "failures": [
+      "forbidden matcher present: localhost:3000"
+    ]
+  },
+  {
+    "name": "speakers-list",
+    "ua": "default",
+    "url": "/speakers",
+    "status": 200,
+    "wordCount": 772,
+    "headingCount": 10,
+    "linkCount": 32,
+    "h1Count": 1,
+    "jsonLdTypes": [
+      "CollectionPage",
+      "ItemList",
+      "ListItem",
+      "Person",
+      "InteractionCounter",
+      "BreadcrumbList"
+    ],
+    "failures": [
+      "forbidden matcher present: localhost:3000"
+    ]
+  },
+  {
+    "name": "guest-sama-on-dwarkesh",
+    "ua": "default",
+    "url": "/podcasts/dwarkesh-podcast-9e1ec162/guests/sama",
+    "status": 200,
+    "wordCount": 984,
+    "headingCount": 16,
+    "linkCount": 18,
+    "h1Count": 1,
+    "jsonLdTypes": [
+      "WebPage",
+      "ImageObject",
+      "BreadcrumbList",
+      "ListItem",
+      "SpeakableSpecification",
+      "Person",
+      "VoteAction",
+      "EntryPoint",
+      "InteractionCounter",
+      "PodcastSeries",
+      "ItemList"
+    ],
+    "failures": [
+      "forbidden matcher present: localhost:3000"
+    ]
+  },
+  {
+    "name": "blog-post",
+    "ua": "default",
+    "url": "/blog/welcome-to-the-dlogos-blog",
+    "status": 200,
+    "wordCount": 445,
+    "headingCount": 12,
+    "linkCount": 12,
+    "h1Count": 1,
+    "jsonLdTypes": [
+      "BlogPosting",
+      "Person",
+      "Organization",
+      "ImageObject",
+      "BreadcrumbList",
+      "ListItem"
+    ],
+    "failures": [
+      "forbidden matcher present: localhost:3000"
+    ]
+  },
+  {
+    "name": "profile-page",
+    "ua": "default",
+    "url": "/profiles/sama",
+    "status": 200,
+    "wordCount": 389,
+    "headingCount": 10,
+    "linkCount": 6,
+    "h1Count": 1,
+    "jsonLdTypes": [
+      "ProfilePage",
+      "Person"
+    ],
+    "failures": [
+      "forbidden matcher present: localhost:3000"
+    ]
+  },
+  {
+    "name": "home",
+    "ua": "googlebot",
+    "url": "/",
+    "status": 200,
+    "wordCount": 955,
+    "headingCount": 12,
+    "linkCount": 21,
+    "h1Count": 1,
+    "jsonLdTypes": [
+      "WebSite",
+      "Organization",
+      "SearchAction",
+      "EntryPoint",
+      "CollectionPage",
+      "ItemList",
+      "ListItem",
+      "PodcastSeries",
+      "InteractionCounter",
+      "Person"
+    ],
+    "failures": [
+      "forbidden matcher present: 0 Nominations 0 Votes",
+      "forbidden matcher present: localhost:3000"
+    ]
+  },
+  {
+    "name": "explore",
+    "ua": "googlebot",
+    "url": "/explore",
+    "status": 200,
+    "wordCount": 647,
+    "headingCount": 11,
+    "linkCount": 25,
+    "h1Count": 1,
+    "jsonLdTypes": [
+      "WebSite",
+      "Organization",
+      "SearchAction",
+      "EntryPoint",
+      "CollectionPage",
+      "ItemList",
+      "ListItem",
+      "PodcastSeries",
+      "InteractionCounter"
+    ],
+    "failures": [
+      "forbidden matcher present: localhost:3000"
+    ]
+  },
+  {
+    "name": "podcasts-list",
+    "ua": "googlebot",
+    "url": "/podcasts",
+    "status": 200,
+    "wordCount": 1045,
+    "headingCount": 10,
+    "linkCount": 21,
+    "h1Count": 1,
+    "jsonLdTypes": [
+      "CollectionPage",
+      "ItemList",
+      "ListItem",
+      "PodcastSeries",
+      "InteractionCounter"
+    ],
+    "failures": [
+      "forbidden matcher present: localhost:3000"
+    ]
+  },
+  {
+    "name": "podcast-dwarkesh",
+    "ua": "googlebot",
+    "url": "/podcasts/dwarkesh-podcast-9e1ec162",
+    "status": 200,
+    "wordCount": 964,
+    "headingCount": 6,
+    "linkCount": 11,
+    "h1Count": 1,
+    "jsonLdTypes": [
+      "PodcastSeries",
+      "BreadcrumbList",
+      "ListItem",
+      "ItemList",
+      "Person",
+      "VoteAction",
+      "InteractionCounter",
+      "EntryPoint"
+    ],
+    "failures": [
+      "forbidden matcher present: localhost:3000"
+    ]
+  },
+  {
+    "name": "speakers-list",
+    "ua": "googlebot",
+    "url": "/speakers",
+    "status": 200,
+    "wordCount": 772,
+    "headingCount": 10,
+    "linkCount": 32,
+    "h1Count": 1,
+    "jsonLdTypes": [
+      "CollectionPage",
+      "ItemList",
+      "ListItem",
+      "Person",
+      "InteractionCounter",
+      "BreadcrumbList"
+    ],
+    "failures": [
+      "forbidden matcher present: localhost:3000"
+    ]
+  },
+  {
+    "name": "guest-sama-on-dwarkesh",
+    "ua": "googlebot",
+    "url": "/podcasts/dwarkesh-podcast-9e1ec162/guests/sama",
+    "status": 200,
+    "wordCount": 984,
+    "headingCount": 16,
+    "linkCount": 18,
+    "h1Count": 1,
+    "jsonLdTypes": [
+      "WebPage",
+      "ImageObject",
+      "BreadcrumbList",
+      "ListItem",
+      "SpeakableSpecification",
+      "Person",
+      "VoteAction",
+      "EntryPoint",
+      "InteractionCounter",
+      "PodcastSeries",
+      "ItemList"
+    ],
+    "failures": [
+      "forbidden matcher present: localhost:3000"
+    ]
+  },
+  {
+    "name": "blog-post",
+    "ua": "googlebot",
+    "url": "/blog/welcome-to-the-dlogos-blog",
+    "status": 200,
+    "wordCount": 445,
+    "headingCount": 12,
+    "linkCount": 12,
+    "h1Count": 1,
+    "jsonLdTypes": [
+      "BlogPosting",
+      "Person",
+      "Organization",
+      "ImageObject",
+      "BreadcrumbList",
+      "ListItem"
+    ],
+    "failures": [
+      "forbidden matcher present: localhost:3000"
+    ]
+  },
+  {
+    "name": "profile-page",
+    "ua": "googlebot",
+    "url": "/profiles/sama",
+    "status": 200,
+    "wordCount": 389,
+    "headingCount": 10,
+    "linkCount": 6,
+    "h1Count": 1,
+    "jsonLdTypes": [
+      "ProfilePage",
+      "Person"
+    ],
+    "failures": [
+      "forbidden matcher present: localhost:3000"
+    ]
+  },
+  {
+    "name": "home",
+    "ua": "gptbot",
+    "url": "/",
+    "status": 200,
+    "wordCount": 955,
+    "headingCount": 12,
+    "linkCount": 21,
+    "h1Count": 1,
+    "jsonLdTypes": [
+      "WebSite",
+      "Organization",
+      "SearchAction",
+      "EntryPoint",
+      "CollectionPage",
+      "ItemList",
+      "ListItem",
+      "PodcastSeries",
+      "InteractionCounter",
+      "Person"
+    ],
+    "failures": [
+      "forbidden matcher present: 0 Nominations 0 Votes",
+      "forbidden matcher present: localhost:3000"
+    ]
+  },
+  {
+    "name": "explore",
+    "ua": "gptbot",
+    "url": "/explore",
+    "status": 200,
+    "wordCount": 647,
+    "headingCount": 11,
+    "linkCount": 25,
+    "h1Count": 1,
+    "jsonLdTypes": [
+      "WebSite",
+      "Organization",
+      "SearchAction",
+      "EntryPoint",
+      "CollectionPage",
+      "ItemList",
+      "ListItem",
+      "PodcastSeries",
+      "InteractionCounter"
+    ],
+    "failures": [
+      "forbidden matcher present: localhost:3000"
+    ]
+  },
+  {
+    "name": "podcasts-list",
+    "ua": "gptbot",
+    "url": "/podcasts",
+    "status": 200,
+    "wordCount": 1045,
+    "headingCount": 10,
+    "linkCount": 21,
+    "h1Count": 1,
+    "jsonLdTypes": [
+      "CollectionPage",
+      "ItemList",
+      "ListItem",
+      "PodcastSeries",
+      "InteractionCounter"
+    ],
+    "failures": [
+      "forbidden matcher present: localhost:3000"
+    ]
+  },
+  {
+    "name": "podcast-dwarkesh",
+    "ua": "gptbot",
+    "url": "/podcasts/dwarkesh-podcast-9e1ec162",
+    "status": 200,
+    "wordCount": 964,
+    "headingCount": 6,
+    "linkCount": 11,
+    "h1Count": 1,
+    "jsonLdTypes": [
+      "PodcastSeries",
+      "BreadcrumbList",
+      "ListItem",
+      "ItemList",
+      "Person",
+      "VoteAction",
+      "InteractionCounter",
+      "EntryPoint"
+    ],
+    "failures": [
+      "forbidden matcher present: localhost:3000"
+    ]
+  },
+  {
+    "name": "speakers-list",
+    "ua": "gptbot",
+    "url": "/speakers",
+    "status": 200,
+    "wordCount": 772,
+    "headingCount": 10,
+    "linkCount": 32,
+    "h1Count": 1,
+    "jsonLdTypes": [
+      "CollectionPage",
+      "ItemList",
+      "ListItem",
+      "Person",
+      "InteractionCounter",
+      "BreadcrumbList"
+    ],
+    "failures": [
+      "forbidden matcher present: localhost:3000"
+    ]
+  },
+  {
+    "name": "guest-sama-on-dwarkesh",
+    "ua": "gptbot",
+    "url": "/podcasts/dwarkesh-podcast-9e1ec162/guests/sama",
+    "status": 200,
+    "wordCount": 984,
+    "headingCount": 16,
+    "linkCount": 18,
+    "h1Count": 1,
+    "jsonLdTypes": [
+      "WebPage",
+      "ImageObject",
+      "BreadcrumbList",
+      "ListItem",
+      "SpeakableSpecification",
+      "Person",
+      "VoteAction",
+      "EntryPoint",
+      "InteractionCounter",
+      "PodcastSeries",
+      "ItemList"
+    ],
+    "failures": [
+      "forbidden matcher present: localhost:3000"
+    ]
+  },
+  {
+    "name": "blog-post",
+    "ua": "gptbot",
+    "url": "/blog/welcome-to-the-dlogos-blog",
+    "status": 200,
+    "wordCount": 445,
+    "headingCount": 12,
+    "linkCount": 12,
+    "h1Count": 1,
+    "jsonLdTypes": [
+      "BlogPosting",
+      "Person",
+      "Organization",
+      "ImageObject",
+      "BreadcrumbList",
+      "ListItem"
+    ],
+    "failures": [
+      "forbidden matcher present: localhost:3000"
+    ]
+  },
+  {
+    "name": "profile-page",
+    "ua": "gptbot",
+    "url": "/profiles/sama",
+    "status": 200,
+    "wordCount": 389,
+    "headingCount": 10,
+    "linkCount": 6,
+    "h1Count": 1,
+    "jsonLdTypes": [
+      "ProfilePage",
+      "Person"
+    ],
+    "failures": [
+      "forbidden matcher present: localhost:3000"
+    ]
+  },
+  {
+    "name": "home",
+    "ua": "claudebot",
+    "url": "/",
+    "status": 200,
+    "wordCount": 955,
+    "headingCount": 12,
+    "linkCount": 21,
+    "h1Count": 1,
+    "jsonLdTypes": [
+      "WebSite",
+      "Organization",
+      "SearchAction",
+      "EntryPoint",
+      "CollectionPage",
+      "ItemList",
+      "ListItem",
+      "PodcastSeries",
+      "InteractionCounter",
+      "Person"
+    ],
+    "failures": [
+      "forbidden matcher present: 0 Nominations 0 Votes",
+      "forbidden matcher present: localhost:3000"
+    ]
+  },
+  {
+    "name": "explore",
+    "ua": "claudebot",
+    "url": "/explore",
+    "status": 200,
+    "wordCount": 647,
+    "headingCount": 11,
+    "linkCount": 25,
+    "h1Count": 1,
+    "jsonLdTypes": [
+      "WebSite",
+      "Organization",
+      "SearchAction",
+      "EntryPoint",
+      "CollectionPage",
+      "ItemList",
+      "ListItem",
+      "PodcastSeries",
+      "InteractionCounter"
+    ],
+    "failures": [
+      "forbidden matcher present: localhost:3000"
+    ]
+  },
+  {
+    "name": "podcasts-list",
+    "ua": "claudebot",
+    "url": "/podcasts",
+    "status": 200,
+    "wordCount": 1045,
+    "headingCount": 10,
+    "linkCount": 21,
+    "h1Count": 1,
+    "jsonLdTypes": [
+      "CollectionPage",
+      "ItemList",
+      "ListItem",
+      "PodcastSeries",
+      "InteractionCounter"
+    ],
+    "failures": [
+      "forbidden matcher present: localhost:3000"
+    ]
+  },
+  {
+    "name": "podcast-dwarkesh",
+    "ua": "claudebot",
+    "url": "/podcasts/dwarkesh-podcast-9e1ec162",
+    "status": 200,
+    "wordCount": 964,
+    "headingCount": 6,
+    "linkCount": 11,
+    "h1Count": 1,
+    "jsonLdTypes": [
+      "PodcastSeries",
+      "BreadcrumbList",
+      "ListItem",
+      "ItemList",
+      "Person",
+      "VoteAction",
+      "InteractionCounter",
+      "EntryPoint"
+    ],
+    "failures": [
+      "forbidden matcher present: localhost:3000"
+    ]
+  },
+  {
+    "name": "speakers-list",
+    "ua": "claudebot",
+    "url": "/speakers",
+    "status": 200,
+    "wordCount": 772,
+    "headingCount": 10,
+    "linkCount": 32,
+    "h1Count": 1,
+    "jsonLdTypes": [
+      "CollectionPage",
+      "ItemList",
+      "ListItem",
+      "Person",
+      "InteractionCounter",
+      "BreadcrumbList"
+    ],
+    "failures": [
+      "forbidden matcher present: localhost:3000"
+    ]
+  },
+  {
+    "name": "guest-sama-on-dwarkesh",
+    "ua": "claudebot",
+    "url": "/podcasts/dwarkesh-podcast-9e1ec162/guests/sama",
+    "status": 200,
+    "wordCount": 984,
+    "headingCount": 16,
+    "linkCount": 18,
+    "h1Count": 1,
+    "jsonLdTypes": [
+      "WebPage",
+      "ImageObject",
+      "BreadcrumbList",
+      "ListItem",
+      "SpeakableSpecification",
+      "Person",
+      "VoteAction",
+      "EntryPoint",
+      "InteractionCounter",
+      "PodcastSeries",
+      "ItemList"
+    ],
+    "failures": [
+      "forbidden matcher present: localhost:3000"
+    ]
+  },
+  {
+    "name": "blog-post",
+    "ua": "claudebot",
+    "url": "/blog/welcome-to-the-dlogos-blog",
+    "status": 200,
+    "wordCount": 445,
+    "headingCount": 12,
+    "linkCount": 12,
+    "h1Count": 1,
+    "jsonLdTypes": [
+      "BlogPosting",
+      "Person",
+      "Organization",
+      "ImageObject",
+      "BreadcrumbList",
+      "ListItem"
+    ],
+    "failures": [
+      "forbidden matcher present: localhost:3000"
+    ]
+  },
+  {
+    "name": "profile-page",
+    "ua": "claudebot",
+    "url": "/profiles/sama",
+    "status": 200,
+    "wordCount": 389,
+    "headingCount": 10,
+    "linkCount": 6,
+    "h1Count": 1,
+    "jsonLdTypes": [
+      "ProfilePage",
+      "Person"
+    ],
+    "failures": [
+      "forbidden matcher present: localhost:3000"
+    ]
+  }
+]

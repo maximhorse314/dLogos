@@ -1,0 +1,715 @@
+{
+  "key": "musk",
+  "researchedAt": "2026-10-06",
+  "identity": {
+    "name": "Elon Musk",
+    "firstName": "Elon",
+    "role": "CEO of Tesla and SpaceX, which owns the AI lab SpaceXAI and X. The world's first trillionaire, per Forbes.",
+    "domains": [
+      "Space",
+      "AI",
+      "Electric vehicles"
+    ],
+    "portraitUrl": "https://dicjduxihmitmrniptqe.supabase.co/storage/v1/object/public/speaker-profile-images/elonmusk.webp",
+    "sameAs": [
+      "https://en.wikipedia.org/wiki/Elon_Musk",
+      "https://x.com/elonmusk",
+      "https://www.tesla.com/elon-musk"
+    ],
+    "awards": [
+      "FAI Gold Space Medal (2010)",
+      "Heinlein Prize for Advances in Space Commercialization (2011)",
+      "Fellow of the Royal Society (2018)",
+      "Time Person of the Year (2021)",
+      "Member of the National Academy of Engineering (2022)"
+    ],
+    "xHandle": "elonmusk",
+    "dlogosSlug": {
+      "prod": "elon-musk-b8f012",
+      "staging": "elon-musk-bd8ff6"
+    }
+  },
+  "appearances": [
+    {
+      "id": "all-in-summit-2026-shotwell",
+      "show": {
+        "name": "All-In with Chamath, Jason, Sacks & Friedberg",
+        "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts124/v4/c7/d2/92/c7d292ea-44b3-47ff-2f5e-74fa5b23db6c/mza_7005270671777648882.png/600x600bb.jpg"
+      },
+      "title": "Elon Musk & Gwynne Shotwell on AI Risks and Peer Review, Starship, Terafab, SpaceX/Tesla Merger",
+      "date": "2026-09-14",
+      "durationSec": 3864,
+      "url": "https://www.youtube.com/watch?v=iwBOQeFPAwg",
+      "youtubeId": "iwBOQeFPAwg",
+      "takeaways": [
+        "Wants the major AI labs to run each other's security test harnesses on rival models, starting as soon as possible.",
+        "Argues that grading by rivals raises the reputational and legal cost for any lab that ignores a warning before real harm.",
+        "Says any testing pact must be something China will accept, or US labs would only be handicapping themselves."
+      ],
+      "moments": [
+        {
+          "atSec": 1657,
+          "label": "Joins Gwynne Shotwell on stage and clarifies his \"Dario is right\" post",
+          "quote": null
+        },
+        {
+          "atSec": 2776,
+          "label": "Covers Terafab, Tesla and whether Tesla and SpaceX should merge",
+          "quote": null
+        }
+      ],
+      "source": {
+        "url": "https://teslanorth.com/2026/09/15/musk-ai-peer-review-all-in-summit-shotwell/",
+        "publisher": "Tesla North"
+      }
+    },
+    {
+      "id": "economist-intelligence-2026",
+      "show": {
+        "name": "The Intelligence from The Economist",
+        "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/ba/99/49/ba994968-d836-9172-cdbc-cc539ed3c528/mza_7373652913563230933.jpeg/600x600bb.jpg"
+      },
+      "title": "An interview with Elon Musk",
+      "date": "2026-07-23",
+      "durationSec": 4840,
+      "url": "https://shows.acast.com/theintelligencepodcast/episodes/an-interview-with-elon-musk",
+      "youtubeId": null,
+      "takeaways": [
+        "Predicts AI will exceed human intelligence within five years and that humans will no longer run the world within 10 years.",
+        "Says money will not matter by 2036 and that the Treasury could send people checks, expecting abundance to bring deflation.",
+        "Insists no one died from the USAID cuts, saying its functions moved to the State Department and only fraud was removed."
+      ],
+      "moments": [],
+      "source": {
+        "url": "https://gizmodo.com/elon-musk-economist-interview-2000790016",
+        "publisher": "Gizmodo"
+      }
+    },
+    {
+      "id": "moonshots-239-abundance",
+      "show": {
+        "name": "Moonshots with Peter Diamandis",
+        "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/db/93/ed/db93ed1e-0cc1-8c0d-0788-b987040bf98d/mza_12828457162931711615.jpg/600x600bb.jpg"
+      },
+      "title": "Elon Musk: The Economy Will Be 10x the Size in 10 Years  | #239",
+      "date": "2026-03-11",
+      "durationSec": 1445,
+      "url": "https://www.youtube.com/watch?v=N5KCm_55xeQ",
+      "youtubeId": "N5KCm_55xeQ",
+      "takeaways": [
+        "Predicts the economy will be 10 times its current size within 10 years, barring a world war, with a Moon base and people on Mars.",
+        "Says Optimus 3 production starts in summer 2026 with a slow ramp, reaching high volume around summer 2027.",
+        "Expects AI and robot output to outpace the money supply, causing deflation and leading to universal high income."
+      ],
+      "moments": [],
+      "source": {
+        "url": "https://whatsuptesla.com/2026/03/13/elon-musk-surprise-remote-talk-at-2026-abundance-summit-my-full-verbatim-transcript/",
+        "publisher": "What's Up Tesla"
+      }
+    },
+    {
+      "id": "dwarkesh-2026",
+      "show": {
+        "name": "Dwarkesh Podcast",
+        "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/af/6f/48/af6f4828-86a2-d4c3-b998-de2af1fdc8c0/mza_949624848217027907.jpg/600x600bb.jpg"
+      },
+      "title": "Elon Musk – \"In 36 months, the cheapest place to put AI will be space”",
+      "date": "2026-02-05",
+      "durationSec": 10185,
+      "url": "https://www.youtube.com/watch?v=BYXbuik3dgA",
+      "youtubeId": "BYXbuik3dgA",
+      "takeaways": [
+        "Predicts space will be the cheapest place to run AI within 30 to 36 months, since solar panels produce about five times more power in orbit.",
+        "Expects a few hundred gigawatts of AI to be launched into orbit each year within five years; 100 gigawatts alone means about 10,000 Starship flights.",
+        "Wants Terafab making about a million wafers a month by 2030, covering logic, memory and packaging, since chips become the limiting factor within three to four years."
+      ],
+      "moments": [
+        {
+          "atSec": 4641,
+          "label": "Names the three hard problems in building humanoid robots",
+          "quote": "There are really only three hard things for humanoid robots."
+        },
+        {
+          "atSec": 8408,
+          "label": "Explains why he pursued DOGE cuts despite expecting rapid growth",
+          "quote": "Well, I think waste and fraud are not good things to have."
+        }
+      ],
+      "source": {
+        "url": "https://www.dwarkesh.com/p/elon-musk",
+        "publisher": "Dwarkesh Podcast"
+      }
+    },
+    {
+      "id": "moonshots-220",
+      "show": {
+        "name": "Moonshots with Peter Diamandis",
+        "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/db/93/ed/db93ed1e-0cc1-8c0d-0788-b987040bf98d/mza_12828457162931711615.jpg/600x600bb.jpg"
+      },
+      "title": "Elon Musk on AGI Timeline, US vs China, Job Markets, Clean Energy & Humanoid Robots | 220",
+      "date": "2026-01-06",
+      "durationSec": 10330,
+      "url": "https://www.youtube.com/watch?v=RSNuB9pj9P8",
+      "youtubeId": "RSNuB9pj9P8",
+      "takeaways": [
+        "Predicts AGI in 2026 and says he is confident AI will exceed the combined intelligence of all humans by 2030.",
+        "Says batteries that charge at night and discharge by day could double US annual energy output without building new power plants.",
+        "Expects more Optimus robots working as great surgeons than there are human surgeons, and questions why anyone attends college except for the social experience."
+      ],
+      "moments": [
+        {
+          "atSec": 602,
+          "label": "Shifts the conversation to energy and a sustainable future",
+          "quote": null
+        },
+        {
+          "atSec": 3334,
+          "label": "Turns to universal high income as a new economic model",
+          "quote": null
+        }
+      ],
+      "source": {
+        "url": "https://singjupost.com/moonshots-220-w-elon-musk-on-agi-abundance-and-the-future-of-humanity-transcript/",
+        "publisher": "The Singju Post"
+      }
+    },
+    {
+      "id": "katie-miller-ep18",
+      "show": {
+        "name": "The Katie Miller Podcast",
+        "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/a5/3b/14/a53b14b0-1855-8c99-5e70-2ec16fe00017/mza_16892764014193095249.jpg/600x600bb.jpg"
+      },
+      "title": "Elon Musk on DOGE, AI, & Are we in a Simulation? | KMP Ep.18",
+      "date": "2025-12-09",
+      "durationSec": 3177,
+      "url": "https://www.youtube.com/watch?v=bz5Hjk40FD4",
+      "youtubeId": "bz5Hjk40FD4",
+      "takeaways": [
+        "Calls DOGE somewhat successful and says about 2 to 3 percent of federal payments should never go out.",
+        "Says that knowing what he knows now, he would have worked on his companies instead of running DOGE.",
+        "Predicts AI and robots will make work optional, though he says he would slow the technology down if he could."
+      ],
+      "moments": [
+        {
+          "atSec": 142,
+          "label": "Rates what DOGE achieved and the payments it stopped",
+          "quote": "We were a little bit successful. We were somewhat successful."
+        },
+        {
+          "atSec": 476,
+          "label": "Explains why he expects AI and robots to make work optional",
+          "quote": "Work will be optional."
+        }
+      ],
+      "source": {
+        "url": "https://singjupost.com/elon-musk-on-doge-katie-miller-podcast-ep-18-transcript/",
+        "publisher": "The Singju Post"
+      }
+    },
+    {
+      "id": "people-by-wtf-ep16",
+      "show": {
+        "name": "People by WTF",
+        "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/14/bf/2e/14bf2ed1-e00e-dfc4-fd1b-14e88083aed8/mza_13608212208765036150.jpeg/600x600bb.jpg"
+      },
+      "title": "Elon Musk: A Different Conversation w/ Nikhil Kamath | Full Episode | People by WTF Ep. 16",
+      "date": "2025-11-30",
+      "durationSec": 6854,
+      "url": "https://www.youtube.com/watch?v=Rni7Fz7208c",
+      "youtubeId": "Rni7Fz7208c",
+      "takeaways": [
+        "Predicts working will be optional within 20 years, possibly 10 to 15, much like growing your own vegetables today.",
+        "Says Starlink can serve only about 1 to 2 percent of people in a dense city, so it mainly reaches rural and disaster areas.",
+        "Backs keeping the H-1B visa program while curbing gaming by outsourcing firms, saying America has gained a great deal from Indian talent."
+      ],
+      "moments": [
+        {
+          "atSec": 1785,
+          "label": "Explains what he means by work becoming optional",
+          "quote": "My prediction is in less than 20 years, working will be optional."
+        },
+        {
+          "atSec": 6459,
+          "label": "Discusses H-1B visas and Indian talent in America",
+          "quote": "America has benefited immensely from talented Indians that have come to America."
+        }
+      ],
+      "source": {
+        "url": "https://singjupost.com/transcript-elon-musks-interview-on-people-by-wtf-w-nikhil-kamath/",
+        "publisher": "The Singju Post"
+      }
+    },
+    {
+      "id": "all-in-2025-10-grokipedia",
+      "show": {
+        "name": "All-In with Chamath, Jason, Sacks & Friedberg",
+        "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts124/v4/c7/d2/92/c7d292ea-44b3-47ff-2f5e-74fa5b23db6c/mza_7005270671777648882.png/600x600bb.jpg"
+      },
+      "title": "Elon Musk: OpenAI Betrayal, His Future at Tesla, and the Next Big Thing — Grokipedia",
+      "date": "2025-10-31",
+      "durationSec": 5616,
+      "url": "https://www.youtube.com/watch?v=j6_VfR-CyuM",
+      "youtubeId": "j6_VfR-CyuM",
+      "takeaways": [
+        "Says he wants about a 25 percent voting stake in Tesla: enough to steer it, but not so much that he cannot be fired.",
+        "Says he will not build a robot army at Tesla if activist investors can easily push him out.",
+        "Argues that index funds outsourcing their votes to ISS and Glass Lewis hands two advisory firms control over about half the stock market."
+      ],
+      "moments": [
+        {
+          "atSec": 695,
+          "label": "Explains why xAI is building Grokipedia to rival Wikipedia",
+          "quote": null
+        },
+        {
+          "atSec": 2569,
+          "label": "Weighs the Tesla pay vote and whether he would leave",
+          "quote": "I need to make sure we do not have a terminator scenario"
+        }
+      ],
+      "source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1318605/000110465925105632/tm252289d47_defa14a.htm",
+        "publisher": "U.S. Securities and Exchange Commission (Tesla filing)"
+      }
+    },
+    {
+      "id": "jre-2404",
+      "show": {
+        "name": "The Joe Rogan Experience",
+        "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/99/08/92/990892a2-72fc-d84f-10a8-5dc6eff51fd6/mza_13906283896473041916.jpg/600x600bb.jpg"
+      },
+      "title": "Joe Rogan Experience #2404 - Elon Musk",
+      "date": "2025-10-31",
+      "durationSec": 11906,
+      "url": "https://www.youtube.com/watch?v=O4wBUysNe2k",
+      "youtubeId": "O4wBUysNe2k",
+      "takeaways": [
+        "Says SpaceX will carry roughly 90 percent of all mass sent to orbit this year, with China accounting for most of the rest.",
+        "Promises an unforgettable demo of the next Roadster prototype, hopefully before the end of 2025, and leaves open whether it will fly.",
+        "Predicts that within five or six years, most of what people watch and listen to will be AI-generated."
+      ],
+      "moments": [],
+      "source": {
+        "url": "https://singjupost.com/transcript-business-magnate-elon-musk-on-joe-rogan-podcast-2404/",
+        "publisher": "The Singju Post"
+      }
+    },
+    {
+      "id": "all-in-summit-2025",
+      "show": {
+        "name": "All-In with Chamath, Jason, Sacks & Friedberg",
+        "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts124/v4/c7/d2/92/c7d292ea-44b3-47ff-2f5e-74fa5b23db6c/mza_7005270671777648882.png/600x600bb.jpg"
+      },
+      "title": "Elon Musk on DOGE, Optimus, Starlink Smartphones, Evolving with AI, Why the West is Imploding",
+      "date": "2025-09-09",
+      "durationSec": 2687,
+      "url": "https://www.youtube.com/watch?v=qeZqZBRA-6Q",
+      "youtubeId": "qeZqZBRA-6Q",
+      "takeaways": [
+        "Says Optimus version 3 is being finalized and that production cost should fall to about $20,000 per robot at a million units a year.",
+        "Claims Tesla's AI5 chip will deliver about 8 times the raw compute of AI4, and up to 40 times on its weakest operation.",
+        "Expects phones that can use SpaceX's newly bought spectrum to ship in about two years, letting people stream video straight from Starlink satellites."
+      ],
+      "moments": [
+        {
+          "atSec": 167,
+          "label": "Updates Optimus progress and explains the hands problem",
+          "quote": "We're finalizing the design of Optimus version 3."
+        },
+        {
+          "atSec": 1010,
+          "label": "Pitches Starlink phones and the new spectrum deal",
+          "quote": "How many of you want a Starlink phone?"
+        }
+      ],
+      "source": {
+        "url": "https://singjupost.com/transcript-elon-musk-on-doge-optimus-starlink-smartphones-on-all-in-podcast/",
+        "publisher": "The Singju Post"
+      }
+    }
+  ],
+  "clips": [
+    {
+      "id": "clip-economist-china-ai",
+      "title": "China could overtake America in AI | The Economist",
+      "youtubeId": "Qgp-NcgETEA",
+      "showName": "The Economist",
+      "date": "2026-07-24",
+      "durationSec": 139,
+      "startSec": 0,
+      "source": {
+        "url": "https://www.youtube.com/watch?v=Qgp-NcgETEA",
+        "publisher": "The Economist"
+      }
+    },
+    {
+      "id": "clip-jre-doge-discoveries",
+      "title": "Elon Musk Details DOGE’s Most Shocking Discoveries — and Why AI Is Key to Solving the Debt Crisis",
+      "youtubeId": "YcSIp8n-IXA",
+      "showName": "The Joe Rogan Experience",
+      "date": "2025-10-31",
+      "durationSec": 1225,
+      "startSec": 0,
+      "source": {
+        "url": "https://www.youtube.com/watch?v=YcSIp8n-IXA",
+        "publisher": "JRE Clips"
+      }
+    },
+    {
+      "id": "clip-economist-ai-control",
+      "title": "Elon Musk on AI: humans will no longer be in control in ten years  | The Economist",
+      "youtubeId": "1X-rr1DKSbY",
+      "showName": "The Economist",
+      "date": "2026-07-23",
+      "durationSec": 636,
+      "startSec": 0,
+      "source": {
+        "url": "https://www.youtube.com/watch?v=1X-rr1DKSbY",
+        "publisher": "The Economist"
+      }
+    },
+    {
+      "id": "clip-katie-miller-favorite-food",
+      "title": "Elon Musk Reveals His Favorite Food",
+      "youtubeId": "t60A39HdPPo",
+      "showName": "The Katie Miller Podcast",
+      "date": "2025-12-14",
+      "durationSec": 157,
+      "startSec": 0,
+      "source": {
+        "url": "https://www.youtube.com/watch?v=t60A39HdPPo",
+        "publisher": "Katie Miller Pod"
+      }
+    },
+    {
+      "id": "clip-economist-usaid",
+      "title": "Elon Musk: Zero people died from USAID cuts | The Economist",
+      "youtubeId": "5l1VLbBlFjM",
+      "showName": "The Economist",
+      "date": "2026-07-23",
+      "durationSec": 178,
+      "startSec": 0,
+      "source": {
+        "url": "https://www.youtube.com/watch?v=5l1VLbBlFjM",
+        "publisher": "The Economist"
+      }
+    },
+    {
+      "id": "clip-wtf-trailer",
+      "title": "Elon Musk x Nikhil Kamath | Ep. 16 Trailer | People by WTF",
+      "youtubeId": "XgHveu3PGuI",
+      "showName": "People by WTF",
+      "date": "2025-11-29",
+      "durationSec": 96,
+      "startSec": 0,
+      "source": {
+        "url": "https://www.youtube.com/watch?v=XgHveu3PGuI",
+        "publisher": "Nikhil Kamath"
+      }
+    }
+  ],
+  "briefing": {
+    "synthesis": [
+      "SpaceX listed in a $75 billion IPO in June, and on October 5 Musk's fortune passed $1 trillion again.",
+      "Musk is back in government, co-leading the Pentagon's Project Meridian, after signing the White House accord on frontier AI safety.",
+      "Starship reached orbit for the first time on September 28, as SpaceX and Tesla plan the Terafab chip complex in Texas."
+    ],
+    "items": [
+      {
+        "id": "brief-trillionaire-again",
+        "kind": "news",
+        "title": "Net worth passes $1 trillion again as SpaceX shares rise",
+        "summary": "Forbes estimated Musk's fortune above $1 trillion on October 5 as SpaceX and Tesla shares climbed, restoring the status he first reached in June.",
+        "whyItMatters": "SpaceX's listing turned his largest holding into a daily market price, so his fortune now moves with its shares.",
+        "date": "2026-10-05",
+        "publisher": "Forbes",
+        "url": "https://www.youtube.com/watch?v=x05Curic4A8"
+      },
+      {
+        "id": "brief-spacexsi-rename",
+        "kind": "news",
+        "title": "Musk agrees to rename SpaceXAI as SpaceXSI after Trump's push",
+        "summary": "Asked on X whether SpaceXAI would become SpaceXSI, Musk said the change would be made, after President Trump urged replacing artificial intelligence with super intelligence.",
+        "whyItMatters": "It aligns his AI unit's branding with White House terminology days after he signed the administration's AI safety accord.",
+        "date": "2026-10-04",
+        "publisher": "Khaleej Times",
+        "url": "https://www.khaleejtimes.com/world/americas/musk-renames-spacexai-to-spacexsi-trumps-super-intelligence"
+      },
+      {
+        "id": "brief-tesla-q3-deliveries",
+        "kind": "news",
+        "title": "Tesla delivers 486,532 vehicles in the third quarter",
+        "summary": "Tesla delivered 486,532 vehicles in Q3 2026, beating the analyst consensus by 5.3 percent, and deployed 13.7 GWh of energy storage.",
+        "whyItMatters": "Deliveries rose 1.3 percent from Q2 but stayed 2.1 percent below Q3 2025, when buyers rushed ahead of the expiring US tax credit.",
+        "date": "2026-10-02",
+        "publisher": "Tesla North",
+        "url": "https://teslanorth.com/2026/10/02/tesla-q3-2026-deliveries/"
+      },
+      {
+        "id": "brief-project-meridian",
+        "kind": "news",
+        "title": "Musk returns to government to co-lead a Pentagon study of future war",
+        "summary": "Pentagon chief Pete Hegseth named Musk, Palmer Luckey and Newt Gingrich to lead Project Meridian, a study of future warfare due within 120 days.",
+        "whyItMatters": "His companies are already major Pentagon contractors, with SpaceX building satellites for the planned Golden Dome missile shield.",
+        "date": "2026-10-01",
+        "publisher": "Euronews",
+        "url": "https://www.euronews.com/2026/10/01/elon-musk-returns-to-trump-administration-to-co-lead-pentagon-war-study"
+      },
+      {
+        "id": "brief-roadster-delay",
+        "kind": "news",
+        "title": "Roadster demo pushed to October 15 because of high winds",
+        "summary": "Musk said high winds forced a two-week delay of the new Roadster demonstration, moving it from October 1 to October 15; Tesla says it must be held outdoors.",
+        "whyItMatters": "Musk has promised an unforgettable demo, and analysts speculate it may show patented fan technology that adds downforce.",
+        "date": "2026-09-30",
+        "publisher": "Tesla North",
+        "url": "https://teslanorth.com/2026/09/30/elon-musk-says-high-winds-forced-tesla-roadster-demo-delay"
+      },
+      {
+        "id": "brief-ai-safety-accord",
+        "kind": "news",
+        "title": "Musk signs White House accord on frontier AI safety",
+        "summary": "Musk, Trump and leaders of Google, Anthropic, Meta, OpenAI and Nvidia signed an accord committing labs to internal controls, external audits and independent oversight committees.",
+        "whyItMatters": "It echoes his call for rival labs to grade each other's homework, a phrase he repeated after signing.",
+        "date": "2026-09-29",
+        "publisher": "Nextgov/FCW",
+        "url": "https://www.nextgov.com/artificial-intelligence/2026/09/white-house-unveils-super-intelligence-executive-order-and-industry-accord/416325/"
+      },
+      {
+        "id": "brief-starship-orbit",
+        "kind": "news",
+        "title": "Starship reaches orbit and deploys 26 Starlink V3 satellites",
+        "summary": "On Flight 14, Starship reached orbit for the first time and released all 26 Starlink V3 satellites, then ended the mission early after losing an engine.",
+        "whyItMatters": "Reaching orbit with real payloads is a precondition for the launch rates his space data center plans depend on.",
+        "date": "2026-09-28",
+        "publisher": "Via Satellite",
+        "url": "https://www.satellitetoday.com/launch/2026/09/28/spacexs-starship-reaches-orbit-cuts-10-hour-mission-short-after-engine-issue/"
+      },
+      {
+        "id": "brief-xi-cctv",
+        "kind": "news",
+        "title": "Praises Xi Jinping as a great leader on Chinese state TV",
+        "summary": "In an interview with CCTV before Xi's state visit to Washington, Musk called Xi a great leader and the Shanghai Gigafactory a gem.",
+        "whyItMatters": "He dismissed talk of separating Tesla's China business ahead of a possible SpaceX merger, and was expected at Xi's state dinner.",
+        "date": "2026-09-23",
+        "publisher": "Reuters via TimesLIVE",
+        "url": "https://www.timeslive.co.za/motoring/2026-09-23-teslas-musk-praises-xi-as-great-leader-in-interview-with-chinese-state-tv/"
+      },
+      {
+        "id": "brief-musk-documentary",
+        "kind": "news",
+        "title": "Alex Gibney's MUSK documentary moves its US release to October 9",
+        "summary": "The 225-minute film, which premiered at Venice, now opens in New York and Los Angeles on October 9, a week early, amid legal threats from Musk's lawyer.",
+        "whyItMatters": "Musk did not take part; the film uses an animated avatar of his public quotes and interviews former partners, including Justine Musk.",
+        "date": "2026-09-14",
+        "publisher": "TheWrap",
+        "url": "https://www.thewrap.com/industry-news/business/musk-release-date-alex-gibney-documentary/"
+      },
+      {
+        "id": "brief-g20-ai-economy",
+        "kind": "talk",
+        "title": "Tells a G20 meeting AI could add $20 to $30 trillion yearly",
+        "summary": "At a G20 gathering, Musk estimated AI will lift the global economy by 20 to 30 percent, or $20 to $30 trillion a year.",
+        "whyItMatters": "He also predicted AI could do any task that does not involve shaping atoms by hand by the end of 2027.",
+        "date": "2026-09-02",
+        "publisher": "24/7 Wall St.",
+        "url": "https://247wallst.com/investing/2026/09/02/elon-musk-says-ai-could-add-20-30-trillion-a-year-to-the-global-economy/"
+      },
+      {
+        "id": "brief-starbase-louisiana",
+        "kind": "news",
+        "title": "SpaceX plans a $100 billion Starbase in Louisiana",
+        "summary": "SpaceX plans a launch complex at Pecan Island in Vermilion Parish with over a dozen towers and more than 30 Starship flights a day, building from 2027.",
+        "whyItMatters": "Musk calls it the biggest launch site on Earth, with first launches targeted for 2029 and at least 3,000 initial jobs.",
+        "date": "2026-08-25",
+        "publisher": "WAFB",
+        "url": "https://www.wafb.com/2026/08/25/spacex-announces-plan-build-100-billion-starbase-louisiana-launch-facility/"
+      },
+      {
+        "id": "brief-terafab-site",
+        "kind": "news",
+        "title": "Tesla and SpaceX choose Grimes County, Texas, for Terafab",
+        "summary": "The joint chip plant aims for over a terawatt of compute a year under one roof of more than 100 million square feet, starting with $16.8 billion.",
+        "whyItMatters": "Musk says chips will limit AI growth within three to four years, and Terafab is his answer, with Intel as a partner.",
+        "date": "2026-08-07",
+        "publisher": "Not a Tesla App",
+        "url": "https://www.notateslaapp.com/news/4556/tesla-announces-terafab-will-be-built-in-grimes-county-tx"
+      },
+      {
+        "id": "brief-economist-elon-game",
+        "kind": "podcast",
+        "title": "The Economist's editor reflects on her interview with Musk",
+        "summary": "On The Intelligence, Zanny Minton Beddoes revisits Musk's claims that AIs will be in charge in ten years and his bleak view of Europe.",
+        "whyItMatters": "It is the interviewer's own reading of his first long interview since the SpaceX IPO.",
+        "date": "2026-07-24",
+        "publisher": "The Economist",
+        "url": "https://shows.acast.com/theintelligencepodcast/episodes/the-elon-game-musks-vision-of-the-future"
+      },
+      {
+        "id": "brief-spacex-ipo",
+        "kind": "news",
+        "title": "SpaceX prices the largest IPO on record, raising $75 billion",
+        "summary": "SpaceX sold 555.56 million shares at $135 each, valuing the rocket, satellite and AI company near $1.8 trillion before trading on Nasdaq as SPCX.",
+        "whyItMatters": "The listing made Musk the first person worth $1 trillion and placed his AI lab and X inside a public company.",
+        "date": "2026-06-11",
+        "publisher": "IPO Scoop",
+        "url": "https://www.iposcoop.com/the-ipo-buzz-spacex-spcx-raises-75-billion-in-biggest-ipo-in-history/"
+      },
+      {
+        "id": "brief-jon-stewart-muskism",
+        "kind": "podcast",
+        "title": "Jon Stewart and a Muskism co-author dissect Musk's power",
+        "summary": "Historian Quinn Slobodian tells Jon Stewart that Musk built his companies on government money and then used that wealth to gain sway over government.",
+        "whyItMatters": "It lays out the book's critique of his political power days before the SpaceX IPO made him a trillionaire.",
+        "date": "2026-06-10",
+        "publisher": "The Weekly Show with Jon Stewart",
+        "url": "https://www.youtube.com/watch?v=OkFTKHz5HHc"
+      },
+      {
+        "id": "brief-ai-satellite-talk",
+        "kind": "talk",
+        "title": "Shows a draft AI satellite in a SpaceX technical talk",
+        "summary": "Musk presented a first AI satellite design with 150 kilowatts of peak power and said Starship could carry about 1 million tons a year to orbit within three years.",
+        "whyItMatters": "It was his clearest public plan for space data centers, presented days before the SpaceX IPO.",
+        "date": "2026-06-08",
+        "publisher": "The Singju Post",
+        "url": "https://singjupost.com/interview-elon-musk-on-spacex-plans-transcript/"
+      },
+      {
+        "id": "brief-openai-verdict",
+        "kind": "news",
+        "title": "Jury rejects Musk's lawsuit against OpenAI as filed too late",
+        "summary": "A jury found Musk sued Sam Altman and Greg Brockman beyond the statute of limitations, and Judge Yvonne Gonzalez Rogers dismissed the case.",
+        "whyItMatters": "Musk sought up to $150 billion for OpenAI's nonprofit and the removal of its leaders; his lawyer said they would appeal.",
+        "date": "2026-05-18",
+        "publisher": "NPR via WRVO",
+        "url": "https://www.wrvo.org/2026-05-18/jury-dismisses-all-claims-in-elon-musks-lawsuit-against-openai-ceo-sam-altman"
+      },
+      {
+        "id": "brief-anthropic-colossus",
+        "kind": "news",
+        "title": "SpaceXAI opens its Colossus 1 cluster to Anthropic",
+        "summary": "SpaceXAI agreed to give Anthropic access to Colossus 1, a cluster of over 220,000 Nvidia GPUs, to expand capacity for Claude Pro and Max subscribers.",
+        "whyItMatters": "It makes SpaceX a compute supplier to a rival lab, and both companies said they are interested in orbital compute.",
+        "date": "2026-05-06",
+        "publisher": "SpaceXAI",
+        "url": "https://x.ai/news/anthropic-compute-partnership"
+      },
+      {
+        "id": "brief-muskism-book",
+        "kind": "book",
+        "title": "Muskism casts Musk as the face of a postliberal ideology",
+        "summary": "Quinn Slobodian and Ben Tarnoff argue Musk embodies a playbook for a postliberal age, in which a technocratic elite rules through the rhetoric of crisis.",
+        "whyItMatters": "It treats Musk as a political ideology rather than a business story; co-author Quinn Slobodian took the argument to Jon Stewart's show.",
+        "date": "2026-03-24",
+        "publisher": "Penguin",
+        "url": "https://www.penguin.co.uk/books/477340/muskism-by-tarnoff-quinn-slobodian-and-ben/9781837313143"
+      }
+    ]
+  },
+  "causes": [
+    {
+      "id": "carbon-removal",
+      "name": "Carbon dioxide removal",
+      "org": {
+        "name": "XPRIZE Foundation",
+        "url": "https://www.xprize.org",
+        "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c5/XPRIZE_Logo.png",
+        "everyOrgSlug": "xprize"
+      },
+      "why": {
+        "context": "Musk funded a four-year XPRIZE contest to find carbon dioxide removal methods that can scale to gigatonnes, extending his public focus on sustainable energy to cleaning up existing emissions.",
+        "quote": "Am donating $100M towards a prize for best carbon capture technology",
+        "source": {
+          "url": "https://techcrunch.com/2021/01/21/elon-musk-is-donating-100m-to-find-the-best-carbon-capture-technology",
+          "publisher": "TechCrunch"
+        }
+      },
+      "giving": [
+        {
+          "label": "Funded the full XPRIZE Carbon Removal purse through the Musk Foundation",
+          "amountUsd": 100000000,
+          "year": 2021,
+          "source": {
+            "url": "https://www.news4jax.com/tech/2025/04/23/50-million-prize-funded-by-musk-foundation-goes-to-indian-carbon-capture-company/",
+            "publisher": "Associated Press via News4JAX"
+          }
+        },
+        {
+          "label": "Prize awarded in April 2025, with $50 million to winner Mati Carbon",
+          "amountUsd": null,
+          "year": 2025,
+          "source": {
+            "url": "https://go.xprize.org/news/xprize-makes-history-awards-100m-prize-for-groundbreaking-carbon-removal-solutions",
+            "publisher": "XPRIZE Foundation"
+          }
+        }
+      ],
+      "initiatives": [
+        "XPRIZE Carbon Removal"
+      ]
+    },
+    {
+      "id": "childhood-cancer-research",
+      "name": "Childhood cancer research",
+      "org": {
+        "name": "St. Jude Children's Research Hospital",
+        "url": "https://www.stjude.org",
+        "logoUrl": "https://upload.wikimedia.org/wikipedia/en/thumb/8/8a/St._Jude_Children%27s_Research_Hospital_logo.svg/500px-St._Jude_Children%27s_Research_Hospital_logo.svg.png",
+        "everyOrgSlug": "st-jude-childrens-research-hospital"
+      },
+      "why": {
+        "context": "Musk pledged as Inspiration4, the first all-civilian orbital flight, splashed down; the SpaceX mission was also a $200 million fundraiser for St. Jude, which treats children with cancer.",
+        "quote": "Count me in for $50M",
+        "source": {
+          "url": "https://www.yahoo.com/news/elon-musk-pledges-50m-inspiration4s-184831461.html",
+          "publisher": "People via Yahoo News"
+        }
+      },
+      "giving": [
+        {
+          "label": "Gave to the Inspiration4 fundraiser, which raised more than $243 million for St. Jude",
+          "amountUsd": 55000000,
+          "year": 2021,
+          "source": {
+            "url": "https://www.fox35orlando.com/news/billionaires-trip-to-space-raises-125m-to-st-jude-hospital",
+            "publisher": "Associated Press via FOX 35 Orlando"
+          }
+        }
+      ],
+      "initiatives": [
+        "Inspiration4"
+      ]
+    },
+    {
+      "id": "ai-safety-research",
+      "name": "AI safety research",
+      "org": {
+        "name": "Future of Life Institute",
+        "url": "https://futureoflife.org",
+        "logoUrl": "https://upload.wikimedia.org/wikipedia/en/thumb/0/0c/Future_of_Life_Institute_logo.svg/500px-Future_of_Life_Institute_logo.svg.png",
+        "everyOrgSlug": "futureoflife"
+      },
+      "why": {
+        "context": "Musk sided with the AI researchers who signed a 2015 open letter calling for work that keeps AI robust and beneficial, then funded a global research program to do it.",
+        "quote": "Here are all these leading AI researchers saying that AI safety is important",
+        "source": {
+          "url": "https://robohub.org/elon-musk-donates-10m-to-keep-ai-beneficial-the-future-of-life-institute/",
+          "publisher": "Robohub (Future of Life Institute release)"
+        }
+      },
+      "giving": [
+        {
+          "label": "Donated to fund a global research program on keeping AI beneficial",
+          "amountUsd": 10000000,
+          "year": 2015,
+          "source": {
+            "url": "https://futureoflife.org/fli-projects/elon-musk-donates-10m-to-our-research-program/",
+            "publisher": "Future of Life Institute"
+          }
+        }
+      ],
+      "initiatives": []
+    }
+  ]
+}

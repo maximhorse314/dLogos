@@ -1,0 +1,154 @@
+/* ============================================================================
+   dLogos Prototype — TOKENS (single warm theme; no light/dark)
+   Extracted from the approved "dLogos Homepage Reimagined" export.
+   Editorial · warm paper · gold/violet/teal + clay accents · film grain.
+   This file + components.css is inlined into every DS card and screen.
+   ========================================================================== */
+
+:root {
+  /* ---------- Brand core ------------------------------------------------- */
+  --dld-violet:        #826BFF;   /* signature brand violet (signal accent)  */
+  --dld-amber:         #FFCC5F;   /* warm gold-amber (== gold-2)             */
+  --dld-primary:       #7C3AED;   /* primary violet (buttons/links)          */
+
+  /* ---------- Neutrals ---------------------------------------------------- */
+  --dld-black: #000000;  --dld-dark-grey: #1A1A1A;  --dld-grey: #3C3C3C;  --dld-white: #FFFFFF;
+
+  /* ---------- Gold scale (speakers, awards, capital) ---------------------- */
+  --dld-gold-1: #947845;  /* deep bronze     */
+  --dld-gold-2: #FFCC5F;  /* core amber-gold */
+  --dld-gold-3: #E0C995;  /* champagne       */
+  --dld-gold-4: #FFEECA;  /* pale highlight  */
+  --dld-gold-5: #FFD880;  /* warm gold       */
+  --dld-gold-6: #EAB655;  /* antique gold    */
+
+  /* ---------- Violet scale (podcasts, primary CTAs) ----------------------- */
+  --dld-violet-dark:  #272630;
+  --dld-violet-mid:   #5D4FAB;
+  --dld-violet-light: #7963F5;
+  --dld-deep-purple:  #1E1252;
+  --dld-royal-purple: #311C83;
+
+  /* ---------- Teal (fans / voters) ---------------------------------------- */
+  --dld-teal-light: #5EEAD4;  --dld-teal: #14B8A6;  --dld-teal-deep: #0D9488;
+
+  /* ---------- Clay / heat (terracotta accent family) ---------------------- */
+  --dld-clay:       #D9480F;               /* burnt orange — heat, momentum   */
+  --dld-clay-deep:  #C2410C;               /* deep clay — beneficiary, warmth */
+  --dld-clay-wash:  rgba(217, 72, 15, .10);
+  --dld-news-wash:  #FDF3E7;               /* warm parchment wash             */
+  --dld-news-ink:   #9A5B15;               /* toasted amber-brown ink         */
+
+  /* ---------- Editorial surfaces (single warm theme) ---------------------- */
+  --dld-surface:      #FAFAF8;             /* paper       */
+  --dld-surface-deep: #F2EEE5;             /* paper-deep  */
+  --dld-text:         #14121F;             /* ink         */
+  --dld-text-soft:    #3A3548;             /* ink-soft    */
+  --dld-text-mute:    #6B6478;             /* ink-mute    */
+  --dld-rule:         rgba(20, 18, 31, 0.12);
+  --dld-rule-strong:  rgba(20, 18, 31, 0.32);
+
+  /* ---------- Semantic ----------------------------------------------------- */
+  --dld-bg: var(--dld-white);
+  --dld-fg: var(--dld-text);
+  --dld-fg-2: var(--dld-text-soft);
+  --dld-fg-3: var(--dld-text-mute);
+  --dld-border: #E5E7EB;
+  --dld-destructive: #EF4444;
+
+  /* ---------- Signature gradients ------------------------------------------ */
+  --dld-gold-grad:    linear-gradient(90deg, #947845, #FFCC5F, #E0C995);
+  --dld-podcast-grad: linear-gradient(135deg, #a78bfa, #7c3aed, #6d28d9);
+  --dld-violet-grad:  linear-gradient(135deg, #272630 0%, #5D4FAB 50%, #7963F5 100%);
+  --dld-hero-grad:    linear-gradient(135deg, #2D1B69 0%, #4C2A85 50%, #6B46C1 100%);
+
+  /* ---------- Radii --------------------------------------------------------- */
+  --dld-radius-sm: 0.25rem;  --dld-radius-md: 0.375rem;  --dld-radius: 0.5rem;
+  --dld-radius-xl: 0.75rem;  --dld-radius-2xl: 1rem;     --dld-radius-pill: 9999px;
+
+  /* ---------- Shadows -------------------------------------------------------- */
+  --dld-shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+  --dld-shadow-md: 0 4px 6px -1px rgba(0,0,0,0.08), 0 2px 4px -2px rgba(0,0,0,0.06);
+  --dld-shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.10), 0 4px 6px -4px rgba(0,0,0,0.05);
+  --dld-shadow-violet: 0 10px 30px -8px rgba(130,107,255,0.35);
+  --dld-shadow-gold:   0 8px 24px -6px rgba(255,204,95,0.35);
+
+  /* ---------- Type families ---------------------------------------------------- */
+  --dld-font-display: "Author", "Helvetica Neue", Arial, sans-serif;
+  --dld-font-body:    "DM Sans", "Author", system-ui, sans-serif;
+  --dld-font-serif:   "Playfair Display", Georgia, serif;
+}
+
+/* ============ TYPE SCALE (from typography.ts tokens) ============ */
+.type-h1, .type-h2, .type-h3, .type-h4, .type-h5, .type-h6, .type-h7,
+.type-caption, .type-captionS, .type-linkL, .type-linkS {
+  font-family: var(--dld-font-display); font-weight: 500; color: var(--dld-fg);
+}
+.type-subheadline, .type-bodyL, .type-bodyM, .type-bodyS, .type-bodyXS {
+  font-family: var(--dld-font-body); font-weight: 400; color: var(--dld-fg);
+}
+.type-h1 { font-size: 40px; line-height: 44px; letter-spacing: -0.01em; }
+@media (min-width: 1024px) { .type-h1 { font-size: 66px; line-height: 72px; } }
+.type-h2 { font-size: 48px; line-height: 56px; letter-spacing: -0.01em; }
+.type-h3 { font-size: 40px; line-height: 44px; letter-spacing: -0.01em; }
+.type-h4 { font-size: 32px; line-height: 38px; }
+.type-h5 { font-size: 24px; line-height: 32px; }
+.type-h6 { font-size: 18px; line-height: 24px; }
+.type-h7 { font-size: 16px; line-height: 18px; }
+.type-subheadline { font-size: 22px; line-height: 34px; }
+.type-bodyL  { font-size: 18px; line-height: 28px; }
+.type-bodyM  { font-size: 16px; line-height: 24px; }
+.type-bodyS  { font-size: 14px; line-height: 20px; }
+.type-bodyXS { font-size: 12px; line-height: 18px; }
+.type-caption  { font-size: 16px; line-height: 24px; }
+.type-captionS { font-size: 12px; line-height: 20px; }
+.type-linkL { font-size: 20px; line-height: 32px; color: var(--dld-primary); }
+.type-linkS { font-size: 16px; line-height: 20px; color: var(--dld-primary); }
+
+/* Editorial voice */
+.type-editorial, .serif-italic { font-family: var(--dld-font-serif); font-weight: 500; font-style: italic; }
+.sec-title { font-family: var(--dld-font-display); font-weight: 500; font-size: 28px; line-height: 1.12; letter-spacing: -.015em; color: var(--dld-text); }
+.eyebrow { font-family: var(--dld-font-display); font-weight: 600; font-size: 11px; letter-spacing: .15em; text-transform: uppercase; color: var(--dld-text-mute); }
+.mono-label { font-family: var(--dld-font-display); font-weight: 600; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--dld-text-mute); }
+.gold-text { background: linear-gradient(90deg,#947845 0%,#FFCC5F 38%,#FFEECA 55%,#FFD880 72%,#EAB655 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.violet-text { color: var(--dld-violet); }
+.tnum { font-variant-numeric: tabular-nums; }
+
+/* ============ BASE ============ */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--dld-font-body); color: var(--dld-text); background: var(--dld-surface);
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+input, textarea, select { font-family: inherit; }
+a { color: inherit; text-decoration: none; }
+::selection { background: rgba(130,107,255,0.22); }
+img { display: block; }
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.14); border-radius: 8px; border: 3px solid var(--dld-surface); background-clip: padding-box; }
+
+/* ---- film-grain noise overlay (signature organic texture) ---- */
+.noise-overlay { position: fixed; inset: 0; pointer-events: none; z-index: 9; opacity: .035; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxNjAnIGhlaWdodD0nMTYwJz48ZmlsdGVyIGlkPSduJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nMC44NScgbnVtT2N0YXZlcz0nMycgc3RpdGNoVGlsZXM9J3N0aXRjaCcvPjwvZmlsdGVyPjxyZWN0IHdpZHRoPScxMDAlJyBoZWlnaHQ9JzEwMCUnIGZpbHRlcj0ndXJsKCNuKScvPjwvc3ZnPg==");
+  animation: grain 8s steps(10) infinite; }
+@keyframes grain { 0%,100%{transform:translate(0,0)} 10%{transform:translate(-2%,-3%)} 30%{transform:translate(3%,-2%)} 50%{transform:translate(-1%,2%)} 70%{transform:translate(2%,1%)} 90%{transform:translate(-3%,2%)} }
+
+/* ---- entrance ---- */
+.fade-up { animation: fadeUp .55s cubic-bezier(.16,1,.3,1) both; }
+@keyframes fadeUp { from { transform: translateY(12px); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track, .chiron .ticker-track, .live-dot::after, .noise-overlay, .fade-up, .signal-pulse, .post-land, .pulse-bar { animation: none !important; transform: none !important; }
+}
+
+/* ============ LAYOUT UTILITIES ============ */
+.container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+.container-narrow { max-width: 940px; }
+.container-room { max-width: 1180px; }
+.row { display: flex; align-items: center; }
+.col { display: flex; flex-direction: column; }
+.gap6{gap:6px}.gap8{gap:8px}.gap10{gap:10px}.gap12{gap:12px}.gap14{gap:14px}.gap16{gap:16px}.gap20{gap:20px}.gap24{gap:24px}
+.mla { margin-left: auto; }
+.wrap { flex-wrap: wrap; }
+.divider { height: 1px; background: var(--dld-rule); }

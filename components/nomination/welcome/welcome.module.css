@@ -1,0 +1,160 @@
+/* The welcome modal's motion. Everything else is Tailwind; these need keyframes. */
+
+/* The activity row drifts right to left, endlessly: two copies, moved by half their width. */
+.marquee {
+  display: flex;
+  width: max-content;
+  animation: welcomeMarquee var(--welcome-marquee-duration, 40s) linear infinite;
+}
+
+.marqueeRow:hover .marquee,
+.marqueeRow:focus-within .marquee {
+  animation-play-state: paused;
+}
+
+@keyframes welcomeMarquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* Soft edges so chips drift in and out instead of being cut. */
+.fadeEdges {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+}
+
+/* The two glows behind the pairing breathe slowly. */
+.glow {
+  animation: welcomeGlow 7s ease-in-out infinite alternate;
+}
+
+@keyframes welcomeGlow {
+  from {
+    opacity: 0.55;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+/* The gold chevrons between the guest and the show sweep toward the show. */
+.chevrons {
+  animation: welcomeChevrons 1.8s ease-in-out infinite;
+}
+
+@keyframes welcomeChevrons {
+  0%,
+  100% {
+    transform: translateX(-3px);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translateX(3px);
+    opacity: 1;
+  }
+}
+
+/* The "?" standing for the half the fan picks (podcast and speaker pages) breathes. */
+.mystery {
+  animation: welcomeMystery 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes welcomeMystery {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ── DJ the Zeitgeist (the mascot design, MascotStage.tsx) ─────────────── */
+/* The sound rings and the two records are drawn still, with no waveforms (Brian, 2026-09-28). */
+
+/* He nods along, pivoting on the deck. */
+.djBob {
+  transform-origin: 50% 100%;
+  animation: welcomeBob 2.8s ease-in-out infinite alternate;
+}
+
+@keyframes welcomeBob {
+  from {
+    transform: translateY(0) rotate(-0.7deg);
+  }
+  to {
+    transform: translateY(-5px) rotate(0.7deg);
+  }
+}
+
+/* The starfield behind him. */
+.twinkle {
+  opacity: 0.45;
+  animation: welcomeTwinkle 3.4s ease-in-out infinite alternate;
+}
+
+@keyframes welcomeTwinkle {
+  from {
+    opacity: 0.12;
+    transform: scale(0.7);
+  }
+  to {
+    opacity: 0.85;
+    transform: scale(1.1);
+  }
+}
+
+/* The spark on the wand, and the motes that drift off it. Still, the motes are not there. */
+.sparkle {
+  animation: welcomeSparkle 2.2s ease-in-out infinite;
+}
+
+@keyframes welcomeSparkle {
+  0%,
+  100% {
+    transform: scale(0.75) rotate(0deg);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.15) rotate(45deg);
+    opacity: 1;
+  }
+}
+
+.mote {
+  opacity: 0;
+  animation: welcomeMote 2.1s ease-out infinite;
+}
+
+@keyframes welcomeMote {
+  from {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.9;
+  }
+  to {
+    transform: translate(10px, -26px) scale(0.3);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee,
+  .glow,
+  .chevrons,
+  .mystery,
+  .djBob,
+  .twinkle,
+  .sparkle,
+  .mote {
+    animation: none;
+  }
+  /* Without the drift, the row scrolls by hand instead. */
+  .marqueeRow {
+    overflow-x: auto;
+  }
+}

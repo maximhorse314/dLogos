@@ -1,0 +1,34 @@
+name: Check Migration Order
+
+# Only a PR that touches a migration (or the check itself) can fail it, so only those run it.
+on:
+  pull_request:
+    branches: [develop, main]
+    paths:
+      - supabase/migrations/**
+      - scripts/check-migration-order/**
+      - .github/workflows/check-migrations.yml
+
+jobs:
+  check-migration-order:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # Full history so we can diff against the base branch
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # Make the base branches available as origin/main and origin/develop.
+      # The check validates new migrations against both.
+      - name: Fetch base branches
+        run: git fetch --no-tags origin main develop
+
+      # No npm install: the check uses only Node built-ins. It fails (blocks the
+      # PR) when a newly added migration's timestamp sorts before the latest
+      # migration on origin/main or origin/develop — the "earlier PR merged
+      # behind" race. MIGRATION_BASE defaults to the "origin" remote in CI.
+      - name: Check migration timestamp order
+        run: node scripts/check-migration-order/run.mjs

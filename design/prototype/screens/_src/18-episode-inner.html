@@ -1,0 +1,120 @@
+<!-- @screen name="Episode — Sarah Paine on Dwarkesh" -->
+<style>
+  .ei-wrap { max-width: 960px; margin: 0 auto; padding: 34px 24px 90px; }
+  .player { border-radius: 16px; background: #14121F; color: #fff; padding: 20px 22px; }
+  .wave { display: flex; align-items: flex-end; gap: 2px; height: 44px; flex: 1; }
+  .wave span { width: 3px; border-radius: 2px; background: rgba(255,255,255,.25); }
+  .wave span.played { background: #FFCC5F; }
+  .play-btn { width: 46px; height: 46px; border-radius: 50%; background: #FFCC5F; color: #14121F; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .chapter { display: flex; gap: 12px; padding: 11px 0; border-top: 1px solid var(--dld-rule); align-items: baseline; cursor: pointer; }
+  .chapter:hover .ch-t { color: var(--dld-primary); }
+  .moment { padding: 14px 16px; border-radius: 12px; background: var(--dld-news-wash); margin-bottom: 10px; }
+  .ei-grid { display: grid; grid-template-columns: minmax(0,1fr) 320px; gap: 28px; align-items: start; }
+  section.blk { margin-bottom: 28px; }
+  .stars { color: #EAB655; letter-spacing: 2px; font-size: 15px; }
+  html.mobile .ei-grid { grid-template-columns: 1fr; }
+  html.mobile .ei-wrap { padding: 22px 16px 100px; }
+  body { padding-bottom: 60px; }
+</style>
+
+<div class="app-shell">
+  <div id="rail"></div>
+  <div class="main-col">
+    <div id="top"></div>
+    <div class="ei-wrap" id="page"></div>
+  </div>
+</div>
+
+<script>
+  const { C, DB, fmtN, fmtUsd, icon, railNav, topNav, chiron, goldRing, tealHex, podMark, podShort, showToast } = window.LIB;
+  const e = C.episodes.find(x => x.id === "e2");
+  const p = DB.podcasts[e.podcast];
+  const fan = (id) => C.fans.find(f => f.id === id);
+  const bars = Array.from({ length: 64 }, (_, i) => { const h = 8 + Math.abs(Math.sin(i * 1.7)) * 34; return `<span style="height:${h}px" class="${i < 21 ? "played" : ""}"></span>`; }).join("");
+
+  document.getElementById("rail").outerHTML = railNav("shows");
+  document.getElementById("top").outerHTML = topNav({});
+
+  document.getElementById("page").innerHTML = `
+    <div class="row gap6" style="font-size:12.5px;color:var(--dld-text-mute);margin-bottom:18px">Episodes <span>›</span> ${p.name} <span>›</span> <span style="color:var(--dld-text-soft);font-weight:500">Sarah Paine</span></div>
+
+    <div class="row gap8" style="margin-bottom:10px;flex-wrap:wrap">
+      <span class="badge badge-gold">CAMPAIGN → EPISODE</span>
+      <span class="badge badge-live">Fact-checked automatically</span>
+      <span class="stars mla">★★★★★ <span class="tnum" style="font-family:var(--dld-font-display);font-size:12px;color:var(--dld-text-mute)">${e.rating} · 214 ratings</span></span>
+    </div>
+    <h1 class="type-h3" style="margin-bottom:8px">${e.title}</h1>
+    <div class="type-bodyS" style="color:var(--dld-text-mute);margin-bottom:18px">${p.name} · ${e.durationMin} min · aired ${e.publishedAt}</div>
+
+    <div class="player row gap14" style="margin-bottom:26px">
+      <button class="play-btn js-play">${icon("tv", 20, 2.2)}</button>
+      <div class="wave">${bars}</div>
+      <span class="tnum" style="font-family:var(--dld-font-display);font-size:12px;color:rgba(255,255,255,.6)">47:12 / ${Math.floor(e.durationMin / 60)}:${String(e.durationMin % 60).padStart(2, "0")}:00</span>
+    </div>
+
+    <div class="ei-grid">
+      <div>
+        <section class="blk">
+          <div class="eyebrow" style="margin-bottom:8px">AI summary</div>
+          <p class="serif-italic" style="font-size:19px;line-height:1.5;color:var(--dld-text-soft)">“Why do empires keep misreading their neighbors? Paine walks the maritime-continental divide from 1930s Japan to today — and the room's questions steer the back half.”</p>
+          <div class="row gap8 wrap" style="margin-top:12px">${e.aiTakeaways.map(t => `<span class="badge badge-news">${t}</span>`).join("")}</div>
+        </section>
+        <section class="blk">
+          <div class="eyebrow" style="margin-bottom:8px">Chapters</div>
+          ${e.chapters.map((ch, i) => `<div class="chapter">
+            <span class="mono-label" style="min-width:52px">${["00:00", "31:20", "1:04:9", "1:58:2"][i] || "—"}</span>
+            <span class="ch-t" style="flex:1;font-size:14.5px;font-weight:500">${ch}</span>
+            ${i === 3 ? '<span class="badge badge-violet" style="height:20px;font-size:10px">FAN TOPICS</span>' : ""}
+          </div>`).join("")}
+        </section>
+        <section class="blk">
+          <div class="eyebrow" style="margin-bottom:8px">Moments the room clipped · ${fmtN(e.momentsShared)} shared</div>
+          <div class="moment"><p class="serif-italic" style="font-size:15.5px;line-height:1.5">“Blockades win slower — but they win cheaper. That asymmetry decides more wars than battles do.”</p>
+            <div class="row gap8" style="margin-top:8px"><span class="mono-label">1:12:44</span><span class="type-captionS" style="color:var(--dld-text-mute)">clipped by ${fan("f13").name} · 89 reshares</span></div></div>
+          <div class="moment"><p class="serif-italic" style="font-size:15.5px;line-height:1.5">“Deterrence doesn't fail at the border. It fails in the other side's imagination.”</p>
+            <div class="row gap8" style="margin-top:8px"><span class="mono-label">1:59:07</span><span class="type-captionS" style="color:var(--dld-text-mute)">clipped by ${fan("f10").name} · 64 reshares</span></div></div>
+        </section>
+        <section class="blk">
+          <div class="eyebrow" style="margin-bottom:8px">Timestamped comments</div>
+          ${[
+            { f: fan("f10"), at: "31:20", text: "The 1930s Japan case study is the best 30 minutes on this feed all year." },
+            { f: fan("f5"), at: "1:58:02", text: "My question made the fan round 🥹 — this is why I vote." },
+          ].map(cm => `<div class="row gap10" style="padding:11px 0;border-top:1px solid var(--dld-rule);align-items:flex-start">
+            ${tealHex(cm.f.initials, 30)}
+            <div style="flex:1"><div class="row gap8"><span style="font-family:var(--dld-font-display);font-weight:600;font-size:13px">${cm.f.name}</span><span class="mono-label">${cm.at}</span></div>
+            <p style="font-size:13.5px;line-height:1.5;color:var(--dld-text-soft);margin-top:3px">${cm.text}</p></div>
+          </div>`).join("")}
+          <div class="row gap10" style="margin-top:12px"><input class="field" placeholder="Comment at 47:12…" style="flex:1"><button class="btn btn-md btn-secondary js-cm"><span class="lbl">Post</span></button></div>
+        </section>
+      </div>
+      <aside style="position:sticky;top:84px">
+        <div class="card" style="padding:18px;margin-bottom:14px">
+          <div class="mono-label" style="margin-bottom:10px">How this happened</div>
+          <div class="col gap10" style="font-size:13px;color:var(--dld-text-soft)">
+            <span class="row gap8">${icon("check", 14, 2.4)} <span><strong class="tnum">${fmtN(e.fromCampaign.votes)}</strong> fans signed the room</span></span>
+            <span class="row gap8">${icon("zap", 14, 2)} <span><strong class="tnum" style="color:#946c12">${fmtUsd(e.fromCampaign.pledgedUsd)}</strong> conditional capital</span></span>
+            <span class="row gap8">${icon("mic", 14, 2)} <span>booked in <strong class="tnum">${e.fromCampaign.daysToBook} days</strong></span></span>
+            <span class="row gap8">🌍 <span><strong class="tnum" style="color:var(--dld-clay-deep)">${fmtUsd(Math.round(e.fromCampaign.pledgedUsd * 0.05))}</strong> routed to Scientific research</span></span>
+          </div>
+          <div class="divider" style="margin:12px 0"></div>
+          <button class="btn btn-sm btn-secondary" style="width:100%"><span class="lbl">Relive the campaign room</span></button>
+        </div>
+        <div class="card card-paper" style="padding:16px">
+          <div class="mono-label" style="margin-bottom:10px">More booked by this crowd</div>
+          ${C.episodes.filter(x => x.id !== e.id).slice(0, 2).map(x => `
+            <div class="row gap10" style="padding:8px 0;border-top:1px solid var(--dld-rule)">
+              ${podMark(podShort(DB.podcasts[x.podcast]), 32, 9)}
+              <div style="flex:1;font-family:var(--dld-font-display);font-weight:600;font-size:12px;line-height:1.3">${x.title.split(" — ")[0]}</div>
+              <span class="type-captionS tnum" style="color:var(--dld-text-mute)">★ ${x.rating}</span>
+            </div>`).join("")}
+        </div>
+      </aside>
+    </div>`;
+
+  document.addEventListener("click", (e2) => {
+    if (e2.target.closest(".js-play")) showToast("Playing — waveform is decorative in the prototype");
+    if (e2.target.closest(".js-cm")) showToast("Comment pinned at 47:12");
+    if (e2.target.closest(".chapter")) showToast("Jumped to chapter");
+  });
+  document.body.insertAdjacentHTML("beforeend", chiron());
+</script>

@@ -1,0 +1,216 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev"
+      ],
+      "port": 3000,
+      "autoPort": false
+    },
+    {
+      "name": "prototype",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "3106",
+        "-d",
+        "design/prototype"
+      ],
+      "port": 3106,
+      "autoPort": false
+    },
+    {
+      "name": "launch-page",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "3107",
+        "-d",
+        "public"
+      ],
+      "port": 3107,
+      "autoPort": false
+    },
+    {
+      "name": "home-v7",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "3108",
+        "-d",
+        ".claude/worktrees/homepage-prototype/public/home-v7"
+      ],
+      "port": 3108,
+      "autoPort": false
+    },
+    {
+      "name": "host-studio-v4",
+      "runtimeExecutable": "/Users/ankit/.nvm/versions/node/v22.19.0/bin/node",
+      "runtimeArgs": [
+        "node_modules/.bin/next",
+        "dev",
+        "-p",
+        "3111"
+      ],
+      "port": 3111,
+      "env": {
+        "NEXT_PUBLIC_PREVIEW_ROUTES": "true",
+        "NEXT_DIST_DIR": ".next-hs4"
+      }
+    },
+    {
+      "name": "host-studio-v4-b",
+      "runtimeExecutable": "/Users/ankit/.nvm/versions/node/v22.19.0/bin/node",
+      "runtimeArgs": [
+        "node_modules/.bin/next",
+        "dev",
+        "-p",
+        "3112"
+      ],
+      "port": 3112,
+      "env": {
+        "NEXT_PUBLIC_PREVIEW_ROUTES": "true",
+        "NEXT_DIST_DIR": ".next-hs4b"
+      }
+    },
+    {
+      "name": "host-studio-v4-verify",
+      "runtimeExecutable": "/Users/ankit/.nvm/versions/node/v22.19.0/bin/node",
+      "runtimeArgs": [
+        "node_modules/.bin/next",
+        "dev",
+        "-p",
+        "3113"
+      ],
+      "port": 3113,
+      "env": {
+        "NEXT_PUBLIC_PREVIEW_ROUTES": "true",
+        "NEXT_DIST_DIR": ".next-hs4-verify"
+      }
+    },
+    {
+      "name": "host-studio-v4-verify-2",
+      "runtimeExecutable": "/Users/ankit/.nvm/versions/node/v22.19.0/bin/node",
+      "runtimeArgs": [
+        "node_modules/.bin/next",
+        "dev",
+        "-p",
+        "3114"
+      ],
+      "port": 3114,
+      "env": {
+        "NEXT_PUBLIC_PREVIEW_ROUTES": "true",
+        "NEXT_DIST_DIR": ".next-hs4-verify2"
+      }
+    },
+    {
+      "name": "host-studio-v4-verify-3",
+      "runtimeExecutable": "/Users/ankit/.nvm/versions/node/v22.19.0/bin/node",
+      "runtimeArgs": [
+        "node_modules/.bin/next",
+        "dev",
+        "-p",
+        "3115"
+      ],
+      "port": 3115,
+      "env": {
+        "NEXT_PUBLIC_PREVIEW_ROUTES": "true",
+        "NEXT_DIST_DIR": ".next-hs4-verify3"
+      }
+    },
+    {
+      "name": "dialogue-wall",
+      "runtimeExecutable": "/Users/ankit/.nvm/versions/node/v22.19.0/bin/node",
+      "runtimeArgs": [
+        "node_modules/.bin/next",
+        "dev",
+        "-p",
+        "3117"
+      ],
+      "port": 3117,
+      "env": {
+        "NEXT_PUBLIC_PREVIEW_ROUTES": "true",
+        "NEXT_DIST_DIR": ".next-dwall"
+      }
+    },
+    {
+      "name": "nominate",
+      "runtimeExecutable": "/Users/ankit/.nvm/versions/node/v22.19.0/bin/node",
+      "runtimeArgs": [
+        "node_modules/.bin/next",
+        "dev",
+        "-p",
+        "3118"
+      ],
+      "port": 3118,
+      "env": {
+        "NEXT_PUBLIC_PREVIEW_ROUTES": "true",
+        "NEXT_DIST_DIR": ".next-nominate"
+      }
+    },
+    {
+      "name": "polls",
+      "runtimeExecutable": "/Users/ankit/.nvm/versions/node/v22.19.0/bin/node",
+      "runtimeArgs": [
+        "node_modules/.bin/next",
+        "dev",
+        "-p",
+        "3119"
+      ],
+      "port": 3119,
+      "env": {
+        "NEXT_PUBLIC_PREVIEW_ROUTES": "true",
+        "NEXT_DIST_DIR": ".next-polls"
+      }
+    },
+    {
+      "name": "nomination-page",
+      "runtimeExecutable": "/Users/ankit/.nvm/versions/node/v22.19.0/bin/node",
+      "runtimeArgs": [
+        "node_modules/.bin/next",
+        "dev",
+        "-p",
+        "3122"
+      ],
+      "port": 3122,
+      "env": {
+        "NEXT_PUBLIC_PREVIEW_ROUTES": "true",
+        "NEXT_DIST_DIR": ".next-nompage"
+      }
+    },
+    {
+      "name": "host-studio-v4-verify-4",
+      "runtimeExecutable": "/Users/ankit/.nvm/versions/node/v22.19.0/bin/node",
+      "runtimeArgs": [
+        "node_modules/.bin/next",
+        "dev",
+        "-p",
+        "3116"
+      ],
+      "port": 3116,
+      "env": {
+        "NEXT_PUBLIC_PREVIEW_ROUTES": "true",
+        "NEXT_DIST_DIR": ".next-hs4-verify4"
+      }
+    },
+    {
+      "name": "home-feedback",
+      "runtimeExecutable": "/Users/ankit/.nvm/versions/node/v22.19.0/bin/node",
+      "runtimeArgs": [
+        "node_modules/.bin/next",
+        "dev",
+        "-p",
+        "3151"
+      ],
+      "port": 3151,
+      "autoPort": false
+    }
+  ]
+}

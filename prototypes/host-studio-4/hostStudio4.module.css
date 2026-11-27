@@ -1,0 +1,786 @@
+/*
+ * Host Studio v3 design system.
+ *
+ * Ported from the supplied static mock (dlogos-host-studio-v3.html): its
+ * tokens, its surface recipes, its hairline treatment, its arcs. v3 is a
+ * VISUAL redesign of v2 — every tab, section and interaction v2 has, v3 has.
+ * Only the skin changed.
+ *
+ * Two layers, deliberately separate:
+ *
+ *  1. TOKENS + COMPONENT CLASSES (`hs4-*`, declared `:global` so the TSX can
+ *     carry plain class strings and a reviewer can diff v2 against v3 without
+ *     chasing a CSS-module import into every one of fifty files).
+ *
+ *  2. A PALETTE REMAP. v2 states its colours as Tailwind palette utilities
+ *     (`text-gray-500 dark:text-gray-400`, `bg-white dark:bg-gray-900`,
+ *     `border-gray-200 dark:border-white/10`) and states its LAYOUT the same
+ *     way. Re-authoring fifty files to strip only the colour half of that
+ *     vocabulary would produce a diff nobody could review and would drop
+ *     v2's spacing on the floor. So layout stays Tailwind and the palette
+ *     half is re-pointed at v3 tokens inside this scope. Specificity is
+ *     `.root.root` (0,2,0) + the utility (0,3,0), which beats Tailwind's own
+ *     dark variant `.dark .dark\:x` (0,2,0) regardless of sheet order.
+ *
+ * Theme: next-themes runs `attribute="class"`, so dark is an ancestor
+ * `.dark`, NOT prefers-color-scheme. The mock's default is dark and light is
+ * its override; that is inverted here so the cascade matches the app.
+ */
+
+/* ===== tokens ===== */
+
+.root {
+  --hs4-amber: #ffcc5f;
+  --hs4-violet: #826bff;
+  --hs4-gold-a: #947845;
+  --hs4-gold-b: #ffcc5f;
+  --hs4-gold-c: #e0c995;
+  --hs4-vg-a: #272630;
+  --hs4-vg-b: #5d4fab;
+  --hs4-vg-c: #7963f5;
+  --hs4-gold-grad: linear-gradient(100deg, var(--hs4-gold-a) 0%, var(--hs4-gold-b) 52%, var(--hs4-gold-c) 100%);
+  --hs4-violet-grad: linear-gradient(120deg, var(--hs4-vg-a) 0%, var(--hs4-vg-b) 58%, var(--hs4-vg-c) 100%);
+
+  /* light */
+  --hs4-canvas-top: #f2f1f4;
+  --hs4-canvas-bottom: #e8e6ee;
+  --hs4-surface: #ffffff;
+  --hs4-surface-2: rgba(26, 26, 26, 0.05);
+  --hs4-surface-solid: #ffffff;
+  --hs4-hairline: rgba(26, 26, 26, 0.16);
+  --hs4-hairline-soft: rgba(26, 26, 26, 0.1);
+  --hs4-hairline-strong: rgba(26, 26, 26, 0.28);
+  --hs4-t1: #1a1a1a;
+  --hs4-t2: rgba(26, 26, 26, 0.78);
+  --hs4-t3: rgba(26, 26, 26, 0.56);
+  --hs4-t4: rgba(26, 26, 26, 0.4);
+  --hs4-violet-ink: #5b41d6;
+  --hs4-amber-ink: #8a6113;
+  --hs4-violet-wash: rgba(130, 107, 255, 0.11);
+  --hs4-violet-wash-2: rgba(130, 107, 255, 0.2);
+  --hs4-amber-wash: rgba(255, 204, 95, 0.26);
+  --hs4-amber-wash-2: rgba(224, 201, 149, 0.5);
+  --hs4-swoop-hi: rgba(148, 120, 69, 0.5);
+  --hs4-swoop-lo: rgba(148, 120, 69, 0);
+  --hs4-sw-track: #d9d7e2;
+  --hs4-on-violet: #ffffff;
+  --hs4-on-gold: #1a1a1a;
+  --hs4-focus: #5b41d6;
+  --hs4-good: #0f7a46;
+  --hs4-shadow: 0 2px 4px -2px rgba(26, 26, 26, 0.06), 0 16px 36px -22px rgba(26, 26, 26, 0.22);
+  /* Translucent enough that the blur actually reads. At 0.9 the strip was
+     effectively opaque white and the backdrop-filter behind it was a no-op
+     that only cost a compositor layer — light mode looked flat while dark
+     looked glassy. */
+  --hs4-blur-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.38));
+
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  background: linear-gradient(178deg, var(--hs4-canvas-top) 0%, var(--hs4-canvas-bottom) 100%);
+  color: var(--hs4-t1);
+}
+
+:global(.dark) .root {
+  --hs4-canvas-top: #1a1a1a;
+  --hs4-canvas-bottom: #0e0922;
+  --hs4-surface: rgba(255, 255, 255, 0.035);
+  --hs4-surface-2: rgba(255, 255, 255, 0.06);
+  --hs4-surface-solid: #17161d;
+  --hs4-hairline: rgba(255, 255, 255, 0.11);
+  --hs4-hairline-soft: rgba(255, 255, 255, 0.065);
+  --hs4-hairline-strong: rgba(255, 255, 255, 0.2);
+  --hs4-t1: #ffffff;
+  --hs4-t2: rgba(255, 255, 255, 0.8);
+  --hs4-t3: rgba(255, 255, 255, 0.6);
+  --hs4-t4: rgba(255, 255, 255, 0.4);
+  --hs4-violet-ink: #a594ff;
+  --hs4-amber-ink: #ffcc5f;
+  --hs4-violet-wash: rgba(130, 107, 255, 0.14);
+  --hs4-violet-wash-2: rgba(130, 107, 255, 0.26);
+  --hs4-amber-wash: rgba(255, 204, 95, 0.13);
+  --hs4-amber-wash-2: rgba(255, 204, 95, 0.26);
+  --hs4-swoop-hi: rgba(255, 204, 95, 0.46);
+  --hs4-swoop-lo: rgba(255, 204, 95, 0);
+  --hs4-sw-track: rgba(255, 255, 255, 0.18);
+  --hs4-focus: #ffcc5f;
+  --hs4-good: #34d399;
+  --hs4-shadow: 0 20px 48px -26px rgba(0, 0, 0, 0.9);
+  --hs4-blur-bg: linear-gradient(180deg, rgba(0, 0, 0, 0.34), rgba(0, 0, 0, 0.08));
+}
+
+/* The design system on a FULL-SCREEN OVERLAY (the onboarding takeover, which
+   portals to <body> so no ancestor can trap its z-index).
+
+   It cannot just wear `.root` plus Tailwind's `fixed inset-0`: `.root` sets
+   `position: relative` at (0,1,0), the same weight as `.fixed`, and this sheet
+   loads after the utilities — so the overlay came out RELATIVE, laid out after
+   the studio at top:900, entirely below the fold. It rendered, it just was not
+   anywhere anyone could see it. `composes` keeps every token and remap from
+   `.root` while this rule, later in the file, wins the declarations that have
+   to differ. */
+.overlayRoot {
+  composes: root;
+  position: fixed;
+  inset: 0;
+  min-height: 0;
+}
+
+/* ===== v4: the masthead swoops =====
+   The brand dome tile redrawn as inline SVG (BandSwoops in StudioShell.tsx —
+   recreated, no asset files, same call as explore-delphi's ArcPattern):
+   concentric domes rising through the band's floor on its right side, where
+   the band is empty.
+
+   SCOPED TO THE BAND, not the page. Across the whole studio these crossed
+   every glass panel and read as a rendering artefact; contained to the
+   masthead they read as letterhead.
+
+   Drawn at fixed size and cropped by the band, never scaled to it: scaling
+   with the band width flattens the domes into stray hairlines on a wide
+   screen (the curvature has to stay visible inside the crop). */
+.root :global(.hs4-band) {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.root :global(.hs4-swoops) {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+/* Anchored to the BOTTOM so the domes keep their relationship to the band's
+   baseline when the identity block wraps and the band grows; anchored RIGHT
+   with a small bleed so the cluster rides the band's empty side and the
+   outer arc's foot crops at the edge instead of stopping short of it. */
+.root :global(.hs4-swoop-domes) {
+  position: absolute;
+  bottom: -1px;
+  right: 150px;
+  width: 760px;
+  height: 130px;
+}
+
+.root :global(.hs4-above) {
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== type ===== */
+
+.root :global(.hs4-eyebrow) {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--hs4-t4);
+}
+/* the gold rule the mock hangs off every eyebrow */
+.root :global(.hs4-eyebrow-rule) {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.root :global(.hs4-eyebrow-rule)::before {
+  content: "";
+  width: 26px;
+  height: 1px;
+  background: var(--hs4-gold-grad);
+  flex-shrink: 0;
+}
+/* The show's name, the largest thing in the studio. Clamped rather than fixed:
+   a long name at a flat 40px wraps the band onto a third line on a laptop. */
+.root :global(.hs4-h-page) {
+  font-size: clamp(30px, 3.2vw, 40px);
+  line-height: 1.04;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.root :global(.hs4-h-sec) {
+  font-size: 23px;
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.026em;
+}
+.root :global(.hs4-h-card) {
+  font-size: 17px;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.root :global(.hs4-hl) {
+  color: var(--hs4-amber-ink);
+}
+.root :global(.hs4-big) {
+  font-weight: 700;
+  letter-spacing: -0.032em;
+}
+
+/* ===== primitives ===== */
+
+.root :global(.hs4-panel) {
+  background: var(--hs4-surface);
+  border: 1px solid var(--hs4-hairline-soft);
+  border-radius: 20px;
+  box-shadow: var(--hs4-shadow);
+}
+.root :global(.hs4-hr) {
+  height: 1px;
+  background: var(--hs4-hairline-soft);
+  border: none;
+}
+
+/* stat cells: one hairline grid, not a row of boxes */
+.root :global(.hs4-kpis) {
+  border: 1px solid var(--hs4-hairline-soft);
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--hs4-surface);
+  box-shadow: var(--hs4-shadow);
+}
+.root :global(.hs4-kpi) {
+  border-right: 1px solid var(--hs4-hairline-soft);
+  transition: background 0.18s ease;
+}
+/* Only the LAST cell drops its divider. `.hs4-kpi:last-child` would match
+   every cell, because each one is the sole child of its own rail wrapper —
+   the same trap the list rows hit. Scope it to the wrapper instead. */
+.root :global(.hs4-kpi):only-child:last-child {
+  border-right: 1px solid var(--hs4-hairline-soft);
+}
+.root :global([data-stat-card]):last-child :global(.hs4-kpi),
+.root > :global(.hs4-kpis) > :global(.hs4-kpi):last-child {
+  border-right: none;
+}
+.root :global(.hs4-kpi):hover {
+  background: var(--hs4-surface-2);
+}
+.root :global(.hs4-k) {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--hs4-t4);
+}
+.root :global(.hs4-v) {
+  font-weight: 700;
+  font-size: 27px;
+  line-height: 1;
+  letter-spacing: -0.032em;
+  color: var(--hs4-t1);
+}
+
+/* chips */
+.root :global(.hs4-chip) {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  padding: 4px 9px;
+  border-radius: 7px;
+  line-height: 1;
+  white-space: nowrap;
+  display: inline-block;
+}
+.root :global(.hs4-chip-gold) {
+  background: var(--hs4-gold-grad);
+  color: var(--hs4-on-gold);
+  border-color: transparent;
+}
+.root :global(.hs4-chip-line) {
+  border: 1px solid var(--hs4-hairline);
+  color: var(--hs4-t3);
+}
+.root :global(.hs4-chip-violet) {
+  background: var(--hs4-violet-wash);
+  color: var(--hs4-violet-ink);
+}
+.root :global(.hs4-chip-amber) {
+  background: var(--hs4-amber-wash);
+  color: var(--hs4-amber-ink);
+}
+
+/* the mock's list row: a violet edge that grows on hover, no card */
+.root :global(.hs4-lrow) {
+  position: relative;
+  border-bottom: 1px solid var(--hs4-hairline-soft);
+  transition: padding-left 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.root :global(.hs4-lrow)::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  bottom: 9px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--hs4-violet);
+  opacity: 0;
+  transition: opacity 0.22s ease;
+}
+.root :global(.hs4-lrow):hover {
+  padding-left: 14px;
+}
+.root :global(.hs4-lrow):hover::before {
+  opacity: 1;
+}
+/* the last rule in a list is the container's own edge, so it is dropped —
+   covering both a bare row and one wrapped in an <li>, which is the shape
+   the guest pipeline uses */
+.root :global(.hs4-lrow):last-child,
+.root :global(li):last-child > :global(.hs4-lrow) {
+  border-bottom: none;
+}
+
+/* gold ring on an avatar, mask-composited like the app's own */
+.root :global(.hs4-av-ring) {
+  position: relative;
+}
+.root :global(.hs4-av-ring)::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  padding: 1px;
+  background: var(--hs4-gold-grad);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+.root :global(.hs4-av-violet) {
+  background: var(--hs4-violet-grad);
+  color: #fff;
+}
+
+/* show art: violet fill inside a gold hairline */
+/* Podcast artwork wears the app's VIOLET gradient border, the same mark it
+   gets everywhere else (docs/features/design-system/playbook.md's PodcastGradientBorder recipe). The band
+   is 3px rather than the atom's 2px: at 2px it renders as a hairline on a
+   76px mark and stops reading as the brand border at all. */
+/* Violet gradient frame directly against the artwork — no paper spacer.
+   (Ankit, 2026-08-05: "purple outline, no white space". The app's
+   PodcastGradientBorder keeps its spacer; this mark deliberately does not.) */
+.root :global(.hs4-showart) {
+  position: relative;
+  background: linear-gradient(135deg, #a78bfa, #7c3aed, #6d28d9);
+  padding: 3px;
+}
+.root :global(.hs4-showart-inner) {
+  border-radius: 15px;
+  overflow: hidden;
+  height: 100%;
+  width: 100%;
+}
+
+/* sticky chrome */
+.root :global(.hs4-topbar) {
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  background: var(--hs4-blur-bg);
+  border-bottom: 1px solid var(--hs4-hairline-soft);
+}
+
+/* The same chrome facing the other way, for a sticky footer. A separate class
+   rather than `hs4-topbar border-b-0 border-t`: the rule above is (0,2,0) and
+   Tailwind's border utilities are (0,1,0), so the bottom hairline would win
+   the cascade and the bar would wear an edge on the wrong side. */
+.root :global(.hs4-bottombar) {
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  background: var(--hs4-blur-bg);
+  border-top: 1px solid var(--hs4-hairline-soft);
+}
+
+/* tabs */
+.root :global(.hs4-tab) {
+  position: relative;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--hs4-t3);
+  border-radius: 0;
+  background: transparent;
+  transition: color 0.2s ease;
+}
+.root :global(.hs4-tab):hover {
+  color: var(--hs4-t1);
+}
+.root :global(.hs4-tab.hs4-tab-on) {
+  color: var(--hs4-t1);
+  font-weight: 700;
+  background: transparent;
+}
+.root :global(.hs4-tab.hs4-tab-on)::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 2px 2px 0 0;
+  background: var(--hs4-violet);
+}
+
+/* meters */
+.root :global(.hs4-meter) {
+  background: var(--hs4-surface-2);
+  border-radius: 99px;
+  overflow: hidden;
+}
+.root :global(.hs4-meter-fill) {
+  background: var(--hs4-violet);
+  border-radius: 99px;
+}
+.root :global(.hs4-meter-gold) :global(.hs4-meter-fill),
+.root :global(.hs4-meter-gold) > i {
+  background: var(--hs4-gold-grad);
+}
+
+/* a rise is gold, a fall is quiet — the mock's delta treatment */
+.root :global(.hs4-delta-up) {
+  color: var(--hs4-amber-ink);
+}
+
+.root :global(.hs4-snip) {
+  background: var(--hs4-surface-2);
+  border: 1px solid var(--hs4-hairline-soft);
+  color: var(--hs4-t3);
+}
+
+.root :global(.hs4-locked-inner) {
+  filter: blur(7px);
+  opacity: 0.5;
+  pointer-events: none;
+  user-select: none;
+}
+
+.root :global(:focus-visible) {
+  outline: 2px solid var(--hs4-focus);
+  outline-offset: 2px;
+  border-radius: 5px;
+}
+
+/* ===== palette remap (layer 2 — see the header note) ===== */
+
+/* text tones */
+.root.root :global(.text-gray-900),
+.root.root :global(.dark\:text-white) {
+  color: var(--hs4-t1);
+}
+.root.root :global(.text-gray-800),
+.root.root :global(.text-gray-700),
+.root.root :global(.dark\:text-gray-100),
+.root.root :global(.dark\:text-gray-200),
+.root.root :global(.dark\:text-gray-300) {
+  color: var(--hs4-t2);
+}
+.root.root :global(.text-gray-600),
+.root.root :global(.text-gray-500),
+.root.root :global(.dark\:text-gray-400) {
+  color: var(--hs4-t3);
+}
+.root.root :global(.text-gray-400),
+.root.root :global(.text-gray-300),
+.root.root :global(.dark\:text-gray-500),
+.root.root :global(.dark\:text-gray-600) {
+  color: var(--hs4-t4);
+}
+
+/* brand accents */
+.root.root :global(.text-dld-violet),
+.root.root :global(.dark\:text-violet-300),
+.root.root :global(.text-violet-300),
+.root.root :global(.text-violet-600),
+.root.root :global(.text-violet-700) {
+  color: var(--hs4-violet-ink);
+}
+.root.root :global(.text-\[\#947845\]),
+.root.root :global(.dark\:text-\[\#FFCC5F\]),
+.root.root :global(.text-\[\#FFCC5F\]) {
+  color: var(--hs4-amber-ink);
+}
+.root.root :global(.text-emerald-700),
+.root.root :global(.text-emerald-600),
+.root.root :global(.dark\:text-emerald-300),
+.root.root :global(.dark\:text-emerald-400),
+.root.root :global(.text-emerald-300) {
+  color: var(--hs4-good);
+}
+
+/* surfaces */
+.root.root :global(.bg-white),
+.root.root :global(.dark\:bg-gray-900),
+.root.root :global(.dark\:bg-gray-950),
+.root.root :global(.dark\:bg-\[\#0b0b0f\]) {
+  background-color: var(--hs4-surface);
+}
+.root.root :global(.bg-gray-50),
+.root.root :global(.bg-gray-100),
+.root.root :global(.bg-gray-200),
+.root.root :global(.bg-white\/5),
+.root.root :global(.bg-white\/10),
+.root.root :global(.bg-white\/\[0\.03\]),
+.root.root :global(.bg-white\/\[0\.06\]),
+.root.root :global(.dark\:bg-white\/5),
+.root.root :global(.dark\:bg-white\/10),
+.root.root :global(.dark\:bg-white\/\[0\.02\]),
+.root.root :global(.dark\:bg-white\/\[0\.03\]),
+.root.root :global(.dark\:bg-white\/\[0\.06\]) {
+  background-color: var(--hs4-surface-2);
+}
+.root.root :global(.bg-dld-violet\/10),
+.root.root :global(.dark\:bg-dld-violet\/10) {
+  background-color: var(--hs4-violet-wash);
+}
+.root.root :global(.bg-dld-violet\/20),
+.root.root :global(.dark\:bg-dld-violet\/20) {
+  background-color: var(--hs4-violet-wash-2);
+}
+.root.root :global(.bg-\[\#FFCC5F\]\/15),
+.root.root :global(.bg-\[\#947845\]\/10),
+.root.root :global(.bg-\[\#947845\]\/5),
+.root.root :global(.dark\:bg-\[\#FFCC5F\]\/5),
+.root.root :global(.dark\:bg-\[\#FFCC5F\]\/15) {
+  background-color: var(--hs4-amber-wash);
+}
+
+/* hairlines */
+.root.root :global(.border-gray-100),
+.root.root :global(.border-gray-200),
+.root.root :global(.border-gray-300),
+.root.root :global(.dark\:border-white\/5),
+.root.root :global(.dark\:border-white\/10),
+.root.root :global(.dark\:border-white\/20) {
+  border-color: var(--hs4-hairline-soft);
+}
+.root.root :global(.divide-gray-100) > :not([hidden]) ~ :not([hidden]),
+.root.root :global(.divide-gray-200) > :not([hidden]) ~ :not([hidden]),
+.root.root :global(.dark\:divide-white\/5) > :not([hidden]) ~ :not([hidden]),
+.root.root :global(.dark\:divide-white\/10) > :not([hidden]) ~ :not([hidden]) {
+  border-color: var(--hs4-hairline-soft);
+}
+.root.root :global(.border-dld-violet\/40),
+.root.root :global(.border-dld-violet\/30) {
+  border-color: var(--hs4-violet-wash-2);
+}
+.root.root :global(.border-\[\#947845\]\/40),
+.root.root :global(.dark\:border-\[\#FFCC5F\]\/40) {
+  border-color: var(--hs4-amber-wash-2);
+}
+
+/* v3 rounds its surfaces harder than v2 did */
+.root.root :global(.rounded-xl),
+.root.root :global(.rounded-2xl) {
+  border-radius: 20px;
+}
+.root.root :global(.rounded-lg) {
+  border-radius: 12px;
+}
+
+/* Author carries display, DM Sans carries UI — the mock's split. Both load
+   app-wide already, so this only re-points what v2 left on the app default. */
+.root :global(.font-author) {
+  letter-spacing: -0.02em;
+}
+.root :global(.font-mono) {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root :global(*),
+  .root :global(*)::before,
+  .root :global(*)::after {
+    transition-duration: 1ms !important;
+    animation-duration: 1ms !important;
+  }
+}
+
+/* ===== v4: glass surfaces =====
+   The mock only glassed the sticky strip. v4 carries the same treatment down
+   onto the page's own surfaces, which is what makes the gradient canvas and
+   the ambient arcs read THROUGH the studio rather than behind a wall of
+   opaque cards.
+
+   The tint is stated here rather than reusing --hs4-surface because that
+   token is opaque white in light mode; a blur behind an opaque fill is a
+   no-op that costs a compositor layer. */
+.root {
+  --hs4-glass: rgba(255, 255, 255, 0.62);
+  --hs4-glass-2: rgba(255, 255, 255, 0.42);
+}
+:global(.dark) .root {
+  --hs4-glass: rgba(255, 255, 255, 0.055);
+  --hs4-glass-2: rgba(255, 255, 255, 0.03);
+}
+
+.root :global(.hs4-glass) {
+  background: var(--hs4-glass);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  border: 1px solid var(--hs4-hairline-soft);
+  border-radius: 20px;
+  box-shadow: var(--hs4-shadow);
+}
+/* A glass panel that is SELECTED. It has to live here rather than as a
+   `border-dld-violet` on the element: `.hs4-glass` sets its own border at
+   (0,2,0) and any Tailwind border utility is (0,1,0), so the selection would
+   lose the cascade and the state would come down to a small check mark. The
+   inset ring doubles the edge's weight without moving the box a pixel, so
+   selecting a card cannot reflow the grid around it. */
+.root :global(.hs4-glass-sel) {
+  border-color: var(--hs4-violet);
+  box-shadow: inset 0 0 0 1px var(--hs4-violet), var(--hs4-shadow);
+}
+
+/* The quieter one, for cells nested INSIDE a glass panel: a second full-
+   strength blur over the first just muddies what the first already softened. */
+.root :global(.hs4-glass-2) {
+  background: var(--hs4-glass-2);
+  border: 1px solid var(--hs4-hairline-soft);
+  border-radius: 14px;
+}
+
+/* The gold rule the mock hangs off a section head, as a standalone band edge. */
+.root :global(.hs4-rule-gold) {
+  border-top: 1px solid transparent;
+  border-image: var(--hs4-gold-grad) 1;
+}
+
+/* ===== v4: chrome buttons =====
+   Ported from the mock's `.btn` / `.btn-quiet` / `.btn-sm`.
+
+   The identity band's actions are CHROME, not calls to action: the app's
+   violet `secondary` Button reads as two competing primaries up there, and
+   its violet ink and glow are fixed across themes, so it fights the canvas in
+   one of them whichever way it is tuned. This recipe is token-driven, so it
+   flips with the theme by construction. */
+.root :global(.hs4-btn) {
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.16s ease,
+    border-color 0.16s ease, color 0.16s ease;
+}
+.root :global(.hs4-btn):active {
+  transform: translateY(1px);
+}
+.root :global(.hs4-btn):focus-visible {
+  outline: 2px solid var(--hs4-focus);
+  outline-offset: 2px;
+}
+.root :global(.hs4-btn-quiet) {
+  background: var(--hs4-surface-2);
+  color: var(--hs4-t1);
+  border-color: var(--hs4-hairline);
+}
+.root :global(.hs4-btn-quiet):hover {
+  border-color: var(--hs4-hairline-strong);
+}
+
+/* ===== v4: the app Button, re-skinned =====
+   Every Button in the studio is the app atom, and every non-primary one is
+   its `secondary` variant (now the atom's soft-fill secondary, hooked here by
+   its stable `btn-secondary` class — it used to be the gradient-border one).
+   Re-pointed at the v4 chrome language (hairline, surface fill, theme ink) so
+   the violet primaries are the only loud buttons left.
+
+   These blocks sit at the END of the file deliberately: they tie the remap's
+   text rules at (0,3,0), and source order is what lets them win. Geometry
+   (h-9 px-6) stays the atom's, same split as the rest of the remap layer. */
+.root.root :global(.btn-secondary) {
+  background: var(--hs4-surface-2);
+  border: 1px solid var(--hs4-hairline);
+  color: var(--hs4-t1);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  transition: border-color 0.16s ease, background 0.16s ease,
+    transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+/* The gradient border and the hover shimmer are both pseudo layers. */
+.root.root :global(.btn-secondary)::before,
+.root.root :global(.btn-secondary)::after {
+  content: none;
+}
+.root.root :global(.btn-secondary):hover {
+  border-color: var(--hs4-hairline-strong);
+}
+.root.root :global(.btn-secondary):active {
+  transform: translateY(1px);
+}
+.root.root :global(.btn-secondary):focus-visible {
+  outline: 2px solid var(--hs4-focus);
+  outline-offset: 2px;
+}
+
+/* ===== v4: switches =====
+   The hand-rolled role="switch" sliders authored their track and knob as
+   Tailwind bg-white / bg-gray-* — vocabulary the remap re-points at SURFACE
+   tokens, which in dark collapsed track and knob into two near-identical
+   charcoals. A dedicated recipe outside the remapped vocabulary, so the
+   states stay legible in both themes: hairline-edged track, solid white
+   knob with a drop shadow that carries it on the violet on-state too. */
+.root :global(.hs4-sw) {
+  background: var(--hs4-sw-track);
+  box-shadow: inset 0 0 0 1px var(--hs4-hairline);
+}
+.root :global(.hs4-sw-on) {
+  background: var(--hs4-violet);
+  box-shadow: none;
+}
+.root :global(.hs4-sw-knob) {
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(10, 8, 20, 0.45);
+}
+
+/* ===== v4: guest side panel motion =====
+   LOCAL classes, not :global, and imported by GuestDrawer directly: the
+   panel portals to <body> to escape the studio's stacking contexts, so the
+   `.root :global(...)` pattern the rest of this file uses can never reach it
+   — and css-loader's pure mode forbids a bare :global rule outright. A local
+   class is just a hashed name; it works anywhere in the document.
+
+   Entrance is a one-shot keyframe (runs on mount, no state); exit is a
+   transform transition driven by a `closing` flag, with unmount on a TIMER of
+   the same duration — never on animationend, which a hidden tab pauses (g50). */
+@keyframes hs4-panel-in {
+  from { transform: translateX(100%); }
+}
+@keyframes hs4-fade-in {
+  from { opacity: 0; }
+}
+.sheet {
+  animation: hs4-panel-in 0.3s cubic-bezier(0.32, 0.72, 0.28, 1);
+  transition: transform 0.26s cubic-bezier(0.32, 0.72, 0.28, 1);
+  will-change: transform;
+}
+/* Width joins the transition only when the chevron drives it. While the drag
+   handle does, the width must track the pointer with zero lag. */
+.sheetGliding {
+  transition: transform 0.26s cubic-bezier(0.32, 0.72, 0.28, 1), width 0.26s cubic-bezier(0.32, 0.72, 0.28, 1);
+}
+.sheetBackdrop {
+  animation: hs4-fade-in 0.25s ease;
+  transition: opacity 0.24s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sheet,
+  .sheetGliding,
+  .sheetBackdrop {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}

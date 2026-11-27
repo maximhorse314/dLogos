@@ -1,0 +1,128 @@
+<!-- @screen name="Host Dashboard — analytics" -->
+<style>
+  .hd-wrap { max-width: 1040px; margin: 0 auto; padding: 34px 24px 90px; }
+  .kpi-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .kpi { padding: 16px 18px; }
+  .kpi .n { font-family: var(--dld-font-display); font-weight: 700; font-size: 26px; }
+  .kpi .l { font-size: 11.5px; color: var(--dld-text-mute); margin-top: 2px; }
+  .funnel-bar { display: flex; align-items: center; gap: 12px; padding: 9px 0; }
+  .funnel-bar .fb { height: 26px; border-radius: 7px; background: linear-gradient(90deg,#7963F5,#826BFF); }
+  .hd-grid { display: grid; grid-template-columns: minmax(0,1fr) 340px; gap: 26px; align-items: start; }
+  section.blk { margin-bottom: 26px; }
+  html.mobile .kpi-strip { grid-template-columns: 1fr 1fr; }
+  html.mobile .hd-grid { grid-template-columns: 1fr; }
+  body { padding-bottom: 60px; }
+</style>
+
+<div class="app-shell">
+  <div id="rail"></div>
+  <div class="main-col">
+    <div id="top"></div>
+    <div class="hd-wrap" id="page"></div>
+  </div>
+</div>
+
+<script>
+  const { C, DB, fmtN, fmtUsd, icon, railNav, topNav, chiron, goldRing, podMark, podShort, sparkSvg, sourceMix, showToast } = window.LIB;
+  const P = DB.podcasts["jre"];
+  const rooms = (C.nextGuests[P.id] || []).map(id => DB.campaign(id));
+  const capital = rooms.reduce((s, c) => s + c.pledgedUsd + c.boostUsd, 0);
+  const ep = C.episodes.find(e => e.podcast === P.id);
+  const avg = k => Math.round(rooms.reduce((s, c) => s + c.voteSources[k], 0) / rooms.length);
+
+  document.getElementById("rail").outerHTML = railNav("activity");
+  document.getElementById("top").outerHTML = topNav({});
+
+  document.getElementById("page").innerHTML = `
+    <div class="row gap6" style="font-size:12.5px;color:var(--dld-text-mute);margin-bottom:18px">Host Studio <span>›</span> <span style="color:var(--dld-text-soft);font-weight:500">Analytics</span></div>
+    <div class="row gap14" style="margin-bottom:22px;flex-wrap:wrap">
+      ${podMark(podShort(P), 52, 12)}
+      <div style="flex:1;min-width:240px">
+        <h1 class="type-h4">Demand analytics</h1>
+        <p class="type-bodyS" style="color:var(--dld-text-mute);margin-top:4px">What your audience is telling you — in signatures, dollars, and questions.</p>
+      </div>
+      <div class="tabs"><button class="tab active">30 days</button><button class="tab">Quarter</button><button class="tab">All-time</button></div>
+    </div>
+
+    <section class="blk kpi-strip">
+      <div class="card kpi"><div class="n tnum" data-countup="${P.votes}">0</div><div class="l">signatures all-time</div></div>
+      <div class="card kpi"><div class="n tnum" style="color:#946c12">${fmtUsd(capital)}</div><div class="l">conditional capital live</div></div>
+      <div class="card kpi"><div class="n tnum">+412</div><div class="l">signatures this month</div></div>
+      <div class="card kpi"><div class="n tnum" style="color:var(--dld-teal-deep)">64%</div><div class="l">avg audience overlap</div></div>
+    </section>
+
+    <div class="hd-grid">
+      <div>
+        <section class="blk card" style="padding:18px">
+          <div class="mono-label" style="margin-bottom:12px">Signatures · last 12 weeks</div>
+          ${sparkSvg(rooms[0].momentum.map((v, i) => rooms.reduce((s, c) => s + (c.momentum[i] || 0), 0)), 560, 90, "#7C3AED", "rgba(124,58,237,.08)")}
+          <div class="row" style="justify-content:space-between;margin-top:8px">
+            <span class="type-captionS" style="color:var(--dld-text-mute)">Apr 21</span><span class="type-captionS" style="color:var(--dld-text-mute)">today</span>
+          </div>
+        </section>
+
+        <section class="blk card" style="padding:18px">
+          <div class="mono-label" style="margin-bottom:12px">The demand funnel · this month</div>
+          ${[["Page visits", 48200, 100], ["Signatures", 4120, 62], ["Rallies (cards posted)", 940, 34], ["Conditional pledges", 212, 18]].map(([l, n, w]) => `
+            <div class="funnel-bar">
+              <span class="mono-label" style="min-width:150px">${l}</span>
+              <div class="fb" style="width:${w}%"></div>
+              <span class="tnum" style="font-family:var(--dld-font-display);font-weight:700;font-size:13px">${fmtN(n)}</span>
+            </div>`).join("")}
+        </section>
+
+        <section class="blk card" style="padding:18px">
+          <div class="mono-label" style="margin-bottom:10px">Campaign → episode performance</div>
+          <div class="row gap12" style="flex-wrap:wrap">
+            ${podMark(podShort(P), 44)}
+            <div style="flex:1;min-width:220px">
+              <div style="font-family:var(--dld-font-display);font-weight:600;font-size:14.5px">${ep.title}</div>
+              <div class="type-captionS" style="color:var(--dld-text-mute)">aired ${ep.publishedAt} · booked from a ${fmtN(ep.fromCampaign.votes)}-signature room</div>
+            </div>
+          </div>
+          <div class="capital-row" style="margin-top:12px">
+            <span class="cap teal"><strong>${fmtN(ep.momentsShared)}</strong> moments clipped</span>
+            <span class="cap gold"><strong>${fmtUsd(ep.fromCampaign.pledgedUsd)}</strong> released</span>
+            <span class="cap"><strong>★ ${ep.rating}</strong> room rating</span>
+            <span class="cap clay"><strong>2.1M</strong> clip views driven</span>
+          </div>
+        </section>
+      </div>
+
+      <aside>
+        <div class="card" style="padding:16px;margin-bottom:14px">
+          <div class="mono-label" style="margin-bottom:10px">Where demand comes from</div>
+          ${sourceMix({ voteSources: { x: avg("x"), youtube: avg("youtube"), reddit: avg("reddit"), direct: avg("direct") } })}
+          <div class="divider" style="margin:12px 0"></div>
+          <div class="mono-label" style="margin-bottom:8px">What they want to hear</div>
+          ${["Politics", "Free Speech", "Bitcoin", "Longevity"].map((t, i) => `
+            <div class="row gap10" style="padding:6px 0">
+              <span class="type-bodyS" style="min-width:90px">${t}</span>
+              <div class="bar" style="flex:1"><div class="fill ${["", "teal", "gold", "clay"][i]}" style="width:${[78, 64, 51, 33][i]}%"></div></div>
+            </div>`).join("")}
+        </div>
+        <div class="card card-paper" style="padding:16px;margin-bottom:14px">
+          <div class="mono-label" style="margin-bottom:8px">Top rooms by $/signature</div>
+          ${[...rooms].sort((a, b) => (b.pledgedUsd + b.boostUsd) / b.votes - (a.pledgedUsd + a.boostUsd) / a.votes).map(c => `
+            <div class="row gap10" style="padding:7px 0;border-top:1px solid var(--dld-rule)">
+              ${goldRing(c.g.initials, 26)}
+              <span style="flex:1;font-family:var(--dld-font-display);font-weight:600;font-size:12.5px">${c.g.name}</span>
+              <span class="tnum type-captionS" style="color:#946c12">${fmtUsd(Math.round((c.pledgedUsd + c.boostUsd) / c.votes))}/sig</span>
+            </div>`).join("")}
+        </div>
+        <div class="card card-ink" style="padding:16px">
+          <div class="mono-label" style="color:rgba(255,255,255,.5);margin-bottom:8px">Export</div>
+          <p class="type-bodyS" style="color:rgba(255,255,255,.75);margin-bottom:10px">Demand report for sponsors — PDF, one page, receipts included.</p>
+          <button class="btn btn-sm btn-gold js-export" style="width:100%"><span class="gleam"></span><span class="lbl">Generate report</span></button>
+        </div>
+      </aside>
+    </div>`;
+
+  window.LIB.countUpAll();
+  document.addEventListener("click", (e) => {
+    if (e.target.closest(".js-export")) showToast("Report drafted — demand, capital, and the receipts");
+    const t = e.target.closest(".tab");
+    if (t) { document.querySelectorAll(".tab").forEach(x => x.classList.remove("active")); t.classList.add("active"); }
+  });
+  document.body.insertAdjacentHTML("beforeend", chiron());
+</script>

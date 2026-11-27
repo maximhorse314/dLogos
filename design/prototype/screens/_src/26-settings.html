@@ -1,0 +1,81 @@
+<!-- @screen name="Settings" -->
+<style>
+  .st-wrap { max-width: 760px; margin: 0 auto; padding: 34px 24px 90px; }
+  .pref-row { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--dld-rule); }
+  .amt-sm { font-family: var(--dld-font-display); font-weight: 700; font-size: 13px; padding: 8px 14px; border-radius: 9px; background: #fff; box-shadow: inset 0 0 0 1px var(--dld-border); transition: all .15s; }
+  .amt-sm.on { background: #14121F; color: #FFCC5F; }
+  section.blk { margin-bottom: 22px; }
+  html.mobile .st-wrap { padding: 22px 16px 100px; }
+  body { padding-bottom: 60px; }
+</style>
+
+<div class="app-shell">
+  <div id="rail"></div>
+  <div class="main-col">
+    <div id="top"></div>
+    <div class="st-wrap" id="page"></div>
+  </div>
+</div>
+
+<script>
+  const { C, icon, railNav, topNav, tealHex, showToast } = window.LIB;
+  const me = C.fans.find(f => f.id === C.me.fan);
+  document.getElementById("rail").outerHTML = railNav("activity");
+  document.getElementById("top").outerHTML = topNav({});
+
+  document.getElementById("page").innerHTML = `
+    <div class="eyebrow" style="margin-bottom:8px">Settings</div>
+    <h1 class="type-h4" style="margin-bottom:22px">Your corner, your rules.</h1>
+
+    <section class="blk card" style="padding:18px">
+      <div class="mono-label" style="margin-bottom:12px">Identity</div>
+      <div class="row gap14" style="flex-wrap:wrap">
+        ${tealHex(me.initials, 56)}
+        <div style="flex:1;min-width:220px">
+          <label class="field-label">Display name</label>
+          <input class="field" value="${me.name}" style="margin-bottom:10px">
+          <label class="field-label">Handle</label>
+          <input class="field" value="${me.handle}">
+        </div>
+      </div>
+      <div class="pref-row" style="margin-top:14px"><span style="flex:1;font-size:13.5px">Show my name on public signatures<br><span class="type-captionS" style="color:var(--dld-text-mute)">Off = you appear as "A fan from ${me.city}"</span></span><span class="switch on js-sw"></span></div>
+      <div class="pref-row"><span style="flex:1;font-size:13.5px">Show my city</span><span class="switch on js-sw"></span></div>
+    </section>
+
+    <section class="blk card" style="padding:18px">
+      <div class="mono-label" style="margin-bottom:12px">Pledging defaults</div>
+      <label class="field-label" style="margin-bottom:8px">Default pledge amount</label>
+      <div class="row gap8 wrap" style="margin-bottom:14px">
+        <button class="amt-sm">$25</button><button class="amt-sm on">$50</button><button class="amt-sm">$100</button><button class="amt-sm">$250</button>
+      </div>
+      <div class="pref-row"><span style="flex:1;font-size:13.5px">Join org matching automatically<br><span class="type-captionS" style="color:var(--dld-text-mute)">When an org matches a room you've pledged to</span></span><span class="switch on js-sw"></span></div>
+      <div class="pref-row"><span style="flex:1;font-size:13.5px">Payment method</span><span class="type-captionS" style="color:var(--dld-text-mute)">Visa ·· 4242</span><button class="btn btn-xs btn-ghost"><span class="lbl">Change</span></button></div>
+      <div class="pref-row"><span style="flex:1;font-size:13.5px">Pledge window<br><span class="type-captionS" style="color:var(--dld-text-mute)">Charged only if the episode airs within…</span></span><span class="badge badge-tag" style="height:24px">6 months</span></div>
+    </section>
+
+    <section class="blk card" style="padding:18px">
+      <div class="mono-label" style="margin-bottom:12px">Connected accounts</div>
+      <div class="pref-row" style="border-top:none"><span class="sg-src x" style="width:26px;height:26px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:11px">𝕏</span><span style="flex:1;font-size:13.5px">${me.handle}</span><span class="badge badge-live" style="height:22px;font-size:10.5px">Connected</span></div>
+      <div class="pref-row"><span style="width:26px;text-align:center">✉️</span><span style="flex:1;font-size:13.5px">priya@…com</span><span class="badge badge-live" style="height:22px;font-size:10.5px">Connected</span></div>
+    </section>
+
+    <section class="blk card" style="padding:18px;border-color:rgba(239,68,68,.3)">
+      <div class="mono-label" style="color:var(--dld-destructive);margin-bottom:8px">Danger zone</div>
+      <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:10px">
+        <div><div style="font-family:var(--dld-font-display);font-weight:600;font-size:13.5px">Delete account</div>
+        <div class="type-captionS" style="color:var(--dld-text-mute)">Signatures anonymize; active pledges cancel (never charged).</div></div>
+        <button class="btn btn-sm btn-ghost" style="color:var(--dld-destructive)"><span class="lbl">Delete…</span></button>
+      </div>
+    </section>
+    <div class="row" style="justify-content:flex-end;gap:10px">
+      <button class="btn btn-md btn-ghost"><span class="lbl">Discard</span></button>
+      <button class="btn btn-md btn-primary js-save"><span class="gleam"></span><span class="lbl">Save changes</span></button>
+    </div>`;
+
+  document.addEventListener("click", (e) => {
+    const sw = e.target.closest(".js-sw"); if (sw) sw.classList.toggle("on");
+    const a = e.target.closest(".amt-sm");
+    if (a) { a.parentElement.querySelectorAll(".amt-sm").forEach(x => x.classList.remove("on")); a.classList.add("on"); }
+    if (e.target.closest(".js-save")) showToast("Saved — your corner is up to date");
+  });
+</script>

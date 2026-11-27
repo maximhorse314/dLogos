@@ -1,0 +1,190 @@
+/* The phone's tab bar (islands/MobileTabBar): a floating glass pill below md, the same for signed-in and
+ * signed-out visitors, on every page of the shell. A page that pins its own bar to the bottom (a section nav, the
+ * nomination's Vote bar) stacks it above this one through `--tab-bar-h` (styles/app.css). A page left behind
+ * stays mounted under React's hidden Activity (inline `display: none !important`), so its section nav is
+ * skipped: `[data-section-nav]:not([style*="display: none"] *)`. */
+
+.bar {
+  --tab-glass: rgba(251, 246, 240, 0.88);
+  --tab-solid: #fbf6f0;
+  --tab-hairline: rgba(37, 22, 51, 0.08);
+  --tab-label: #4f4560;
+  --tab-active: #4c33c4;
+  --tab-pill: rgba(130, 107, 255, 0.12);
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+  z-index: 40;
+  display: none;
+  height: 64px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 6px;
+  border: 1px solid var(--tab-hairline);
+  border-radius: 9999px;
+  background: var(--tab-glass);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  box-shadow: 0 10px 30px -14px rgba(37, 22, 51, 0.35);
+}
+:global(.dark) .bar,
+.bar[data-tone="dark"] {
+  --tab-glass: rgba(14, 11, 22, 0.86);
+  --tab-solid: #0e0b16;
+  --tab-hairline: rgba(255, 255, 255, 0.08);
+  --tab-label: #b9b0c9;
+  --tab-active: #c8bdff;
+  --tab-pill: rgba(130, 107, 255, 0.22);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .bar {
+    background: var(--tab-solid);
+  }
+}
+/* Search opens from the bar as a full-screen sheet (z-50): the bar stays over it, so the tabs never go away. */
+.bar[data-search-open] {
+  z-index: 60;
+}
+
+/* Holds the bar's room (and a gap) at the end of the page, so the footer is never under it. */
+.spacer {
+  display: none;
+  height: calc(var(--tab-bar-h, 0px) + 8px);
+}
+
+@media (max-width: 767.98px) {
+  .bar {
+    display: grid;
+  }
+  .spacer {
+    display: block;
+  }
+}
+/* A page that pins its own bars above this one: room for them too, the section nav (45px) and, on a nomination,
+   the Vote bar over it (56px). */
+:global(html:has([data-section-nav]:not([style*="display: none"] *))) .spacer {
+  height: calc(var(--tab-bar-h, 0px) + 8px + 45px);
+}
+:global(html:has([data-mobile-vote-bar]:not([style*="display: none"] *))) .spacer {
+  height: calc(var(--tab-bar-h, 0px) + 8px + 101px);
+}
+
+/* On a page with a section nav (a pushed screen), a back arrow takes the top bar's top left (islands/TopBackButton). */
+.topBack {
+  display: none;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.topBack:active {
+  background: rgba(130, 107, 255, 0.12);
+}
+.topBack:focus-visible {
+  outline: 2px solid #826bff;
+  outline-offset: -2px;
+}
+@media (max-width: 767.98px) {
+  :global(html:has([data-section-nav]:not([style*="display: none"] *))) .topBack {
+    display: inline-flex;
+  }
+}
+
+/* The active tab's capsule, slid under it by --tab-index. */
+.pill {
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: 6px;
+  width: calc((100% - 12px) / 4);
+  border-radius: 9999px;
+  background: var(--tab-pill);
+  transform: translateX(calc(var(--tab-index, 0) * 100%));
+  transition: transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.bar[data-active="none"] .pill {
+  opacity: 0;
+}
+
+/* A link, or for a signed-out visitor a button that opens sign-in: the same box either way. */
+.tab {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  min-width: 0;
+  min-height: 44px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  border-radius: 9999px;
+  background: none;
+  cursor: pointer;
+  font-family: var(--font-author, "Author"), sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--tab-label);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: transform 120ms ease;
+}
+.tab:active {
+  transform: scale(0.96);
+}
+.tab[aria-current="page"] {
+  color: var(--tab-active);
+}
+.tab:focus-visible {
+  outline: 2px solid var(--tab-active);
+  outline-offset: -2px;
+}
+
+.label {
+  max-width: 100%;
+  overflow: hidden;
+  padding: 0 2px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.icon {
+  position: relative;
+  display: inline-flex;
+}
+.icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.badge {
+  position: absolute;
+  top: -5px;
+  left: 13px;
+  display: flex;
+  min-width: 17px;
+  height: 17px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  border-radius: 9999px;
+  background: #826bff;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pill,
+  .tab {
+    transition: none;
+  }
+}

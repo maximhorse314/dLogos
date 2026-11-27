@@ -1,0 +1,32 @@
+<!-- @dsCard group="Foundations" name="Atmosphere" subtitle="Film grain · paper depths · rules · shadows · radii" width="920" height="640" -->
+<style>
+  .grain-demo { position: relative; overflow: hidden; }
+  .grain-demo .noise-local { position: absolute; inset: 0; pointer-events: none; opacity: .05; mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxNjAnIGhlaWdodD0nMTYwJz48ZmlsdGVyIGlkPSduJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nMC44NScgbnVtT2N0YXZlcz0nMycgc3RpdGNoVGlsZXM9J3N0aXRjaCcvPjwvZmlsdGVyPjxyZWN0IHdpZHRoPScxMDAlJyBoZWlnaHQ9JzEwMCUnIGZpbHRlcj0ndXJsKCNuKScvPjwvc3ZnPg=="); }
+</style>
+<div class="demo-block">
+  <p class="demo-note">Film-grain texture — every surface breathes (fixed .noise-overlay, 3.5% multiply)</p>
+  <div class="demo-row">
+    <div class="grain-demo" style="width:270px;height:130px;border-radius:14px;background:var(--dld-surface)"><div class="noise-local"></div><div style="padding:16px"><span class="eyebrow">paper + grain</span></div></div>
+    <div class="grain-demo" style="width:270px;height:130px;border-radius:14px;background:var(--dld-surface-deep)"><div class="noise-local"></div><div style="padding:16px"><span class="eyebrow">paper-deep + grain</span></div></div>
+    <div class="grain-demo" style="width:270px;height:130px;border-radius:14px;background:#14121F"><div class="noise-local" style="mix-blend-mode:screen;opacity:.07"></div><div style="padding:16px"><span class="eyebrow" style="color:rgba(255,255,255,.6)">ink + grain</span></div></div>
+  </div>
+</div>
+<div class="demo-block">
+  <p class="demo-note">Rules — hairline structure, editorial column feel</p>
+  <div style="max-width:560px">
+    <div style="padding:10px 0;border-bottom:1px solid var(--dld-rule)" class="type-bodyS">Hairline rule — rgba(ink, .12)</div>
+    <div style="padding:10px 0;border-bottom:1px solid var(--dld-rule-strong)" class="type-bodyS">Strong rule — rgba(ink, .32)</div>
+    <div style="padding:10px 0" class="type-bodyS" >Content sits in calm columns between rules.</div>
+  </div>
+</div>
+<div class="demo-block">
+  <p class="demo-note">Shadows &amp; radii</p>
+  <div class="demo-row">
+    <div style="width:120px;height:72px;border-radius:8px;background:#fff;box-shadow:var(--dld-shadow-sm);display:flex;align-items:center;justify-content:center" class="type-captionS">sm · r-8</div>
+    <div style="width:120px;height:72px;border-radius:12px;background:#fff;box-shadow:var(--dld-shadow-md);display:flex;align-items:center;justify-content:center" class="type-captionS">md · r-12</div>
+    <div style="width:120px;height:72px;border-radius:14px;background:#fff;box-shadow:var(--dld-shadow-lg);display:flex;align-items:center;justify-content:center" class="type-captionS">lg · r-14</div>
+    <div style="width:120px;height:72px;border-radius:14px;background:#fff;box-shadow:var(--dld-shadow-violet);display:flex;align-items:center;justify-content:center" class="type-captionS">violet glow</div>
+    <div style="width:120px;height:72px;border-radius:14px;background:#fff;box-shadow:var(--dld-shadow-gold);display:flex;align-items:center;justify-content:center" class="type-captionS">gold glow</div>
+  </div>
+</div>

@@ -1,0 +1,138 @@
+<!-- @screen name="Org — Sound Money Collective" -->
+<style>
+  .oi-head { padding: 36px 0 26px; display: flex; gap: 22px; align-items: flex-start; flex-wrap: wrap; }
+  .oi-grid { display: grid; grid-template-columns: minmax(0,1fr) 330px; gap: 28px; align-items: start; }
+  .treasury { border-radius: 16px; background: #14121F; color: #fff; padding: 20px 22px; }
+  section.blk { margin-bottom: 28px; }
+  .ledger-row { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-top: 1px solid var(--dld-rule); font-size: 13.5px; }
+  html.mobile .oi-grid { grid-template-columns: 1fr; }
+  body { padding-bottom: 60px; }
+</style>
+
+<div class="app-shell">
+  <div id="rail"></div>
+  <div class="main-col">
+    <div id="top"></div>
+    <div class="container">
+      <div id="head"></div>
+      <div class="oi-grid">
+        <div id="main"></div>
+        <aside id="side" style="position:sticky;top:84px"></aside>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const { C, DB, fmtN, fmtUsd, icon, railNav, topNav, chiron, goldRing, tealHex, orgSeal, podShort, pledgeMeter, showToast } = window.LIB;
+  const o = C.orgs.find(x => x.id === "sound-money");
+  const rooms = o.campaignsBacked.map(id => DB.campaign(id));
+  const boosts = C.pledges.filter(p => p.org === o.id);
+
+  document.getElementById("rail").outerHTML = railNav("trending");
+  document.getElementById("top").outerHTML = topNav({});
+
+  document.getElementById("head").innerHTML = `
+    <div class="row gap6" style="font-size:12.5px;color:var(--dld-text-mute);margin-top:16px">Orgs <span>›</span> <span style="color:var(--dld-text-soft);font-weight:500">${o.name}</span></div>
+    <div class="oi-head">
+      ${orgSeal(o.initials, 84)}
+      <div style="flex:1;min-width:280px">
+        <div class="row gap10" style="flex-wrap:wrap">
+          <h1 style="font-family:var(--dld-font-display);font-weight:600;font-size:32px;letter-spacing:-.015em">${o.name}</h1>
+          <span class="node-chip node-sponsor">Sponsor org</span>
+        </div>
+        <p class="serif-italic" style="font-size:18px;color:var(--dld-text-soft);margin-top:8px;max-width:540px">“${o.mission}”</p>
+        <div class="capital-row" style="margin-top:12px">
+          <span class="cap"><strong>${fmtN(o.members)}</strong> members</span>
+          <span class="cap gold"><strong>${fmtUsd(o.pooledUsd)}</strong> pooled</span>
+          <span class="cap teal"><strong>${rooms.length}</strong> rooms backed</span>
+        </div>
+      </div>
+      <div class="col gap10" style="align-items:flex-end">
+        <button class="btn btn-md btn-clay js-join"><span class="lbl">Join the org</span></button>
+        <button class="btn btn-md btn-ghost"><span class="lbl">${icon("share", 14, 2)} Share</span></button>
+      </div>
+    </div>`;
+
+  document.getElementById("main").innerHTML = `
+    <section class="blk">
+      <div class="eyebrow" style="margin-bottom:6px">Where the pool points</div>
+      <h2 class="sec-title" style="margin-bottom:14px">Rooms we're backing</h2>
+      ${rooms.map(c => `
+        <div class="card" style="padding:18px;margin-bottom:12px">
+          <div class="row gap12" style="margin-bottom:12px">
+            ${goldRing(c.g.initials, 44)}
+            <div style="flex:1"><div style="font-family:var(--dld-font-display);font-weight:600;font-size:15.5px">${c.g.name} → ${c.p.name}</div>
+            <div class="type-captionS" style="color:var(--dld-text-mute)">boosted ${fmtUsd(boosts.find(b => b.campaign === c.id)?.amountUsd || 2500)} · matching fan pledges this week</div></div>
+            <span class="badge badge-gold" style="height:24px">SPONSOR</span>
+          </div>
+          ${pledgeMeter(c, { pulse: false })}
+        </div>`).join("")}
+    </section>
+
+    <section class="blk">
+      <div class="eyebrow" style="margin-bottom:6px">Every dollar public</div>
+      <h2 class="sec-title" style="margin-bottom:10px">Boost ledger</h2>
+      <div class="card" style="padding:6px 16px 10px">
+        ${[
+          ["Jul 08", `Boosted Michael Saylor → TJR`, 5000],
+          ["Jun 30", `Matched 41 fan pledges on Richard Heart → TJR`, 2050],
+          ["Jun 12", `Boosted Richard Heart → TJR`, 2500],
+          ["May 28", `Treasury top-up from 88 members`, 8800],
+        ].map(([when, what, amt]) => `
+          <div class="ledger-row">
+            <span class="mono-label" style="min-width:52px">${when}</span>
+            <span style="flex:1;color:var(--dld-text-soft)">${what}</span>
+            <span class="tnum" style="font-family:var(--dld-font-display);font-weight:700;color:#946c12">${fmtUsd(amt)}</span>
+          </div>`).join("")}
+      </div>
+    </section>
+
+    <section class="blk">
+      <div class="eyebrow" style="margin-bottom:6px">Decided by members</div>
+      <h2 class="sec-title" style="margin-bottom:12px">Next boost vote</h2>
+      <div class="card" style="padding:18px">
+        <div class="type-h6" style="margin-bottom:12px">Where should the next ${fmtUsd(5000)} go?</div>
+        <div class="poll" id="poll">
+          <button class="poll-option leading" data-pct="52"><span class="po-fill"></span><span class="po-label">${goldRing("MS", 22, 8)} Double down on Saylor → TJR</span><span class="po-pct">52%</span></button>
+          <button class="poll-option" data-pct="33"><span class="po-fill"></span><span class="po-label">${goldRing("LB", 22, 8)} Open a Baird → Lex position</span><span class="po-pct">33%</span></button>
+          <button class="poll-option" data-pct="15"><span class="po-fill"></span><span class="po-label">🏦 Hold — wait for a booking window</span><span class="po-pct">15%</span></button>
+        </div>
+        <div class="poll-meta" style="margin-top:10px"><span>members only</span><span>·</span><span>closes Friday</span></div>
+      </div>
+    </section>`;
+
+  const members = C.fans.slice(0, 8);
+  document.getElementById("side").innerHTML = `
+    <div class="treasury" style="margin-bottom:14px">
+      <div class="mono-label" style="color:rgba(255,255,255,.5);margin-bottom:6px">Treasury</div>
+      <div class="tnum gold-text" style="font-family:var(--dld-font-display);font-weight:700;font-size:32px">${fmtUsd(o.pooledUsd)}</div>
+      <div class="type-captionS" style="color:rgba(255,255,255,.55);margin-top:4px">${fmtN(o.members)} members · avg ${fmtUsd(Math.round(o.pooledUsd / o.members))}/member</div>
+      <div class="bar" style="margin-top:12px;background:rgba(255,255,255,.12)"><div class="fill gold" style="width:64%"></div></div>
+      <div class="type-captionS" style="color:rgba(255,255,255,.55);margin-top:6px">64% deployed to live rooms</div>
+    </div>
+    <div class="card" style="padding:16px;margin-bottom:14px">
+      <div class="mono-label" style="margin-bottom:10px">Members</div>
+      <div class="row gap6 wrap">
+        ${members.map(f => tealHex(f.initials, 30)).join("")}
+        <span class="tnum type-captionS" style="color:var(--dld-text-mute)">+${fmtN(o.members - members.length)}</span>
+      </div>
+    </div>
+    <div class="card card-paper" style="padding:16px">
+      <div class="mono-label" style="margin-bottom:8px">Org rules</div>
+      <div class="col gap6" style="font-size:12.5px;color:var(--dld-text-soft)">
+        <span>· Boosts require a member vote</span>
+        <span>· Ledger is public, always</span>
+        <span>· Released capital splits: room push + cause slice</span>
+      </div>
+    </div>`;
+
+  document.addEventListener("click", (e) => {
+    const j = e.target.closest(".js-join");
+    if (j) { j.querySelector(".lbl").textContent = "Requested ✓"; showToast("Request sent — members vote on admits weekly"); }
+    const po = e.target.closest(".poll-option");
+    if (po) { document.querySelectorAll(".poll-option").forEach(x => x.classList.remove("chosen")); po.classList.add("chosen"); showToast("Boost vote counted"); }
+  });
+  requestAnimationFrame(() => setTimeout(() => document.querySelectorAll(".poll-option").forEach(o2 => o2.querySelector(".po-fill").style.width = o2.dataset.pct + "%"), 150));
+  document.body.insertAdjacentHTML("beforeend", chiron());
+</script>

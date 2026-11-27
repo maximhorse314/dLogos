@@ -1,0 +1,148 @@
+name: DB schema (Drizzle)
+
+# Keeps the generated Drizzle schema in step with the Supabase migrations. Supabase SQL migrations
+# own the schema; db/schema.ts, db/relations.ts, db/demoSchema.generated.ts and db/schema.fingerprint
+# are generated, never written: the Supabase CLI starts a local Postgres and applies every migration,
+# then `npm run db:schema` runs drizzle-kit (`pull`, then `export` for the demo DDL).
+#
+# Triggered by a push, not a PR: GitHub matches a push's `paths` against only the commits that push
+# sent (a new branch: from the parent of its first new commit), so a push touching none of these
+# files starts nothing. Then the fingerprint (scripts/db-schema-fingerprint.mjs) decides in seconds,
+# with no install and no database, whether the committed schema is still current and untouched;
+# only when it is not does the full regeneration run.
+#
+# On a branch, a regenerated schema is committed to that branch. On main and develop (protected by
+# rulesets, no bot pushes) it goes up as a PR on a `schema-regen/*` branch and the run fails loudly.
+on:
+  push:
+    paths:
+      - "supabase/migrations/**"
+      - "db/**"
+      - "drizzle.config.ts"
+      - "scripts/db-schema*.mjs"
+      - "package-lock.json"
+      - ".github/workflows/db-schema.yml"
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: db-schema-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  schema:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PROTECTED: ${{ github.ref_name == 'main' || github.ref_name == 'develop' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Is the committed schema current? (no install, no database)
+        id: fingerprint
+        run: |
+          if node scripts/db-schema-fingerprint.mjs check; then
+            echo "fresh=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "fresh=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-node@v4
+        if: steps.fingerprint.outputs.fresh != 'true'
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        if: steps.fingerprint.outputs.fresh != 'true'
+        run: npm ci --no-audit --no-fund
+
+      # Pinned: `latest` asks GitHub's API for the newest release and hits its rate limit, and a new
+      # CLI (its Postgres image) can change what drizzle-kit pulls. The workflow file is a fingerprint
+      # input, so bumping this regenerates the schema.
+      - uses: supabase/setup-cli@v1
+        if: steps.fingerprint.outputs.fresh != 'true'
+        with:
+          version: 2.119.0
+
+      - name: Start a local database with every migration applied
+        if: steps.fingerprint.outputs.fresh != 'true'
+        # Only Postgres is needed; every other service is one more image pull to rate-limit.
+        run: supabase start -x gotrue,realtime,storage-api,imgproxy,kong,mailpit,postgrest,postgres-meta,studio,edge-runtime,logflare,vector,supavisor
+
+      - name: Regenerate the schema
+        if: steps.fingerprint.outputs.fresh != 'true'
+        run: npm run db:schema
+
+      # drizzle-kit pull returns tables, relations and constraints in a different order on each
+      # run; the comparison ignores order and restores the committed files when only the order
+      # changed (scripts/db-schema-compare.mjs), so an order-only run changes nothing.
+      - name: Compare with the committed schema
+        if: steps.fingerprint.outputs.fresh != 'true'
+        continue-on-error: true
+        run: node scripts/db-schema-compare.mjs
+
+      - name: Record the fingerprint
+        id: changed
+        if: steps.fingerprint.outputs.fresh != 'true'
+        run: |
+          node scripts/db-schema-fingerprint.mjs write
+          if [ -n "$(git status --porcelain -- db/)" ]; then echo "changed=true" >> "$GITHUB_OUTPUT"; else echo "changed=false" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Commit the regenerated schema to the branch
+        if: steps.changed.outputs.changed == 'true' && env.PROTECTED != 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          files="db/schema.ts db/relations.ts db/demoSchema.generated.ts db/schema.fingerprint"
+          git add $files
+          git commit -m "chore(db): regenerate the Drizzle schema from the migrations (CI)"
+          ours=$(git rev-parse HEAD)
+          # The branch can move while this runs: a push that touches no schema file starts no run of
+          # its own (one that does cancels this run). Put the regenerated files on the newer tip.
+          for attempt in 1 2 3; do
+            if git push origin "HEAD:${{ github.ref_name }}"; then
+              echo "::notice::CI committed the regenerated schema to ${{ github.ref_name }}."
+              exit 0
+            fi
+            git fetch --depth=1 origin "${{ github.ref_name }}"
+            git checkout -q --detach FETCH_HEAD
+            git checkout "$ours" -- $files
+            git commit -q -m "chore(db): regenerate the Drizzle schema from the migrations (CI)" || exit 0
+          done
+          echo "::error::Could not push the regenerated schema to ${{ github.ref_name }}: re-run this workflow."
+          exit 1
+
+      - name: Open a PR with the regenerated schema (main, develop)
+        if: steps.changed.outputs.changed == 'true' && env.PROTECTED == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          branch="schema-regen/${{ github.ref_name }}-${GITHUB_SHA::7}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add db/schema.ts db/relations.ts db/demoSchema.generated.ts db/schema.fingerprint
+          git commit -m "chore(db): regenerate the Drizzle schema from the migrations (CI)"
+          git push origin "$branch"
+          if url=$(gh pr create --base "${{ github.ref_name }}" --head "$branch" \
+                --title "chore(db): regenerate the Drizzle schema (${{ github.ref_name }} drifted)" \
+                --body "The generated schema on \`${{ github.ref_name }}\` was out of date with its migrations at ${GITHUB_SHA::7}. CI regenerated it (Supabase CLI + drizzle-kit). Merge to bring it back in step."); then
+            echo "::error::${{ github.ref_name }}'s generated schema drifted; CI opened $url"
+          else
+            echo "::error::${{ github.ref_name }}'s generated schema drifted; CI pushed $branch but could not open the PR (allow GitHub Actions to create pull requests in the repo settings): open it from $branch."
+          fi
+          exit 1
+
+      - name: Upload the regenerated schema
+        if: always() && steps.fingerprint.outputs.fresh != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: drizzle-schema
+          path: |
+            db/schema.ts
+            db/relations.ts
+            db/demoSchema.generated.ts
+            db/schema.fingerprint

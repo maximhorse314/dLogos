@@ -1,0 +1,53 @@
+[
+  {
+    "podcastSlug": "founders-a497e445",
+    "episodeGuid": "0a19dd5c-c071-11f1-ac8e-8b757b22b3b7",
+    "title": "#436 Ari Emanuel's Autobiography",
+    "audioUrl": "https://traffic.megaphone.fm/DSLLC5030588491.mp3",
+    "publishedAt": "2026-10-05T10:00:00Z",
+    "format": "narrative",
+    "speakers": [
+      {
+        "name": "David Senra",
+        "role": "host",
+        "profileSlug": "david-senra-35b33b"
+      }
+    ],
+    "labelledBy": "UNVERIFIED-draft (Claude from RSS + dlogos.xyz search; a person must verify every speaker and slug)",
+    "labelledAt": "2026-10-07"
+  },
+  {
+    "podcastSlug": "founders-a497e445",
+    "episodeGuid": "6db0368a-baeb-11f1-ab5d-0fa3b3dd96cd",
+    "title": "#435 Mark Zuckerberg's Empire",
+    "audioUrl": "https://traffic.megaphone.fm/DSLLC8986910456.mp3",
+    "publishedAt": "2026-09-28T08:00:00Z",
+    "format": "narrative",
+    "speakers": [
+      {
+        "name": "David Senra",
+        "role": "host",
+        "profileSlug": "david-senra-35b33b"
+      }
+    ],
+    "labelledBy": "UNVERIFIED-draft (Claude from RSS + dlogos.xyz search; a person must verify every speaker and slug)",
+    "labelledAt": "2026-10-07"
+  },
+  {
+    "podcastSlug": "founders-a497e445",
+    "episodeGuid": "a9a4ff62-b556-11f1-b65b-9b42dbe957f1",
+    "title": "#434 Sam Walton",
+    "audioUrl": "https://traffic.megaphone.fm/DSLLC1116428270.mp3",
+    "publishedAt": "2026-09-21T05:00:00Z",
+    "format": "narrative",
+    "speakers": [
+      {
+        "name": "David Senra",
+        "role": "host",
+        "profileSlug": "david-senra-35b33b"
+      }
+    ],
+    "labelledBy": "UNVERIFIED-draft (Claude from RSS + dlogos.xyz search; a person must verify every speaker and slug)",
+    "labelledAt": "2026-10-07"
+  }
+]

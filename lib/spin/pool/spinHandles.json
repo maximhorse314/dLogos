@@ -1,0 +1,312 @@
+{
+  "researchedAt": "2026-09-18",
+  "note": "X handles found by a research pass, each with the page it was verified from. Anyone without a verifiable account is left out on purpose.",
+  "speakers": {
+    "richard-heart": {
+      "handle": "RichardHeartWin",
+      "source": "https://decrypt.co/207640/where-world-hex-founder-richard-heart"
+    },
+    "lily-tang-williams": {
+      "handle": "Lily4Liberty",
+      "source": "https://en.wikipedia.org/wiki/Lily_Tang_Williams"
+    },
+    "michael-saylor": {
+      "handle": "saylor",
+      "source": "https://x.com/saylor"
+    },
+    "elon-musk": {
+      "handle": "elonmusk",
+      "source": "https://en.wikipedia.org/wiki/Elon_Musk"
+    },
+    "anand-mahindra": {
+      "handle": "anandmahindra",
+      "source": "https://x.com/anandmahindra"
+    },
+    "dario-amodei": {
+      "handle": "DarioAmodei",
+      "source": "https://en.wikipedia.org/wiki/Dario_Amodei"
+    },
+    "vaclav-smil": {
+      "handle": "VaclavSmil",
+      "source": "https://x.com/vaclavsmil/status/130112829687742465"
+    },
+    "aoc": {
+      "handle": "AOC",
+      "source": "https://x.com/AOC"
+    },
+    "sam-altman": {
+      "handle": "sama",
+      "source": "https://x.com/sama"
+    },
+    "jensen-huang": {
+      "handle": "JensenHuang",
+      "source": "https://en.wikipedia.org/wiki/Jensen_Huang"
+    },
+    "demis-hassabis": {
+      "handle": "demishassabis",
+      "source": "https://x.com/demishassabis"
+    },
+    "mrbeast": {
+      "handle": "MrBeast",
+      "source": "https://en.wikipedia.org/wiki/MrBeast"
+    },
+    "zohran-mamdani": {
+      "handle": "ZohranKMamdani",
+      "source": "https://en.wikipedia.org/wiki/Mayoralty_of_Zohran_Mamdani"
+    },
+    "gavin-newsom": {
+      "handle": "GavinNewsom",
+      "source": "https://x.com/GavinNewsom"
+    },
+    "keir-starmer": {
+      "handle": "Keir_Starmer",
+      "source": "https://en.wikipedia.org/wiki/Keir_Starmer"
+    },
+    "christina-koch": {
+      "handle": "Astro_Christina",
+      "source": "https://en.wikipedia.org/wiki/Christina_Koch"
+    },
+    "taylor-swift": {
+      "handle": "taylorswift13",
+      "source": "https://x.com/taylorswift13"
+    },
+    "shane-gillis": {
+      "handle": "Shanemgillis",
+      "source": "https://x.com/Shanemgillis"
+    },
+    "stephen-colbert": {
+      "handle": "StephenAtHome",
+      "source": "https://x.com/StephenAtHome"
+    },
+    "bari-weiss": {
+      "handle": "bariweiss",
+      "source": "https://x.com/bariweiss"
+    }
+  },
+  "shows": {
+    "jre": {
+      "show": null,
+      "host": {
+        "name": "Joe Rogan",
+        "handle": "joerogan",
+        "source": "https://en.wikipedia.org/wiki/The_Joe_Rogan_Experience"
+      }
+    },
+    "lex-fridman": {
+      "show": null,
+      "host": {
+        "name": "Lex Fridman",
+        "handle": "lexfridman",
+        "source": "https://x.com/lexfridman"
+      }
+    },
+    "call-her-daddy": {
+      "show": {
+        "handle": "callherdaddy",
+        "source": "https://www.callherdaddy.com/"
+      },
+      "host": {
+        "name": "Alex Cooper",
+        "handle": "alexandracooper",
+        "source": "https://x.com/alexandracooper"
+      }
+    },
+    "theo-von": {
+      "show": null,
+      "host": {
+        "name": "Theo Von",
+        "handle": "theovon",
+        "source": "https://www.theovon.com/podcast"
+      }
+    },
+    "all-in": {
+      "show": {
+        "handle": "theallinpod",
+        "source": "https://x.com/theallinpod"
+      },
+      "host": null
+    },
+    "diary-of-a-ceo": {
+      "show": null,
+      "host": {
+        "name": "Steven Bartlett",
+        "handle": "StevenBartlett",
+        "source": "https://x.com/StevenBartlett"
+      }
+    },
+    "huberman-lab": {
+      "show": null,
+      "host": {
+        "name": "Andrew Huberman",
+        "handle": "hubermanlab",
+        "source": "https://www.hubermanlab.com/"
+      }
+    },
+    "dwarkesh": {
+      "show": null,
+      "host": {
+        "name": "Dwarkesh Patel",
+        "handle": "dwarkesh_sp",
+        "source": "https://www.dwarkesh.com/about"
+      }
+    },
+    "hard-fork": {
+      "show": null,
+      "host": null
+    },
+    "acquired": {
+      "show": {
+        "handle": "AcquiredFM",
+        "source": "https://www.acquired.fm/about"
+      },
+      "host": null
+    },
+    "smartless": {
+      "show": {
+        "handle": "SmartLess",
+        "source": "https://x.com/SmartLess"
+      },
+      "host": null
+    },
+    "armchair-expert": {
+      "show": {
+        "handle": "ArmchairExpPod",
+        "source": "https://x.com/armchairexppod"
+      },
+      "host": {
+        "name": "Dax Shepard",
+        "handle": "daxshepard",
+        "source": "https://x.com/daxshepard"
+      }
+    },
+    "conan": {
+      "show": null,
+      "host": {
+        "name": "Conan O'Brien",
+        "handle": "ConanOBrien",
+        "source": "https://x.com/conanobrien"
+      }
+    },
+    "new-heights": {
+      "show": {
+        "handle": "newheightshow",
+        "source": "https://muckrack.com/podcast/newheightshow/"
+      },
+      "host": null
+    },
+    "wtf-nikhil-kamath": {
+      "show": null,
+      "host": {
+        "name": "Nikhil Kamath",
+        "handle": "nikhilkamathcio",
+        "source": "https://x.com/nikhilkamathcio"
+      }
+    },
+    "relentless": {
+      "show": null,
+      "host": {
+        "name": "Ti Morse",
+        "handle": "ti_morse",
+        "source": "https://x.com/ti_morse"
+      }
+    },
+    "tucker-carlson": {
+      "show": null,
+      "host": {
+        "name": "Tucker Carlson",
+        "handle": "TuckerCarlson",
+        "source": "https://x.com/tuckercarlson"
+      }
+    },
+    "flagrant": {
+      "show": {
+        "handle": "Flagrant2Army",
+        "source": "https://x.com/Flagrant2Army"
+      },
+      "host": null
+    },
+    "ezra-klein": {
+      "show": null,
+      "host": {
+        "name": "Ezra Klein",
+        "handle": "ezraklein",
+        "source": "https://x.com/ezraklein"
+      }
+    },
+    "shawn-ryan": {
+      "show": {
+        "handle": "ShawnRyanShow",
+        "source": "https://x.com/ShawnRyanShow"
+      },
+      "host": {
+        "name": "Shawn Ryan",
+        "handle": "shawnryan762",
+        "source": "https://x.com/shawnryan762"
+      }
+    },
+    "modern-wisdom": {
+      "show": {
+        "handle": "ModernWisdomMe",
+        "source": "https://x.com/modernwisdomme"
+      },
+      "host": {
+        "name": "Chris Williamson",
+        "handle": "ChrisWillx",
+        "source": "https://x.com/chriswillx"
+      }
+    },
+    "on-purpose": {
+      "show": null,
+      "host": {
+        "name": "Jay Shetty",
+        "handle": "jayshetty",
+        "source": "https://x.com/jayshetty"
+      }
+    },
+    "good-hang": {
+      "show": null,
+      "host": null
+    },
+    "club-shay-shay": {
+      "show": {
+        "handle": "ClubShayShay",
+        "source": "https://x.com/ClubShayShay"
+      },
+      "host": {
+        "name": "Shannon Sharpe",
+        "handle": "ShannonSharpe",
+        "source": "https://x.com/ShannonSharpe"
+      }
+    },
+    "leading": {
+      "show": null,
+      "host": null
+    }
+  },
+  "omitted": [
+    {
+      "key": "emmanuel-mignot",
+      "why": "No evidence of a personal X/Twitter account; only professional profile pages and third-party mentions found, no self-authored account."
+    },
+    {
+      "key": "elena-rybakina",
+      "why": "No verifiable official account - reporting indicates she stepped away from social media and any X accounts under her name show no posts / are fan-managed."
+    },
+    {
+      "key": "christopher-nolan",
+      "why": "Confirmed not on social media (no phone, no email, no social accounts per multiple interviews); accounts using his name/handle are impersonators or fan pages."
+    },
+    {
+      "key": "lionel-messi",
+      "why": "No personal X account; Wikipedia lists only messi.com, and the closest 'official' account (@TeamMessi) is run by his sponsors, not by him."
+    },
+    {
+      "key": "mariska-hargitay",
+      "why": "No verifiable official X account found (her confirmed verified account is Instagram @therealmariskahargitay); handles found for X are unconfirmed/fan accounts."
+    },
+    {
+      "key": "good-hang:host",
+      "why": "Amy Poehler is not on X"
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+/*
+ * The frame a page's live modules stand in: the page's own card surface
+ * (bg-white / dark:bg-gray-900 with the page's gray-200 hairline), so they
+ * read as part of the page in both themes. The gold-to-violet hairline on top
+ * is the one accent the live band, Spin and Swipe share. Spin and Swipe in the
+ * same frame, so a fan comparing them compares the play, not two looks.
+ */
+.slab {
+  border-radius: 24px;
+  box-shadow:
+    0 0 0 1px #e7ded2,
+    0 24px 60px -44px rgba(26, 20, 40, 0.3);
+}
+:global(.dark) .slab {
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 30px 80px -44px rgba(130, 107, 255, 0.4);
+}
+
+.frame {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  padding: 20px;
+  border-radius: 24px;
+  background: #faf7f2; /* bg-white */
+  color: #1a1428; /* text-gray-900 */
+  box-shadow:
+    inset 0 0 0 1px #e7ded2,
+    0 24px 60px -44px rgba(26, 20, 40, 0.3);
+}
+:global(.dark) .frame {
+  background: #1a1428; /* dark:bg-gray-900 */
+  color: #fff;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 30px 80px -44px rgba(130, 107, 255, 0.4);
+}
+.frame::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 204, 95, 0.75) 25%, rgba(130, 107, 255, 0.85) 75%, transparent);
+}
+.frame::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -40% auto -40% -15%;
+  width: 55%;
+  background: radial-gradient(closest-side, rgba(130, 107, 255, 0.1), transparent 70%);
+  filter: blur(24px);
+  pointer-events: none;
+}
+:global(.dark) .frame::after {
+  background: radial-gradient(closest-side, rgba(130, 107, 255, 0.24), transparent 70%);
+}
+@media (min-width: 900px) {
+  .wide {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 36px;
+    padding: 28px 32px;
+  }
+}
+
+.kicker {
+  font-size: 13px;
+  font-weight: 500;
+  color: rgb(var(--gray-500)); /* theme-aware muted ink */
+}
+.title {
+  margin-top: 6px;
+  font-size: clamp(24px, 2.6vw, 34px);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+}
+.sub {
+  margin-top: 8px;
+  max-width: 42ch;
+  font-size: 15px;
+  line-height: 1.4;
+  color: #5b5266; /* gray-600 */
+}
+:global(.dark) .sub {
+  color: rgba(255, 255, 255, 0.62);
+}
+.deck {
+  min-width: 0;
+}

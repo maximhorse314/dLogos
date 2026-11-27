@@ -1,0 +1,152 @@
+<!-- @screen name="Speaker Profile — Michael Saylor" -->
+<style>
+  .gp-head { padding: 38px 0 26px; display: flex; gap: 22px; align-items: flex-start; flex-wrap: wrap; }
+  .gp-grid { display: grid; grid-template-columns: minmax(0,1fr) 330px; gap: 28px; align-items: start; }
+  .nom-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
+  .nom-slot { display: flex; align-items: center; gap: 10px; padding: 13px 14px; border-radius: 12px; background: #fff;
+    border: 1.5px dashed var(--dld-rule-strong); cursor: pointer; transition: all .15s; }
+  .nom-slot:hover { border-color: var(--dld-primary); border-style: solid; }
+  section.blk { margin-bottom: 30px; }
+  html.mobile .gp-grid { grid-template-columns: 1fr; }
+  body { padding-bottom: 60px; }
+</style>
+
+<div class="app-shell">
+  <div id="rail"></div>
+  <div class="main-col">
+    <div id="top"></div>
+    <div class="container">
+      <div id="head"></div>
+      <div class="gp-grid">
+        <div id="main"></div>
+        <aside id="side" style="position:sticky;top:84px"></aside>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const { C, DB, fmtN, fmtUsd, icon, railNav, topNav, chiron, goldRing, tealHex, podMark, podShort, sourceMix, pledgeMeter, heatChip, showToast } = window.LIB;
+  const g = DB.guests["saylor"];
+  const rooms = C.campaigns.filter(c => c.guest === g.id).map(c => DB.resolve(c));
+  const votes = rooms.reduce((s, c) => s + c.votes, 0);
+  const capital = rooms.reduce((s, c) => s + c.pledgedUsd + c.boostUsd, 0);
+  const topics = C.topics.filter(t => rooms.find(r => r.id === t.campaign));
+  const signals = C.omniSignals.filter(s => rooms.find(r => r.id === s.campaign));
+  const notIn = C.podcasts.filter(p => !rooms.find(r => r.podcast === p.id)).slice(0, 4);
+
+  document.getElementById("rail").outerHTML = railNav("speakers");
+  document.getElementById("top").outerHTML = topNav({});
+
+  document.getElementById("head").innerHTML = `
+    <div class="row gap6" style="font-size:12.5px;color:var(--dld-text-mute);margin-top:16px">Explore <span>›</span> Speakers <span>›</span> <span style="color:var(--dld-text-soft);font-weight:500">${g.name}</span></div>
+    <div class="gp-head">
+      ${goldRing(g.initials, 96)}
+      <div style="flex:1;min-width:280px">
+        <div class="row gap10" style="flex-wrap:wrap">
+          <h1 style="font-family:var(--dld-font-display);font-weight:600;font-size:34px;letter-spacing:-.015em">${g.name}</h1>
+          <span class="node-chip node-speaker">Speaker</span>
+        </div>
+        <div class="type-captionS" style="color:var(--dld-text-mute);margin-top:2px">${g.handle} · unclaimed profile</div>
+        <p class="type-bodyM" style="color:var(--dld-text-soft);margin-top:10px;max-width:540px">${g.bio}</p>
+        <div class="row gap8" style="margin-top:10px;flex-wrap:wrap">${g.tags.map(t => `<span class="badge badge-tag">${t}</span>`).join("")}</div>
+        <div class="capital-row" style="margin-top:14px">
+          <span class="cap teal"><strong>${fmtN(votes)}</strong> fans want him on a mic</span>
+          <span class="cap"><strong>${rooms.length}</strong> live room${rooms.length !== 1 ? "s" : ""}</span>
+          <span class="cap gold"><strong>${fmtUsd(capital)}</strong> conditional</span>
+        </div>
+      </div>
+      <div class="col gap10" style="align-items:flex-end">
+        <button class="btn btn-md btn-teal js-follow"><span class="lbl">Follow</span></button>
+        <button class="btn btn-md btn-dark"><span class="lbl">Nominate him elsewhere</span></button>
+      </div>
+    </div>`;
+
+  document.getElementById("main").innerHTML = `
+    <section class="blk">
+      <div class="eyebrow" style="margin-bottom:6px">Live now</div>
+      <h2 class="sec-title" style="margin-bottom:14px">His rooms</h2>
+      ${rooms.map(c => `
+        <div class="card card-hover" style="padding:18px;margin-bottom:12px">
+          <div class="row gap12" style="margin-bottom:12px">
+            ${podMark(podShort(c.p), 44)}
+            <div style="flex:1"><div style="font-family:var(--dld-font-display);font-weight:600;font-size:15.5px">→ ${c.p.name}</div>
+            <div class="type-captionS" style="color:var(--dld-text-mute)">hosted by ${c.p.host} · room opened ${c.startedAt}</div></div>
+            ${heatChip(c)}
+          </div>
+          ${pledgeMeter(c, { pulse: c.spotlight })}
+          <div class="row" style="justify-content:space-between;margin-top:12px">
+            ${sourceMix(c)}
+            <button class="btn btn-sm btn-primary js-vote" data-room="${c.id}"><span class="gleam"></span><span class="lbl">Add your signature</span></button>
+          </div>
+        </div>`).join("")}
+    </section>
+
+    <section class="blk">
+      <div class="eyebrow" style="margin-bottom:6px">Expand the map</div>
+      <h2 class="sec-title" style="margin-bottom:4px">Which mic should be next?</h2>
+      <p class="type-bodyS" style="color:var(--dld-text-mute);margin-bottom:14px">Open a new room for ${g.name.split(" ")[0]} on any show — the crowd decides if it catches.</p>
+      <div class="nom-grid">
+        ${notIn.map(p => `<div class="nom-slot js-nom" data-show="${p.name}">
+          ${podMark(podShort(p), 36, 10)}
+          <div style="flex:1"><div style="font-family:var(--dld-font-display);font-weight:600;font-size:12.5px;line-height:1.2">${p.name}</div>
+          <div class="type-captionS" style="color:var(--dld-text-mute)">open a room</div></div>
+          ${icon("plus", 15, 2.2)}
+        </div>`).join("")}
+      </div>
+    </section>
+
+    <section class="blk">
+      <div class="eyebrow" style="margin-bottom:6px">What the crowd would ask</div>
+      <h2 class="sec-title" style="margin-bottom:10px">Topics with momentum</h2>
+      ${topics.map(t => `
+        <div class="row gap12" style="padding:12px 0;border-top:1px solid var(--dld-rule)">
+          <span class="badge ${t.type === "question" ? "badge-violet" : "badge-tag"}" style="height:22px;font-size:10.5px">${t.type}</span>
+          <span style="flex:1;font-size:14px;font-weight:500;line-height:1.4">${t.text}</span>
+          <span class="tnum type-captionS" style="color:var(--dld-text-mute)">${fmtN(t.votes)} votes</span>
+        </div>`).join("")}
+    </section>
+
+    <section class="blk">
+      <div class="eyebrow" style="margin-bottom:6px">The internet is talking</div>
+      <h2 class="sec-title" style="margin-bottom:12px">Signals</h2>
+      <div class="col gap10" style="max-width:580px">
+        ${signals.map(s => {
+          const cls = s.platform === "x" ? "x" : s.platform === "reddit" ? "reddit" : "youtube";
+          const mark = s.platform === "x" ? "𝕏" : s.platform === "reddit" ? "r/" : "▶";
+          const eng = Object.entries(s.engagement).map(([k, v]) => `${fmtN(v)} ${k}`).join(" · ");
+          return `<div class="signal"><div class="sg-src ${cls}">${mark}</div>
+            <div><div class="sg-text"><strong>${s.author}</strong> — ${s.text}</div>
+            <div class="sg-meta"><span>${eng}</span><span>${s.at}</span></div></div></div>`;
+        }).join("")}
+      </div>
+    </section>`;
+
+  const backers = C.pledges.filter(p => rooms.find(r => r.id === p.campaign));
+  const fan = (id) => C.fans.find(f => f.id === id);
+  document.getElementById("side").innerHTML = `
+    <div class="card" style="padding:18px;margin-bottom:14px">
+      <div class="mono-label" style="margin-bottom:10px">Capital behind him</div>
+      ${backers.map(p => { const who = p.org ? C.orgs.find(o => o.id === p.org) : fan(p.fan); return `
+        <div class="row gap10" style="padding:8px 0;border-top:1px solid var(--dld-rule)">
+          ${p.org ? `<span class="org-seal" style="width:28px;height:28px;font-size:10px">${who.initials}</span>` : tealHex(who.initials, 26)}
+          <span style="flex:1;font-family:var(--dld-font-display);font-weight:600;font-size:12.5px">${who.name}</span>
+          <span class="tnum" style="font-family:var(--dld-font-display);font-weight:700;font-size:12.5px;color:#946c12">${fmtUsd(p.amountUsd)}</span>
+        </div>`; }).join("")}
+      <button class="btn btn-sm btn-gold" style="width:100%;margin-top:12px"><span class="gleam"></span><span class="lbl">${icon("zap", 12, 2)} Join them</span></button>
+    </div>
+    <div class="card card-ink" style="padding:18px">
+      <div class="mono-label" style="color:rgba(255,255,255,.5);margin-bottom:8px">Are you ${g.name}?</div>
+      <p class="type-bodyS" style="color:rgba(255,255,255,.75);margin-bottom:12px">Claim this profile to see the demand map, answer the room, or accept the invite.</p>
+      <button class="btn btn-sm btn-gold" style="width:100%"><span class="gleam"></span><span class="lbl">Claim profile</span></button>
+    </div>`;
+
+  window.LIB.wireVotes();
+  document.addEventListener("click", (e) => {
+    const f = e.target.closest(".js-follow");
+    if (f) { f.querySelector(".lbl").textContent = "Following ✓"; showToast(`Following ${g.name}`); }
+    const n = e.target.closest(".js-nom");
+    if (n) showToast(`Room drafted: ${g.name} → ${n.dataset.show} — make the case to launch it`);
+  });
+  document.body.insertAdjacentHTML("beforeend", chiron());
+</script>

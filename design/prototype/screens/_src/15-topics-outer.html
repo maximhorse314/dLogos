@@ -1,0 +1,103 @@
+<!-- @screen name="Topics — what the internet wants asked" -->
+<style>
+  .to-wrap { max-width: 980px; margin: 0 auto; padding: 36px 24px 90px; }
+  .to-grid { display: grid; grid-template-columns: minmax(0,1fr) 320px; gap: 28px; align-items: start; }
+  .topic-row { display: flex; gap: 13px; padding: 15px 0; border-top: 1px solid var(--dld-rule); align-items: flex-start; }
+  .upvote { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 44px; padding: 7px 0; border-radius: 9px;
+    background: #fff; box-shadow: inset 0 0 0 1px var(--dld-border); font-family: var(--dld-font-display); font-weight: 700; font-size: 13px;
+    color: var(--dld-text-soft); transition: all .15s; }
+  .upvote:hover { box-shadow: inset 0 0 0 1px #a78bfa; color: var(--dld-primary); }
+  .upvote.voted { background: rgba(130,107,255,.1); color: var(--dld-primary); box-shadow: inset 0 0 0 1px rgba(130,107,255,.35); }
+  html.mobile .to-grid { grid-template-columns: 1fr; }
+  html.mobile .to-wrap { padding: 22px 16px 100px; }
+  body { padding-bottom: 60px; }
+</style>
+
+<div class="app-shell">
+  <div id="rail"></div>
+  <div class="main-col">
+    <div id="top"></div>
+    <div class="to-wrap">
+      <div class="row" style="justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;margin-bottom:18px">
+        <div>
+          <div class="eyebrow" style="margin-bottom:8px">Topics &amp; questions</div>
+          <h1 class="type-h3">What should actually<br>get asked?</h1>
+          <p class="type-bodyM" style="color:var(--dld-text-soft);margin-top:10px;max-width:500px">Every room collects the crowd's questions. The best ones make the host's brief — word for word.</p>
+        </div>
+        <div class="tabs">
+          <button class="tab active" data-f="all">Trending</button>
+          <button class="tab" data-f="question">Questions</button>
+          <button class="tab" data-f="statement">Statements</button>
+        </div>
+      </div>
+      <div class="to-grid">
+        <div class="card" style="padding:6px 18px" id="list"></div>
+        <aside id="side"></aside>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const { C, DB, fmtN, icon, railNav, topNav, chiron, goldRing, tealHex, podShort, showToast, startLiveToasts } = window.LIB;
+  document.getElementById("rail").outerHTML = railNav("trending");
+  document.getElementById("top").outerHTML = topNav({});
+
+  function paint(filter) {
+    const topics = [...C.topics].filter(t => filter === "all" || t.type === filter).sort((a, b) => b.votes - a.votes);
+    document.getElementById("list").innerHTML = topics.map(t => {
+      const c = DB.campaign(t.campaign);
+      return `<div class="topic-row">
+        <button class="upvote js-up" data-votes="${t.votes}">${icon("up", 13, 2.4)}<span class="uv tnum">${t.votes}</span></button>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:15px;font-weight:500;line-height:1.45">${t.text}</div>
+          <div class="row gap8" style="margin-top:5px;flex-wrap:wrap">
+            <span class="node-chip ${t.type === "question" ? "node-host" : "node-sponsor"}" style="text-transform:none;letter-spacing:.02em">${t.type}</span>
+            ${goldRing(c.g.initials, 18, 7)}
+            <span class="type-captionS" style="font-family:var(--dld-font-display);font-weight:600">${c.g.name} → ${podShort(c.p)}</span>
+            <span class="type-captionS" style="color:var(--dld-text-mute)">· ${t.comments} comments</span>
+          </div>
+        </div>
+        <button class="btn btn-xs btn-ghost"><span class="lbl">Open →</span></button>
+      </div>`;
+    }).join("");
+  }
+  paint("all");
+
+  const contributors = C.fans.slice(0, 5);
+  document.getElementById("side").innerHTML = `
+    <div class="card" style="padding:18px;margin-bottom:14px">
+      <div class="mono-label" style="margin-bottom:10px">Suggest one</div>
+      <input class="field" placeholder="Your question, any room…" style="margin-bottom:10px">
+      <button class="btn btn-sm btn-primary js-suggest" style="width:100%"><span class="gleam"></span><span class="lbl">Put it to the crowd</span></button>
+    </div>
+    <div class="card card-paper" style="padding:16px;margin-bottom:14px">
+      <div class="mono-label" style="margin-bottom:10px">Top question-writers</div>
+      ${contributors.map((f, i) => `<div class="row gap10" style="padding:7px 0;${i ? "border-top:1px solid var(--dld-rule)" : ""}">
+        ${tealHex(f.initials, 26)}
+        <span style="flex:1;font-family:var(--dld-font-display);font-weight:600;font-size:12.5px">${f.name}</span>
+        <span class="tnum type-captionS" style="color:var(--dld-text-mute)">${f.votesCast} topics</span>
+      </div>`).join("")}
+    </div>
+    <div class="card" style="padding:16px">
+      <div class="mono-label" style="margin-bottom:8px">How topics work</div>
+      <div class="col gap8" style="font-size:12.5px;color:var(--dld-text-soft)">
+        <span class="row gap8">${icon("up", 13, 2.2)} Crowd votes rank every question</span>
+        <span class="row gap8">${icon("check", 13, 2.4)} Top ones enter the booked-episode brief</span>
+        <span class="row gap8">${icon("mic", 13, 2)} Hosts see exactly what the room wants</span>
+      </div>
+    </div>`;
+
+  document.addEventListener("click", (e) => {
+    const up = e.target.closest(".js-up");
+    if (up && !up.classList.contains("voted")) { up.classList.add("voted"); up.querySelector(".uv").textContent = +up.dataset.votes + 1; }
+    const t = e.target.closest(".tab");
+    if (t) { document.querySelectorAll(".tab").forEach(x => x.classList.remove("active")); t.classList.add("active"); paint(t.dataset.f); }
+    if (e.target.closest(".js-suggest")) showToast("Topic live — the crowd votes on it now");
+  });
+  document.body.insertAdjacentHTML("beforeend", chiron());
+  startLiveToasts([
+    { initials: "PR", text: "<strong>Priya</strong> upvoted “Would you debate Peter Schiff live?”" },
+    { initials: "IV", text: "<strong>Ingrid</strong> added a question to the Musk room" },
+  ]);
+</script>

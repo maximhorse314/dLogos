@@ -1,0 +1,121 @@
+<!-- @screen name="Widget — the room, embedded anywhere" -->
+<style>
+  .wg-wrap { max-width: 1020px; margin: 0 auto; padding: 36px 24px 90px; }
+  .wg-grid { display: grid; grid-template-columns: minmax(0,1fr) 400px; gap: 34px; align-items: start; }
+  .code-block { border-radius: 12px; background: #14121F; color: #E0C995; padding: 16px 18px; font-family: ui-monospace, Menlo, monospace; font-size: 12px; line-height: 1.6; overflow-x: auto; white-space: pre; position: relative; }
+  .code-block .cp { position: absolute; top: 10px; right: 10px; }
+  .place-chip { display: inline-flex; align-items: center; gap: 7px; font-family: var(--dld-font-display); font-weight: 500; font-size: 13px; padding: 8px 14px; border-radius: 10px; background: #fff; box-shadow: inset 0 0 0 1px var(--dld-border); }
+  .variant-tabs { display: flex; gap: 6px; margin-bottom: 14px; }
+  section.blk { margin-bottom: 26px; }
+  html.mobile .wg-grid { grid-template-columns: 1fr; }
+  html.mobile .wg-wrap { padding: 22px 16px 100px; }
+  body { padding-bottom: 60px; }
+</style>
+
+<div class="app-shell">
+  <div id="rail"></div>
+  <div class="main-col">
+    <div id="top"></div>
+    <div class="wg-wrap">
+      <div class="eyebrow" style="margin-bottom:8px">The widget</div>
+      <h1 class="type-h3" style="margin-bottom:6px">The room goes<br>where your people are.</h1>
+      <p class="type-bodyL" style="color:var(--dld-text-soft);max-width:560px;margin-bottom:8px">Embed a live campaign on any site — blog, newsletter, Linktree. Fans sign right there; the meter moves everywhere at once.</p>
+      <div class="capital-row" style="margin-bottom:26px">
+        <span class="cap teal"><strong>41%</strong> of signatures arrive via embeds</span>
+        <span class="cap"><strong>2,300+</strong> widgets live</span>
+      </div>
+
+      <div class="wg-grid">
+        <div>
+          <section class="blk">
+            <div class="mono-label" style="margin-bottom:10px">Drop-in embed</div>
+            <div class="code-block">&lt;script src="https://dlogos.xyz/widget.js"
+        data-room="<span style="color:#5EEAD4">saylor-jre</span>"
+        data-variant="<span style="color:#5EEAD4">full</span>"&gt;
+&lt;/script&gt;<button class="btn btn-xs btn-gold cp js-copy"><span class="lbl">Copy</span></button></div>
+          </section>
+          <section class="blk">
+            <div class="mono-label" style="margin-bottom:10px">Where it lives</div>
+            <div class="row gap8 wrap">
+              <span class="place-chip">📰 Substack footers</span>
+              <span class="place-chip">🌳 Linktree</span>
+              <span class="place-chip">📝 Blogs &amp; press kits</span>
+              <span class="place-chip">🎪 Community Discords</span>
+              <span class="place-chip">🎙 Show notes</span>
+            </div>
+          </section>
+          <section class="blk">
+            <div class="mono-label" style="margin-bottom:10px">Rules of the road</div>
+            <div class="col gap8" style="font-size:13.5px;color:var(--dld-text-soft);max-width:440px">
+              <span class="row gap8">✍️ Signatures from embeds are public, same as on dLogos</span>
+              <span class="row gap8">📶 The meter is live — no stale counts, ever</span>
+              <span class="row gap8">🧭 Source tracking is automatic (feeds the room's platform mix)</span>
+            </div>
+          </section>
+        </div>
+
+        <aside>
+          <div class="variant-tabs">
+            <button class="tab active" data-v="full">Full</button>
+            <button class="tab" data-v="compact">Compact</button>
+          </div>
+          <div id="wg-slot"></div>
+          <p class="type-captionS" style="color:var(--dld-text-mute);margin-top:10px;text-align:center">Live preview — try the vote.</p>
+        </aside>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const { C, DB, fmtN, fmtUsd, icon, railNav, topNav, chiron, goldRing, pledgeMeter, podShort, showToast, wireVotes } = window.LIB;
+  const c = DB.campaign("saylor-jre");
+  document.getElementById("rail").outerHTML = railNav("activity");
+  document.getElementById("top").outerHTML = topNav({});
+
+  function paint(variant) {
+    document.getElementById("wg-slot").innerHTML = variant === "full" ? `
+      <div class="widget-frame" style="margin:0 auto">
+        <div class="wf-body">
+          <div class="row gap10" style="margin-bottom:12px">
+            ${goldRing(c.g.initials, 40)}
+            <div style="flex:1;min-width:0">
+              <div style="font-family:var(--dld-font-display);font-weight:600;font-size:14.5px">${c.g.name} → ${podShort(c.p)}</div>
+              <div class="type-captionS" style="color:var(--dld-text-mute)">Fan-run campaign room</div>
+            </div>
+            <span class="live-dot"></span>
+          </div>
+          <div style="margin-bottom:12px">${pledgeMeter(c, { pulse: false })}</div>
+          <button class="btn btn-sm btn-primary js-vote" data-room="${c.id}" style="width:100%"><span class="gleam"></span><span class="lbl">Add your signature</span></button>
+        </div>
+        <div class="wf-foot">
+          <span class="wf-brand">d<span>Logos</span></span>
+          <span class="type-captionS" style="color:var(--dld-text-mute)">${fmtUsd(c.pledgedUsd + c.boostUsd)} riding</span>
+        </div>
+      </div>` : `
+      <div class="widget-frame" style="margin:0 auto;width:320px">
+        <div class="wf-body" style="padding:12px 14px">
+          <div class="row gap10">
+            ${goldRing(c.g.initials, 32)}
+            <div style="flex:1;min-width:0">
+              <div style="font-family:var(--dld-font-display);font-weight:600;font-size:13px">${c.g.name} → ${podShort(c.p)}</div>
+              <div class="bar" style="margin-top:6px"><div class="fill" style="width:67%"></div></div>
+            </div>
+            <button class="btn btn-xs btn-primary js-vote" data-room="${c.id}"><span class="lbl">Sign · <span class="js-votes-${c.id}">${fmtN(c.votes)}</span></span></button>
+          </div>
+        </div>
+        <div class="wf-foot" style="padding:6px 12px">
+          <span class="wf-brand" style="font-size:10.5px">d<span>Logos</span></span>
+          <span class="type-captionS" style="color:var(--dld-text-mute);font-size:10px">live</span>
+        </div>
+      </div>`;
+  }
+  paint("full");
+  wireVotes("Signed from the embed — counted everywhere");
+  document.addEventListener("click", (e) => {
+    const v = e.target.closest(".variant-tabs .tab");
+    if (v) { document.querySelectorAll(".variant-tabs .tab").forEach(x => x.classList.remove("active")); v.classList.add("active"); paint(v.dataset.v); }
+    if (e.target.closest(".js-copy")) showToast("Embed code copied");
+  });
+  document.body.insertAdjacentHTML("beforeend", chiron());
+</script>

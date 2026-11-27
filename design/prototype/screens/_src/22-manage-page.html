@@ -1,0 +1,104 @@
+<!-- @screen name="Manage Page — host controls" -->
+<style>
+  .mp-wrap { max-width: 940px; margin: 0 auto; padding: 34px 24px 90px; }
+  .switch { position: relative; width: 40px; height: 23px; border-radius: 9999px; background: #d9d4c8; transition: background .2s; cursor: pointer; flex-shrink: 0; }
+  .switch::after { content: ""; position: absolute; top: 2.5px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: left .2s; box-shadow: 0 1px 3px rgba(0,0,0,.2); }
+  .switch.on { background: var(--dld-teal); }
+  .switch.on::after { left: 19px; }
+  .sec-row { display: flex; gap: 12px; padding: 13px 0; border-top: 1px solid var(--dld-rule); align-items: center; }
+  .drag { color: var(--dld-text-mute); cursor: grab; letter-spacing: 2px; }
+  .member-row { display: flex; gap: 11px; padding: 11px 0; border-top: 1px solid var(--dld-rule); align-items: center; }
+  section.blk { margin-bottom: 26px; }
+  html.mobile .mp-wrap { padding: 22px 16px 100px; }
+  body { padding-bottom: 60px; }
+</style>
+
+<div class="app-shell">
+  <div id="rail"></div>
+  <div class="main-col">
+    <div id="top"></div>
+    <div class="mp-wrap" id="page"></div>
+  </div>
+</div>
+
+<script>
+  const { C, DB, fmtN, icon, railNav, topNav, chiron, goldRing, tealHex, podMark, podShort, showToast } = window.LIB;
+  const P = DB.podcasts["jre"];
+  const rooms = (C.nextGuests[P.id] || []).map(id => DB.campaign(id));
+
+  document.getElementById("rail").outerHTML = railNav("activity");
+  document.getElementById("top").outerHTML = topNav({});
+
+  const SECTIONS = [
+    ["The queue", "crowd-ranked guest rooms", true],
+    ["Booked by the crowd", "campaign → episode receipts", true],
+    ["Community polls", "format + push votes", true],
+    ["Trending topics", "cross-room questions", true],
+    ["The crowd", "fans, orgs, vote sources", true],
+    ["Sponsor strip", "org sponsors on the show page", false],
+  ];
+
+  document.getElementById("page").innerHTML = `
+    <div class="row gap6" style="font-size:12.5px;color:var(--dld-text-mute);margin-bottom:18px">Host Studio <span>›</span> <span style="color:var(--dld-text-soft);font-weight:500">Manage page</span></div>
+    <div class="row gap14" style="margin-bottom:24px;flex-wrap:wrap">
+      ${podMark(podShort(P), 56, 13)}
+      <div style="flex:1;min-width:240px">
+        <h1 class="type-h4">Manage your show page</h1>
+        <p class="type-bodyS" style="color:var(--dld-text-mute);margin-top:4px">What fans see at dlogos.xyz/${P.slug.split("-").slice(0, 3).join("-")} — sections, moderation, and your team.</p>
+      </div>
+      <button class="btn btn-md btn-secondary"><span class="lbl">View public page →</span></button>
+    </div>
+
+    <section class="blk card" style="padding:18px">
+      <div class="mono-label" style="margin-bottom:6px">Page sections · drag to reorder</div>
+      ${SECTIONS.map(([name, sub, on]) => `
+        <div class="sec-row">
+          <span class="drag">⋮⋮</span>
+          <div style="flex:1"><div style="font-family:var(--dld-font-display);font-weight:600;font-size:14px">${name}</div>
+          <div class="type-captionS" style="color:var(--dld-text-mute)">${sub}</div></div>
+          <span class="switch ${on ? "on" : ""} js-sw"></span>
+        </div>`).join("")}
+      <p class="type-captionS" style="color:var(--dld-text-mute);margin-top:10px">Hidden sections render for nobody — including you.</p>
+    </section>
+
+    <section class="blk card" style="padding:18px">
+      <div class="mono-label" style="margin-bottom:6px">Queue moderation</div>
+      ${rooms.map((c, i) => `
+        <div class="sec-row">
+          ${goldRing(c.g.initials, 34)}
+          <div style="flex:1"><div style="font-family:var(--dld-font-display);font-weight:600;font-size:13.5px">${c.g.name} <span class="tnum type-captionS" style="color:var(--dld-text-mute)">· ${fmtN(c.votes)} ✍</span></div></div>
+          <button class="btn btn-xs ${i === 0 ? "btn-gold" : "btn-ghost"} js-pin"><span class="lbl">${i === 0 ? "📌 Pinned" : "Pin"}</span></button>
+          <button class="btn btn-xs btn-ghost js-hide" style="color:var(--dld-text-mute)"><span class="lbl">Hide</span></button>
+        </div>`).join("")}
+      <p class="type-captionS" style="color:var(--dld-text-mute);margin-top:10px">Hiding a room pauses it from your page — it stays live on dLogos with a "host paused" tag. Everything you do here is logged publicly.</p>
+    </section>
+
+    <section class="blk card" style="padding:18px">
+      <div class="mono-label" style="margin-bottom:6px">Team</div>
+      ${[["JR", "Joe Rogan", "Owner", "badge-gold"], ["JS", "Jamie S.", "Producer — full access", "badge-violet"], ["KP", "Katie P.", "Booker — outreach only", "badge-tag"]].map(([ini, n, role, cls]) => `
+        <div class="member-row">
+          ${tealHex(ini, 30)}
+          <span style="flex:1;font-family:var(--dld-font-display);font-weight:600;font-size:13px">${n}</span>
+          <span class="badge ${cls}" style="height:21px;font-size:10px">${role}</span>
+          <button class="btn btn-xs btn-ghost"><span class="lbl">Edit</span></button>
+        </div>`).join("")}
+      <button class="btn btn-sm btn-secondary" style="margin-top:12px"><span class="lbl">${icon("plus", 13, 2.2)} Invite teammate</span></button>
+    </section>
+
+    <section class="blk card" style="padding:18px;border-color:rgba(239,68,68,.3)">
+      <div class="mono-label" style="color:var(--dld-destructive);margin-bottom:8px">Danger zone</div>
+      <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:10px">
+        <div><div style="font-family:var(--dld-font-display);font-weight:600;font-size:13.5px">Release the claim</div>
+        <div class="type-captionS" style="color:var(--dld-text-mute)">The page reverts to community-run. Rooms and history stay.</div></div>
+        <button class="btn btn-sm btn-ghost" style="color:var(--dld-destructive)"><span class="lbl">Release…</span></button>
+      </div>
+    </section>`;
+
+  document.addEventListener("click", (e) => {
+    const sw = e.target.closest(".js-sw");
+    if (sw) { sw.classList.toggle("on"); showToast(sw.classList.contains("on") ? "Section visible" : "Section hidden — for everyone"); }
+    if (e.target.closest(".js-pin")) showToast("Pinned to the top of your queue");
+    if (e.target.closest(".js-hide")) showToast("Room paused from your page — logged publicly");
+  });
+  document.body.insertAdjacentHTML("beforeend", chiron());
+</script>

@@ -1,0 +1,785 @@
+/* `fonts.css` is imported by `pages/_app.tsx` directly (line 7), so this
+   @import only ever ADDED it to the App Router tree, which gets Author from
+   `app/fonts.ts` (next/font/local) instead. Leaving it here shipped 14 dead
+   `@font-face` rules — all `font-display: optional` — into every app route's
+   render-blocking stylesheet, and gave the tree two competing sources for the
+   family name `Author`. Removed; the Pages tree is unaffected. */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+ 
+html,
+body,
+#__next {
+  @apply flex flex-col min-h-screen;
+}
+
+html, body {
+  /* QA-03 / Relay #465: `overflow-x: hidden` makes body a scroll container per spec
+     (any non-visible overflow qualifies), so on phones signed out - where body is
+     the actual scroller and never gains scroll range of its own - any sticky
+     descendant (the browse toolbar) resolves against body and never sticks.
+     `clip` stops the axis without creating a scroll container, so sticky resolves
+     up to the real scroller. Kept as a second declaration: browsers that don't
+     know `clip` (Chrome < 90, Safari < 16) just drop it and keep today's `hidden`
+     behaviour, so nothing regresses there. */
+  overflow-x: hidden;
+  overflow-x: clip;
+  width: 100%;
+  max-width: 100vw;
+}
+
+html[app-shell-enabled="true"],
+body[app-shell-enabled="true"] {
+  overflow: hidden;
+  height: 100vh;
+}
+
+@layer utilities {
+  /* Hide scrollbar for Chrome, Safari and Opera */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Hide scrollbar for IE, Edge and Firefox */
+  .no-scrollbar {
+      -ms-overflow-style: none;  /* IE and Edge */
+      scrollbar-width: none;  /* Firefox */
+  }
+
+  /* Custom styled scrollbar for sidebar - Premium Design */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 12px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: #ffffff;
+    margin: 8px 0;
+  }
+
+  .dark .custom-scrollbar::-webkit-scrollbar-track {
+    background: #181818;
+    margin: 8px 0;
+  }
+
+  /* Light mode scrollbar - Premium Design */
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.12) 0%, rgba(0, 0, 0, 0.08) 100%);
+    border-radius: 10px;
+    border: 3px solid #ffffff;
+    background-clip: padding-box;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.22) 0%, rgba(0, 0, 0, 0.18) 100%);
+    border-radius: 10px;
+    border: 3px solid #ffffff;
+    background-clip: padding-box;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+    transform: scaleX(1.1);
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb:active {
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.28) 0%, rgba(0, 0, 0, 0.24) 100%);
+    border-radius: 10px;
+    border: 3px solid #ffffff;
+    background-clip: padding-box;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+  }
+
+  /* Dark mode scrollbar - Premium Duotone Design */
+  .dark .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.06) 100%);
+    border-radius: 10px;
+    border: 3px solid #181818;
+    background-clip: padding-box;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  }
+
+  .dark .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.12) 100%);
+    border-radius: 10px;
+    border: 3px solid #181818;
+    background-clip: padding-box;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.05);
+    transform: scaleX(1.1);
+  }
+
+  .dark .custom-scrollbar::-webkit-scrollbar-thumb:active {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.18) 100%);
+    border-radius: 10px;
+    border: 3px solid #181818;
+    background-clip: padding-box;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+  }
+
+  /* Firefox custom scrollbar */
+  .custom-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0, 0, 0, 0.12) transparent;
+  }
+
+  .dark .custom-scrollbar {
+    scrollbar-color: rgba(255, 255, 255, 0.1) transparent;
+  }
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-50%);
+  }
+}
+
+@keyframes float-opposite {
+  0% {
+    transform: translateY(-50%);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes gradient-x {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.animate-float {
+  animation: float 80s linear infinite;
+}
+
+.animate-float-opposite {
+  animation: float-opposite 80s linear infinite;
+}
+
+.animate-gradient-x {
+  animation: gradient-x 6s ease infinite;
+}
+
+
+@layer base {
+  :root {
+    /* DELPHI REPAINT (d11) — the shadcn primitive tokens (Button, Dialog,
+       Input, Popover, Card, DropdownMenu…) carried stock cool blue-greys,
+       which is why every modal and input read cold against the delphi pages.
+       Re-pointed at the delphi register: warm paper surfaces, violet-tinted
+       ink, the brand violet as primary/ring. Same token names and the same
+       light/dark structure — only the values move.
+       Stock values, for review: background 0 0% 100% · foreground
+       224 71.4% 4.1% · secondary/muted/accent 220 14.3% 95.9% ·
+       muted-foreground 220 8.9% 46.1% · border/input 220 13% 91% ·
+       primary/ring 262.1 83.3% 57.8%. */
+    --background: 33 58% 96%;        /* delphi paper #fbf6f0 */
+    --foreground: 271 40% 14%;       /* delphi ink #251633 */
+    --card: 33 58% 96%;
+    --card-foreground: 271 40% 14%;
+    --popover: 33 58% 96%;
+    --popover-foreground: 271 40% 14%;
+    /* --primary is a FILL that carries a label, so it takes the family's
+       AA-safe violet ink (#5b41d6 = delphi --accent-strong), not the brand
+       violet: paper-on-#826bff measures 3.58:1, paper-on-#5b41d6 is 6.20:1
+       (the stock token was 5.70:1, so this is a gain). The brand violet
+       #826BFF remains the CTA fill on the app's own Button atom, which is a
+       standing brand decision — see d11. */
+    --primary: 250 65% 55%;          /* delphi accent-strong #5b41d6 */
+    --primary-foreground: 33 58% 96%;
+    --secondary: 34 41% 93%;         /* delphi surface #f5efe7 */
+    --secondary-foreground: 271 40% 14%;
+    --muted: 34 35% 91%;             /* delphi surface2 #f0e9e0 */
+    /* delphi --body-c #6e6577: 5.16:1 on paper. The lighter --ink-muted
+       (#7e7287) measures 4.21:1 and would cross AA for muted body copy. */
+    --muted-foreground: 270 8% 43%;
+    --accent: 34 41% 93%;
+    --accent-foreground: 271 40% 14%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 33 58% 96%;
+    --border: 37 29% 86%;            /* delphi placeholder #e5ddd0 */
+    --input: 37 29% 86%;
+    --ring: 249 100% 71%;
+    --radius: 0.5rem;
+
+    /* The one theme-aware step of the grey ramp — see tailwind.config.js.
+       Light: delphi --body-c #6e6577, 5.18:1 on paper. */
+    --gray-500: 110 101 119;
+
+    /* dLogos Design color tokens (RGB space for opacity support) */
+    --dld-violet: 130 107 255; /* #826BFF */
+    --dld-amber: 255 204 95;   /* #FFCC5F */
+    --dld-dark-grey: 26 26 26; /* #1A1A1A */
+    --dld-grey: 60 60 60;      /* #3C3C3C */
+    --dld-black: 0 0 0;        /* #000000 */
+    --dld-white: 255 255 255;  /* #FFFFFF */
+    --dld-white-80: 255 255 255; /* use with fixed 0.8 alpha */
+    --dld-gold-1: 148 120 69;  /* #947845 */
+    --dld-gold-2: 255 204 95;  /* #FFCC5F */
+    /* Gold as TEXT, theme-aware. gold-2 is a FILL colour — ink sits on it —
+       and used as text on the warm paper it measures 1.39:1, which is why
+       gold bylines read as text that failed to load. This is the antique
+       gold (#B8873A, 2.98:1 on paper): Ankit's pick, a large gain over 1.39
+       though still under AA at small sizes. In DARK the fill gold is already
+       12.21:1, so the token flips back to it and dark is unchanged.
+       Deliberately a NEW token rather than a redefinition of gold-1: gold-1
+       is the dark stop of the gold-ring gradient, so moving it would repaint
+       every avatar ring. */
+    --dld-gold-ink: 184 135 58; /* #B8873A */
+    --dld-gold-3: 224 201 149; /* #E0C995 */
+    --dld-gold-4: 255 238 202; /* #FFEECA */
+    --dld-gold-5: 255 216 128; /* #FFD880 */
+    --dld-gold-6: 234 182 85;  /* #EAB655 */
+
+    /* Violet gradient colors */
+    --dld-violet-dark: 39 38 48;   /* #272630 */
+    --dld-violet-mid: 93 79 171;    /* #5D4FAB */
+    --dld-violet-light: 121 99 245; /* #7963F5 */
+
+    /* Gradient stops */
+    --dld-violet-grad-from: var(--dld-violet-dark);
+    --dld-violet-grad-mid: var(--dld-violet-mid);
+    --dld-violet-grad-to: var(--dld-violet-light);
+    --dld-gold-grad-from: var(--dld-gold-1);
+    --dld-gold-grad-mid: var(--dld-gold-2);
+    --dld-gold-grad-to: var(--dld-gold-3);
+
+    /* Editorial surface tokens (light mode defaults) */
+    --dld-surface: 250 250 248;        /* #FAFAF8 paper */
+    --dld-surface-deep: 242 238 229;   /* #F2EEE5 paper-deep */
+    --dld-text: 20 18 31;               /* #14121F ink */
+    --dld-text-soft: 58 53 72;          /* #3A3548 ink-soft */
+    --dld-text-mute: 107 100 120;       /* #6B6478 ink-mute */
+    --dld-rule: 20 18 31;               /* used as rgb(... / 0.12) */
+    --dld-rule-strong: 20 18 31;        /* used as rgb(... / 0.32) */
+
+    /* Editorial display surfaces (constant across themes) */
+    --dld-deep-purple: 30 18 82;        /* #1E1252 */
+    --dld-royal-purple: 49 28 131;      /* #311C83 */
+
+    /* Button surfaces, the delphi register's own values (copied verbatim from
+       app/(app)/(home)/_components/landing/landing.module.css `.root`, the
+       home page). `secondary` is a soft fill of btn2 with ink text and NO
+       border; `ghost` is transparent with a 1px inset hairline. --dld-ink is
+       the register's ink (#251633) as distinct from the earlier editorial
+       --dld-text (#14121F): the two pages must not disagree on a button. */
+    --dld-btn2: 239 231 220;            /* #EFE7DC */
+    --dld-btn2-hover: 233 224 210;      /* #E9E0D2 */
+    --dld-ink: 37 22 51;                /* #251633 */
+    --dld-hairline: 52 34 73;           /* used as rgb(... / 0.10) and / 0.22 */
+
+    /* The separation stroke a HexagonFanStack paints between overlapping
+       hexes. It must match the surface the stack sits ON, not the page —
+       that is what sells the cut-out. Defaults to delphi paper; override
+       per-surface with the molecule's `gapColor` prop (e.g. a white card). */
+    --fan-stack-gap: #fbf6f0;
+  }
+
+  .dark {
+    /* DELPHI REPAINT (d11), dark half — delphi's own dark set. Stock values,
+       for review: background/card/popover 224 71.4% 4.1% · foreground
+       210 20% 98% · secondary/muted/accent/border/input 215 27.9% 16.9% ·
+       muted-foreground 217.9 10.6% 64.9% · primary/ring 263.4 70% 50.4%. */
+    --background: 256 33% 6%;        /* delphi dark paper #0e0b16 */
+    --foreground: 267 41% 95%;       /* delphi dark ink #f1ecf7 */
+    --card: 255 36% 11%;             /* delphi dark surface #171226 */
+    --card-foreground: 267 41% 95%;
+    --popover: 255 36% 11%;
+    --popover-foreground: 267 41% 95%;
+    --primary: 250 65% 55%;          /* delphi accent-strong #5b41d6 — see light block */
+    --primary-foreground: 33 58% 96%;
+    --secondary: 254 35% 14%;        /* delphi dark surface2 #1d1730 */
+    --secondary-foreground: 267 41% 95%;
+    --muted: 254 35% 14%;
+    --muted-foreground: 263 17% 67%; /* delphi dark ink-muted #a89dba */
+    --accent: 254 35% 14%;
+    --accent-foreground: 267 41% 95%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 267 41% 95%;
+    --border: 257 33% 17%;           /* delphi dark placeholder #251d3a */
+    --input: 257 33% 17%;
+    --ring: 249 100% 71%;
+
+    --fan-stack-gap: #0e0b16;    /* delphi dark paper */
+
+    /* Dark: delphi --ink-muted #a89dba, so a `text-gray-500` with no `dark:`
+       variant stays legible instead of sinking into the canvas. */
+    --gray-500: 168 157 186;
+
+    /* Gold text on the dark canvas is already 12.21:1, so the ink gold flips
+       back to the brand fill gold and dark mode is untouched by the swap. */
+    --dld-gold-ink: 255 204 95; /* #FFCC5F */
+
+    /* Editorial surface tokens — dark mode */
+    --dld-surface: 9 9 9;               /* near-black */
+    --dld-surface-deep: 21 21 26;       /* slightly elevated surface */
+    --dld-text: 245 244 255;            /* near-white */
+    --dld-text-soft: 209 213 219;       /* gray-300 */
+    --dld-text-mute: 156 163 175;       /* gray-400 */
+    --dld-rule: 255 255 255;            /* used as rgb(... / 0.10) */
+    --dld-rule-strong: 255 255 255;     /* used as rgb(... / 0.20) */
+
+    /* Button surfaces — the landing's `:global(.dark) .root` values. */
+    --dld-btn2: 34 27 51;               /* #221B33 */
+    --dld-btn2-hover: 43 35 64;         /* #2B2340 */
+    --dld-ink: 241 236 247;             /* #F1ECF7 */
+    --dld-hairline: 255 255 255;
+  }
+}
+
+
+ 
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  
+  /* Landing page specific styles */
+  .landing-page-body {
+    background: linear-gradient(135deg, #2D1B69 0%, #4C2A85 50%, #6B46C1 100%);
+    min-height: 100vh;
+  }
+  
+  .landing-page-body #__next {
+    background: transparent;
+  }
+
+
+  .mux-player-audio-lean::part(control-bar bottom) {
+    @apply bg-background flex flex-row-reverse mt-1 px-2 gap-x-2 flex-1 min-w-[80px];
+  }
+  .mux-player-audio-lean::part(bottom play button) {
+    @apply bg-primary;
+  }
+
+  .mux-player-audio-lean::part(bottom mute button) {
+    @apply bg-primary;
+  }
+
+  .mux-player-audio-lean::part(bottom time range) {
+    @apply hidden;
+  }
+  .mux-player-audio-lean::part(bottom volume range) {
+    @apply hidden;
+  }
+  .mux-player-audio-lean::part(bottom seek-forward button) {
+    @apply hidden;
+  }
+  .mux-player-audio-lean::part(bottom time display) {
+    @apply hidden;
+  }
+  .mux-player-audio-lean::part(bottom playback-rate button) {
+    @apply hidden;
+  }
+  .mux-player-audio-lean::part(bottom seek-backward button) {
+    @apply hidden;
+  }
+}
+
+
+/* ─── THE PERSON INITIALS TILE ────────────────────────────────────────────────
+ * A person's initials under a missing or failed photo (the gold-ring and nominee
+ * avatars, the sidebar, search, heroes, leaderboards): the amber tile with
+ * amber-900 ink in light mode and the gold ink in dark, both above 5:1 across the
+ * gradient (the gold ink is 1.8:1 on the light tile). The one definition: markup
+ * uses the class, a CSS module `composes: person-initials from global`. Dark sits
+ * under `:where(.dark)` so it keeps one class's specificity, and a caller's
+ * utility (`bg-none`, `text-white/50`) still overrides the tile in both themes. */
+@layer components {
+  .person-initials {
+    @apply bg-gradient-to-br from-amber-900/30 to-amber-800/20 text-amber-900;
+  }
+  :where(.dark) .person-initials {
+    @apply text-dld-goldInk;
+  }
+}
+
+/* Button hover effect with sliding gradient */
+.gradient-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.gradient-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(90deg, transparent, transparent 33.33%, #947845 40%, #FFCC5F 45%, #E0C995 50%, #FFEECA 55%, #FFD880 60%, transparent 66.67%, transparent);
+  background-size: 300% 100%;
+  background-position: 100% 0;
+  opacity: 0;
+  transition: opacity 10ms ease-in-out;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.gradient-btn:hover::before {
+  opacity: 1;
+  animation: animateGradient 1s ease forwards;
+}
+
+/* ── The nomination rail's backing row (sign-card spec v3.2) ───────────────
+   `.nom-cta` is the scope marker. It carries no style of its own; it exists so
+   the reduced-motion block below can silence these controls WITHOUT silencing
+   every primary button in the app, which is not a card-level round's call.
+   (The `.gradient-btn-gold` retune that once lived here died with the gold
+   gradient fill — the pledge control is a solid tint now and wears the same
+   house band as its siblings.) */
+
+@media (prefers-reduced-motion: reduce) {
+  /* The hover band never paints under reduced motion. Scoped to `.nom-cta`, so
+     this does not silence every button on the site. */
+  .nom-cta.gradient-btn::before,
+  .nom-cta.gradient-btn:hover::before {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+@keyframes animateGradient {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: 0% 0;
+  }
+}
+
+/* ── Favorites "+" nudge ring ─────────────────────────────────────────────
+   Rotating gold conic-gradient border + a soft pulsing glow, applied to the
+   Add-favorites button to entice a brand-new signer. Wrap the target so the
+   outset ring/glow isn't clipped by the button's own overflow. Driven by the
+   `dlogos_favorites_nudge` flag (see utils/favoritesNudge.ts). Browsers
+   without @property degrade to a static gold ring. */
+@property --nudge-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.nudge-ring {
+  position: relative;
+  border-radius: inherit;
+}
+
+.nudge-ring::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  padding: 2px;
+  background: conic-gradient(
+    from var(--nudge-angle),
+    #947845, #ffcc5f, #e0c995, #ffeeca, #ffd880, #eab655, #947845
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  animation: nudge-ring-spin 2.5s linear infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.nudge-ring::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  box-shadow: 0 0 9px 1px rgba(255, 204, 95, 0.55);
+  animation: nudge-ring-glow 2.5s ease-in-out infinite;
+  pointer-events: none;
+  z-index: -1;
+}
+
+@keyframes nudge-ring-spin {
+  to {
+    --nudge-angle: 360deg;
+  }
+}
+
+@keyframes nudge-ring-glow {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nudge-ring::before {
+    animation: none;
+  }
+  .nudge-ring::after {
+    animation: none;
+    opacity: 0.55;
+  }
+}
+
+/* Scroll animation for podcast carousel */
+@keyframes scroll {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.animate-scroll {
+  animation: scroll 20s linear infinite;
+}
+
+.animate-scroll:hover {
+  animation-play-state: paused;
+}
+
+/* Blinker arrow swoosh (components/ui/atoms/blinker-arrow): a masked band slides
+   one tile along the axis while its content slides back, all on the compositor. */
+@keyframes blinkerBandX {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+@keyframes blinkerBandInnerX {
+  from {
+    transform: translate3d(300%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+@keyframes blinkerBandY {
+  from {
+    transform: translate3d(0, -50%, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+@keyframes blinkerBandInnerY {
+  from {
+    transform: translate3d(0, 300%, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Elegant pulsating animation for active step */
+@keyframes stepPulse {
+  0%, 100% {
+    box-shadow: 
+      0 0 0 0 rgba(130, 107, 255, 0.7),
+      0 0 0 0 rgba(130, 107, 255, 0.5);
+  }
+  50% {
+    box-shadow: 
+      0 0 0 8px rgba(130, 107, 255, 0),
+      0 0 0 12px rgba(130, 107, 255, 0);
+  }
+}
+
+.animate-step-pulse {
+  animation: stepPulse 2s ease-in-out infinite;
+}
+/* ── react-tweet embeds ────────────────────────────────────────────────────
+   DELPHI REPAINT (d11). The embed ships its own Twitter palette — pure #fff
+   cards with cool grey borders in light, Twitter navy rgb(21,32,43) in dark —
+   and no token in this app can reach it. On the nomination page's "What
+   People Are Saying" grid that renders as bright-white blocks inside warm
+   paper cards, with a visible seam where the tweet meets the dLogos comment
+   strip below it. The library exposes its palette as custom properties, so
+   re-point those rather than fighting the embed's own stylesheet.
+   Typography, icon and brand-blue vars are deliberately left alone: this is
+   a surface repaint, and a tweet should still read as a tweet.
+
+   These MUST be declared on `.react-tweet-theme` itself, not on :root/.dark:
+   the library sets them on that element (theme.css:55-66), and a custom
+   property set ON an element always beats one inherited from an ancestor —
+   specificity never enters into it. Its own dark rule is wrapped in
+   `:where()` (0 specificity), so `.react-tweet-theme` (0,1,0) wins even when
+   the OS prefers dark while the app is in light mode.                     */
+/* `:root` prefix, not a bare `.react-tweet-theme`: the library's own rule has
+   the SAME specificity (0,1,0) and its stylesheet is bundled with the
+   component import, so it loads AFTER global.css and wins on source order.
+   Measured: light stayed #fff while dark was already correct — dark works
+   because `.dark .react-tweet-theme` is (0,2,0). This makes light (0,2,0)
+   too; in dark both match and the later `.dark` rule still wins. */
+:root .react-tweet-theme {
+  --tweet-bg-color: #f5efe7;              /* delphi surface — the card it sits in */
+  --tweet-bg-color-hover: #f0e9e0;        /* delphi surface2 */
+  --tweet-border: 1px solid rgba(52, 34, 73, 0.1);  /* delphi hairline */
+  --tweet-font-color: #251633;            /* delphi ink */
+  --tweet-font-color-secondary: #6e6577;  /* delphi body — 5.16:1 on the surface */
+}
+
+.dark .react-tweet-theme {
+  --tweet-bg-color: #171226;              /* delphi dark surface */
+  --tweet-bg-color-hover: #1d1730;        /* delphi dark surface2 */
+  --tweet-border: 1px solid rgba(255, 255, 255, 0.1);
+  --tweet-font-color: #f1ecf7;            /* delphi dark ink */
+  --tweet-font-color-secondary: #a89dba;  /* delphi dark ink-muted */
+}
+
+/* Activity/pledge marquees for the App Router nomination route.
+   A CSS marquee replacing the Pages route's JS ticker, which measures and
+   repositions rows on every frame across several useStates and a
+   ResizeObserver. The track holds the row list twice, so translating it by
+   exactly half its width loops seamlessly. Runs on the compositor, off the
+   main thread, and costs no JavaScript.
+
+   Honors prefers-reduced-motion, which the JS version did not: the rows
+   simply sit still and stay readable/scrollable. */
+@keyframes ticker-marquee-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.ticker-marquee {
+  animation: ticker-marquee-scroll 40s linear infinite;
+  will-change: transform;
+}
+
+.ticker-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-marquee {
+    animation: none;
+  }
+}
+
+/* ─── THE PLEDGE GOLD ─────────────────────────────────────────────────────────
+ * The one material a Pledge button wears, named in lib/nomination/backingButtonFill.ts.
+ * Plain CSS, after the utilities and outside @layer on purpose: neither tree's Tailwind
+ * content set can purge it, and it wins over a utility of equal specificity.
+ *   .pledge-gold       gradient fill, lit top edge, gold rim. Every Pledge button.
+ *   .pledge-gold-glow  the Pledges section's button only: a soft glow and a slow pass of
+ *                      light. The pass and the hover lift are off under reduced motion.
+ * Label #2a1c03 on the darkest stop (#eaa732) is above 7:1.
+ */
+.pledge-gold {
+  color: #2a1c03;
+  background-color: #f6bd46;
+  background-image: linear-gradient(180deg, #ffe39b 0%, #ffd26c 34%, #f6bd46 70%, #eaa732 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.75),
+    inset 0 -1px 0 rgba(138, 88, 8, 0.28),
+    0 0 0 1px rgba(181, 124, 24, 0.5),
+    0 1px 2px rgba(122, 78, 6, 0.2);
+  transition-property: transform, box-shadow, filter;
+  transition-duration: 220ms, 350ms, 350ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+.pledge-gold:hover {
+  filter: saturate(1.06) brightness(1.02);
+}
+.dark .pledge-gold {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    inset 0 -1px 0 rgba(138, 88, 8, 0.3),
+    0 0 0 1px rgba(255, 214, 125, 0.45),
+    0 1px 2px rgba(0, 0, 0, 0.3);
+}
+.pledge-gold.pledge-gold-glow {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.75),
+    inset 0 -1px 0 rgba(138, 88, 8, 0.28),
+    0 0 0 1px rgba(181, 124, 24, 0.5),
+    0 1px 2px rgba(122, 78, 6, 0.2),
+    0 10px 24px -8px rgba(226, 158, 42, 0.62);
+}
+.pledge-gold.pledge-gold-glow:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    inset 0 -1px 0 rgba(138, 88, 8, 0.28),
+    0 0 0 1px rgba(181, 124, 24, 0.55),
+    0 2px 4px rgba(122, 78, 6, 0.2),
+    0 16px 34px -10px rgba(226, 158, 42, 0.78);
+}
+.pledge-gold.pledge-gold-glow:active {
+  transform: translateY(0) scale(0.97);
+  transition-duration: 80ms;
+}
+.dark .pledge-gold.pledge-gold-glow {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    inset 0 -1px 0 rgba(138, 88, 8, 0.3),
+    0 0 0 1px rgba(255, 214, 125, 0.45),
+    0 0 0 4px rgba(255, 204, 95, 0.06),
+    0 12px 36px -10px rgba(255, 184, 64, 0.6),
+    0 0 54px -14px rgba(255, 204, 95, 0.5);
+}
+.dark .pledge-gold.pledge-gold-glow:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.75),
+    inset 0 -1px 0 rgba(138, 88, 8, 0.3),
+    0 0 0 1px rgba(255, 220, 140, 0.6),
+    0 0 0 5px rgba(255, 204, 95, 0.09),
+    0 16px 44px -10px rgba(255, 184, 64, 0.75),
+    0 0 70px -14px rgba(255, 204, 95, 0.62);
+}
+.pledge-gold-glow::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 3px;
+  right: 3px;
+  top: 2px;
+  height: 46%;
+  border-radius: 999px 999px 60% 60% / 999px 999px 100% 100%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0));
+  pointer-events: none;
+}
+.pledge-gold-glow::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: -40%;
+  bottom: -40%;
+  left: 0;
+  width: 34%;
+  background: linear-gradient(100deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.55) 50%, rgba(255, 255, 255, 0) 100%);
+  transform: translateX(-160%) skewX(-18deg);
+  animation: pledge-gold-sheen 7.5s cubic-bezier(0.45, 0, 0.25, 1) 1.4s infinite;
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+}
+@keyframes pledge-gold-sheen {
+  0% {
+    transform: translateX(-160%) skewX(-18deg);
+  }
+  18%,
+  100% {
+    transform: translateX(400%) skewX(-18deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pledge-gold-glow::after {
+    display: none;
+  }
+  .pledge-gold.pledge-gold-glow:hover {
+    transform: none;
+  }
+}

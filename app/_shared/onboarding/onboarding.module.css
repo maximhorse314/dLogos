@@ -1,0 +1,69 @@
+/* Onboarding's entrances. CSS rather than framer-motion: `/start` is a static page, and a keyframe runs at first
+   paint, before the script loads, where a framer `initial` would hold the page invisible until hydration. */
+
+.rise {
+  animation: onbRise 0.45s cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+.pop {
+  animation: onbPop 0.5s cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+/* A picker tile arriving with its page: up into place, each a beat after the one before (its inline delay). */
+.tileIn {
+  animation: onbTileIn 0.5s cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@keyframes onbTileIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes onbRise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes onbPop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes onbFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Nothing moves under reduced motion: things fade in where they are, all at once (a delay would hold each one
+   invisible until its turn). */
+@media (prefers-reduced-motion: reduce) {
+  .rise,
+  .pop,
+  .tileIn {
+    animation-name: onbFade;
+    animation-duration: 0.3s;
+    animation-delay: 0s !important;
+  }
+}

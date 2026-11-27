@@ -1,0 +1,290 @@
+---
+description: 
+globs: 
+alwaysApply: true
+---
+---
+description: This rule defines the standards and processes for maintaining and updating cursor rules in the project. It outlines the structure, update procedures, and automation guidelines for keeping documentation in sync with the codebase.
+alwaysApply: true
+---
+# Cursor Rules Maintenance
+
+## Overview
+
+Cursor rules are markdown files that provide documentation and context for the AI assistant. They are stored in the `.cursor/rules` directory and follow a specific format and update process.
+
+## Rule Structure
+
+Each cursor rule should follow this structure:
+
+```markdown
+---
+description: Brief description of what the rule documents
+alwaysApply: boolean indicating if the rule should always be applied
+---
+# Main Title
+
+## Section Title
+
+Content...
+```
+
+## Documentation Mapping
+
+Cursor rules are mapped to documentation files in the `docs/` directory:
+
+| Cursor Rule | Documentation File | Description |
+|------------|-------------------|-------------|
+| authentication.mdc | features/AUTHENTICATION.md | Authentication system documentation |
+| database.mdc | DATABASE.md | Database schema and functionality |
+| writing-apis.mdc | API_REFERENCE.md | API endpoints and usage |
+| frontend.mdc | FRONTEND.md | Frontend components and patterns |
+
+## Update Process
+
+### 1. Database Documentation (database.mdc & DATABASE.md)
+
+The database documentation should be updated when:
+- New tables are added or modified
+- New fields are added to existing tables
+- New triggers or functions are created
+- New database extensions are added
+- New schemas are created
+- New cron jobs are scheduled
+- New message queues are created
+- New edge functions are deployed (check `supabase/functions/` directory)
+- Schema changes occur
+- RLS (Row Level Security) policies change
+- Database indexes are added or modified
+- Database views are created or modified
+- Database types or enums are added
+- Database constraints are added or modified
+
+Update process:
+1. Read all new migrations in `supabase/migrations` directory in chronological order
+2. Read all new or updated edge functions in `supabase/functions` folder
+3. Parse and track:
+   - CREATE and ALTER TABLE statements
+   - CREATE and ALTER SCHEMA statements
+   - CREATE and REPLACE FUNCTION statements
+   - CREATE and REPLACE TRIGGER statements
+   - CREATE EXTENSION statements
+   - CREATE TYPE and ENUM statements
+   - CREATE VIEW statements
+   - CREATE INDEX statements
+   - CREATE POLICY statements
+   - CREATE CRON statements
+   - CREATE QUEUE statements
+   - Edge function deployments
+4. For each change:
+   - Document the purpose and impact
+   - Update relevant sections in database.mdc
+   - Update corresponding sections in DATABASE.md
+   - Add any new sections if needed
+   - Update dependencies and relationships
+   - Document security implications
+   - Update example queries if needed
+5. Verify documentation accuracy:
+   - Check all new objects are documented
+   - Verify relationships are correct
+   - Ensure security policies are documented
+   - Validate example queries
+   - Check for any breaking changes
+   - Ensure both database.mdc and DATABASE.md are in sync
+
+### 2. API Documentation (writing-apis.mdc & API_REFERENCE.md)
+
+The API documentation should be updated when:
+- New API endpoints are added
+- Existing endpoints are modified
+- Response formats change
+- Authentication requirements change
+
+Update process:
+1. Scan `pages/api/v2` directory
+2. Parse route handlers
+3. Extract request/response formats
+4. Update the corresponding sections in writing-apis.mdc
+5. Update the corresponding sections in API_REFERENCE.md
+6. Ensure both files are in sync and contain consistent information
+
+### 3. Authentication Documentation (authentication.mdc)
+
+The authentication documentation should be updated when:
+- Authentication flows change
+- New authentication methods are added
+- Security requirements change
+- User roles or permissions change
+
+Update process:
+1. Review authentication components
+2. Check authentication hooks
+3. Verify backend authentication endpoints: `/api/v2/auth`
+4. Update the corresponding sections in authentication.mdc
+5. Update the corresponding sections in features/AUTHENTICATION.md
+6. Ensure both files are in sync and contain consistent information
+
+### 4. Frontend Documentation (frontend.mdc & FRONTEND.md)
+
+The frontend documentation should be updated when:
+- New components are added
+- Existing components are modified
+- New hooks are created
+- State management changes occur
+- New pages or routes are added
+- UI/UX patterns change
+- New features are implemented
+- Dependencies are added or updated
+- Component props or interfaces change
+- New context providers are added
+- Custom hooks are created or modified
+- Utility functions are added or changed
+- Styling system changes occur
+- Theme or design system updates
+- Performance optimizations are made
+
+Update process:
+1. Review frontend codebase changes:
+   - Scan `components/` directory
+   - Check `hooks/` directory
+   - Review `pages/` directory, exclude `pages/api` directory
+   - Examine context providers
+   - Look for new utility functions in `utils/` directory
+   - Check styling changes
+2. Parse and track:
+   - New or modified components
+   - Component prop changes
+   - New or updated hooks
+   - State management changes
+   - New pages or routes
+   - UI/UX pattern changes
+   - New features
+   - Dependency updates
+   - Context provider changes
+   - Utility function changes
+   - Styling system updates
+3. For each change:
+   - Document component purpose and usage
+   - Update component interfaces
+   - Document hook functionality
+   - Update state management patterns
+   - Document new features
+   - Update dependency information
+   - Document context usage
+   - Update utility function documentation
+   - Document styling changes
+4. Update both frontend.mdc and FRONTEND.md with the changes
+5. Verify documentation accuracy:
+   - Check all new components are documented
+   - Verify component props are correct
+   - Ensure hooks are properly documented
+   - Validate state management patterns
+   - Check feature documentation
+   - Verify dependency information
+   - Ensure context usage is documented
+   - Validate utility function documentation
+   - Check styling documentation
+   - Ensure both files are in sync
+
+## Documentation Sync Guidelines
+
+1. Keep both cursor rules and docs/ files in sync:
+   - Update both files when making changes
+   - Ensure consistent formatting and structure
+   - Maintain the same level of detail
+   - Use the same examples and code snippets
+
+2. Documentation Format:
+   - Cursor rules (.mdc): Focus on AI assistant context and implementation details
+   - Docs/ files (.md): Focus on human-readable documentation and usage guides
+
+3. Sync Process:
+   - Update cursor rules first
+   - Propagate changes to corresponding docs/ files
+   - Verify consistency between both versions
+   - Test documentation accuracy
+
+## Automation Guidelines
+
+```typescript
+// Example structure for detecting file changes
+interface FileChange {
+  path: string;
+  type: 'added' | 'modified' | 'deleted';
+  content?: string;
+}
+
+function detectFileChanges(): FileChange[] {
+  // Implementation to detect changed files
+}
+```
+
+## Rule Categories
+
+### 1. Core Rules (Always Apply)
+- database.mdc
+- writing-apis.mdc
+- authentication.mdc
+- frontend.mdc
+
+### 2. Feature Rules (Apply When Relevant)
+- Feature-specific documentation
+- Component-specific rules
+- Workflow documentation
+
+### 3. Project Rules (Always Apply)
+- Project structure
+- Development guidelines
+- Testing standards
+
+## Best Practices
+
+1. Keep rules focused and specific
+2. Update rules when making related code changes
+3. Maintain consistent formatting
+4. Include code examples where helpful
+5. Link related rules when appropriate
+6. Keep descriptions clear and concise
+7. Use markdown formatting consistently
+
+## Rule Dependencies
+
+Rules may depend on each other. For example:
+- writing-apis.mdc may reference authentication.mdc
+- database.mdc may reference project structure rules
+- Feature rules may reference core rules
+
+## Validation
+
+Before committing rule updates:
+1. Verify markdown formatting
+2. Check for broken links
+3. Ensure code examples are valid
+4. Validate rule dependencies
+5. Test rule application
+
+## Maintenance Schedule
+
+1. Daily:
+   - Review new code changes
+   - Update affected rules
+   - Validate rule consistency
+
+2. Weekly:
+   - Full rule review
+   - Update outdated documentation
+   - Check rule dependencies
+
+3. Monthly:
+   - Major documentation updates
+   - Rule restructuring if needed
+   - Performance optimization
+
+## Error Handling
+
+When updating rules:
+1. Preserve existing content on error
+2. Log update failures
+3. Notify maintainers of issues
+4. Provide rollback capability
+5. Maintain ru

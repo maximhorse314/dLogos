@@ -1,0 +1,85 @@
+<!-- @screen name="Speakers — guest directory" -->
+<style>
+  .go-wrap { max-width: 1080px; margin: 0 auto; padding: 36px 24px 90px; }
+  .sp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
+  .sp-card { padding: 20px; display: flex; flex-direction: column; gap: 11px; }
+  .tag-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .tag-chip { font-family: var(--dld-font-display); font-weight: 500; font-size: 13px; padding: 7px 14px; border-radius: 9999px;
+    background: #fff; box-shadow: inset 0 0 0 1px var(--dld-border); color: var(--dld-text-soft); transition: all .15s; }
+  .tag-chip.active { background: #14121F; color: #fff; box-shadow: none; }
+  .room-mini { display: flex; align-items: center; gap: 9px; padding: 9px 11px; border-radius: 10px; background: var(--dld-surface-deep); }
+  section.blk { margin-bottom: 30px; }
+  html.mobile .go-wrap { padding: 22px 16px 100px; }
+  body { padding-bottom: 60px; }
+</style>
+
+<div class="app-shell">
+  <div id="rail"></div>
+  <div class="main-col">
+    <div id="top"></div>
+    <div class="go-wrap">
+      <div class="row" style="justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;margin-bottom:18px">
+        <div>
+          <div class="eyebrow" style="margin-bottom:8px">Speakers</div>
+          <h1 class="type-h3">The people the internet<br>wants on the mic.</h1>
+        </div>
+        <button class="btn btn-md btn-dark"><span class="lbl">Nominate someone new</span></button>
+      </div>
+      <div class="tag-chips" id="tags" style="margin-bottom:20px"></div>
+      <section class="blk"><div class="sp-grid" id="grid"></div></section>
+    </div>
+  </div>
+</div>
+
+<script>
+  const { C, DB, fmtN, fmtUsd, icon, railNav, topNav, chiron, goldRing, podShort, heatChip, showToast } = window.LIB;
+  document.getElementById("rail").outerHTML = railNav("speakers");
+  document.getElementById("top").outerHTML = topNav({});
+
+  const allTags = ["All", ...new Set(C.guests.flatMap(g => g.tags))];
+  document.getElementById("tags").innerHTML = allTags.map((t, i) => `<button class="tag-chip ${i === 0 ? "active" : ""}" data-tag="${t}">${t}</button>`).join("");
+
+  function paint(tag) {
+    const guests = C.guests.filter(g => tag === "All" || g.tags.includes(tag));
+    document.getElementById("grid").innerHTML = guests.map(g => {
+      const rooms = C.campaigns.filter(c => c.guest === g.id).map(c => DB.resolve(c));
+      const votes = rooms.reduce((s, c) => s + c.votes, 0);
+      const capital = rooms.reduce((s, c) => s + c.pledgedUsd + c.boostUsd, 0);
+      const top = rooms.sort((a, b) => b.votes - a.votes)[0];
+      return `<div class="card card-hover sp-card">
+        <div class="row gap12">
+          ${goldRing(g.initials, 54)}
+          <div style="flex:1;min-width:0">
+            <div style="font-family:var(--dld-font-display);font-weight:600;font-size:16px">${g.name}</div>
+            <div class="type-captionS" style="color:var(--dld-text-mute)">${g.handle}</div>
+          </div>
+          ${top ? heatChip(top) : ""}
+        </div>
+        <p class="type-bodyS" style="color:var(--dld-text-soft);min-height:38px">${g.bio}</p>
+        <div class="row gap6 wrap">${g.tags.map(t => `<span class="badge badge-tag" style="height:22px;font-size:11px">${t}</span>`).join("")}</div>
+        <div class="capital-row">
+          <span class="cap teal"><strong>${fmtN(votes)}</strong> want them</span>
+          <span class="cap"><strong>${rooms.length}</strong> live room${rooms.length !== 1 ? "s" : ""}</span>
+          ${capital ? `<span class="cap gold"><strong>${fmtUsd(capital)}</strong> riding</span>` : ""}
+        </div>
+        ${top ? `<div class="room-mini">
+          <span class="mono-label">Hottest</span>
+          <span style="font-family:var(--dld-font-display);font-weight:600;font-size:12.5px;flex:1">→ ${top.p.name}</span>
+          <span class="tnum type-captionS" style="color:var(--dld-text-mute)">${fmtN(top.votes)} / ${fmtN(top.goal)}</span>
+        </div>` : ""}
+        <div class="row gap8">
+          <button class="btn btn-sm btn-secondary" style="flex:1"><span class="lbl">Profile</span></button>
+          <button class="btn btn-sm btn-teal js-follow" style="flex:1"><span class="lbl">Follow</span></button>
+        </div>
+      </div>`;
+    }).join("");
+  }
+  paint("All");
+  document.addEventListener("click", (e) => {
+    const t = e.target.closest(".tag-chip");
+    if (t) { document.querySelectorAll(".tag-chip").forEach(x => x.classList.remove("active")); t.classList.add("active"); paint(t.dataset.tag); }
+    const f = e.target.closest(".js-follow");
+    if (f) { f.querySelector(".lbl").textContent = "Following ✓"; showToast("Following — their rooms come with you"); }
+  });
+  document.body.insertAdjacentHTML("beforeend", chiron());
+</script>

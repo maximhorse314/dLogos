@@ -1,0 +1,15 @@
+{
+  "name": "dlogos-perf-profiler",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Automatic frontend performance profiler (Playwright + CDP). Separate npm project so Playwright stays out of the Next/Vercel bundle.",
+  "scripts": {
+    "profile": "node profile.mjs",
+    "profile:demo": "node profile.mjs --target demo",
+    "profile:update-baseline": "node profile.mjs --target demo --update-baseline"
+  },
+  "dependencies": {
+    "playwright": "^1.48.0"
+  }
+}

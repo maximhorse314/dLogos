@@ -1,0 +1,37 @@
+name: staging ops-runner health gate
+
+# Gate every PR to main on the STAGING ops-runner being healthy. Whatever you are
+# about to promote to prod (`main`) has already been deployed to staging on the merge
+# to `develop`, so this proves the staging app it was validated against is actually up.
+# No path filter on purpose: a PR to main should confirm staging is alive regardless of
+# what the PR changed. /health is unauthenticated, so no secrets beyond the host.
+on:
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Curl staging /health (same droplet, port 8081)
+        env:
+          HOST: ${{ secrets.OPS_RUNNER_SSH_HOST }}
+        run: |
+          if [ -z "$HOST" ]; then
+            echo "::error::OPS_RUNNER_SSH_HOST secret is not set — cannot reach staging." >&2
+            exit 1
+          fi
+          URL="http://$HOST:8081/health"
+          echo "==> Checking $URL"
+          for i in $(seq 1 5); do
+            if curl -fsS --max-time 10 "$URL"; then
+              echo ""
+              echo "==> staging ops-runner healthy"
+              exit 0
+            fi
+            echo "   attempt $i failed, retrying in 5s..."
+            [ "$i" -lt 5 ] && sleep 5
+          done
+          echo "::error::staging ops-runner /health failed after 5 attempts at $URL" >&2
+          exit 1

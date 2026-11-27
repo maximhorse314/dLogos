@@ -1,0 +1,36 @@
+/*
+ * CSS-only reveals for the fan view (migration §10: pure-UI behaviour is
+ * CSS-first). An <input> toggle precedes the elements it drives; `.on` parts
+ * show only while it is checked, `.off` parts only while it is not. The
+ * DEFAULT state is decided by a plain sibling selector on the unchecked input,
+ * never by `:has()` (migration §12's streaming trap).
+ *
+ * Two families with distinct class names, because the episodes quadrant nests
+ * one inside the other: `more*` (a quadrant's "See all" / "Show less") and
+ * `seg*` (the owner's Favourites / Watchlist switch, a radio pair).
+ */
+
+.moreToggle:not(:checked) ~ .moreOn,
+.moreToggle:not(:checked) ~ * .moreOn {
+  display: none;
+}
+.moreToggle:checked ~ .moreOff,
+.moreToggle:checked ~ * .moreOff {
+  display: none;
+}
+/* The rows past the collapsed count: laid out as if they were the list's own children. */
+.moreRows {
+  display: contents;
+}
+.moreToggle:not(:checked) ~ * .moreRows {
+  display: none;
+}
+
+.segWatch:not(:checked) ~ .segOn,
+.segWatch:not(:checked) ~ * .segOn {
+  display: none;
+}
+.segWatch:checked ~ .segOff,
+.segWatch:checked ~ * .segOff {
+  display: none;
+}

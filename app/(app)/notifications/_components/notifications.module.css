@@ -1,0 +1,459 @@
+/*
+ * The notifications surface, in the site design system.
+ *
+ * The page wears `explore.module.css`'s `.root` (the adoption pattern
+ * components/browse-delphi, components/polls and prototypes/fan-home all use),
+ * so every `var()` below that is not prefixed `--n-` resolves from there. That
+ * file is shared by /explore, /podcasts, /speakers and /polls and is NEVER
+ * edited: anything it lacks lives here.
+ *
+ * WHAT IT LACKS: the site palette has an accent and a gold, and a notification row needs
+ * a boost sky the accent cannot stand in for. That one ink is declared in both
+ * themes; the other three amount tones ARE site tokens (gold on `--gold-ink`,
+ * counts on `--accent-strong`, terminal on `--faint`) and are not restated here.
+ *
+ * The badge FILLS are their own small table: one place to read the row's colour
+ * language rather than thirty literals down the file. They are deliberately the
+ * same in both themes — small solid discs carrying a paper glyph, sitting on
+ * paper in light and near-black in dark, and both grounds are far enough from
+ * every fill that flipping them would buy nothing and cost a second set of
+ * values to keep true.
+ */
+
+.page {
+  /* The one ink the site palette has no equivalent for: boost sky, on the amount rail. */
+  --n-sky-ink: #0369a1;
+
+  --n-badge-gold: #947845;
+  --n-badge-sky: #0369a1;
+  --n-badge-violet: #5b41d6;
+  --n-badge-teal: #0d9488;
+  --n-badge-warn: #8c4a3a;
+  --n-badge-mute: #a79db1;
+  --n-badge-glyph: #fdfaf5;
+}
+
+:global(.dark) .page {
+  --n-sky-ink: #8fcdf0;
+}
+
+.shell {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 40px 24px 96px;
+}
+
+/* The inbox region and its skeleton: at least a screen tall, so the footer stays below the fold while the
+   fan's rows arrive (the skeleton is not fitted to their inbox). */
+.inbox {
+  min-height: 100vh;
+  /* The last unread row's bottom margin stays inside the inbox (the fit counts it), not under the footer. */
+  display: flow-root;
+}
+
+/* ── Head ────────────────────────────────────────────────────────── */
+
+.head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.title {
+  font-family: var(--serif);
+  font-weight: 550;
+  font-size: clamp(30px, 3.6vw, 40px);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--ink);
+  margin: 0;
+}
+
+.unreadPill {
+  display: inline-block;
+  margin-left: 10px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 13%, transparent);
+  color: var(--accent-strong);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  /* Middle, not a pixel offset: the title is a clamp and a fixed nudge tuned at
+     one size drifts at the others. */
+  vertical-align: middle;
+}
+
+.markAll {
+  flex: 0 0 auto;
+  padding: 6px 0;
+  border: none;
+  background: none;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent-strong);
+  cursor: pointer;
+}
+
+.markAll:hover:not(:disabled) {
+  text-decoration: underline;
+}
+
+.markAll:disabled {
+  color: var(--faint);
+  cursor: not-allowed;
+}
+
+/* ── Filters ─────────────────────────────────────────────────────── */
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0 4px;
+}
+
+.fpill {
+  flex: 0 0 auto;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--hairline);
+  background: transparent;
+  color: var(--body-c);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.fpill:hover {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.fpillOn,
+.fpillOn:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+/* ── Buckets ─────────────────────────────────────────────────────── */
+
+.bucket {
+  margin: 30px 0 8px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── The row ─────────────────────────────────────────────────────── */
+
+.rowLink {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: none;
+  background: none;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.row {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  border-bottom-color: var(--hairline);
+}
+
+.rowLink:hover .row {
+  background: var(--wash);
+}
+
+/*
+ * An unread row is already painted `--raised`, and `.rowLink:hover .row` is
+ * (0,2,0) against `.unread`'s (0,1,0) — so without this the hover would REPLACE
+ * the raised card with the wash and an unread row would look read while the
+ * cursor is on it. `--surface2` rather than `--surface`, which is identical to
+ * `--raised` in dark and would give unread rows no hover at all there.
+ */
+.rowLink:hover .unread {
+  background: var(--surface2);
+}
+
+/* Unread is a raised card, not a colour: the violet dot carries the state. */
+.unread {
+  background: var(--raised);
+  border-color: var(--hairline);
+  box-shadow: 0 1px 0 var(--shadow-c);
+  margin-bottom: 8px;
+}
+
+/* Terminal rows: the thing is over. The words still say what happened. */
+.dim {
+  opacity: 0.62;
+}
+
+/* ── Subject lockup ──────────────────────────────────────────────── */
+
+.lockup {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  /* Room for the badge, which overhangs the bottom-right corner. */
+  padding: 0 6px 6px 0;
+}
+
+/*
+ * SIZE THE MARKS, NEVER THE WHOLE LOCKUP. A `> *` rule here would also size the
+ * arrow, whose chevrons are left-aligned inside their box, so the pair would
+ * read with a dead gap on one side (the bug j701 fixed on the nomination card).
+ */
+.mark {
+  display: block;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+}
+
+.mark > * {
+  width: 100%;
+  height: 100%;
+  /* Drives the initials fallback, which sizes off the mark's font-size. */
+  font-size: 13px;
+}
+
+.arrow {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+}
+
+.badge {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--paper);
+  box-sizing: border-box;
+  color: var(--n-badge-glyph);
+  box-shadow: 0 1px 3px var(--shadow-c);
+}
+
+/* A row with no subject to draw: the badge is the whole mark, so it stands alone. */
+.badgeSolo {
+  position: static;
+  width: 38px;
+  height: 38px;
+  border: none;
+  box-shadow: none;
+  flex: 0 0 auto;
+}
+
+/* The badge's halo matches whatever it sits on, and an unread row is raised. */
+.unread .badge {
+  border-color: var(--raised);
+}
+
+.toneGold { background: var(--n-badge-gold); }
+.toneSky { background: var(--n-badge-sky); }
+.toneViolet { background: var(--n-badge-violet); }
+.toneTeal { background: var(--n-badge-teal); }
+.toneWarn { background: var(--n-badge-warn); }
+.toneMute { background: var(--n-badge-mute); }
+
+/* ── Text column ─────────────────────────────────────────────────── */
+
+.text {
+  flex: 1;
+  min-width: 0;
+  padding-top: 1px;
+}
+
+.lead {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.42;
+  font-weight: 400;
+  color: var(--ink);
+}
+
+.leadName {
+  font-weight: 600;
+}
+
+.detail {
+  margin: 3px 0 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--body-c);
+}
+
+.actionRow {
+  margin-top: 9px;
+}
+
+.actionBtn {
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 9px;
+  padding: 6px 14px;
+  cursor: pointer;
+  display: inline-block;
+  text-decoration: none;
+}
+
+.actionBtn:hover {
+  background: var(--surface);
+}
+
+/* ── Right rail ──────────────────────────────────────────────────── */
+
+.rail {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+  flex: 0 0 auto;
+  padding-top: 2px;
+}
+
+.amount {
+  font-size: 15px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+.amountGold { color: var(--gold-ink); }
+.amountSky { color: var(--n-sky-ink); }
+.amountViolet {
+  color: var(--accent-strong);
+  font-size: 12px;
+  font-weight: 550;
+}
+.amountMuted {
+  color: var(--faint);
+  text-decoration: line-through;
+}
+
+.time {
+  font-size: 12px;
+  color: var(--faint);
+  white-space: nowrap;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--accent);
+  margin-top: 2px;
+}
+
+/* Holds the dot's column so a read row's rail does not shift left. */
+.dotSpacer {
+  width: 8px;
+  height: 8px;
+}
+
+/* ── States ──────────────────────────────────────────────────────── */
+
+.more {
+  margin: 22px auto 0;
+  display: block;
+  padding: 9px 20px;
+  border-radius: 999px;
+  border: 1px solid var(--hairline-strong);
+  background: transparent;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.more:hover:not(:disabled) {
+  background: var(--surface);
+}
+
+.more:disabled {
+  color: var(--faint);
+  cursor: progress;
+}
+
+.status {
+  margin: 28px 0 0;
+  font-size: 14px;
+  color: var(--body-c);
+}
+
+.emptyFiltered {
+  margin: 34px 0 0;
+  text-align: center;
+  font-size: 14px;
+  color: var(--body-c);
+}
+
+@media (max-width: 560px) {
+  .shell {
+    padding: 28px 16px 72px;
+  }
+
+  .row {
+    gap: 12px;
+    padding: 14px 12px;
+  }
+
+  .head {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
+  }
+}
+
+/* The inbox's read-failed line: an inline text button. */
+.retry {
+  font: inherit;
+  font-weight: 600;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.retry:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+  border-radius: 2px;
+}

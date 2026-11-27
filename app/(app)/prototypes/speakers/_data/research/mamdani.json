@@ -1,0 +1,647 @@
+{
+  "key": "mamdani",
+  "researchedAt": "2026-10-06",
+  "identity": {
+    "name": "Zohran Mamdani",
+    "firstName": "Zohran",
+    "role": "Mayor of New York City since January 2026. The city's first Muslim mayor.",
+    "domains": ["Politics", "Housing", "Cities"],
+    "portraitUrl": "https://pbs.twimg.com/profile_images/1938972577415733249/Oy7_tlj3.jpg",
+    "sameAs": [
+      "https://en.wikipedia.org/wiki/Zohran_Mamdani",
+      "https://x.com/ZohranKMamdani",
+      "https://www.nyc.gov/mayors-office"
+    ],
+    "awards": ["TIME100 Most Influential People (2026)"],
+    "xHandle": "zohrankmamdani",
+    "dlogosSlug": { "prod": "zohran-kwame-mamdani-1c4604", "staging": "zohran-kwame-mamdani-e11082" }
+  },
+  "appearances": [
+    {
+      "id": "theo-von-687",
+      "show": {
+        "name": "This Past Weekend w/ Theo Von",
+        "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/9c/f6/5a/9cf65abb-f8db-fb7b-984f-b4276a1e8c85/mza_2107148709996282347.jpg/600x600bb.jpg"
+      },
+      "title": "Zohran Mamdani | This Past Weekend w/ Theo Von #687",
+      "date": "2026-10-01",
+      "durationSec": 4601,
+      "url": "https://www.youtube.com/watch?v=nJ5V3pk6PEA",
+      "youtubeId": "nJ5V3pk6PEA",
+      "takeaways": [
+        "Says his team found a budget deficit of at least $12 billion on taking office, about double the roughly $6 billion the prior administration had cited.",
+        "Defines socialism as government guaranteeing what people need for a dignified life, naming housing, child care and public transit as essentials.",
+        "Says the United States should join the International Criminal Court and enforce its warrants, including the one issued for Benjamin Netanyahu."
+      ],
+      "moments": [
+        {
+          "atSec": 2547,
+          "label": "Defines socialism as the government guaranteeing a dignified life",
+          "quote": "you will have whatever you need to live a dignified life"
+        },
+        {
+          "atSec": 3906,
+          "label": "Says the United States should join the ICC and enforce its warrants",
+          "quote": "I believe that we should become a member, that we should enforce its warrants"
+        }
+      ],
+      "source": {
+        "url": "https://singjupost.com/transcript-of-this-past-weekend-687-w-zohran-mamdani/",
+        "publisher": "The Singju Post"
+      }
+    },
+    {
+      "id": "ebro-laura-rosenberg-2026-08",
+      "show": {
+        "name": "The Ebro, Laura, Rosenberg Show",
+        "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/09/c0/34/09c0340f-c0c0-d9f8-0903-384fcb992e68/mza_818068673999857945.jpeg/600x600bb.jpg"
+      },
+      "title": "Mayor Zohran Mamdani On His First “Holy S***” Moment, 9/11, + Fixing NYC",
+      "date": "2026-08-31",
+      "durationSec": 1912,
+      "url": "https://www.youtube.com/watch?v=Gb8vGEml4bw",
+      "youtubeId": "Gb8vGEml4bw",
+      "takeaways": [
+        "Says city crews paved over 191,000 potholes in his first eight months, arguing that small repairs earn trust for bigger promises.",
+        "Plans to roll out more than 6,500 Empire Bins to get black trash bags off city streets.",
+        "Outlines a decade-long overhaul of the city-run BQE section, built for 50,000 cars and now carrying over 100,000 a day, using a temporary bypass."
+      ],
+      "moments": [
+        {
+          "atSec": 293,
+          "label": "Recalls two five-alarm fires and a blizzard in his first weeks",
+          "quote": "in the first week, there were two five-alarm fires."
+        },
+        {
+          "atSec": 1586,
+          "label": "Lays out 2-K growth from 2,000 seats to 12,000 next year",
+          "quote": "We are rolling out 2,000 seats of free childcare this fall."
+        }
+      ],
+      "source": {
+        "url": "https://www.nyc.gov/mayors-office/news/2026/08/transcript--mayor-mamdani-appears-on-the--the-ebro-laura-rosenbe",
+        "publisher": "NYC Mayor's Office"
+      }
+    },
+    {
+      "id": "weekly-show-jon-stewart-2026-07",
+      "show": {
+        "name": "The Weekly Show with Jon Stewart",
+        "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/f1/f3/f6/f1f3f6e9-71b2-2965-5b92-a294e04e9646/mza_12649236828332054745.jpg/600x600bb.jpg"
+      },
+      "title": "Mayor Zohran Mamdani on Socialism, Politics & NYC | The Weekly Show with Jon Stewart",
+      "date": "2026-07-22",
+      "durationSec": 4440,
+      "url": "https://www.youtube.com/watch?v=nffK_ji57X0",
+      "youtubeId": "nffK_ji57X0",
+      "takeaways": [
+        "Blames a $12 billion budget gap on years of City Hall mismanagement and underbudgeting, and says new savings officers found about $1.7 billion.",
+        "Credits a two-year rent freeze covering more than 2 million rent-stabilized New Yorkers and a plan to make child care free for two-year-olds.",
+        "Says a new deputy mayor for community safety is building a budget of about $250 million for a new model on mental health calls."
+      ],
+      "moments": [
+        {
+          "atSec": 337,
+          "label": "Defines democratic socialism as a daily fight for working people",
+          "quote": "It means making the choice every day to fight for working people."
+        },
+        {
+          "atSec": 1663,
+          "label": "Pairs taxes on the wealthiest with new agency savings officers",
+          "quote": "we actually created something called Chief Savings Officers for the first time"
+        }
+      ],
+      "source": {
+        "url": "https://www.nyc.gov/mayors-office/news/2026/07/transcript--mayor-mamdani-appears-on-the-weekly-show-with-jon-st",
+        "publisher": "NYC Mayor's Office"
+      }
+    },
+    {
+      "id": "rolling-stone-interview-2026-07",
+      "show": {
+        "name": "The Rolling Stone Interview",
+        "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/b7/f9/2e/b7f92efb-da62-c202-1c60-f2f9bb8b4540/mza_2915994784657557944.jpeg/600x600bb.jpg"
+      },
+      "title": "Zohran Mamdani Joins The Rolling Stone Interview: If You Aren’t Willing to Fight, You Will Never Win",
+      "date": "2026-07-21",
+      "durationSec": 2488,
+      "url": "https://www.youtube.com/watch?v=Ny9nVB-cp10",
+      "youtubeId": "Ny9nVB-cp10",
+      "takeaways": [
+        "Calls his June primary endorsements, including Darializa Avila Chevalier's defeat of Representative Adriano Espaillat, a use of political capital for working people.",
+        "Says the city nearly doubled its capital commitment to NYCHA instead of waiting on Washington to cover $80 billion in public housing needs.",
+        "Says he told Trump directly that ICE is a cruel agency that does nothing for public safety and should be abolished."
+      ],
+      "moments": [],
+      "source": {
+        "url": "https://www.rollingstone.com/politics/politics-features/zohran-mamdani-primaries-trump-democrats-taylor-swift-1235595924/",
+        "publisher": "Rolling Stone"
+      }
+    },
+    {
+      "id": "nyt-the-interview-2026-07",
+      "show": {
+        "name": "The Interview",
+        "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/5b/83/08/5b830874-2a38-e2bf-eafb-61c7efe6dee4/mza_1847005937748297273.jpg/600x600bb.jpg"
+      },
+      "title": "Zohran Mamdani on Netanyahu, New York and Whether A.O.C. Should Be President | The Interview",
+      "date": "2026-07-18",
+      "durationSec": 3891,
+      "url": "https://www.youtube.com/watch?v=6nbzdlgNyV0",
+      "youtubeId": "6nbzdlgNyV0",
+      "takeaways": [
+        "Says the city secured $1.2 billion this year to make child care free for 2,000 children this fall and 12,000 next fall.",
+        "Says Netanyahu belongs in The Hague, but the city will do only what local law allows, a question under review by city lawyers.",
+        "Calls Alexandria Ocasio-Cortez a partner and an inspiration after reports that they coordinated their New York primary endorsements."
+      ],
+      "moments": [
+        {
+          "atSec": 1529,
+          "label": "Says Netanyahu belongs in The Hague but he will follow city law",
+          "quote": "I believe that Prime Minister Netanyahu belongs in The Hague."
+        },
+        {
+          "atSec": 1969,
+          "label": "Reviews early wins on child care, the rent freeze and buses",
+          "quote": null
+        }
+      ],
+      "source": {
+        "url": "https://www.youtube.com/watch?v=6nbzdlgNyV0",
+        "publisher": "The New York Times"
+      }
+    },
+    {
+      "id": "rest-is-football-2026-07",
+      "show": {
+        "name": "The Rest Is Football",
+        "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/a6/35/aa/a635aa3c-4660-a910-81e5-48e07145cf76/mza_5775495299079354227.jpg/600x600bb.jpg"
+      },
+      "title": "Fan to Fan: Gary Lineker meets Zohran Mamdani",
+      "date": "2026-07-07",
+      "durationSec": 945,
+      "url": "https://www.youtube.com/watch?v=T-6Gkx41-KM",
+      "youtubeId": "T-6Gkx41-KM",
+      "takeaways": [
+        "Says the city secured 1,000 World Cup tickets at $50 for residents, and about 300,000 New Yorkers entered the raffle for them.",
+        "Calls federal visa denials for a referee, journalists and coaches a betrayal of what the tournament is supposed to celebrate.",
+        "Says he was skeptical of the expanded World Cup format but games like DR Congo against England won him over."
+      ],
+      "moments": [],
+      "source": {
+        "url": "https://www.youtube.com/watch?v=T-6Gkx41-KM",
+        "publisher": "The Rest Is Football"
+      }
+    },
+    {
+      "id": "bbc-football-daily-2026-06",
+      "show": {
+        "name": "Football Daily",
+        "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/b7/c0/8b/b7c08b99-5f54-8221-0f6a-6f06fabd3e77/mza_488387276148774749.jpg/600x600bb.jpg"
+      },
+      "title": "NYC Mayor Mamdani on hosting the World Cup, USMNT & Andy Burnham",
+      "date": "2026-06-25",
+      "durationSec": 1025,
+      "url": "https://www.bbc.co.uk/programmes/p0nv34mx",
+      "youtubeId": null,
+      "takeaways": [
+        "Says 900 bars and restaurants joined a $26 World Cup meal deal so visitors and residents can rediscover the city.",
+        "Argues FIFA's host city deal should cover costs like New Jersey Transit's roughly $100 stadium fares instead of fans.",
+        "Says the city streams Knicks and USA games free on LinkNYC sidewalk kiosks, a practice begun during the Knicks title run."
+      ],
+      "moments": [
+        {
+          "atSec": 534,
+          "label": "Credits $50 resident tickets and free borough fan fests",
+          "quote": null
+        },
+        {
+          "atSec": 774,
+          "label": "Says the final's stadium allows a wider security buffer for Trump",
+          "quote": null
+        }
+      ],
+      "source": {
+        "url": "https://www.bbc.co.uk/programmes/p0nv34mx",
+        "publisher": "BBC Radio 5 Live"
+      }
+    },
+    {
+      "id": "latino-usa-2026-06",
+      "show": {
+        "name": "Latino USA",
+        "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/5f/4c/26/5f4c2630-ac81-24b3-bc5e-fdaf7e45a847/mza_1720168677441751271.jpg/600x600bb.jpg"
+      },
+      "title": "Zohran Mamdani: Welcome to NYC, Where Fútbol Meets Joy, Politics and Tacos",
+      "date": "2026-06-19",
+      "durationSec": 1423,
+      "url": "https://www.youtube.com/watch?v=3N7LCuzWyNI",
+      "youtubeId": "3N7LCuzWyNI",
+      "takeaways": [
+        "Says he ordered an audit of city agencies to ensure absolute compliance with New York's sanctuary city status.",
+        "Says ICE agents cannot enter city schools without a judge-signed warrant, and free 2-K care is open regardless of immigration status.",
+        "Says ICE should be abolished, noting that more than 3 million of the city's 8.5 million residents are immigrants."
+      ],
+      "moments": [
+        {
+          "atSec": 123,
+          "label": "Says the World Cup lets New Yorkers know each other",
+          "quote": "The World Cup offers us a chance to know each other as we truly are"
+        },
+        {
+          "atSec": 684,
+          "label": "Vows to fight ICE threats and keep sanctuary city protections",
+          "quote": null
+        }
+      ],
+      "source": {
+        "url": "https://www.youtube.com/watch?v=3N7LCuzWyNI",
+        "publisher": "Latino USA (Futuro Media)"
+      }
+    },
+    {
+      "id": "knicks-fan-tv-2026-06",
+      "show": {
+        "name": "Knicks Fan TV: The Podcast",
+        "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/0d/8c/e1/0d8ce14b-a50e-4039-6daa-4690f392af61/mza_5739623412859974488.jpeg/600x600bb.jpg"
+      },
+      "title": "NYC Mayor Zohran Mamdani Talks Knicks Championship & Important Parade Updates On KFTV",
+      "date": "2026-06-17",
+      "durationSec": 430,
+      "url": "https://www.youtube.com/watch?v=97N8b5Kf3ZQ",
+      "youtubeId": "97N8b5Kf3ZQ",
+      "takeaways": [
+        "Says the parade will be the first ticker-tape parade in Knicks history, since the 1973 champions never got one.",
+        "Sets aside 600 seats for fans at the City Hall ceremony after the parade, awarded through an online sweepstakes.",
+        "Tells fans that viewing pens open at 6 a.m. and that bags, umbrellas and bicycles are not allowed."
+      ],
+      "moments": [],
+      "source": {
+        "url": "https://www.youtube.com/watch?v=97N8b5Kf3ZQ",
+        "publisher": "Knicks Fan TV"
+      }
+    },
+    {
+      "id": "athletic-fc-2026-06",
+      "show": {
+        "name": "The Athletic FC Presents...",
+        "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/82/1b/ff/821bffe0-994d-f117-3e24-cc426c2ef963/mza_5551884847436168984.jpg/600x600bb.jpg"
+      },
+      "title": "How a life around soccer shaped Zohran Mamdani",
+      "date": "2026-06-16",
+      "durationSec": 668,
+      "url": "https://www.youtube.com/watch?v=PIaGYnAaOpM",
+      "youtubeId": "PIaGYnAaOpM",
+      "takeaways": [
+        "Says the 1,000 discounted tickets went to 500 raffle winners, each able to buy two $50 seats with free round-trip travel.",
+        "Says the city made World Cup fan fests free after they had been set to charge admission.",
+        "Says the city is excited to explore hosting matches of the 2031 Women's World Cup."
+      ],
+      "moments": [],
+      "source": {
+        "url": "https://www.youtube.com/watch?v=PIaGYnAaOpM",
+        "publisher": "The Athletic"
+      }
+    }
+  ],
+  "clips": [
+    {
+      "id": "clip-kimmel-2026-09",
+      "title": "Mayor Zohran Mamdani on His Relationship with Trump, People in Sewers & New Public Restrooms",
+      "youtubeId": "9dSLJHS2Uns",
+      "showName": "Jimmy Kimmel Live",
+      "date": "2026-09-29",
+      "durationSec": 746,
+      "startSec": 0,
+      "source": { "url": "https://www.youtube.com/watch?v=9dSLJHS2Uns", "publisher": "Jimmy Kimmel Live" }
+    },
+    {
+      "id": "clip-theo-netanyahu",
+      "title": "Why Wasn't Netanyahu Arrested in NYC?",
+      "youtubeId": "nCIMDjcGDUE",
+      "showName": "This Past Weekend w/ Theo Von",
+      "date": "2026-10-03",
+      "durationSec": 656,
+      "startSec": 0,
+      "source": { "url": "https://www.youtube.com/watch?v=nCIMDjcGDUE", "publisher": "Theo Von Clips" }
+    },
+    {
+      "id": "clip-theo-midterms",
+      "title": "Mamdani on Midterms, Democrats and Working with Trump",
+      "youtubeId": "Ll52G2Cr_04",
+      "showName": "This Past Weekend w/ Theo Von",
+      "date": "2026-10-03",
+      "durationSec": 452,
+      "startSec": 0,
+      "source": { "url": "https://www.youtube.com/watch?v=Ll52G2Cr_04", "publisher": "Theo Von Clips" }
+    },
+    {
+      "id": "clip-men-in-blazers-2026-06",
+      "title": "NYC Mayor Zohran Mamdani on Arsenal's World Cup Stars, NYC Recommendations + Why He Now LOVES VAR",
+      "youtubeId": "tR-BTh-nv4k",
+      "showName": "Men in Blazers",
+      "date": "2026-06-12",
+      "durationSec": 660,
+      "startSec": 0,
+      "source": { "url": "https://www.youtube.com/watch?v=tR-BTh-nv4k", "publisher": "Men in Blazers" }
+    },
+    {
+      "id": "clip-sidetalk-potholes-rap",
+      "title": "Zohran Returns to Rap with His New Song “100k Potholes” - We Outside by Sidetalk",
+      "youtubeId": "aHkiLQHBUsQ",
+      "showName": "We Outside by Sidetalk",
+      "date": "2026-04-18",
+      "durationSec": 58,
+      "startSec": 0,
+      "source": { "url": "https://www.youtube.com/watch?v=aHkiLQHBUsQ", "publisher": "We Outside by Sidetalk Clips" }
+    }
+  ],
+  "briefing": {
+    "synthesis": [
+      "Free 2-K care opened for more than 2,000 two-year-olds in September, the first step toward care for every two-year-old.",
+      "A judge ordered a restart of the pied-à-terre tax rollout, and the city appealed to protect at least $500 million a year.",
+      "He hosted Trump at Gracie Mansion to advance Sunnyside Yards housing, days before Netanyahu attacked him by name at the UN."
+    ],
+    "items": [
+      {
+        "id": "pied-a-terre-tax-ruling",
+        "kind": "news",
+        "title": "Judge orders the city to restart its pied-à-terre tax rollout",
+        "summary": "A state judge told the city to cancel notices sent to about 17,000 owners and redo the second-home tax rollout, and the city appealed.",
+        "whyItMatters": "The tax is expected to raise at least $500 million a year toward closing the city's budget gap.",
+        "date": "2026-09-29",
+        "publisher": "Fortune",
+        "url": "https://fortune.com/2026/09/29/judge-orders-mamdani-administration-to-cancel-pied-a-terre-tax-notices-and-start-over/"
+      },
+      {
+        "id": "netanyahu-un-speech",
+        "kind": "news",
+        "title": "Netanyahu attacks Mamdani by name in his UN General Assembly speech",
+        "summary": "Netanyahu called the mayor antisemitic at the UN, and Mamdani, who wants the ICC warrant enforced, dismissed the speech as baseless lies.",
+        "whyItMatters": "The clash keeps his stance on Gaza in national and international headlines during his first year.",
+        "date": "2026-09-25",
+        "publisher": "NPR",
+        "url": "https://www.npr.org/2026/09/25/nx-s1-5979852/israels-prime-minister-addresses-u-n-general-assembly"
+      },
+      {
+        "id": "climate-desk-live-talk",
+        "kind": "talk",
+        "title": "At Climate Week, ties flash flooding to the cost of living",
+        "summary": "At The New School, he said the city has been under flash flood emergencies one in three days since he took office.",
+        "whyItMatters": "It frames climate policy as a household cost issue, backed by about $100 million for flood storage in Homecrest.",
+        "date": "2026-09-24",
+        "publisher": "NYC Mayor's Office",
+        "url": "https://www.nyc.gov/mayors-office/news/2026/09/transcript--mayor-mamdani-participates-in-fireside-chat-at-clima"
+      },
+      {
+        "id": "doordash-settlement",
+        "kind": "news",
+        "title": "DoorDash agrees to pay $131.5 million to underpaid city couriers",
+        "summary": "Officials called it the largest worker settlement in city history, covering more than 260,000 delivery workers who were underpaid.",
+        "whyItMatters": "It is the clearest result yet of his pledge to enforce pay laws for app-based workers.",
+        "date": "2026-09-22",
+        "publisher": "Associated Press (via The Atlanta Journal-Constitution)",
+        "url": "https://www.ajc.com/news/2026/09/doordash-to-pay-131m-for-underpaying-delivery-workers-in-new-york-city/"
+      },
+      {
+        "id": "trump-gracie-mansion",
+        "kind": "news",
+        "title": "Hosts Trump at Gracie Mansion to talk housing at Sunnyside Yards",
+        "summary": "The two agreed to deepen talks on building as many as 12,000 homes and 30,000 jobs at Sunnyside Yards in Queens.",
+        "whyItMatters": "A working channel with the White House matters for federal support despite their sharp political differences.",
+        "date": "2026-09-21",
+        "publisher": "ABC News",
+        "url": "https://abcnews.com/Politics/nyc-mayor-mamdani-president-trump-meet-monday-mayors/story?id=136602476"
+      },
+      {
+        "id": "faq-nyc-518",
+        "kind": "podcast",
+        "title": "FAQ NYC weighs his Trump relationship before the Gracie Mansion meeting",
+        "summary": "Hosts Christina Greer and Katie Honan discuss the mayor and the president ahead of their meeting, plus the mayor's management report.",
+        "whyItMatters": "It gives a local read on how his ties to Trump play inside New York politics.",
+        "date": "2026-09-21",
+        "publisher": "THE CITY (FAQ NYC)",
+        "url": "https://podcasts.apple.com/us/podcast/episode-518-the-united-nations-and-mamdani/id1422065980?i=1000790968975"
+      },
+      {
+        "id": "pothole-200000",
+        "kind": "news",
+        "title": "City fills its 200,000th pothole of the year in Bushwick",
+        "summary": "Crews now average 3,000 pothole repairs a week and have repaved 757 lane miles of city streets this year.",
+        "whyItMatters": "Street repairs are the most visible test of his argument that government can deliver on small things.",
+        "date": "2026-09-17",
+        "publisher": "NYC Mayor's Office",
+        "url": "https://www.nyc.gov/mayors-office/news/2026/09/mayor-mamdani-repairs-200-000th-pothole-as-city-accelerates-stre"
+      },
+      {
+        "id": "2k-launch",
+        "kind": "news",
+        "title": "Free 2-K child care opens for more than 2,000 two-year-olds",
+        "summary": "Governor Hochul and Mamdani launched full-day 2-K with an initial $73 million state investment, the first phase of free care for two-year-olds.",
+        "whyItMatters": "It is the first delivery on his universal child care pledge, with 12,000 seats planned for next year.",
+        "date": "2026-09-10",
+        "publisher": "Office of the Governor of New York",
+        "url": "https://www.governor.ny.gov/news/governor-hochul-and-mayor-mamdani-launch-new-york-citys-free-2-k-program"
+      },
+      {
+        "id": "911-air-records",
+        "kind": "news",
+        "title": "Releases 170,000 pages of city records on post-9/11 air quality",
+        "summary": "The records include a 2001 memo showing the city knew of air quality dangers at Ground Zero while publicly calling the air safe.",
+        "whyItMatters": "It answers a demand from Ground Zero workers and advocates that is nearly 25 years old.",
+        "date": "2026-09-08",
+        "publisher": "ABC News",
+        "url": "https://abcnews.com/US/nyc-mayor-mamdani-releases-thousands-long-sought-city/story?id=136273038"
+      },
+      {
+        "id": "office-of-worker-power",
+        "kind": "news",
+        "title": "Creates a city Office of Worker Power on Labor Day",
+        "summary": "An executive order set up the office, led by organizer Tony Perlstein, to help workers learn their rights and organize.",
+        "whyItMatters": "The administration calls it the first office of its kind in the nation.",
+        "date": "2026-09-07",
+        "publisher": "Spectrum News NY1",
+        "url": "https://ny1.com/nyc/all-boroughs/news/2026/09/07/on-labor-day--mamdani-creates-new-office-focused-on-worker-rights-"
+      },
+      {
+        "id": "ai-moratorium-schools",
+        "kind": "news",
+        "title": "Bans student-facing generative AI in schools through eighth grade",
+        "summary": "For the coming school year, chatbots and AI tutors are barred from 2-K through grade 8, with new screen time limits for younger students.",
+        "whyItMatters": "He calls it the nation's broadest school AI moratorium, a test case for districts weighing classroom AI.",
+        "date": "2026-09-02",
+        "publisher": "Chalkbeat",
+        "url": "https://www.chalkbeat.org/newyork/2026/09/02/what-to-know-about-nyc-public-schools-generative-ai-ban-screen-time-limits/"
+      },
+      {
+        "id": "netanyahu-warrant-statement",
+        "kind": "news",
+        "title": "Says the city cannot enforce Netanyahu's ICC warrant, urges Washington",
+        "summary": "After a legal review, he said New York lacks the authority to execute the arrest warrant and called on the federal government to do so.",
+        "whyItMatters": "It set the terms for Netanyahu's September UN visit, which drew protests and a direct attack on the mayor.",
+        "date": "2026-07-22",
+        "publisher": "NPR",
+        "url": "https://www.npr.org/2026/07/22/g-s1-134880/mamdani-nyc-netanyahu"
+      },
+      {
+        "id": "click-to-cancel",
+        "kind": "news",
+        "title": "Adopts a Click to Cancel rule and targets hidden junk fees",
+        "summary": "A final rule requires one-click subscription cancellation, and a proposed rule would require all-in prices that ban hidden fees.",
+        "whyItMatters": "The city estimates the cancellation rule alone saves New Yorkers up to $162.5 million a year.",
+        "date": "2026-07-10",
+        "publisher": "NYC Mayor's Office",
+        "url": "https://www.nyc.gov/mayors-office/news/2026/07/mayor-mamdani-announces-landmark--click-to-cancel--consumer-prot"
+      },
+      {
+        "id": "america-250-address",
+        "kind": "talk",
+        "title": "Marks America's 250th from George Washington's desk at City Hall",
+        "summary": "Beside newly naturalized citizens, he traced New York history from the Battle of Brooklyn to Weeksville and Ellis Island.",
+        "whyItMatters": "He used the anniversary to argue that immigrants have always remade both New York and the nation.",
+        "date": "2026-07-03",
+        "publisher": "The Nation",
+        "url": "https://www.thenation.com/article/society/mamdani-july-4-250-anniversary-speech/"
+      },
+      {
+        "id": "rent-freeze-approved",
+        "kind": "news",
+        "title": "Rent Guidelines Board approves his promised rent freeze",
+        "summary": "The board voted 7 to 1 to freeze rents on about 1 million rent-stabilized apartments for one-year and two-year leases.",
+        "whyItMatters": "It delivers one of the three central promises of his campaign, alongside child care and free buses.",
+        "date": "2026-06-26",
+        "publisher": "TIME",
+        "url": "https://time.com/article/2026/06/26/new-york-rent-freeze-stabilized-apartments-zohran-mamdani-housing-promise/"
+      },
+      {
+        "id": "daily-midterms",
+        "kind": "podcast",
+        "title": "The Daily examines his sweep of New York's June primaries",
+        "summary": "Reporter Nicholas Fandos explains how every candidate the mayor endorsed won, and whether the wins help Democrats in the midterms.",
+        "whyItMatters": "The results cemented him as a kingmaker inside a divided Democratic Party.",
+        "date": "2026-06-25",
+        "publisher": "The New York Times (The Daily)",
+        "url": "https://www.youtube.com/watch?v=CC2Lp4kYSHk"
+      }
+    ]
+  },
+  "causes": [
+    {
+      "id": "free-child-care-two-year-olds",
+      "name": "Free child care for two-year-olds",
+      "org": {
+        "name": "NYC Public Schools",
+        "url": "https://www.schools.nyc.gov/",
+        "logoUrl": "https://pwsblobprd.schools.nyc/prd-pws/docs/default-source/admin-files/nyc-public-schools-logo---stacked.png",
+        "everyOrgSlug": null
+      },
+      "why": {
+        "context": "Child care costs New York families about $20,000 a year per child, so he campaigned on universal care and made free 2-K his signature affordability program.",
+        "quote": "a family doesn't have to pay $20,000 a year for that same seat",
+        "source": {
+          "url": "https://www.nyc.gov/mayors-office/news/2026/08/transcript--mayor-mamdani-appears-on-the--the-ebro-laura-rosenbe",
+          "publisher": "NYC Mayor's Office"
+        }
+      },
+      "giving": [
+        {
+          "label": "Opened free full-day 2-K for more than 2,000 two-year-olds, backed by an initial $73 million state investment",
+          "amountUsd": 73000000,
+          "year": 2026,
+          "source": {
+            "url": "https://www.governor.ny.gov/news/governor-hochul-and-mayor-mamdani-launch-new-york-citys-free-2-k-program",
+            "publisher": "Office of the Governor of New York"
+          }
+        },
+        {
+          "label": "Included $40 million in his fiscal 2027 executive budget to raise child care provider rates",
+          "amountUsd": 40000000,
+          "year": 2026,
+          "source": {
+            "url": "https://www.nyc.gov/mayors-office/news/2026/05/mayor-zohran-mamdani-releases--124-7-billion-executive-budget-fo",
+            "publisher": "NYC Mayor's Office"
+          }
+        },
+        {
+          "label": "Won a state commitment to fully fund the first two years of free care for two-year-olds",
+          "amountUsd": null,
+          "year": 2026,
+          "source": {
+            "url": "https://www.nyc.gov/mayors-office/news/2026/01/mayor-mamdani---governor-hochul-to-launch-free-child-care-for-tw",
+            "publisher": "NYC Mayor's Office"
+          }
+        }
+      ],
+      "initiatives": ["2-K", "Little Apple"]
+    },
+    {
+      "id": "public-housing-repairs",
+      "name": "Public housing repairs",
+      "org": {
+        "name": "New York City Housing Authority",
+        "url": "https://www.nyc.gov/site/nycha/index.page",
+        "logoUrl": "https://upload.wikimedia.org/wikipedia/en/thumb/6/64/New_York_City_Housing_Authority_%28logo%29.svg/500px-New_York_City_Housing_Authority_%28logo%29.svg.png",
+        "everyOrgSlug": null
+      },
+      "why": {
+        "context": "He argues the city cannot wait for Washington to meet NYCHA's $80 billion in capital needs while hundreds of thousands of public housing residents live with the backlog.",
+        "quote": "we nearly doubled our city's capital commitment to NYCHA",
+        "source": {
+          "url": "https://www.rollingstone.com/politics/politics-features/zohran-mamdani-primaries-trump-democrats-taylor-swift-1235595924/",
+          "publisher": "Rolling Stone"
+        }
+      },
+      "giving": [
+        {
+          "label": "Set aside $256 million from 2026 to 2028 to restore vacant NYCHA apartments to tenants",
+          "amountUsd": 256000000,
+          "year": 2026,
+          "source": {
+            "url": "https://www.nyc.gov/mayors-office/news/2026/05/mayor-zohran-mamdani-releases--124-7-billion-executive-budget-fo",
+            "publisher": "NYC Mayor's Office"
+          }
+        },
+        {
+          "label": "Added $500 million for comprehensive NYCHA renovations in fiscal 2028",
+          "amountUsd": 500000000,
+          "year": 2026,
+          "source": {
+            "url": "https://www.nyc.gov/mayors-office/news/2026/05/mayor-zohran-mamdani-releases--124-7-billion-executive-budget-fo",
+            "publisher": "NYC Mayor's Office"
+          }
+        }
+      ],
+      "initiatives": ["Block by Block"]
+    },
+    {
+      "id": "public-libraries",
+      "name": "Public libraries",
+      "org": {
+        "name": "The New York Public Library",
+        "url": "https://www.nypl.org/",
+        "logoUrl": "https://upload.wikimedia.org/wikipedia/en/thumb/7/7c/New_York_Public_Library_logo.svg/500px-New_York_Public_Library_logo.svg.png",
+        "everyOrgSlug": "nypl"
+      },
+      "why": {
+        "context": "He has committed to raising library funding to 0.5% of the city budget, calling libraries places where New Yorkers study, look for work, learn to read and cool off.",
+        "quote": "library funding has been treated like a political bargaining chip",
+        "source": {
+          "url": "https://www.nyc.gov/mayors-office/news/2026/05/mayor-mamdani-baselines--31-7-million-for-new-york-city-s-public",
+          "publisher": "NYC Mayor's Office"
+        }
+      },
+      "giving": [
+        {
+          "label": "Permanently baselined $31.7 million for the city's three public library systems, including NYPL",
+          "amountUsd": 31700000,
+          "year": 2026,
+          "source": {
+            "url": "https://www.nyc.gov/mayors-office/news/2026/05/mayor-mamdani-baselines--31-7-million-for-new-york-city-s-public",
+            "publisher": "NYC Mayor's Office"
+          }
+        }
+      ],
+      "initiatives": []
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+name: Deploy ops-runner to DigitalOcean
+
+on:
+  # Deploy on every merge to main. No paths filter on purpose: a deploy is cheap,
+  # idempotent, and near-zero-downtime (git reset + npm ci + pm2 restart + health gate), so
+  # an occasional redeploy when nothing ops-runner-related changed is harmless — and it
+  # removes any "keep the paths filter in sync with imports" maintenance/footgun.
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy over SSH
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.OPS_RUNNER_SSH_HOST }}
+          username: ${{ secrets.OPS_RUNNER_SSH_USER }}
+          key: ${{ secrets.OPS_RUNNER_SSH_KEY }}
+          port: ${{ secrets.OPS_RUNNER_SSH_PORT || 22 }}
+          script_stop: true
+          script: |
+            ~/ops-runner/app/ops-runner/deploy/deploy.sh

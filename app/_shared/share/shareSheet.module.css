@@ -1,0 +1,89 @@
+/* The motion `V3ShareModal` and `UniversalShare` run through framer-motion, as
+   CSS so the share dialog chunks do not carry the animation library. Same
+   durations/curves: the desktop card fades + scales up from 0.95 / 20px
+   (0.2s); the mobile drawer slides up from 100% (0.3s ease-out). */
+
+.card {
+  animation: cardIn 0.2s ease both;
+}
+
+.drawer {
+  animation: drawerIn 0.3s ease-out both;
+}
+
+/* The rally sheet's handle drag: follows the finger, then settles back. Once
+   dragged, the enter animation must not replay. */
+.drawer[data-motion] {
+  animation: none;
+}
+
+.drawer[data-motion="settling"] {
+  transition: transform 0.25s ease-out;
+}
+
+/* The rally step's rotating headline (framer: opacity 0 / y 6 → in, 0.4s). */
+.headline {
+  animation: headlineIn 0.4s ease-in-out both;
+}
+
+/* The rally step's Customize panel: height auto ⇄ 0 with a fade (0.25s). */
+.collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.25s ease, opacity 0.25s ease;
+}
+
+.collapse[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.collapseInner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes drawerIn {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes headlineIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .drawer,
+  .headline {
+    animation: none;
+  }
+
+  .collapse,
+  .drawer[data-motion="settling"] {
+    transition: none;
+  }
+}

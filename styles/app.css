@@ -1,0 +1,32 @@
+/**
+ * The App Router tree's stylesheet entry.
+ *
+ * `@config` points Tailwind at a content set limited to what the app tree can
+ * actually reach (`scripts/app-tailwind-content.js`), instead of the 2,436
+ * files the base config scans on behalf of both routers. Measured with the
+ * Tailwind CLI: 453,410 b -> 173,284 b minified, 61,643 b -> 26,854 b gzipped.
+ * `global.css` itself is unchanged and still serves the Pages tree, where it
+ * resolves against the base config.
+ *
+ * ORDER MATTERS, and getting it wrong fails silently. `@import` has to come
+ * FIRST: per the CSS spec it may only be preceded by `@charset` and `@layer`,
+ * so with `@config` above it postcss-import treats the @import as misplaced and
+ * skips it — Tailwind then sees a file with no `@tailwind` directives and emits
+ * an EMPTY stylesheet. No error, no warning, just an unstyled app tree.
+ * `@config` still applies from below the import.
+ */
+@import "./global.css";
+@config "../tailwind.app.config.js";
+
+/*
+ * The phone's tab bar (app/(app)/_components/shell/islands/MobileTabBar.tsx) and what a page pins above it. While a
+ * bar shows (below md; not in a page kept hidden by React's Activity, nor a streamed-and-swapped copy),
+ * `--tab-bar-h` is the room it takes at the bottom of the screen, home indicator included. A bar a page pins to the
+ * bottom (a section nav) pads its bottom by `var(--tab-bar-h, env(safe-area-inset-bottom))`, so its background runs
+ * under the pill; one stacked over that (the nomination's Vote bar) adds it to its offset; Spin ends its machine there.
+ */
+@media (max-width: 767.98px) {
+  html:has([data-mobile-tab-bar]:not([style*="display: none"] *):not([hidden] *)) {
+    --tab-bar-h: calc(80px + env(safe-area-inset-bottom, 0px));
+  }
+}

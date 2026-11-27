@@ -1,0 +1,97 @@
+/*
+ * THE TWO-ROW STAT AREA, one recipe for every nomination card.
+ *
+ * This module lands in site-token pages (explore, the landing, browse, fan
+ * home) whose CSS modules are all different, so it owns only what has to be the
+ * same everywhere: the meta line's reserved height and the per-figure INKS.
+ * Size, weight and family stay with the host card, which passes its own
+ * display-numeral and label classes in — that is what keeps the lead figure at
+ * the card's existing scale in both the money and the vote case.
+ *
+ * EVERY COLOUR IS A FIXED VALUE OR `var(--token, fallback)`. A bare token would
+ * resolve on the site-token pages and to nothing on fan home, and a figure with no
+ * colour is the one thing this area cannot afford.
+ *
+ * THE INK CLASSES ARE DOUBLED (`.gold.gold`) ON PURPOSE. The lead numeral wears
+ * the host's class AND this one on the SAME element, both single-class, so
+ * whichever stylesheet the bundler emits last would win the `color`. Doubling
+ * raises this rule to (0,2,0) and the outcome stops depending on module order.
+ */
+
+/* ── Row 2: the meta line ───────────────────────────────────────────────
+ *
+ * THE HEIGHT IS RESERVED WHETHER OR NOT THERE IS ANYTHING IN IT. A vote-only
+ * nomination has nothing to demote and renders this empty; without the floor,
+ * the money cards in the same row would stand a line taller and the grid would
+ * bottom out ragged. That raggedness is the entire reason this area was
+ * redesigned, so the floor is load-bearing, not padding.
+ *
+ * Type comes from the host's own muted class (passed as `classes.meta`), which
+ * is why nothing here sets font-size or colour for the line as a whole.
+ */
+.meta {
+  min-height: 17px;
+  display: block;
+  line-height: 1.3;
+}
+
+/* The " · " join. Decorative: the parts are separate claims and a screen reader
+   reads them as separate phrases without it. */
+.sep {
+  opacity: 0.55;
+  white-space: pre;
+}
+
+/* Amounts never break across the join. */
+.part {
+  white-space: nowrap;
+}
+
+/* ── The inks ────────────────────────────────────────────────────────────
+   Gold is pledge, blue is boost — the same colour language as the backing
+   row's buttons, the supporters rail's rings and the money badges. Votes wear
+   the host's own muted ink, inherited from the line. */
+
+.gold.gold {
+  color: var(--gold-ink, #947845);
+}
+
+:global(.dark) .gold.gold {
+  color: var(--gold-ink, #e3bd6a);
+}
+
+.boost.boost {
+  color: #215d86;
+}
+
+:global(.dark) .boost.boost {
+  color: #8fcdf0;
+}
+
+/* ── Hover triggers ──────────────────────────────────────────────────────
+   Both sit ABOVE the card's stretched overlay link, which otherwise swallows
+   every pointer event under it and the hover would never open. */
+
+.leadHover {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+  outline: none;
+  border-radius: 6px;
+}
+
+.metaHover {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  outline: none;
+  border-radius: 4px;
+  cursor: default;
+}
+
+.leadHover:focus-visible,
+.metaHover:focus-visible {
+  box-shadow: 0 0 0 2px rgba(130, 107, 255, 0.4);
+}

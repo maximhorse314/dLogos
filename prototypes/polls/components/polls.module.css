@@ -1,0 +1,656 @@
+/*
+ * Poll widgets, in the landing prototype's design language, mounted inside
+ * the real app shell.
+ *
+ * Light tokens are the landing's (prototypes/delphi-landing/components/
+ * landing.module.css); the dark set is the family explore-delphi already
+ * ratified (components/explore-delphi/explore.module.css), so the two
+ * in-shell delphi surfaces cannot drift. Copied, not imported: both source
+ * files are concurrently edited, and a widget meant for many pages must not
+ * couple to a moving target.
+ *
+ * The token block sits on BOTH .root and .poll: a PollCard docked into a
+ * foreign page without the polls page wrapper still resolves every var()
+ * from itself.
+ */
+
+.root,
+.poll {
+  --paper: #fbf6f0;
+  --surface: #f5efe7;
+  --surface2: #f0e9e0;
+  --ink: #251633;
+  --ink-muted: #7e7287;
+  --body-c: #6e6577;
+  --faint: #6f677e;
+  --accent: #7c3aed;
+  --accent-strong: #6d28d9;
+  --accent-soft: #a78bfa;
+  --gold-fill: #ffcc5f;
+  --gold-ink: #947845;
+  --hairline: rgba(52, 34, 73, 0.1);
+  --outline: rgba(126, 114, 135, 0.5);
+  --rule-c: rgba(126, 114, 135, 0.22);
+  --eyebrow-bg: rgba(52, 34, 73, 0.05);
+  --wash-accent: rgba(124, 58, 237, 0.08);
+  --wash-accent-ring: rgba(124, 58, 237, 0.12);
+  --wash-gold: rgba(255, 204, 95, 0.24);
+  --won-border: rgba(124, 58, 237, 0.45);
+  --serif: var(--font-author, "Author"), "Iowan Old Style", Georgia, serif;
+  --sans: var(--font-author, "Author"), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+:global(.dark) .root,
+:global(.dark) .poll {
+  --paper: #0e0b16;
+  --surface: #171226;
+  --surface2: #1d1730;
+  --ink: #f1ecf7;
+  --ink-muted: #a89dba;
+  --body-c: #b5abc6;
+  --faint: #9c91b0;
+  --accent: #8b5cf6;
+  --accent-strong: #a78bfa;
+  --accent-soft: #7c3aed;
+  --gold-ink: #e3bd6a;
+  --hairline: rgba(255, 255, 255, 0.1);
+  --outline: rgba(255, 255, 255, 0.16);
+  --rule-c: rgba(255, 255, 255, 0.14);
+  --eyebrow-bg: rgba(255, 255, 255, 0.06);
+  --wash-accent: rgba(139, 92, 246, 0.16);
+  --wash-accent-ring: rgba(139, 92, 246, 0.3);
+  --wash-gold: rgba(255, 204, 95, 0.2);
+  --won-border: rgba(167, 139, 250, 0.55);
+}
+
+.root {
+  font-family: var(--sans);
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  font-size: 16px;
+  line-height: 1.5;
+  min-height: 100%;
+  overflow-x: hidden;
+  color-scheme: light;
+}
+
+:global(.dark) .root {
+  color-scheme: dark;
+}
+
+.root *,
+.root *::before,
+.root *::after,
+.poll *,
+.poll *::before,
+.poll *::after {
+  box-sizing: border-box;
+}
+
+/* Zero-specificity resets so single-class rules below always win. */
+:where(.root button, .poll button) {
+  font-family: inherit;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: inherit;
+  padding: 0;
+}
+
+.root button:focus-visible,
+.poll button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 10px;
+}
+
+/* ── Page ──────────────────────────────────────────────────────────── */
+
+.container {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 48px 32px 96px;
+}
+
+.headText {
+  max-width: 620px;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--body-c);
+  background: var(--eyebrow-bg);
+  border-radius: 99px;
+  padding: 6px 14px;
+}
+
+.title {
+  font-family: var(--serif);
+  font-weight: 450;
+  font-size: clamp(30px, 3.4vw, 40px);
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-wrap: balance;
+  margin: 18px 0 0;
+}
+
+.sub {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--body-c);
+  text-wrap: pretty;
+  max-width: 540px;
+  margin: 12px 0 0;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 30px 0 20px;
+}
+
+.tabs {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.tab {
+  padding: 8px 15px;
+  border-radius: 10px;
+  font-size: 14.5px;
+  color: var(--body-c);
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.tab:hover {
+  color: var(--ink);
+}
+
+.tabActive {
+  background: var(--wash-accent);
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.search {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex: 1 1 200px;
+  max-width: 280px;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 11px;
+  color: var(--faint);
+  pointer-events: none;
+}
+
+.searchInput {
+  width: 100%;
+  height: 38px;
+  padding: 0 12px 0 33px;
+  border-radius: 10px;
+  border: 1px solid var(--hairline);
+  background: transparent;
+  font-family: inherit;
+  font-size: 13.5px;
+  color: var(--ink);
+  transition: border-color 0.15s;
+}
+
+.searchInput::placeholder {
+  color: var(--faint);
+}
+
+.searchInput:focus {
+  outline: none;
+  border-color: var(--accent-soft);
+}
+
+.searchInput::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+}
+
+.select {
+  height: 38px;
+  max-width: 200px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1px solid var(--hairline);
+  background: transparent;
+  font-family: inherit;
+  font-size: 13.5px;
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+
+.select:hover,
+.select:focus {
+  outline: none;
+  border-color: var(--accent-soft);
+}
+
+.clearBtn {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--accent);
+  padding: 8px 10px;
+}
+
+.tally {
+  margin-left: auto;
+  font-size: 13.5px;
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+.empty {
+  padding: 40px 0;
+  text-align: center;
+  color: var(--faint);
+}
+
+/* ── Poll card ─────────────────────────────────────────────────────── */
+
+.poll {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--surface);
+  border-radius: 18px;
+  box-shadow: 0 0 1px 0 var(--outline);
+  padding: 22px 22px 18px;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12.5px;
+  color: var(--faint);
+}
+
+.by {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.live {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px var(--wash-accent);
+}
+
+.when {
+  white-space: nowrap;
+}
+
+.question {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin: 12px 0 0;
+}
+
+.stake {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--body-c);
+  margin: 9px 0 0;
+  padding-left: 10px;
+  border-left: 2px solid rgba(255, 204, 95, 0.75);
+}
+
+/* ── Options ───────────────────────────────────────────────────────── */
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.opt {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--paper);
+  border: 1px solid var(--hairline);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+  text-align: left;
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.12s;
+}
+
+.opt:hover {
+  border-color: var(--accent-soft);
+}
+
+.opt:active {
+  transform: scale(0.99);
+}
+
+.optFill {
+  position: absolute;
+  inset: 0;
+  width: 0;
+  background: var(--wash-accent);
+  transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.optLabel {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-width: 0;
+}
+
+.optCheck {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  color: var(--accent);
+}
+
+.optPct {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  font-size: 13.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-muted);
+  transition: filter 0.4s ease, opacity 0.4s ease;
+}
+
+/* Results are earned: numbers stay blurred until this session votes. */
+.locked .optPct {
+  filter: blur(5px);
+  opacity: 0.5;
+  user-select: none;
+}
+
+.optChosen {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--wash-accent-ring);
+}
+
+/* The current leader wears gold, the page's colour for votes. */
+.optLead .optFill {
+  background: var(--wash-gold);
+}
+
+/* ── Resolved ──────────────────────────────────────────────────────── */
+
+.resolved .opt {
+  cursor: default;
+}
+
+.resolved .opt:hover {
+  border-color: var(--hairline);
+}
+
+.optWon {
+  border-color: var(--won-border);
+  background: var(--wash-accent);
+}
+
+.optWon .optFill {
+  background: var(--wash-accent);
+}
+
+.optLost {
+  opacity: 0.55;
+}
+
+.outcome {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 14px 0 0;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.outcomeCheck {
+  flex: none;
+  margin-top: 3px;
+  color: var(--gold-ink);
+}
+
+/* ── Foot ──────────────────────────────────────────────────────────── */
+
+.rule {
+  height: 1px;
+  background: var(--rule-c);
+  margin-top: 16px;
+}
+
+.foot {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--faint);
+}
+
+.countN {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 18px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.statePrompt {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.stateIn {
+  color: var(--body-c);
+  font-weight: 500;
+}
+
+/* ── Strip: the compact rendering, for rails ───────────────────────── */
+
+.strip {
+  border-radius: 14px;
+  padding: 15px 15px 12px;
+}
+
+.strip .question {
+  font-size: 16px;
+  margin-top: 10px;
+}
+
+.strip .options {
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.strip .opt {
+  min-height: 38px;
+  padding: 8px 11px;
+  font-size: 13px;
+  border-radius: 10px;
+}
+
+.strip .optPct {
+  font-size: 12.5px;
+}
+
+.strip .rule {
+  margin-top: 12px;
+}
+
+.strip .foot {
+  margin-top: 10px;
+  font-size: 12.5px;
+}
+
+.strip .countN {
+  font-size: 15px;
+}
+
+/* ── Inline: the smallest rendering, for inside a page's own card ──── */
+
+.inline {
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+  padding: 0;
+}
+
+.inline .question {
+  font-family: var(--sans);
+  font-weight: 550;
+  font-size: 15px;
+  line-height: 1.35;
+  letter-spacing: 0;
+  margin: 0;
+}
+
+.inline .options {
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.inline .opt {
+  min-height: 34px;
+  padding: 6px 10px;
+  gap: 8px;
+  font-size: 12.5px;
+  border-radius: 9px;
+}
+
+.inline .optPct {
+  font-size: 11.5px;
+}
+
+.inline .rule {
+  margin-top: 10px;
+}
+
+.inline .foot {
+  margin-top: 8px;
+  font-size: 12px;
+}
+
+.inline .countN {
+  font-family: var(--sans);
+  font-size: 13px;
+}
+
+/* ── Dock demo ─────────────────────────────────────────────────────── */
+
+.dock {
+  margin-top: 90px;
+}
+
+.dockTitle {
+  font-family: var(--serif);
+  font-weight: 450;
+  font-size: 24px;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  margin: 0;
+}
+
+.dockSub {
+  font-size: 14.5px;
+  color: var(--body-c);
+  margin: 8px 0 0;
+}
+
+.dockRow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  max-width: 780px;
+  margin-top: 20px;
+  align-items: start;
+}
+
+.dockLabel {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--faint);
+  margin-bottom: 10px;
+}
+
+/* A stand-in for the host page's own card, so the inline form is seen on
+   the surface it is meant for. */
+.dockHost {
+  background: var(--surface);
+  border-radius: 18px;
+  box-shadow: 0 0 1px 0 var(--outline);
+  padding: 18px;
+}
+
+/* ── Small screens ─────────────────────────────────────────────────── */
+
+@media (max-width: 700px) {
+  .container {
+    padding: 32px 20px 72px;
+  }
+
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dockRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .optFill,
+  .optPct,
+  .opt {
+    transition: none;
+  }
+}

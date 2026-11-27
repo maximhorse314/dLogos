@@ -1,0 +1,174 @@
+---
+description: 
+globs: pages/auth/**/*.tsx,pages/me/**/*.tsx,pages/petitions/**/*.tsx,pages/profile/**/*.tsx,components/**
+alwaysApply: false
+---
+# Frontend Components
+
+## Component Architecture
+
+The frontend of dLogos is built with React and Next.js, using a component-based architecture. Components are organized by feature and functionality.
+
+## Core UI Components
+
+Located in `components/ui/`, these components form the foundation of the UI system:
+
+| Component | Description |
+|-----------|-------------|
+| `Accordion` | Collapsible content panels |
+| `Alert` | Contextual feedback messages |
+| `AlertDialog` | Modal dialog for critical actions requiring confirmation |
+| `AspectRatio` | Maintains width/height ratio for content |
+| `Avatar` | User avatar display |
+| `Badge` | Status and label indicators |
+| `Button` | Multi-variant button component |
+| `Calendar` | Date selection and display component |
+| `Card` | Container component with various layouts |
+| `Carousel` | Slideshow for cycling through content |
+| `Checkbox` | Checkbox input component |
+| `DateTimePicker` | Component for selecting date and time |
+| `Dialog` | Modal dialog for displaying content |
+| `DropdownMenu` | Contextual menu for actions and options |
+| `Form` | Form components with validation support |
+| `HoverCard` | Preview card displayed on hover |
+| `Input` | Text input fields |
+| `Label` | Text label for form elements |
+| `NavigationMenu` | Hierarchical navigation component |
+| `OtpInput` | One-time password input fields |
+| `Popover` | Floating content that appears relative to a trigger |
+| `Progress` | Progress indicators |
+| `RadioGroup` | Radio button selection group |
+| `Resizable` | Component with adjustable dimensions |
+| `ScrollArea` | Custom scrollable container |
+| `Select` | Dropdown selection component |
+| `Separator` | Visual divider between content |
+| `Sheet` | Slide-in panel component |
+| `Skeleton` | Placeholder UI for loading states |
+| `Slider` | Range selection component |
+| `Switch` | Toggle control for binary states |
+| `Table` | Tabular data presentation component |
+| `Tabs` | Tab-based navigation |
+| `Textarea` | Multi-line text input component |
+| `Toast` | Notification system |
+| `Tooltip` | Contextual information display |
+
+## Feature Components
+
+### Petition Components (`components/petition/`)
+
+- **ClientPetitionsList**: Displays a list of petitions with filtering and sorting capabilities. Used in `/petitions` URL.
+- **CountdownTimer**: Displays a countdown to a specific date/time for petition deadlines. Used in petition events and deadlines.
+- **CreatorProfile**: Shows information about the petition creator. Used in petition detail pages.
+- **ExpandableDescription**: Collapsible text component for lengthy petition descriptions. Used in `/petitions/[id]` URL.
+- **FeaturedCommentsTable**: Displays featured comments from petition signers. Used in `/petitions/[id]` URL.
+- **NavigationBar**: Context-specific navigation for the petition pages. Used in StickyHeader and `/petitions/[id]` URL.
+- **PetitionRequestModal**: Modal for users to request new petition creation. Used in ClientPetitionsList component.
+- **PetitionSignaturesTable**: Tabular display of petition signatures with sorting and filtering. Used in `/petitions/[id]` URL.
+- **ProgressSteps**: Multi-step process indicator for the petition signing flow. Used in SignPetitionCard component and in `/petitions/[id]/comment` and `/petitions/[id]/share` URLs.
+- **RecentSignersCarousel**: Carousel displaying recent petition signatures. Used in `/petitions/[id]` URL.
+- **ScheduledEvent**: Component for displaying petition-related events with date and time. Used in `/petitions/[id]` URL.
+- **SignPetitionCard**: Handles the petition signing process with form validation and submission. Used in `/petitions/[id]` URL.
+- **SignatureMilestone**: Visual indicator of signature progress. Used in SignPetitionCard component.
+- **SpeakerCard**: Displays information about speakers supporting the petition. Used in `/petitions/[id]` URL.
+- **SpeakerCardDialog**: Detailed view of speaker information in a modal dialog. Used in ClientPetitionsList component.
+- **StickyHeader**: Persistent header for petition pages with key information and actions. Used in `/petitions/[id]` URL.
+- **VerifiedSignaturesToggle**: UI for toggling between all signatures and verified signatures. Used in SignPetitionCard component and `/petitions/[id]` URL.
+
+### Authentication Components (`components/auth/`)
+
+- **AuthenticationDialog**: Modal dialog for user deep login. Used in multiple pages (`/me`, `/profile/[username]`, `/petitions/[id]`) and components (FeaturedCommentsTable, PetitionSignaturesTable, ClientPetitionsList, AuthProtectedPage, AuthenticationFlow).
+- **AuthenticationFlow**: Manages the authentication process flow. Include AuthenticationDialog and ProfileCompletion components. Used in ClientPetitionsList, AuthProtectedPage, and UserNav components.
+- **AuthProtectedPage**: Higher-order component that restricts page access to deep loggedin users. Used in protected routes (`/me`, `/petitions/[id]/schedule`, `/petitions/new`, `/petitions/[id]/edit`, `/admin/simulate-profile`).
+- **ProfileCompletion**: Component for handling user profile completion (first name, last name) after initial signup(deep login). Used in AuthenticationFlow component.
+- **UserNav**: User navigation component showing authentication state and user controls. Used in the main Navbar component.
+
+### User Profile Components (`components/me/`)
+
+- **UserProfileInfo**: Displays the user's profile information including name, bio, and account details. Used in the profile tab of the `/me` page.
+- **UserPetitionsList**: Lists petitions that the user has either signed or created. Used in the profile tab of the `/me` page.
+- **UserSettingsForm**: Form component for updating user profile settings including personal information, X, notification preferences, and account options. Used in the settings tab of the `/me` page, wrapped in AuthProtectedPage for deep login verification.
+
+### Navigation (`components/Navbar.tsx`)
+
+- Main navigation bar component with responsive design
+- User menu and authentication state handling
+- Theme toggle functionality
+
+### Sharing Features (`components/`)
+
+- **SharePetitionButtons**: Social media integration for sharing petitions
+- **ShareDialog**: Modal interface for sharing options and customization
+- **RedirectLinkWarning**: Security warning for external links
+
+### Profile Components (`components/profile/`)
+
+- User profile management and display components
+- Settings and preferences interfaces
+
+### Feedback Components (`components/feedback/`)
+
+
+## Custom Hooks
+
+Located in `hooks/`, these custom React hooks encapsulate reusable logic:
+
+- **useAuth**: Manages the authentication process with the API. Handles user authentication, token management, and profile data storage. Special traits: generates JWTs, handles both shallow and deep login flows. Key properties: `authenticate`.
+- **useAuthState**: Provides application-wide authentication state tracking. Listens for authentication state changes and syncs across browser tabs using localStorage events. Key properties: `userSignedIn`, `userInfo`.
+- **useFeaturedSignatures**: Retrieves and manages featured signatures for petitions. Key properties: `signatures`.
+- **useLocalStorage**: Provides a React state-like interface for localStorage values with type safety. Key properties: `state`, `setValue`.
+- **useMetrics**: Handles retrieving and processing various application metrics. Key properties: `metrics`, `refresh`.
+- **useOtpVerification**: Manages One-Time Password verification flow for email verification. Handles requesting, verifying, and tracking OTP states. Key properties: `requestOtp`, `verifyOtp`.
+- **useProfile**: Manages user profile data, including fetching, updating, and tracking changes. Key properties: `linkTwitter`.
+- **useSignatureData**: Fetches and manages signature data for petitions. Key properties: `signatureData`, `hasSigned`.
+- **useSignPetition**: Handles the petition signing process, including shallow login. Key properties: `handleSign`.
+- **useTwitter**: Manages Twitter/X linking, including OAuth connection and unlinking functionality. Key properties: `linkTwitter`, `unlinkTwitter`.
+
+## Application Services
+
+Located in `services/`, these utility classes provide encapsulated business logic and external API integrations:
+
+- **ApifyService**: Handles integration with Apify's web scraping services, particularly for retrieving Twitter/X profile information. Key properties: `getUserProfile`.
+- **AuthService**: Core authentication service implementing singleton pattern. Manages Supabase authentication, token refresh, session caching, and auth state synchronization across the application. Key properties: `getSession`, `getInstance`, `signOut`, `getCurrentUser`, `clearSessionCache`, `onEmailChange`, `updateEmail`.
+- **ProfileService**: Singleton service for user profile management. Handles fetching profile data from Supabase, avatar image uploads, and URL generation. Key properties: `getInstance`, `getProfileById`, `getAvatarUrl`, `uploadAvatar`.
+- **TelegramService**: Complex integration with Telegram's API for group management. Provides functionality for creating groups, promoting users to admins, generating invite links, and sending messages.
+- **TwitterService**: Handles Twitter/X integration, including generating tweet links for petition sharing and backing.
+
+## Pages Structure
+
+| Page | Path | Description |
+|------|------|-------------|
+| Home | `/` | Landing page for the application |
+| Petition Routes ||
+| — Petitions List | `/petitions` | Browse and filter all petitions by topics |
+| — Petition Details | `/petitions/[id]` | View individual petition with signatures and details |
+| — Petition Commenting | `/petitions/[id]/comment` | Add comments to a petition |
+| — Petition Sharing | `/petitions/[id]/share` | Share petition on social media |
+| — Edit Petition | `/petitions/[id]/edit` | Edit an existing petition (requires deep login) |
+| — Schedule Petition Event | `/petitions/[id]/schedule` | Schedule events for a petition (requires deep login) |
+| — Create Petition (Public) | `/start-petition` | Crowdsource petition ideas from the public |
+| — New Petition Flow | `/petitions/new` | Alternative petition creation flow (requires deep login) |
+| Authentication Routes ||
+| — Twitter Signin Callback | `/auth/signin-with-x-callback` | Callback for Twitter/X deep login |
+| — Twitter Linking Callback | `/auth/link-x-callback` | Callback for linking Twitter/X account |
+| — Account Verification | `/auth/verify-account` | Redirect to `/petitions?verify_account=true` to verify (deep login) user account |
+| User Profile Routes ||
+| — User Dashboard | `/me` | Personal user dashboard and settings |
+| — User Profile | `/profile/[username]` | Public profile page for a specific user |
+| Information Pages ||
+| — Search | `/search` | Search petitions and users |
+| — FAQ | `/faq` | Frequently asked questions |
+| — Terms | `/terms` | Terms of service |
+| — Privacy | `/privacy` | Privacy policy |
+| — Metrics | `/metrics` | Application metrics and statistics |
+| Administrative ||
+| — Simulate Profile | `/admin/simulate-profile` | Admin tool to simulate user profiles (requires deep login) |
+| Error Pages ||
+| — Not Found | `/404` | Custom 404 page |
+| — Error | `/_error` | Generic error page |
+| — Offline | `/_offline` | Offline fallback page |
+
+## Styling System
+
+- TailwindCSS for utility-based styling
+- CSS modules for component-specific styles
+- Dark/light mode theme support via ThemeProvider 

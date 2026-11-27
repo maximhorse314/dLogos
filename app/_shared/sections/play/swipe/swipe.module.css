@@ -1,0 +1,2025 @@
+/*
+ * Swipe (/swipe). Rides on the site tokens of explore.module.css (the page root
+ * wears its `.root`), so every colour below is a token unless it sits on a
+ * photograph, where only white and a dark scrim read.
+ *
+ * Layout: one column, the height of the screen. The card takes whatever the
+ * top bar and the controls leave, so nothing scrolls while swiping.
+ */
+
+.stage {
+  position: relative;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* A soft light behind the deck, so the card has something to sit in front of. */
+.stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 45% at 50% 38%, rgba(130, 107, 255, 0.1), transparent 70%),
+    radial-gradient(40% 30% at 50% 92%, rgba(255, 204, 95, 0.12), transparent 70%);
+}
+
+.app {
+  position: relative;
+  display: grid;
+  /* An explicit column: an implicit `auto` one sizes to the widest nowrap line inside and pushes the page wide. */
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  width: 100%;
+  max-width: 480px;
+  height: 100dvh;
+  margin: 0 auto;
+  padding: env(safe-area-inset-top) 16px 0;
+}
+
+/* ── Top bar ────────────────────────────────────────────────────────── */
+
+.top {
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  align-items: center;
+  height: 60px;
+}
+
+.iconBtn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid var(--hairline);
+  background: var(--raised);
+  color: var(--ink);
+  transition: background 0.15s, transform 0.15s;
+}
+
+.iconBtn:hover {
+  background: var(--wash-strong);
+}
+
+.iconBtn:active {
+  transform: scale(0.94);
+}
+
+.iconBtn:focus-visible,
+.round:focus-visible,
+.pillBtn:focus-visible,
+.chip:focus-visible,
+.card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.dot {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--accent);
+  box-shadow: 0 0 0 2px var(--raised);
+}
+
+/* ── Deck ───────────────────────────────────────────────────────────── */
+
+.deck {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  padding: 4px 0 8px;
+}
+
+.stack {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  max-height: 720px;
+}
+
+.slot {
+  position: absolute;
+  inset: 0;
+  transition: transform 0.38s cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* The next card waits a step down and a touch smaller. Depth is scale plus a scrim inside the card, never opacity (g51). */
+.slotBehind {
+  transform: translateY(14px) scale(0.955);
+  pointer-events: none;
+}
+
+.slotAhead {
+  transform: translateY(26px) scale(0.91);
+  pointer-events: none;
+}
+
+/* ── Card ───────────────────────────────────────────────────────────── */
+
+.card {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 28px;
+  background: var(--raised);
+  box-shadow:
+    0 0 0 1px var(--hairline),
+    0 2px 4px -2px rgba(37, 22, 51, 0.08),
+    0 28px 56px -28px rgba(37, 22, 51, 0.42);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  container-type: size;
+}
+
+.card:active {
+  cursor: grabbing;
+}
+
+.photo {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  background: linear-gradient(160deg, #3b2a55 0%, #251633 70%);
+}
+
+.photoInitials {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 18%;
+  font-size: 108px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  color: rgba(224, 201, 149, 0.55);
+}
+
+.photoImg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 22%;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+.photoImgOn {
+  opacity: 1;
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(20, 12, 30, 0.34) 0%,
+    rgba(20, 12, 30, 0) 20%,
+    rgba(20, 12, 30, 0) 46%,
+    rgba(20, 12, 30, 0.86) 100%
+  );
+}
+
+.chips {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.chipsEnd {
+  margin-left: auto;
+}
+
+.glass {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  background: rgba(20, 12, 30, 0.34);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.live {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #7ee07a;
+  box-shadow: 0 0 0 3px rgba(126, 224, 122, 0.25);
+}
+
+.glassGold {
+  border-color: rgba(255, 204, 95, 0.55);
+  color: #ffe2a3;
+}
+
+.glassVoted {
+  border-color: rgba(126, 224, 122, 0.5);
+  color: #c9f5c6;
+}
+
+.ident {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 18px;
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+}
+
+/* Show artwork: the violet plate with a white spacer, the house mark for a show. Both are spans, so both need
+   display:block, or the inner one stays inline, ignores its height, and grows to the artwork's own size. */
+.plate {
+  display: block;
+  flex: none;
+  width: 58px;
+  height: 58px;
+  padding: 2px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #a78bfa, #7c3aed, #6d28d9);
+  box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.6);
+}
+
+.plateInner {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 2px;
+  border-radius: 14px;
+  background: #fff;
+}
+
+/* The face is the shared `ShowArtwork` (initials tile under the art); only its rounding is the plate's. */
+.plate .plateInner > * {
+  border-radius: 12px;
+}
+
+.identText {
+  min-width: 0;
+  padding-bottom: 2px;
+  color: #fff;
+}
+
+.name {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  font-size: clamp(26px, 8.2cqw, 34px);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.28);
+}
+
+.onShow {
+  margin-top: 5px;
+  overflow: hidden;
+  font-size: 15px;
+  line-height: 1.25;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: rgba(255, 255, 255, 0.84);
+}
+
+.onShow b {
+  font-weight: 600;
+  color: #fff;
+}
+
+/* The gold seam between the photograph and the numbers: the person mark's colours. */
+.seam {
+  flex: none;
+  height: 3px;
+  background: linear-gradient(90deg, #947845, #ffcc5f, #e0c995);
+}
+
+.panel {
+  flex: none;
+  display: grid;
+  gap: 14px;
+  padding: 16px 20px 18px;
+  background: var(--raised);
+}
+
+.countRow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.count {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+
+.countNum {
+  font-size: clamp(44px, 14cqw, 58px);
+  font-weight: 600;
+  line-height: 0.86;
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+}
+
+.countLabel {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.faces {
+  display: flex;
+  align-items: center;
+  flex: none;
+  padding-bottom: 2px;
+}
+
+.faces > * + * {
+  margin-left: -9px;
+}
+
+.faceGhost {
+  width: 32px;
+  height: 32px;
+  clip-path: polygon(25% 5%, 75% 5%, 100% 50%, 75% 95%, 25% 95%, 0% 50%);
+  background: var(--wash-strong);
+}
+
+.meter {
+  display: grid;
+  gap: 7px;
+}
+
+/* The nomination page's goal bar (NominationSignedCard): a solid violet fill with a soft glow and a highlight along its
+   top edge, on an inset track, filled to the same goal (`goalStep` reads `getFOMOMilestone`). No overflow clip on the
+   track, or the glow is cut off. */
+.meterTrack {
+  position: relative;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--wash-strong);
+  box-shadow: inset 0 1px 2px rgba(37, 22, 51, 0.12);
+}
+
+.meterFill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 999px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0) 50%),
+    var(--accent);
+  box-shadow: 0 0 12px 1px var(--accent-glow);
+  transition: width 0.6s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.meterText {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.meterText b {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* A real fan's reason, or the invitation to be the first. Always two lines tall, so the card never jumps. */
+.why {
+  display: flex;
+  gap: 10px;
+  min-height: 42px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.whyText {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  color: var(--body-c);
+}
+
+.whyText q {
+  color: var(--ink);
+  quotes: "\201C" "\201D";
+}
+
+.whyWho {
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.whyMuted {
+  color: var(--ink-muted);
+}
+
+/* On a short screen the reason goes first: the photo and the count matter more. */
+@container (max-height: 470px) {
+  .why {
+    display: none;
+  }
+}
+
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--paper) 12%, transparent);
+  pointer-events: none;
+}
+
+/* ── Stamps, while dragging ─────────────────────────────────────────── */
+
+.stamp {
+  position: absolute;
+  top: 60px;
+  z-index: 2;
+  padding: 5px 14px 4px;
+  border: 3px solid #fff;
+  border-radius: 14px;
+  color: #fff;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  pointer-events: none;
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+}
+
+.stampVote {
+  left: 22px;
+  background: rgba(130, 107, 255, 0.92);
+  transform: rotate(-14deg);
+}
+
+.stampSkip {
+  right: 22px;
+  background: rgba(37, 22, 51, 0.78);
+  transform: rotate(14deg);
+}
+
+.tint {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.tintVote {
+  background: linear-gradient(90deg, transparent 30%, rgba(130, 107, 255, 0.35));
+}
+
+.tintSkip {
+  background: linear-gradient(270deg, transparent 30%, rgba(37, 22, 51, 0.35));
+}
+
+/* ── Controls ───────────────────────────────────────────────────────── */
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 10px 0 calc(env(safe-area-inset-bottom) + 18px);
+}
+
+.round {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  border-radius: 999px;
+  background: var(--raised);
+  color: var(--ink);
+  box-shadow:
+    0 0 0 1px var(--hairline),
+    0 12px 26px -14px rgba(37, 22, 51, 0.45);
+  transition: box-shadow 0.18s, background 0.18s, opacity 0.18s;
+}
+
+.round:disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.roundSm {
+  width: 48px;
+  height: 48px;
+}
+
+.roundLg {
+  width: 68px;
+  height: 68px;
+}
+
+.roundSkip {
+  color: var(--ink-muted);
+}
+
+.roundSkip:hover {
+  color: var(--ink);
+}
+
+.roundVote {
+  background: var(--accent);
+  color: #fff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 16px 30px -12px var(--accent-glow);
+}
+
+.roundVote:hover {
+  background: #7560f5;
+}
+
+.roundVoted,
+.roundVoted:hover {
+  background: var(--accent);
+}
+
+.roundGold {
+  color: var(--gold-ink);
+}
+
+.roundShare {
+  color: var(--ink);
+}
+
+.keys {
+  display: none;
+  justify-content: center;
+  gap: 16px;
+  margin: -8px 0 16px;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  margin-right: 5px;
+  padding: 0 5px;
+  border: 1px solid var(--hairline-strong);
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+@media (hover: hover) and (pointer: fine) and (min-height: 760px) and (min-width: 700px) {
+  .keys {
+    display: flex;
+  }
+}
+
+/* ── The vote, on its way ───────────────────────────────────────────── */
+
+.pill {
+  /* Centred with auto margins, never a transform: framer-motion owns this element's transform while it animates.
+     Where it sits is the layout's: .pillFull or .pillMini, both just above the controls. */
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  width: min(calc(100% - 32px), 448px);
+  padding: 10px 10px 10px 12px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: rgba(30, 18, 44, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #fff;
+  box-shadow: 0 22px 44px -20px rgba(20, 12, 30, 0.7);
+}
+
+.pillMark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: rgba(126, 224, 122, 0.16);
+  color: #8fe68b;
+}
+
+.pillMarkWait {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.pillMarkBad {
+  background: rgba(255, 156, 147, 0.16);
+  color: #ff9c93;
+}
+
+.pillText {
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.pillTitle {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.pillSub {
+  display: block;
+  overflow: hidden;
+  font-size: 12.5px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: rgba(255, 255, 255, 0.66);
+}
+
+.pillActions {
+  display: flex;
+  gap: 6px;
+}
+
+.pillBtn {
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: transparent;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 0.15s;
+}
+
+.pillBtn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.pillBtnSolid {
+  border-color: transparent;
+  background: #fff;
+  color: #1e122c;
+}
+
+.pillBtnSolid:hover {
+  background: #f1ecf7;
+}
+
+.pillClock {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.55);
+  transform-origin: left center;
+  animation: pillClock linear forwards;
+}
+
+@keyframes pillClock {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+/* ── Empty, loading, the end ────────────────────────────────────────── */
+
+.ghostCard {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 28px;
+  background: var(--raised);
+  box-shadow: 0 0 0 1px var(--hairline);
+}
+
+.ghostPhoto {
+  flex: 1;
+  background: linear-gradient(110deg, var(--surface) 30%, var(--raised-soft) 50%, var(--surface) 70%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+.ghostPanel {
+  height: 150px;
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.end {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  max-height: 100%;
+  padding: 28px 24px;
+  overflow-y: auto;
+  border-radius: 28px;
+  background: var(--raised);
+  box-shadow: 0 0 0 1px var(--hairline), 0 28px 56px -32px rgba(37, 22, 51, 0.35);
+}
+
+.endTitle {
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+
+.endSub {
+  margin-top: 8px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--body-c);
+}
+
+.endStats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.endStat {
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: var(--surface);
+}
+
+.endStatNum {
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.endStatLabel {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.list {
+  display: grid;
+  gap: 6px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px 8px 8px;
+  border-radius: 16px;
+  transition: background 0.15s;
+}
+
+.row:hover {
+  background: var(--wash);
+}
+
+.rowMarks {
+  display: flex;
+  flex: none;
+}
+
+.rowMarks > * + * {
+  margin-left: -8px;
+}
+
+.mark36 {
+  width: 36px;
+  height: 36px;
+}
+
+.rowText {
+  display: block;
+  min-width: 0;
+  flex: 1;
+  text-align: left;
+}
+
+.rowName {
+  display: block;
+  overflow: hidden;
+  font-size: 14.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.rowSub {
+  display: block;
+  overflow: hidden;
+  font-size: 12.5px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--ink-muted);
+}
+
+.rowMeta {
+  flex: none;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ok);
+  font-variant-numeric: tabular-nums;
+}
+
+.endActions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+/* ── Sheets ─────────────────────────────────────────────────────────── */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: var(--overlay);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  animation: fadeIn 0.2s ease;
+}
+
+.sheet {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  z-index: 51;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 520px;
+  max-height: 92dvh;
+  padding-bottom: env(safe-area-inset-bottom);
+  border-radius: 28px 28px 0 0;
+  background: var(--raised);
+  box-shadow: 0 -24px 60px -20px rgba(37, 22, 51, 0.35);
+  overflow: hidden;
+  transform: translateX(-50%);
+  animation: sheetUp 0.36s cubic-bezier(0.2, 0, 0, 1);
+  outline: none;
+}
+
+@media (min-width: 720px) and (min-height: 640px) {
+  .sheet {
+    top: 50%;
+    bottom: auto;
+    max-height: min(86dvh, 820px);
+    border-radius: 28px;
+    transform: translate(-50%, -50%);
+    animation: sheetPop 0.3s cubic-bezier(0.2, 0, 0, 1);
+  }
+  .grab {
+    display: none;
+  }
+}
+
+.sheetWide {
+  max-width: 600px;
+}
+
+@keyframes sheetUp {
+  from {
+    transform: translate(-50%, 100%);
+  }
+  to {
+    transform: translate(-50%, 0);
+  }
+}
+
+@keyframes sheetPop {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -46%) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+}
+
+.grab {
+  position: absolute;
+  top: 9px;
+  left: 50%;
+  z-index: 2;
+  width: 40px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--hairline-strong);
+  transform: translateX(-50%);
+}
+
+.sheetHead {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 26px 20px 6px 24px;
+}
+
+.sheetHeadText {
+  flex: 1;
+  min-width: 0;
+}
+
+.sheetTitle {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.sheetSub {
+  margin-top: 5px;
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: var(--body-c);
+}
+
+.sheetBody {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 12px 24px 20px;
+}
+
+.sheetFoot {
+  display: flex;
+  gap: 10px;
+  padding: 12px 24px 18px;
+  border-top: 1px solid var(--hairline);
+}
+
+.sheetFoot > * {
+  flex: 1;
+}
+
+/* ── Say why ────────────────────────────────────────────────────────── */
+
+.pairLine {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+.pairLine > span:last-child {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.textarea {
+  width: 100%;
+  min-height: 112px;
+  padding: 14px 16px;
+  resize: none;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 18px;
+  background: var(--field);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.5;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(130, 107, 255, 0.14);
+}
+
+.counter {
+  margin-top: 6px;
+  text-align: right;
+  font-size: 12px;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Details ────────────────────────────────────────────────────────── */
+
+.detailHero {
+  position: relative;
+  flex: none;
+  height: min(260px, 30dvh);
+  overflow: hidden;
+  background: linear-gradient(160deg, #3b2a55 0%, #251633 70%);
+}
+
+/* Under a photo the handle floats over the photo, so the title needs no room kept for it. */
+.detailHero ~ .sheetHead {
+  padding-top: 18px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.stat {
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.statNum {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.statLabel {
+  margin-top: 5px;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.label {
+  display: block;
+  margin: 4px 0 10px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.comments {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.comment {
+  display: flex;
+  gap: 10px;
+  font-size: 14.5px;
+  line-height: 1.45;
+}
+
+.commentWho {
+  display: block;
+  margin-bottom: 1px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.empty {
+  padding: 14px 16px;
+  margin-bottom: 18px;
+  border-radius: 16px;
+  background: var(--surface);
+  font-size: 14px;
+  color: var(--body-c);
+}
+
+.links {
+  display: grid;
+  gap: 8px;
+}
+
+.linkRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 16px;
+  border-radius: 16px;
+  border: 1px solid var(--hairline);
+  font-size: 14.5px;
+  font-weight: 600;
+  transition: background 0.15s;
+}
+
+.linkRow:hover {
+  background: var(--wash);
+}
+
+/* ── Filter ─────────────────────────────────────────────────────────── */
+
+.segment {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 4px;
+  margin-bottom: 22px;
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.segment button {
+  height: 40px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  transition: background 0.15s, color 0.15s;
+}
+
+.segment button[aria-checked="true"] {
+  background: var(--raised);
+  color: var(--ink);
+  box-shadow: 0 1px 0 var(--hairline), 0 4px 12px -6px rgba(37, 22, 51, 0.25);
+}
+
+.chipGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--hairline-strong);
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.chip:hover {
+  background: var(--wash);
+}
+
+.chip[aria-checked="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.chipCount {
+  font-weight: 500;
+  opacity: 0.6;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Share ──────────────────────────────────────────────────────────── */
+
+.presets {
+  display: flex;
+  gap: 6px;
+  margin: 22px -24px 10px;
+  padding: 0 24px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.preset {
+  flex: none;
+  height: 34px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 1px solid var(--hairline-strong);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--body-c);
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.preset[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.message {
+  min-height: 0;
+  font-size: 15px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.tagsLabel {
+  margin-right: 2px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 30px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid var(--hairline-strong);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--body-c);
+}
+
+.tag[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+
+/* Research running: placeholder chips hold the Tag row's space. */
+.tagGhost {
+  width: 80px;
+  height: 30px;
+  border-radius: 999px;
+  background: var(--hairline-strong);
+  animation: tagGhostPulse 1.4s ease-in-out infinite;
+}
+
+@keyframes tagGhostPulse {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tagGhost {
+    animation: none;
+  }
+}
+
+/* Under the Tag row: what one catalyst's share can do. */
+.tagsHint {
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--ink-muted);
+}
+
+.xButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  height: 52px;
+  margin-top: 18px;
+  border-radius: 999px;
+  background: #0f0b14;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  transition: transform 0.15s, background 0.15s;
+}
+
+.xButton:hover {
+  background: #251633;
+}
+
+.xButton:active {
+  transform: scale(0.98);
+}
+
+.socials {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.social {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid var(--hairline-strong);
+  color: var(--body-c);
+  transition: background 0.15s, color 0.15s, transform 0.15s;
+}
+
+.social:hover {
+  background: var(--wash);
+  color: var(--ink);
+  transform: translateY(-1px);
+}
+
+/* ── The milestone moment ───────────────────────────────────────────── */
+
+.moment {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: color-mix(in srgb, var(--paper) 82%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.momentCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 400px;
+  padding: 34px 26px 24px;
+  overflow: hidden;
+  border-radius: 32px;
+  background: var(--raised);
+  text-align: center;
+  box-shadow: 0 0 0 1px var(--hairline), 0 40px 80px -30px rgba(37, 22, 51, 0.45);
+}
+
+.rays {
+  position: absolute;
+  top: -40%;
+  left: 50%;
+  width: 640px;
+  height: 640px;
+  margin-left: -320px;
+  pointer-events: none;
+  background: repeating-conic-gradient(from 0deg, rgba(255, 204, 95, 0.16) 0deg 8deg, transparent 8deg 22deg);
+  mask-image: radial-gradient(circle at center, #000 18%, transparent 58%);
+  -webkit-mask-image: radial-gradient(circle at center, #000 18%, transparent 58%);
+  animation: rays 24s linear infinite;
+}
+
+@keyframes rays {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.momentMarks {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mark56 {
+  width: 56px;
+  height: 56px;
+}
+
+.momentNum {
+  position: relative;
+  margin-top: 18px;
+  font-size: 104px;
+  font-weight: 600;
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+  font-variant-numeric: tabular-nums;
+}
+
+.momentUnit {
+  position: relative;
+  margin-top: 8px;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--gold-ink);
+}
+
+.momentTitle {
+  position: relative;
+  margin-top: 18px;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.momentSub {
+  position: relative;
+  margin-top: 8px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--body-c);
+}
+
+.momentActions {
+  position: relative;
+  display: grid;
+  width: 100%;
+  gap: 8px;
+  margin-top: 22px;
+}
+
+/* ── Motion off ─────────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .slot,
+  .photoImg,
+  .meterFill,
+  .sheet,
+  .overlay,
+  .rays,
+  .ghostPhoto {
+    transition: none !important;
+    animation: none !important;
+    animation-delay: 0s !important;
+    transition-delay: 0s !important;
+  }
+}
+
+/* ── A word from the deck ───────────────────────────────────────────── */
+
+.toast {
+  /* Auto margins again: framer-motion animates this one's transform too. */
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(env(safe-area-inset-bottom) + 118px);
+  z-index: 70;
+  width: fit-content;
+  max-width: min(calc(100% - 32px), 420px);
+  margin: 0 auto;
+  padding: 11px 16px;
+  border-radius: 14px;
+  background: rgba(30, 18, 44, 0.94);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: center;
+  box-shadow: 0 16px 36px -16px rgba(20, 12, 30, 0.7);
+}
+
+/* ── Shuffle ────────────────────────────────────────────────────────── */
+
+/* A picture already decoded when its card mounted shows at once: a promoted card or a shuffle's landing. */
+.photoImgInstant {
+  transition: none;
+}
+
+.spinning {
+  cursor: default;
+}
+
+.spinning .meterFill {
+  transition: none;
+}
+
+.spinFast .photoImg {
+  filter: blur(3px) saturate(1.1);
+  transform: scale(1.04);
+}
+
+.spinFast .ident {
+  filter: blur(0.8px);
+}
+
+.spinLanded {
+  animation: land 0.32s cubic-bezier(0.2, 0, 0, 1);
+}
+
+@keyframes land {
+  40% {
+    transform: scale(1.022);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.roundShuffle {
+  color: var(--accent-strong);
+}
+
+.roundShuffle[data-spinning="true"] svg {
+  animation: shuffleSpin 0.6s linear infinite;
+}
+
+@keyframes shuffleSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Five controls on a phone: tighter gaps, the same buttons. */
+@media (max-width: 400px) {
+  .bar {
+    gap: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinLanded,
+  .roundShuffle[data-spinning="true"] svg {
+    animation: none !important;
+  }
+}
+
+/* ── Size toggle (/swipe) ────────────────────────────────────────────── */
+
+.sizeToggle {
+  justify-self: center;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+}
+
+.sizeToggle button {
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  transition: background 0.15s, color 0.15s;
+}
+
+.sizeToggle button[aria-checked="true"] {
+  background: var(--raised);
+  color: var(--ink);
+  box-shadow: 0 1px 0 var(--hairline), 0 4px 10px -6px rgba(37, 22, 51, 0.3);
+}
+
+/* ── The receipt, just above the controls ───────────────────────────── */
+
+.pillFull {
+  bottom: calc(env(safe-area-inset-bottom) + 104px);
+}
+
+@media (hover: hover) and (pointer: fine) and (min-height: 760px) and (min-width: 700px) {
+  /* The key hints sit under the controls here, so the controls sit higher. */
+  .pillFull {
+    bottom: 132px;
+  }
+}
+
+.pillMini {
+  left: 6px;
+  right: 6px;
+  bottom: 56px;
+  width: auto;
+  max-width: none;
+  gap: 8px;
+  padding: 8px 8px 8px 10px;
+  border-radius: 16px;
+}
+
+.pillMini .pillMark {
+  width: 28px;
+  height: 28px;
+}
+
+.pillMini .pillTitle {
+  font-size: 14px;
+}
+
+.pillMini .pillSub {
+  font-size: 12px;
+}
+
+.pillMini .pillBtn {
+  height: 30px;
+  padding: 0 10px;
+  font-size: 12.5px;
+}
+
+/* ── Compact: /swipe's default size, and the embed ───────────────────── */
+
+.compactStage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 0;
+  padding-bottom: 10vh;
+}
+
+.compactHint {
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+/* The embed wears the site-token root for its tokens, but not its page-sized box: 0,2,0 beats .root whichever sheet
+   loads first. */
+.miniRoot.miniRoot {
+  min-height: 0;
+  background: transparent;
+  border-radius: 22px;
+  outline: none;
+}
+
+.miniRoot:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.portalHost.portalHost {
+  min-height: 0;
+  height: 0;
+  background: transparent;
+}
+
+.mini {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+.miniStack {
+  position: relative;
+  height: 164px;
+}
+
+.miniBehind {
+  transform: translateY(7px) scale(0.965);
+  pointer-events: none;
+}
+
+/* A page's deck turning on its own (useIdleRotation) is a cross-fade in place: the card that was on top dissolves
+   while the next one, already in its place underneath and fully opaque, shows through. Nothing half-transparent
+   stacks over the card behind (g51). Above the cards, below the expand button. */
+.slotLeaving {
+  z-index: 1;
+  pointer-events: none;
+  animation: slotDissolve 0.6s ease-in-out forwards;
+}
+
+@keyframes slotDissolve {
+  to {
+    opacity: 0;
+  }
+}
+
+/* During that fade the card taking the top place snaps there under the cover instead of sliding up, and the card
+   that comes up behind it fades in. */
+.slotArriving {
+  transition: none;
+}
+
+.slotArrivingBehind {
+  animation: fadeIn 0.6s ease-in-out both;
+}
+
+.miniCard {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  overflow: hidden;
+  border-radius: 22px;
+  background: var(--raised);
+  box-shadow:
+    0 0 0 1px var(--hairline),
+    0 16px 32px -20px rgba(37, 22, 51, 0.45);
+  cursor: grab;
+  /* An embed sits in a page that scrolls: vertical drags stay the page's, sideways ones are the card's. */
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.miniCard:active {
+  cursor: grabbing;
+}
+
+.miniPhoto {
+  position: relative;
+  flex: 0 0 36%;
+  min-width: 108px;
+  max-width: 160px;
+  overflow: hidden;
+  background: linear-gradient(160deg, #3b2a55 0%, #251633 70%);
+}
+
+/* Lifted clear of the show plate in the bottom-right corner. */
+.miniPhoto .photoInitials {
+  padding-bottom: 40px;
+  font-size: 44px;
+}
+
+.miniChip {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 1;
+  height: 22px;
+  padding: 0 8px;
+  gap: 4px;
+  font-size: 11px;
+}
+
+.miniChip .live {
+  width: 6px;
+  height: 6px;
+}
+
+.miniSeam {
+  flex: none;
+  width: 3px;
+  background: linear-gradient(180deg, #947845, #ffcc5f, #e0c995);
+}
+
+.miniPanel {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 12px 14px;
+}
+
+/* The show on the portrait's bottom-right corner: the full card's .plate, sized to the compact portrait and big enough
+   to read at a glance, so the card says this person on this show before a word is read. Declared after .plate, so
+   it wins at equal specificity. It sits under the drag tint (later in the DOM), so a swipe washes it too. */
+.miniPlate {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  z-index: 1;
+  width: 40%;
+  min-width: 46px;
+  max-width: 60px;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  border-radius: 14px;
+  box-shadow: 0 8px 18px -6px rgba(0, 0, 0, 0.6);
+}
+
+.miniPlate .plateInner {
+  border-radius: 12px;
+}
+
+.miniPlate .plateInner > * {
+  border-radius: 10px;
+}
+
+.miniShowName {
+  min-width: 0;
+  margin: 1px 0 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+.miniShowName b {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* First line of the panel, so it keeps clear of the expand button in the card's top-right corner. */
+.miniName {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0;
+  padding-right: 26px;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+.miniCountRow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.miniCount {
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 0.86;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.miniCountLabel {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.faceGhostSm {
+  width: 24px;
+  height: 24px;
+}
+
+.miniMeter {
+  display: grid;
+  gap: 5px;
+  margin-top: 8px;
+}
+
+.miniMeter .meterTrack {
+  height: 8px;
+}
+
+.miniMeterText {
+  justify-self: end;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.stampMini {
+  top: 12px;
+  padding: 3px 8px 2px;
+  border-width: 2px;
+  border-radius: 9px;
+  font-size: 16px;
+}
+
+.stampMini.stampVote {
+  left: 10px;
+}
+
+.stampMini.stampSkip {
+  right: 10px;
+}
+
+.barMini {
+  gap: 10px;
+  padding: 10px 0 0;
+}
+
+.barMini .roundSm {
+  width: 40px;
+  height: 40px;
+}
+
+.barMini .roundLg {
+  width: 46px;
+  height: 46px;
+}
+
+.barMini .roundSm svg {
+  width: 16px;
+  height: 16px;
+}
+
+.barMini .roundLg svg {
+  width: 22px;
+  height: 22px;
+}
+
+.miniGhost {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  overflow: hidden;
+  border-radius: 22px;
+  background: var(--raised);
+  box-shadow: 0 0 0 1px var(--hairline);
+}
+
+.miniEnd {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  height: 100%;
+  min-height: 164px;
+  padding: 16px 18px;
+  border-radius: 22px;
+  background: var(--raised);
+  box-shadow: 0 0 0 1px var(--hairline), 0 16px 32px -24px rgba(37, 22, 51, 0.35);
+}
+
+.miniEndTitle {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.miniEndSub {
+  margin-top: 4px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--body-c);
+}
+
+.miniEndActions {
+  display: flex;
+  gap: 8px;
+}
+
+.miniRetry {
+  align-self: flex-start;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent-strong);
+}
+
+.miniExpand {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: var(--raised);
+  color: var(--ink-muted);
+  box-shadow: 0 0 0 1px var(--hairline);
+  transition: color 0.15s, background 0.15s;
+}
+
+.miniExpand:hover {
+  color: var(--ink);
+  background: var(--wash-strong);
+}

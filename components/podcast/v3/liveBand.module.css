@@ -1,0 +1,142 @@
+/*
+ * The live band: a page's own activity on one strip, on the page's own card
+ * surface (bg-white / dark:bg-gray-900), light or dark with the app. Energy
+ * comes from the motion, never from a dark box or more words: the chips are
+ * real rows, and the light along the top edge runs only when the newest one is
+ * recent. No status label on the left: the chips carry their own times.
+ */
+.band {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 58px;
+  padding: 9px 10px 9px 14px;
+  color: #1a1428; /* text-gray-900 */
+  border-radius: 18px;
+  isolation: isolate;
+}
+:global(.dark) .band {
+  color: #fff;
+}
+/* The surface lives on its own clipped layer, so a chip's popover can rise above the band. */
+.surface {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  overflow: hidden;
+  background: #faf7f2; /* bg-white */
+  box-shadow:
+    inset 0 0 0 1px #e7ded2,
+    0 18px 50px -36px rgba(26, 20, 40, 0.22);
+}
+:global(.dark) .surface {
+  background: #1a1428; /* dark:bg-gray-900 */
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 18px 50px -30px rgba(130, 107, 255, 0.45);
+}
+.surface::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 204, 95, 0.75) 25%, rgba(130, 107, 255, 0.85) 75%, transparent);
+}
+.surface::after {
+  content: "";
+  position: absolute;
+  inset: -60% auto -60% -10%;
+  width: 45%;
+  background: radial-gradient(closest-side, rgba(130, 107, 255, 0.12), transparent 70%);
+  filter: blur(18px);
+}
+:global(.dark) .surface::after {
+  background: radial-gradient(closest-side, rgba(130, 107, 255, 0.26), transparent 70%);
+}
+/* Joined to the machine under it: one card, a hairline between. */
+.attached {
+  border-radius: 24px 24px 0 0;
+}
+.attached .surface {
+  box-shadow: inset 0 -1px 0 #e7ded2;
+}
+:global(.dark) .attached .surface {
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.07);
+}
+
+.track {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.all {
+  flex: none;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 9999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #423a4d; /* gray-700 */
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.all:hover {
+  background: #f4eee6; /* gray-100 */
+  color: #1a1428;
+}
+.all:focus-visible {
+  outline: 2px solid #826bff;
+  outline-offset: 2px;
+}
+:global(.dark) .all {
+  color: rgba(255, 255, 255, 0.7);
+}
+:global(.dark) .all:hover {
+  background: rgba(255, 255, 255, 0.09);
+  color: #fff;
+}
+:global(.dark) .all:focus-visible {
+  outline-color: #ffcc5f;
+}
+
+@media (max-width: 640px) {
+  .band {
+    gap: 8px;
+    padding: 8px 8px 8px 12px;
+  }
+  .all {
+    height: 40px;
+    padding: 0 10px;
+  }
+}
+
+/* Live only: a light runs along the hairline, so the band moves when the page does and sits still when it is quiet. */
+.sweep {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.sweep::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -30%;
+  width: 30%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(130, 107, 255, 0.9), transparent);
+  animation: sweep 3.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+:global(.dark) .sweep::after {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.95), transparent);
+}
+@keyframes sweep {
+  0% { transform: translateX(0); }
+  60%, 100% { transform: translateX(440%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sweep::after { animation: none; opacity: 0; }
+}

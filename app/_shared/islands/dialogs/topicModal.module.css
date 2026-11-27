@@ -1,0 +1,332 @@
+/*
+ * The site design system for the add-a-topic takeover.
+ *
+ * The values below are the site token set, copied verbatim from
+ * explore.module.css `.root`. They are copied rather than imported for the
+ * reason the nominate prototype gives: the landing module is thousands of
+ * lines and is edited by concurrent sessions, so composing across files would
+ * couple this modal to a moving target. If that palette moves, move these.
+ *
+ * They live on `.root` and `.root` IS the portal container: this component
+ * renders into document.body, outside every page root, so nothing above it
+ * declares these names. A portalled component has to carry its own tokens
+ * (g106) or every var() lookup resolves to nothing and the panel renders
+ * unstyled.
+ */
+.root {
+  --paper: #fbf6f0;
+  --surface: #f5efe7;
+  --surface2: #f0e9e0;
+  --placeholder: #e5ddd0;
+  --ink: #251633;
+  --ink-muted: #7e7287;
+  --body-c: #6e6577;
+  --faint: #6f677e;
+  --accent: #826bff;
+  --accent-strong: #5b41d6;
+  --accent-soft: #a594ff;
+  --accent-glow: rgba(130, 107, 255, 0.39);
+  --gold-fill: #ffcc5f;
+  --gold-ink: #947845;
+  --hairline: rgba(52, 34, 73, 0.1);
+  --hairline-strong: rgba(52, 34, 73, 0.22);
+  --field: #fff;
+  --danger: #b3261e;
+  --serif: var(--font-author, "Author"), "Iowan Old Style", Georgia, serif;
+  --sans: var(--font-author, "Author"), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow-y: auto;
+  outline: none;
+
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.5;
+  background: var(--paper);
+  color: var(--ink);
+  color-scheme: light;
+  -webkit-font-smoothing: antialiased;
+}
+
+:global(.dark) .root {
+  --paper: #0e0b16;
+  --surface: #171226;
+  --surface2: #1d1730;
+  --placeholder: #251d3a;
+  --ink: #f1ecf7;
+  --ink-muted: #a89dba;
+  --body-c: #b5abc6;
+  --faint: #9c91b0;
+  --accent: #826bff;
+  --accent-strong: #a594ff;
+  --accent-soft: #826bff;
+  --accent-glow: rgba(130, 107, 255, 0.45);
+  --gold-ink: #e3bd6a;
+  --hairline: rgba(255, 255, 255, 0.1);
+  --hairline-strong: rgba(255, 255, 255, 0.22);
+  --field: #171226;
+  --danger: #ff9c93;
+  color-scheme: dark;
+}
+
+.root *,
+.root *::before,
+.root *::after {
+  box-sizing: border-box;
+}
+
+/* Zero-specificity resets. A bare `.root button` at (0,1,1) would out-rank
+   every single-class rule below and quietly win. */
+:where(.root button) {
+  font-family: inherit;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: inherit;
+  padding: 0;
+}
+
+:where(.root textarea) {
+  font-family: inherit;
+  color: inherit;
+}
+
+.root button:focus-visible,
+.root textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+/* ── Shell ───────────────────────────────────────────────────────────── */
+
+.close {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  color: var(--ink-muted);
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  transition: color 0.18s ease, background 0.18s ease;
+}
+
+.close:hover {
+  color: var(--ink);
+  background: var(--surface2);
+}
+
+.inner {
+  width: min(100% - 40px, 660px);
+  margin: 0 auto;
+  padding: 96px 0 72px;
+}
+
+/* The arch. The browse card silhouette, used here as a single quiet mark
+   above the heading rather than around every box. */
+.arch {
+  width: 56px;
+  height: 34px;
+  margin-bottom: 22px;
+  border: 1px solid var(--hairline-strong);
+  border-bottom: 0;
+  border-radius: 90px 90px 0 0;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.heading {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(2.15rem, 5.4vw, 3.25rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.sub {
+  margin: 14px 0 0;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--body-c);
+}
+
+/* ── Type toggle ─────────────────────────────────────────────────────── */
+
+.seg {
+  display: inline-flex;
+  gap: 4px;
+  margin: 34px 0 0;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+}
+
+.segBtn {
+  padding: 9px 22px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--body-c);
+  transition: color 0.18s ease, background 0.18s ease;
+}
+
+.segBtn:hover {
+  color: var(--ink);
+}
+
+.segBtnOn {
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 1px 2px var(--hairline);
+}
+
+/* ── Input ───────────────────────────────────────────────────────────── */
+
+.field {
+  display: block;
+  width: 100%;
+  margin-top: 18px;
+  padding: 20px;
+  min-height: 168px;
+  resize: vertical;
+  border-radius: 16px;
+  border: 1px solid var(--hairline-strong);
+  background: var(--field);
+  font-size: 19px;
+  line-height: 1.5;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.field::placeholder {
+  color: var(--faint);
+  opacity: 0.75;
+}
+
+.field:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-glow);
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 10px;
+  min-height: 20px;
+  font-size: 13.5px;
+  color: var(--faint);
+}
+
+.hint {
+  color: var(--danger);
+}
+
+.count {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Actions ─────────────────────────────────────────────────────────── */
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 28px;
+}
+
+.primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 15px 34px;
+  border-radius: 12px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 16.5px;
+  font-weight: 500;
+  transition: background 0.18s ease, transform 0.12s ease, opacity 0.18s ease;
+}
+
+.primary:hover:not(:disabled) {
+  background: var(--accent-strong);
+}
+
+.primary:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.quiet {
+  font-size: 15px;
+  color: var(--faint);
+  transition: color 0.18s ease;
+}
+
+.quiet:hover {
+  color: var(--ink);
+}
+
+.spin {
+  animation: topicSpin 0.9s linear infinite;
+}
+
+@keyframes topicSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 640px) {
+  .inner {
+    padding: 84px 0 56px;
+  }
+
+  .field {
+    font-size: 17px;
+    min-height: 148px;
+  }
+
+  .actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .primary {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root * {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0s !important;
+  }
+}

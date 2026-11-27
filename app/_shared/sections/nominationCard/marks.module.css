@@ -1,0 +1,17 @@
+/*
+ * The marks' initials fallback without per-image state: the initials are always
+ * drawn, and the picture sits over them in the same box. A picture that fails is
+ * hidden by the site's one fallback path (`ImageFallbacks`), so the initials
+ * show in its place — rotated X avatars 404 routinely.
+ */
+.stack {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+}

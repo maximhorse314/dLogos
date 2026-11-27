@@ -1,0 +1,1475 @@
+{
+  "meta": {
+    "baseUrl": "http://localhost:3009",
+    "mode": "external",
+    "cpuThrottle": 4,
+    "idleMs": 90000,
+    "startedAt": "2026-08-06T19:16:09.899Z"
+  },
+  "scenarios": [
+    {
+      "name": "home-to-nomination",
+      "description": "The reported pain: land on home, click the \"View nomination\" CTA, wait for the nomination page to become interactive. Measures the client-side nav + mount cost.",
+      "url": "/",
+      "wallMs": 14582,
+      "action": {
+        "navigatedTo": "/podcasts/the-joe-rogan-experience-684639a4/guests/saylor",
+        "clickToContentMs": 4705
+      },
+      "web_vitals": {
+        "lcpMs": 1316,
+        "fcpMs": 1180,
+        "cls": 0.013
+      },
+      "jank": {
+        "count": 195,
+        "pctOverBudget": 33.8,
+        "p50Ms": 9.3,
+        "p95Ms": 41,
+        "maxMs": 349.7
+      },
+      "mainThreadBusyMs": 9671.1,
+      "costBucketsMs": {
+        "style_layout": 107.8,
+        "scripting": 4372,
+        "paint_raster": 556.7,
+        "parsing": 8.6
+      },
+      "longTasks": {
+        "count": 21,
+        "totalMs": 3075,
+        "worstFromTrace": [
+          {
+            "durMs": 813.4,
+            "ts": 2598330479471
+          },
+          {
+            "durMs": 568.5,
+            "ts": 2598325738484
+          },
+          {
+            "durMs": 349.9,
+            "ts": 2598327867081
+          },
+          {
+            "durMs": 250.2,
+            "ts": 2598328456272
+          },
+          {
+            "durMs": 214.7,
+            "ts": 2598326859945
+          },
+          {
+            "durMs": 199.5,
+            "ts": 2598326964269
+          },
+          {
+            "durMs": 101.3,
+            "ts": 2598328960947
+          },
+          {
+            "durMs": 98.2,
+            "ts": 2598327595834
+          }
+        ]
+      },
+      "layout_thrash": {
+        "recalcStyleCount": 566,
+        "layoutCount": 18,
+        "layoutDurationMs": 406.2,
+        "recalcStyleDurationMs": 1374.6
+      },
+      "dom_and_listeners": {
+        "nodesStart": 5365,
+        "nodesEnd": 7670,
+        "nodesGrowth": 2305,
+        "listenersStart": 732,
+        "listenersEnd": 988,
+        "listenersGrowth": 256,
+        "domMutationsInWindow": 376
+      },
+      "memory": {
+        "startMB": 24.2,
+        "endMB": 28.4,
+        "growthMB": 4.3,
+        "growthPerMinMB": 17.6,
+        "samples": [
+          {
+            "t": 0,
+            "mb": 24.2
+          },
+          {
+            "t": 2113,
+            "mb": 25.4
+          },
+          {
+            "t": 4115,
+            "mb": 30.1
+          },
+          {
+            "t": 6281,
+            "mb": 32.9
+          },
+          {
+            "t": 8044,
+            "mb": 26.1
+          },
+          {
+            "t": 10035,
+            "mb": 28.4
+          },
+          {
+            "t": 12040,
+            "mb": 28.4
+          }
+        ]
+      },
+      "topEvents": [
+        {
+          "thread": "VizCompositorThread",
+          "name": "SoftwareRenderer::DoDrawQuad",
+          "ms": 5434.4
+        },
+        {
+          "thread": "CrRendererMain",
+          "name": "FunctionCall",
+          "ms": 3082.5
+        },
+        {
+          "thread": "CrRendererMain",
+          "name": "Document::recalcStyle",
+          "ms": 991.6
+        },
+        {
+          "thread": "CrRendererMain",
+          "name": "EvaluateScript",
+          "ms": 968.4
+        },
+        {
+          "thread": "ThreadPoolForegroundWorker",
+          "name": "v8.parseOnBackgroundWaiting",
+          "ms": 809.4
+        },
+        {
+          "thread": "CrRendererMain",
+          "name": "Paint",
+          "ms": 458.6
+        },
+        {
+          "thread": "CrRendererMain",
+          "name": "ThreadControllerImpl::RunTask",
+          "ms": 315.6
+        },
+        {
+          "thread": "CrRendererMain",
+          "name": "BlinkScheduler_PerformMicrotaskCheckpoint",
+          "ms": 314.9
+        },
+        {
+          "thread": "CrRendererMain",
+          "name": "PaintArtifactCompositor::Update",
+          "ms": 310.7
+        },
+        {
+          "thread": "CrRendererMain",
+          "name": "RunTask",
+          "ms": 285.6
+        },
+        {
+          "thread": "CrRendererMain",
+          "name": "Receive mojo message",
+          "ms": 243.5
+        },
+        {
+          "thread": "ThreadPoolForegroundWorker",
+          "name": "ThreadPool_RunTask",
+          "ms": 212.7
+        },
+        {
+          "thread": "CrRendererMain",
+          "name": "InlineNode::ShapeTextIncludingFirstLine",
+          "ms": 211.3
+        },
+        {
+          "thread": "CrRendererMain",
+          "name": "LocalFrameView::performLayout",
+          "ms": 203.2
+        },
+        {
+          "thread": "CrRendererMain",
+          "name": "EventDispatch",
+          "ms": 183
+        }
+      ],
+      "threadBusyMs": {
+        "CrRendererMain": 9671.1,
+        "VizCompositorThread": 5664.4,
+        "ThreadPoolForegroundWorker": 1508.1,
+        "Compositor": 399.6,
+        "CrBrowserMain": 168.9,
+        "Chrome_ChildIOThread": 100.4,
+        "Chrome_IOThread": 88.2,
+        "DedicatedWorker thread": 25.1,
+        "DevToolsPipeHandlerWriteThread": 23.6,
+        "ThreadPoolBackgroundWorker": 14.5,
+        "ThreadPoolSingleThreadForegroundBlocking": 13.1,
+        "PerfettoTrace": 11.6,
+        "CrGpuMain": 6,
+        "Font thread": 3.9,
+        "ThreadPoolServiceThread": 1.2,
+        "MemoryInfra": 0
+      },
+      "network": {
+        "totalRequests": 66,
+        "totalKB": 1356.9,
+        "byType": {
+          "Script": {
+            "count": 10,
+            "kb": 246.7
+          },
+          "Fetch": {
+            "count": 35,
+            "kb": 16.9
+          },
+          "Ping": {
+            "count": 1,
+            "kb": 0.1
+          },
+          "Image": {
+            "count": 9,
+            "kb": 888.5
+          },
+          "Other": {
+            "count": 8,
+            "kb": 163.5
+          },
+          "Font": {
+            "count": 3,
+            "kb": 41.2
+          }
+        },
+        "topByBytes": [
+          {
+            "kb": 589,
+            "type": "Image",
+            "url": "/dLogos_logo.svg"
+          },
+          {
+            "kb": 246.2,
+            "type": "Script",
+            "url": "/dahlia/stripe.js"
+          },
+          {
+            "kb": 223.8,
+            "type": "Image",
+            "url": "/images/share/nomination_seo_bg_v1.png"
+          },
+          {
+            "kb": 79.2,
+            "type": "Other",
+            "url": "/_next/static/chunks/pages/podcasts/%5Bslug%5D-9340b105e1b0605e.js"
+          },
+          {
+            "kb": 45.5,
+            "type": "Image",
+            "url": "/images/share/speaker_seo_bg_v1.png"
+          },
+          {
+            "kb": 33.5,
+            "type": "Other",
+            "url": "/_next/static/chunks/pages/profiles/%5Busername%5D-a6e8ffc2a13213ff.js"
+          },
+          {
+            "kb": 24.5,
+            "type": "Image",
+            "url": "/images/share/podcast_seo_bg_v1.png"
+          },
+          {
+            "kb": 22.2,
+            "type": "Font",
+            "url": "/fonts/Author/Author-SemiboldItalic.woff2"
+          },
+          {
+            "kb": 19,
+            "type": "Font",
+            "url": "/fonts/Author/Author-BoldItalic.woff2"
+          },
+          {
+            "kb": 18.9,
+            "type": "Other",
+            "url": "/_next/static/chunks/pages/podcasts-4a40123ab259537d.js"
+          }
+        ],
+        "repeatedEndpoints": [
+          {
+            "path": "/api/:n/envelope/",
+            "count": 4
+          },
+          {
+            "path": "/api/v2/share-image/upload",
+            "count": 3
+          },
+          {
+            "path": "/api/v2/topics",
+            "count": 2
+          },
+          {
+            "path": "/api/v2/podcasts/:uuid/nominations/saylor/signatures",
+            "count": 2
+          },
+          {
+            "path": "/api/v2/podcasts/:uuid/boost-history",
+            "count": 2
+          },
+          {
+            "path": "/api/v2/embedded-media",
+            "count": 2
+          },
+          {
+            "path": "/api/v2/:long/count",
+            "count": 2
+          }
+        ]
+      }
+    },
+    {
+      "name": "nomination-cold-load",
+      "description": "Full document load of the nomination page from blank: SSR HTML parse + React hydration + every mount-time fetch. Isolates first-paint cost from the click flow.",
+      "url": null,
+      "wallMs": 30922,
+      "action": {
+        "navigatedTo": "/podcasts/the-joe-rogan-experience/guests/john-carmack-d3a001",
+        "loadToSettleMs": 18305
+      },
+      "web_vitals": {
+        "lcpMs": 1192,
+        "fcpMs": 984,
+        "cls": 0.004
+      },
+      "jank": {
+        "count": 161,
+        "pctOverBudget": 77,
+        "p50Ms": 21.4,
+        "p95Ms": 124.2,
+        "maxMs": 546.1
+      },
+      "mainThreadBusyMs": 18378.2,
+      "costBucketsMs": {
+        "scripting": 8918,
+        "parsing": 104.2,
+        "style_layout": 40.2,
+        "paint_raster": 911
+      },
+      "longTasks": {
+        "count": 46,
+        "totalMs": 10634,
+        "worstFromTrace": [
+          {
+            "durMs": 1844.5,
+            "ts": 2598342080551
+          },
+          {
+            "durMs": 1347.6,
+            "ts": 2598344944127
+          },
+          {
+            "durMs": 689.4,
+            "ts": 2598347141644
+          },
+          {
+            "durMs": 679.7,
+            "ts": 2598350324329
+          },
+          {
+            "durMs": 570.9,
+            "ts": 2598348305934
+          },
+          {
+            "durMs": 546.7,
+            "ts": 2598341385613
+          },
+          {
+            "durMs": 518.5,
+            "ts": 2598353507568
+          },
+          {
+            "durMs": 444.6,
+            "ts": 2598344271512
+          }
+        ]
+      },
+      "layout_thrash": {
+        "recalcStyleCount": 715,
+        "layoutCount": 32,
+        "layoutDurationMs": 1202.6,
+        "recalcStyleDurationMs": 2215.9
+      },
+      "dom_and_listeners": {
+        "nodesStart": 16,
+        "nodesEnd": 9092,
+        "nodesGrowth": 9076,
+        "listenersStart": 1,
+        "listenersEnd": 967,
+        "listenersGrowth": 966,
+        "domMutationsInWindow": 698
+      },
+      "memory": {
+        "startMB": 1,
+        "endMB": 34.5,
+        "growthMB": 33.5,
+        "growthPerMinMB": 65.1,
+        "samples": [
+          {
+            "t": 0,
+            "mb": 1
+          },
+          {
+            "t": 4726,
+            "mb": 14.7
+          },
+          {
+            "t": 4918,
+            "mb": 16.5
+          },
+          {
+            "t": 6660,
+            "mb": 19.8
+          },
+          {
+            "t": 9324,
+            "mb": 28.6
+          },
+          {
+            "t": 11926,
+            "mb": 32.1
+          },
+          {
+            "t": 12705,
+            "mb": 39
+          },
+          {
+            "t": 14239,
+            "mb": 40.9
+          },
+          {
+            "t": 16058,
+            "mb": 45.1
+          },
+          {
+            "t": 18051,
+            "mb": 34.4
+          },
+          {
+            "t": 20058,
+            "mb": 36.5
+          },
+          {
+            "t": 22081,
+            "mb": 28.7
+          },
+          {
+            "t": 24089,
+            "mb": 30.6
+          },
+          {
+            "t": 26073,
+            "mb": 30.6
+          },
+          {
+            "t": 28093,
+            "mb": 32.5
+          }
+        ]
+      },
+      "topEvents": [
+        {
+          "thread": "CrRendererMain",
+          "name": "FunctionCall",
+          "ms": 4525.6
+        },
+        {
+          "thread": "CrRendererMain",
+          "name": "EvaluateScript",
+          "ms": 4031.6
+        },
+        {
+          "thread": "VizCompositorThread",
+          "name": "SoftwareRenderer::DoDrawQuad",
+          "ms": 3742.3
+        },
+        {
+          "thread": "CrRendererMain",
+          "name": "PaintArtifactCompositor::Update",
+          "ms": 2109.6
+        },
+        {
+          "thread": "CrRendererMain",
+          "name": "Document::recalcStyle",
+          "ms": 1533.2
+        },
+        {
+          "thread": "CrRendererMain",
+          "name": "Paint",
+          "ms": 708.5
+        },
+        {
+          "thread": "ThreadPoolForegroundWorker",
+          "name": "v8.parseOnBackgroundWaiting",
+          "ms": 699.5
+        },
+        {
+          "thread": "CrRendererMain",
+          "name": "LocalFrameView::performLayout",
+          "ms": 650.8
+        },
+        {
+          "thread": "CrRendererMain",
+          "name": "InlineNode::ShapeTextIncludingFirstLine",
+          "ms": 549.8
+        },
+        {
+          "thread": "ThreadPoolForegroundWorker",
+          "name": "ThreadPool_RunTask",
+          "ms": 508.7
+        },
+        {
+          "thread": "CrRendererMain",
+          "name": "ThreadControllerImpl::RunTask",
+          "ms": 338.3
+        },
+        {
+          "thread": "ThreadPoolForegroundWorker",
+          "name": "v8.parseOnBackgroundParsing",
+          "ms": 323.2
+        },
+        {
+          "thread": "CrRendererMain",
+          "name": "RunTask",
+          "ms": 314.9
+        },
+        {
+          "thread": "CrRendererMain",
+          "name": "Blink.PrePaint.UpdateTime",
+          "ms": 283.1
+        },
+        {
+          "thread": "CrRendererMain",
+          "name": "BlinkScheduler_PerformMicrotaskCheckpoint",
+          "ms": 254.5
+        }
+      ],
+      "threadBusyMs": {
+        "CrRendererMain": 18378.2,
+        "VizCompositorThread": 4124.1,
+        "ThreadPoolForegroundWorker": 1995.7,
+        "Compositor": 792.3,
+        "CrBrowserMain": 196.7,
+        "Font thread": 157.2,
+        "Chrome_ChildIOThread": 145.1,
+        "DedicatedWorker thread": 124.9,
+        "Chrome_IOThread": 115.4,
+        "DevToolsPipeHandlerWriteThread": 42.4,
+        "PerfettoTrace": 18.1,
+        "ThreadPoolSingleThreadForegroundBlocking": 15.5,
+        "ThreadPoolBackgroundWorker": 11.4,
+        "CrGpuMain": 6.1,
+        "ThreadPoolServiceThread": 1.5,
+        "MemoryInfra": 0
+      },
+      "network": {
+        "totalRequests": 114,
+        "totalKB": 4497.5,
+        "byType": {
+          "Stylesheet": {
+            "count": 4,
+            "kb": 62.5
+          },
+          "Font": {
+            "count": 8,
+            "kb": 225.1
+          },
+          "Image": {
+            "count": 12,
+            "kb": 2352.3
+          },
+          "Document": {
+            "count": 1,
+            "kb": 34.4
+          },
+          "Script": {
+            "count": 49,
+            "kb": 1666.2
+          },
+          "Fetch": {
+            "count": 31,
+            "kb": 15.2
+          },
+          "Ping": {
+            "count": 1,
+            "kb": 0.3
+          },
+          "Other": {
+            "count": 8,
+            "kb": 141.5
+          }
+        },
+        "topByBytes": [
+          {
+            "kb": 634.2,
+            "type": "Script",
+            "url": "/_next/static/chunks/pages/_app-4a56eb64ae7b2d2a.js"
+          },
+          {
+            "kb": 590.4,
+            "type": "Image",
+            "url": "/dLogos_full_text_black.svg"
+          },
+          {
+            "kb": 590.4,
+            "type": "Image",
+            "url": "/dLogos_full_text_white.svg"
+          },
+          {
+            "kb": 589,
+            "type": "Image",
+            "url": "/dLogos_logo.svg"
+          },
+          {
+            "kb": 246.1,
+            "type": "Script",
+            "url": "/dahlia/stripe.js"
+          },
+          {
+            "kb": 223.8,
+            "type": "Image",
+            "url": "/images/share/nomination_seo_bg_v1.png"
+          },
+          {
+            "kb": 192,
+            "type": "Image",
+            "url": "/images/podcast_banner.png"
+          },
+          {
+            "kb": 116.1,
+            "type": "Script",
+            "url": "/signals/config/968275112473968??v=2.9.370&r=stable&domain=localhost&hme"
+          },
+          {
+            "kb": 107.6,
+            "type": "Script",
+            "url": "/en_US/fbevents.js"
+          },
+          {
+            "kb": 104.1,
+            "type": "Script",
+            "url": "/_next/static/chunks/4570-2625de9d004ab199.js"
+          }
+        ],
+        "repeatedEndpoints": [
+          {
+            "path": "/api/:n/envelope/",
+            "count": 3
+          },
+          {
+            "path": "/api/v2/share-image/upload",
+            "count": 3
+          },
+          {
+            "path": "/api/v2/topics",
+            "count": 2
+          },
+          {
+            "path": "/api/v2/podcasts/:uuid/nominations/id_aa_carmack/signatures",
+            "count": 2
+          },
+          {
+            "path": "/api/v2/podcasts/:uuid/boost-history",
+            "count": 2
+          },
+          {
+            "path": "/api/v2/:long/count",
+            "count": 2
+          }
+        ]
+      }
+    },
+    {
+      "name": "nomination-idle",
+      "description": "Nomination page sitting idle (no user input). Surfaces background CPU burn (requestAnimationFrame loops, polling) and heap growth / memory leaks.",
+      "url": "/podcasts/the-joe-rogan-experience/guests/john-carmack-d3a001",
+      "wallMs": 139016,
+      "action": {
+        "idleMs": 90000
+      },
+      "web_vitals": {
+        "lcpMs": 1212,
+        "fcpMs": 972,
+        "cls": 0.005
+      },
+      "jank": {
+        "count": 3867,
+        "pctOverBudget": 73,
+        "p50Ms": 19,
+        "p95Ms": 34.7,
+        "maxMs": 58.1
+      },
+      "mainThreadBusyMs": 89329.4,
+      "costBucketsMs": {
+        "scripting": 5002.8,
+        "paint_raster": 10228.4,
+        "style_layout": 377.1,
+        "parsing": 7.9
+      },
+      "longTasks": {
+        "count": 56,
+        "totalMs": 5986,
+        "worstFromTrace": [
+          {
+            "durMs": 695.6,
+            "ts": 2598436493808
+          },
+          {
+            "durMs": 147.9,
+            "ts": 2598412963293
+          },
+          {
+            "durMs": 139.7,
+            "ts": 2598423325698
+          },
+          {
+            "durMs": 135.5,
+            "ts": 2598449377186
+          },
+          {
+            "durMs": 122.4,
+            "ts": 2598433725445
+          },
+          {
+            "durMs": 120.3,
+            "ts": 2598415539508
+          },
+          {
+            "durMs": 117.4,
+            "ts": 2598389588749
+          },
+          {
+            "durMs": 108.2,
+            "ts": 2598399938383
+          }
+        ]
+      },
+      "layout_thrash": {
+        "recalcStyleCount": 5965,
+        "layoutCount": 4,
+        "layoutDurationMs": 7.7,
+        "recalcStyleDurationMs": 5633.6
+      },
+      "dom_and_listeners": {
+        "nodesStart": 8919,
+        "nodesEnd": 8953,
+        "nodesGrowth": 34,
+        "listenersStart": 943,
+        "listenersEnd": 1042,
+        "listenersGrowth": 99,
+        "domMutationsInWindow": 335
+      },
+      "memory": {
+        "startMB": 28.1,
+        "endMB": 28.8,
+        "growthMB": 0.7,
+        "growthPerMinMB": 0.3,
+        "samples": [
+          {
+            "t": 0,
+            "mb": 28.1
+          },
+          {
+            "t": 2026,
+            "mb": 30.3
+          },
+          {
+            "t": 4022,
+            "mb": 32.2
+          },
+          {
+            "t": 6031,
+            "mb": 32.2
+          },
+          {
+            "t": 8043,
+            "mb": 34.1
+          },
+          {
+            "t": 10052,
+            "mb": 36
+          },
+          {
+            "t": 12050,
+            "mb": 37.9
+          },
+          {
+            "t": 14101,
+            "mb": 39.7
+          },
+          {
+            "t": 16077,
+            "mb": 39.8
+          },
+          {
+            "t": 18084,
+            "mb": 26.6
+          },
+          {
+            "t": 20088,
+            "mb": 27.9
+          },
+          {
+            "t": 22121,
+            "mb": 28.6
+          },
+          {
+            "t": 24096,
+            "mb": 28.7
+          },
+          {
+            "t": 26113,
+            "mb": 26.6
+          },
+          {
+            "t": 28121,
+            "mb": 28.6
+          },
+          {
+            "t": 30131,
+            "mb": 28.1
+          },
+          {
+            "t": 32219,
+            "mb": 30
+          },
+          {
+            "t": 34146,
+            "mb": 26.7
+          },
+          {
+            "t": 36170,
+            "mb": 28
+          },
+          {
+            "t": 38170,
+            "mb": 28.5
+          },
+          {
+            "t": 40188,
+            "mb": 28.7
+          },
+          {
+            "t": 42206,
+            "mb": 28.7
+          },
+          {
+            "t": 44199,
+            "mb": 28.9
+          },
+          {
+            "t": 46206,
+            "mb": 29
+          },
+          {
+            "t": 48644,
+            "mb": 38
+          },
+          {
+            "t": 50231,
+            "mb": 38.1
+          },
+          {
+            "t": 52253,
+            "mb": 33.1
+          },
+          {
+            "t": 54253,
+            "mb": 35
+          },
+          {
+            "t": 56256,
+            "mb": 36.8
+          },
+          {
+            "t": 58269,
+            "mb": 28.5
+          },
+          {
+            "t": 60293,
+            "mb": 28.5
+          },
+          {
+            "t": 62289,
+            "mb": 30.4
+          },
+          {
+            "t": 64306,
+            "mb": 29.1
+          },
+          {
+            "t": 66308,
+            "mb": 27.9
+          },
+          {
+            "t": 68328,
+            "mb": 27.9
+          },
+          {
+            "t": 70320,
+            "mb": 28.1
+          },
+          {
+            "t": 72316,
+            "mb": 28.6
+          },
+          {
+            "t": 74341,
+            "mb": 28.8
+          },
+          {
+            "t": 76477,
+            "mb": 30
+          },
+          {
+            "t": 78340,
+            "mb": 30.1
+          },
+          {
+            "t": 80347,
+            "mb": 28
+          },
+          {
+            "t": 82354,
+            "mb": 28.7
+          },
+          {
+            "t": 84377,
+            "mb": 29
+          },
+          {
+            "t": 86386,
+            "mb": 26.7
+          },
+          {
+            "t": 88400,
+            "mb": 28.6
+          },
+          {
+            "t": 90398,
+            "mb": 28.8
+          },
+          {
+            "t": 92407,
+            "mb": 27.6
+          },
+          {
+            "t": 94402,
+            "mb": 27.7
+          },
+          {
+            "t": 96420,
+            "mb": 28
+          },
+          {
+            "t": 98425,
+            "mb": 28.6
+          },
+          {
+            "t": 100426,
+            "mb": 27.8
+          },
+          {
+            "t": 102508,
+            "mb": 28.6
+          },
+          {
+            "t": 104453,
+            "mb": 26.7
+          },
+          {
+            "t": 106472,
+            "mb": 27.6
+          },
+          {
+            "t": 108458,
+            "mb": 28.6
+          },
+          {
+            "t": 110464,
+            "mb": 29.5
+          },
+          {
+            "t": 112505,
+            "mb": 26.9
+          },
+          {
+            "t": 114498,
+            "mb": 28.8
+          },
+          {
+            "t": 116519,
+            "mb": 28.3
+          },
+          {
+            "t": 118534,
+            "mb": 26.9
+          },
+          {
+            "t": 120531,
+            "mb": 26.9
+          },
+          {
+            "t": 122530,
+            "mb": 28.2
+          },
+          {
+            "t": 124654,
+            "mb": 28.4
+          },
+          {
+            "t": 126577,
+            "mb": 28.8
+          },
+          {
+            "t": 128682,
+            "mb": 29
+          }
+        ]
+      },
+      "topEvents": [
+        {
+          "thread": "CrRendererMain",
+          "name": "PaintArtifactCompositor::Update",
+          "ms": 51328
+        },
+        {
+          "thread": "VizCompositorThread",
+          "name": "SoftwareRenderer::DoDrawQuad",
+          "ms": 31592.1
+        },
+        {
+          "thread": "CrRendererMain",
+          "name": "Paint",
+          "ms": 8031.2
+        },
+        {
+          "thread": "CrRendererMain",
+          "name": "FunctionCall",
+          "ms": 3930.5
+        },
+        {
+          "thread": "CrRendererMain",
+          "name": "Document::recalcStyle",
+          "ms": 2914.7
+        },
+        {
+          "thread": "CrRendererMain",
+          "name": "LayerTreeHost::DoUpdateLayers",
+          "ms": 2244.9
+        },
+        {
+          "thread": "CrRendererMain",
+          "name": "Blink.PrePaint.UpdateTime",
+          "ms": 2035.8
+        },
+        {
+          "thread": "CrRendererMain",
+          "name": "UpdateLayer",
+          "ms": 1921.3
+        },
+        {
+          "thread": "CrRendererMain",
+          "name": "Commit",
+          "ms": 1766
+        },
+        {
+          "thread": "CrRendererMain",
+          "name": "IntersectionObserverController::computeIntersections",
+          "ms": 1411.4
+        },
+        {
+          "thread": "CrRendererMain",
+          "name": "LocalFrameView::RunPaintLifecyclePhase",
+          "ms": 1254
+        },
+        {
+          "thread": "ThreadPoolForegroundWorker",
+          "name": "DisplayItemList::Raster",
+          "ms": 1248.5
+        },
+        {
+          "thread": "CrRendererMain",
+          "name": "Blink.CompositingInputs.UpdateTime",
+          "ms": 1136.5
+        },
+        {
+          "thread": "CrRendererMain",
+          "name": "ThreadControllerImpl::RunTask",
+          "ms": 1035.5
+        },
+        {
+          "thread": "CrRendererMain",
+          "name": "RunTask",
+          "ms": 971.6
+        }
+      ],
+      "threadBusyMs": {
+        "CrRendererMain": 89329.4,
+        "VizCompositorThread": 34593.5,
+        "Compositor": 6933.3,
+        "ThreadPoolForegroundWorker": 3206.9,
+        "Chrome_ChildIOThread": 300.4,
+        "DedicatedWorker thread": 106.3,
+        "PerfettoTrace": 87,
+        "CrBrowserMain": 56.3,
+        "Chrome_IOThread": 23.6,
+        "CrGpuMain": 19.3,
+        "ThreadPoolServiceThread": 7.6,
+        "DevToolsPipeHandlerWriteThread": 2.8
+      },
+      "network": {
+        "totalRequests": 7,
+        "totalKB": 0.9,
+        "byType": {
+          "Script": {
+            "count": 4,
+            "kb": 0.5
+          },
+          "Fetch": {
+            "count": 3,
+            "kb": 0.4
+          }
+        },
+        "topByBytes": [
+          {
+            "kb": 0.5,
+            "type": "Script",
+            "url": "/v3/fingerprinted/js/trusted-types-checker-5f0c8e2badcf649fffcda863f4764381.js"
+          },
+          {
+            "kb": 0.2,
+            "type": "Fetch",
+            "url": "/api/v2/podcasts/d3000000-0000-4000-8000-000000000001/activity??limit=50&speaker_profile_id=d3000000-00"
+          },
+          {
+            "kb": 0.2,
+            "type": "Fetch",
+            "url": "/api/v2/podcasts/d3000000-0000-4000-8000-000000000001/activity??limit=50&speaker_profile_id=d3000000-00"
+          },
+          {
+            "kb": 0,
+            "type": "Script",
+            "url": "/_next/static/chunks/4757-934b97d51205bba6.js"
+          },
+          {
+            "kb": 0,
+            "type": "Script",
+            "url": "/_next/static/chunks/pages/speakers-d0b827f093413198.js"
+          },
+          {
+            "kb": 0,
+            "type": "Script",
+            "url": "/_next/static/chunks/pages/podcasts/%5Bslug%5D-9340b105e1b0605e.js"
+          },
+          {
+            "kb": 0,
+            "type": "Fetch",
+            "url": "/_next/static/css/7d98c9a781ee65b7.css"
+          }
+        ],
+        "repeatedEndpoints": [
+          {
+            "path": "/api/v2/podcasts/:uuid/activity",
+            "count": 2
+          }
+        ]
+      }
+    },
+    {
+      "name": "nomination-scroll",
+      "description": "Scrolling the nomination page top to bottom. Surfaces scroll-handler jank and layout thrash.",
+      "url": "/podcasts/the-joe-rogan-experience/guests/john-carmack-d3a001",
+      "wallMs": 9108,
+      "action": {
+        "scrolls": 16
+      },
+      "web_vitals": {
+        "lcpMs": 1412,
+        "fcpMs": 1212,
+        "cls": 0.09
+      },
+      "jank": {
+        "count": 122,
+        "pctOverBudget": 32.8,
+        "p50Ms": 11.7,
+        "p95Ms": 68.8,
+        "maxMs": 92.9
+      },
+      "mainThreadBusyMs": 5436.7,
+      "costBucketsMs": {
+        "scripting": 1935.4,
+        "paint_raster": 710.5,
+        "style_layout": 121.8,
+        "parsing": 2.4
+      },
+      "longTasks": {
+        "count": 24,
+        "totalMs": 2310,
+        "worstFromTrace": [
+          {
+            "durMs": 202.2,
+            "ts": 2598549865807
+          },
+          {
+            "durMs": 172.2,
+            "ts": 2598549631496
+          },
+          {
+            "durMs": 147.8,
+            "ts": 2598547569001
+          },
+          {
+            "durMs": 141.4,
+            "ts": 2598549115369
+          },
+          {
+            "durMs": 130.5,
+            "ts": 2598552034801
+          },
+          {
+            "durMs": 127.6,
+            "ts": 2598548075578
+          },
+          {
+            "durMs": 109.3,
+            "ts": 2598548428841
+          },
+          {
+            "durMs": 107.2,
+            "ts": 2598546883044
+          }
+        ]
+      },
+      "layout_thrash": {
+        "recalcStyleCount": 354,
+        "layoutCount": 35,
+        "layoutDurationMs": 154.3,
+        "recalcStyleDurationMs": 506.8
+      },
+      "dom_and_listeners": {
+        "nodesStart": 14315,
+        "nodesEnd": 9730,
+        "nodesGrowth": -4585,
+        "listenersStart": 1193,
+        "listenersEnd": 1216,
+        "listenersGrowth": 23,
+        "domMutationsInWindow": 200
+      },
+      "memory": {
+        "startMB": 40.7,
+        "endMB": 40.2,
+        "growthMB": -0.4,
+        "growthPerMinMB": -2.8,
+        "samples": [
+          {
+            "t": 0,
+            "mb": 40.7
+          },
+          {
+            "t": 2013,
+            "mb": 39.9
+          },
+          {
+            "t": 4029,
+            "mb": 35.2
+          },
+          {
+            "t": 6017,
+            "mb": 38.2
+          },
+          {
+            "t": 8288,
+            "mb": 40.2
+          }
+        ]
+      },
+      "topEvents": [
+        {
+          "thread": "VizCompositorThread",
+          "name": "SoftwareRenderer::DoDrawQuad",
+          "ms": 2658.5
+        },
+        {
+          "thread": "CrRendererMain",
+          "name": "FunctionCall",
+          "ms": 1584.1
+        },
+        {
+          "thread": "CrRendererMain",
+          "name": "PaintArtifactCompositor::Update",
+          "ms": 599.9
+        },
+        {
+          "thread": "CrRendererMain",
+          "name": "Paint",
+          "ms": 592.7
+        },
+        {
+          "thread": "CrRendererMain",
+          "name": "Document::recalcStyle",
+          "ms": 276
+        },
+        {
+          "thread": "ThreadPoolForegroundWorker",
+          "name": "DisplayItemList::Raster",
+          "ms": 249.7
+        },
+        {
+          "thread": "CrRendererMain",
+          "name": "ThreadControllerImpl::RunTask",
+          "ms": 242.7
+        },
+        {
+          "thread": "CrRendererMain",
+          "name": "Blink.PrePaint.UpdateTime",
+          "ms": 179.4
+        },
+        {
+          "thread": "CrRendererMain",
+          "name": "EvaluateScript",
+          "ms": 175.4
+        },
+        {
+          "thread": "ThreadPoolForegroundWorker",
+          "name": "ThreadPool_RunTask",
+          "ms": 171.8
+        },
+        {
+          "thread": "CrRendererMain",
+          "name": "BlinkScheduler_PerformMicrotaskCheckpoint",
+          "ms": 155.6
+        },
+        {
+          "thread": "CrRendererMain",
+          "name": "RunTask",
+          "ms": 141.5
+        },
+        {
+          "thread": "ThreadPoolBackgroundWorker",
+          "name": "DisplayItemList::Raster",
+          "ms": 124.1
+        },
+        {
+          "thread": "ThreadPoolForegroundWorker",
+          "name": "V8.GC_MC_BACKGROUND_MARKING",
+          "ms": 98
+        },
+        {
+          "thread": "CrRendererMain",
+          "name": "Layerize",
+          "ms": 82.2
+        }
+      ],
+      "threadBusyMs": {
+        "CrRendererMain": 5436.7,
+        "VizCompositorThread": 2791.7,
+        "ThreadPoolForegroundWorker": 640.5,
+        "Compositor": 359.9,
+        "ThreadPoolBackgroundWorker": 134.1,
+        "CrBrowserMain": 75.5,
+        "Chrome_ChildIOThread": 52.8,
+        "Chrome_IOThread": 40.8,
+        "DevToolsPipeHandlerWriteThread": 12.1,
+        "DedicatedWorker thread": 11.8,
+        "CrGpuMain": 10.9,
+        "PerfettoTrace": 9.5,
+        "ThreadPoolServiceThread": 1.2
+      },
+      "network": {
+        "totalRequests": 43,
+        "totalKB": 95.5,
+        "byType": {
+          "Script": {
+            "count": 18,
+            "kb": 0.5
+          },
+          "Fetch": {
+            "count": 13,
+            "kb": 8
+          },
+          "Other": {
+            "count": 9,
+            "kb": 86.1
+          },
+          "Image": {
+            "count": 3,
+            "kb": 0.9
+          }
+        },
+        "topByBytes": [
+          {
+            "kb": 33.5,
+            "type": "Other",
+            "url": "/_next/static/chunks/pages/profiles/%5Busername%5D-a6e8ffc2a13213ff.js"
+          },
+          {
+            "kb": 15.3,
+            "type": "Other",
+            "url": "/_next/static/chunks/pages/podcasters-562d5b9db0b8da64.js"
+          },
+          {
+            "kb": 13.8,
+            "type": "Other",
+            "url": "/_next/static/chunks/pages/about-us-c55a5e7c85d9a88a.js"
+          },
+          {
+            "kb": 7.2,
+            "type": "Other",
+            "url": "/_next/static/chunks/8147-4282a1e410265eb2.js"
+          },
+          {
+            "kb": 4.4,
+            "type": "Other",
+            "url": "/_next/static/chunks/6315-0389806488ff200f.js"
+          },
+          {
+            "kb": 4.1,
+            "type": "Other",
+            "url": "/_next/static/chunks/pages/podcasts/%5Bslug%5D/guests/%5BxHandle%5D/voices-7698200212df2fd4.js"
+          },
+          {
+            "kb": 2.8,
+            "type": "Other",
+            "url": "/_next/static/chunks/pages/privacy-7960411b9ad16bfe.js"
+          },
+          {
+            "kb": 2.6,
+            "type": "Other",
+            "url": "/_next/static/chunks/pages/terms-94cfd6ff0ee179dd.js"
+          },
+          {
+            "kb": 2.4,
+            "type": "Other",
+            "url": "/_next/static/chunks/pages/faq-6468a9820048351c.js"
+          },
+          {
+            "kb": 2.2,
+            "type": "Fetch",
+            "url": "/api/v2/podcast-nomination-votes/nominations??limit_nominations=20&include_podcast=tr"
+          }
+        ],
+        "repeatedEndpoints": [
+          {
+            "path": "/_next/data/:long/podcasts/:long/guests/:long",
+            "count": 2
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+name: Deploy Supabase to Staging
+
+on:
+  push:
+    branches:
+      - develop
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_DB_PASSWORD: ${{ secrets.STAGING_DB_PASSWORD }}
+      SUPABASE_PROJECT_ID: ${{ secrets.STAGING_PROJECT_ID }}
+      RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+      SLACK_PODCAST_MEDIA_WEBHOOK_URL: ${{ secrets.SLACK_PODCAST_MEDIA_WEBHOOK_URL }}
+      SLACK_KOL_MEDIA_WEBHOOK_URL: ${{ secrets.SLACK_KOL_MEDIA_WEBHOOK_URL }}
+      SLACK_PODCAST_NOMINATION_VOTES_WEBHOOK_URL: ${{ secrets.SLACK_PODCAST_NOMINATION_VOTES_WEBHOOK_URL }}
+      APIFY_API_TOKEN: ${{ secrets.APIFY_API_TOKEN }}
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # Fetch full history for git diff comparisons
+
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+
+      - name: Link Supabase project
+        run: supabase link --project-ref $SUPABASE_PROJECT_ID      
+
+      - name: Deploy database migrations
+        # --include-all applies migrations whose timestamp sorts before the remote
+        # head (e.g. a branch authored earlier but merged later). Without it, a
+        # single out-of-order file aborts the whole push. Our migrations are
+        # idempotent, so applying a "past" one alongside newer ones is safe.
+        run: supabase db push --include-all --db-url "postgresql://postgres.${SUPABASE_PROJECT_ID}:${SUPABASE_DB_PASSWORD}@aws-0-us-west-1.pooler.supabase.com:5432/postgres"
+
+      - name: Deploy configuration (best-effort)
+        # supabase config push errors on the [remotes.*] blocks in config.toml
+        # ("does not yet support") on every CLI version to date. It used to be
+        # the FIRST step, so its guaranteed failure short-circuited the job and
+        # silently skipped db push + functions + secrets (the BLD-2138 failure
+        # mode). Migrations now run first and this step is non-fatal until the
+        # CLI gains remotes support.
+        continue-on-error: true
+        run: supabase config push
+        
+      - name: Deploy functions
+        run: |
+          # Try to detect changed functions first
+          echo "Attempting to detect changed functions..."
+          
+          # Set the comparison base
+          if [ "${{ github.event.before }}" = "0000000000000000000000000000000000000000" ]; then
+            # First push to branch (new branch), deploy all functions
+            echo "First push to branch detected, deploying all functions"
+            BASE_REF=""
+          else
+            BASE_REF="${{ github.event.before }}"
+          fi
+          
+          # Only try selective deployment if we have a valid base reference
+          if [ -n "$BASE_REF" ]; then
+            echo "Comparing against: $BASE_REF"
+            
+            # Get the list of functions with any changed files
+            changed_functions=$(git diff --name-only $BASE_REF ${{ github.sha }} -- supabase/functions/ 2>/dev/null | grep -v "__tests__" | sed 's|supabase/functions/||' | cut -d/ -f1 | sort | uniq | grep -v '^$' || true)
+            
+            if [ -n "$changed_functions" ]; then
+              echo "Functions with changed files detected:"
+              echo "$changed_functions"
+              
+              # Deploy only changed functions
+              for func in $changed_functions; do
+                if [ -d "supabase/functions/$func" ]; then
+                  echo "Deploying function: $func"
+                  supabase functions deploy $func
+                else
+                  echo "Function $func was deleted, skipping deployment"
+                fi
+              done
+            else
+              echo "No function files have changed. Skipping function deployment."
+            fi
+          else
+            echo "Unable to determine base reference, deploying all functions"
+            supabase functions deploy
+          fi
+
+      - name: Set Resend API key
+        run: supabase secrets set RESEND_API_KEY=$RESEND_API_KEY
+
+      - name: Set Slack Podcast Media Webhook URL
+        run: supabase secrets set SLACK_PODCAST_MEDIA_WEBHOOK_URL=$SLACK_PODCAST_MEDIA_WEBHOOK_URL
+
+      - name: Set Slack KOL Media Webhook URL
+        run: supabase secrets set SLACK_KOL_MEDIA_WEBHOOK_URL=$SLACK_KOL_MEDIA_WEBHOOK_URL
+
+      - name: Set Slack Podcast Nomination Votes Webhook URL
+        run: supabase secrets set SLACK_PODCAST_NOMINATION_VOTES_WEBHOOK_URL=$SLACK_PODCAST_NOMINATION_VOTES_WEBHOOK_URL
+
+      - name: Set APIFY API Token
+        run: supabase secrets set APIFY_API_TOKEN=$APIFY_API_TOKEN

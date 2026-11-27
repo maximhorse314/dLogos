@@ -1,0 +1,68 @@
+[
+  {
+    "podcastSlug": "lex-fridman-podcast-680cae3c",
+    "episodeGuid": "https://lexfridman.com/?p=6554",
+    "title": "#502 – Psychiatry, Insane Asylums, Mental Illness, ECT, Lobotomies, Freud & Jung",
+    "audioUrl": "https://media.blubrry.com/takeituneasy/ins.blubrry.com/takeituneasy/lex_ai_andrew_scull.mp3",
+    "publishedAt": "2026-09-17T00:40:49Z",
+    "format": "interview",
+    "speakers": [
+      {
+        "name": "Lex Fridman",
+        "role": "host",
+        "profileSlug": "lex-fridman-9d846f"
+      },
+      {
+        "name": "Andrew Scull",
+        "role": "guest",
+        "profileSlug": null
+      }
+    ],
+    "labelledBy": "UNVERIFIED-draft (Claude from RSS + dlogos.xyz search; a person must verify every speaker and slug)",
+    "labelledAt": "2026-10-07"
+  },
+  {
+    "podcastSlug": "lex-fridman-podcast-680cae3c",
+    "episodeGuid": "https://lexfridman.com/?p=6506",
+    "title": "#501 – DHH: Future of Programming, AI, Agentic Engineering, Vibe Coding & Linux",
+    "audioUrl": "https://media.blubrry.com/takeituneasy/ins.blubrry.com/takeituneasy/lex_ai_dhh_2.mp3",
+    "publishedAt": "2026-08-26T21:47:04Z",
+    "format": "interview",
+    "speakers": [
+      {
+        "name": "Lex Fridman",
+        "role": "host",
+        "profileSlug": "lex-fridman-9d846f"
+      },
+      {
+        "name": "David Heinemeier Hansson",
+        "role": "guest",
+        "profileSlug": null
+      }
+    ],
+    "labelledBy": "UNVERIFIED-draft (Claude from RSS + dlogos.xyz search; a person must verify every speaker and slug)",
+    "labelledAt": "2026-10-07"
+  },
+  {
+    "podcastSlug": "lex-fridman-podcast-680cae3c",
+    "episodeGuid": "https://lexfridman.com/?p=6494",
+    "title": "#500 – Khabib Nurmagomedov: Dagestan, MMA, UFC, Islam, Conor, Fedor & Football",
+    "audioUrl": "https://media.blubrry.com/takeituneasy/ins.blubrry.com/takeituneasy/lex_ai_khabib_nurmagomedov.mp3",
+    "publishedAt": "2026-08-12T13:11:45Z",
+    "format": "interview",
+    "speakers": [
+      {
+        "name": "Lex Fridman",
+        "role": "host",
+        "profileSlug": "lex-fridman-9d846f"
+      },
+      {
+        "name": "Khabib Nurmagomedov",
+        "role": "guest",
+        "profileSlug": "khabib-nurmagomedov-b8e892"
+      }
+    ],
+    "labelledBy": "UNVERIFIED-draft (Claude from RSS + dlogos.xyz search; a person must verify every speaker and slug)",
+    "labelledAt": "2026-10-07"
+  }
+]

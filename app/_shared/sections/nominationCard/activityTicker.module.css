@@ -1,0 +1,151 @@
+/*
+ * THE ACTIVITY TICKER, as CSS: the rules of
+ * components/nomination/nominationActivityTicker.module.css (copied) plus the
+ * rotation the Pages version drove with a `setInterval`. Every line is laid out
+ * in the same grid cell; a keyframe per line count (2–4) shows each line for
+ * 4500ms (QA-15) with a 420ms cross-fade, so no card hydrates for its ticker.
+ * Hovering or pressing the ticker holds the rotation, as the Pages pointer
+ * handlers do (the card lifts `.activity` above its overlay link for this).
+ * Reduced motion holds the first line.
+ */
+
+.ticker {
+  display: grid;
+  margin-top: 10px;
+  /* border-box, and the padding below is charged against THIS min-height (not
+     added on top of it): a live ticker's box and an empty ticker's reserved
+     blank must occupy the identical footprint, or a row mixing a busy and a
+     quiet nomination stops bottoming out level. 20px line + 6px top/bottom
+     padding = 32px. */
+  box-sizing: border-box;
+  min-height: 32px;
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+
+/* The paper fill (QA-15) only paints when there is something to show; an empty
+   ticker reserves the same space but stays quiet. On the container, not on
+   .line: the lines share one cell and cross-fade, so a fill per line would
+   double up mid-transition. */
+.ticker[data-nomination-activity="live"] {
+  background: var(--paper);
+}
+
+.tickerFlat {
+  min-height: 0;
+  margin-top: 0;
+}
+
+.line {
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: center;
+  /* Centred in its paper chip, like the rest of the card's anatomy (Ankit,
+     2026-09-29). `safe` keeps an overlong line's start in view: plain
+     `center` would push it past the left edge. */
+  justify-content: center;
+  justify-content: safe center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--faint);
+  opacity: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.line:first-child {
+  opacity: 1;
+}
+
+/* A rotating ticker off screen is not rendered (`content-visibility`): each of its lines is an
+   animated, composited layer, and a grid of cards held hundreds of them (/explore at 390 px:
+   ~360), so every frame the main thread drew (a tap's own, the router's next page) spent
+   ~30 ms re-compositing them and a tap into the flow showed the progress bar. Unrendered, the
+   box is its min-height (a grid ticker's full height; never taller than the rendered box, so a
+   row or rail it sits in never grows), then the size it last rendered at (`auto`). */
+.ticker[data-lines] {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 0px;
+}
+
+/* Line i is visible during [i·T, (i+1)·T) of an N·T cycle: a positive delay
+   of i·T, no fill, so the base style (only the first line visible) holds until
+   each line's animation starts. */
+.ticker[data-lines="2"] .line {
+  animation: tick2 9000ms infinite;
+  animation-delay: calc(var(--tick-i) * 4500ms);
+}
+.ticker[data-lines="3"] .line {
+  animation: tick3 13500ms infinite;
+  animation-delay: calc(var(--tick-i) * 4500ms);
+}
+.ticker[data-lines="4"] .line {
+  animation: tick4 18000ms infinite;
+  animation-delay: calc(var(--tick-i) * 4500ms);
+}
+
+/* Each line holds for T − 420ms, fades out over the next 420ms, and fades
+   back in over the last 420ms of the cycle as the previous line leaves. */
+@keyframes tick2 {
+  0%, 45.33% { opacity: 1; }
+  50%, 95.33% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@keyframes tick3 {
+  0%, 30.22% { opacity: 1; }
+  33.33%, 96.89% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@keyframes tick4 {
+  0%, 22.67% { opacity: 1; }
+  25%, 97.67% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+/* Off screen in a card-motion scope (`CardMotion`): no rotation, the first line
+   holds; it restarts as the card comes into view (see BlinkerArrow.module.css). */
+:global([data-card-motion] [data-nomination-card]:not([data-inview])) .line {
+  animation-name: none;
+}
+
+/* Paused while pressed, or hovered where hovering exists (a touch's sticky
+   :hover would otherwise hold it after the finger lifts). Every line pauses at
+   once, so their phases stay in step. */
+.ticker:active .line {
+  animation-play-state: paused;
+}
+@media (hover: hover) {
+  .ticker:hover .line {
+    animation-play-state: paused;
+  }
+}
+
+.name {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.age {
+  color: var(--faint);
+}
+
+/* The rail scale: one notch down, so a 236px card's ticker still reads. Its
+   own smaller box so the 236px card doesn't carry the grid card's padding. */
+.tickerRail {
+  margin-top: 8px;
+  min-height: 26px;
+  padding: 5px 8px;
+  border-radius: 6px;
+}
+
+.tickerRail .line {
+  font-size: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker .line {
+    animation: none;
+  }
+}

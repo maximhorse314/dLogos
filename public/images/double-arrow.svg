@@ -1,0 +1,29 @@
+<svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="arrowGradient1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#D4AF37;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#F4E5C3;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="arrowGradient2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#F4E5C3;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FFFAED;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- First chevron -->
+  <path d="M15 20 L32 40 L15 60" 
+        stroke="url(#arrowGradient1)" 
+        stroke-width="8" 
+        stroke-linecap="round" 
+        stroke-linejoin="round"
+        fill="none"/>
+  
+  <!-- Second chevron -->
+  <path d="M35 20 L52 40 L35 60" 
+        stroke="url(#arrowGradient2)" 
+        stroke-width="8" 
+        stroke-linecap="round" 
+        stroke-linejoin="round"
+        fill="none"/>
+</svg>
+

@@ -1,0 +1,86 @@
+# robots.txt for dLogos - Podcast Guest Voting Platform
+# https://dlogos.xyz
+
+# Allow all bots by default
+User-agent: *
+Allow: /
+
+# Specifically welcome major search engines
+User-agent: Googlebot
+Allow: /
+Crawl-delay: 0
+
+User-agent: Bingbot
+Allow: /
+Crawl-delay: 0
+
+User-agent: Slurp
+Allow: /
+Crawl-delay: 0
+
+User-agent: DuckDuckBot
+Allow: /
+Crawl-delay: 0
+
+User-agent: Baiduspider
+Allow: /
+Crawl-delay: 1
+
+# AI Crawlers - Allow access for AI search engines
+User-agent: GPTBot
+Allow: /
+Crawl-delay: 0
+
+User-agent: ChatGPT-User
+Allow: /
+Crawl-delay: 0
+
+User-agent: OAI-SearchBot
+Allow: /
+Crawl-delay: 0
+
+User-agent: CCBot
+Allow: /
+Crawl-delay: 0
+
+User-agent: anthropic-ai
+Allow: /
+Crawl-delay: 0
+
+User-agent: Claude-Web
+Allow: /
+Crawl-delay: 0
+
+User-agent: ClaudeBot
+Allow: /
+Crawl-delay: 0
+
+User-agent: PerplexityBot
+Allow: /
+Crawl-delay: 0
+
+# Specific paths to prioritize
+User-agent: *
+Allow: /podcasts/
+Allow: /podcasts/*
+Allow: /profiles/
+
+# Block access to API and internal paths.
+# /_next/static and /_next/image stay crawlable: Google renders pages with
+# JS/CSS, and every image on the site is served through /_next/image -
+# blocking them breaks rendering and image indexing.
+User-agent: *
+Allow: /api/llms-full.txt
+Allow: /_next/static/
+Allow: /_next/image
+Disallow: /api/
+Disallow: /_next/
+Disallow: /admin/
+# Retired Pages Router pages, parked (also X-Robots-Tag: noindex).
+Disallow: /pages/
+
+LLM-Content: https://dlogos.xyz/llms.txt
+LLM-Content: https://dlogos.xyz/api/llms-full.txt
+
+# Sitemap location
+Sitemap: https://dlogos.xyz/sitemap.xml

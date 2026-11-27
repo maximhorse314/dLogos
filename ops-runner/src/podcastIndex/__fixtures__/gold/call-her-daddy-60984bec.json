@@ -1,0 +1,63 @@
+[
+  {
+    "podcastSlug": "call-her-daddy-60984bec",
+    "episodeGuid": "7568d45d-76a3-4da8-96f1-2cfbce61e10d",
+    "title": "The Unknowns of Motherhood",
+    "audioUrl": "https://dts.podtrac.com/redirect.mp3/stitcher.simplecastaudio.com/f09b6967-f720-4383-a6cf-42d1f475bd95/episodes/c6f3b3f7-cf9f-4b92-b6f0-13253057a734/audio/128/default.mp3?aid=rss_feed&awCollectionId=f09b6967-f720-4383-a6cf-42d1f475bd95&awEpisodeId=c6f3b3f7-cf9f-4b92-b6f0-13253057a734&feed=mKn_QmLS",
+    "publishedAt": "2026-10-07T09:00:00Z",
+    "format": "narrative",
+    "speakers": [
+      {
+        "name": "Alex Cooper",
+        "role": "host",
+        "profileSlug": null
+      }
+    ],
+    "labelledBy": "UNVERIFIED-draft (Claude from RSS + dlogos.xyz search; a person must verify every speaker and slug)",
+    "labelledAt": "2026-10-07"
+  },
+  {
+    "podcastSlug": "call-her-daddy-60984bec",
+    "episodeGuid": "02e6a176-a967-4120-9e66-ca627ac5acb9",
+    "title": "How to Heal Your Trust Issues",
+    "audioUrl": "https://dts.podtrac.com/redirect.mp3/stitcher.simplecastaudio.com/f09b6967-f720-4383-a6cf-42d1f475bd95/episodes/f09c878b-f2c6-4a13-802c-3856feff6d53/audio/128/default.mp3?aid=rss_feed&awCollectionId=f09b6967-f720-4383-a6cf-42d1f475bd95&awEpisodeId=f09c878b-f2c6-4a13-802c-3856feff6d53&feed=mKn_QmLS",
+    "publishedAt": "2026-10-04T09:00:00Z",
+    "format": "narrative",
+    "speakers": [
+      {
+        "name": "Alex Cooper",
+        "role": "host",
+        "profileSlug": null
+      }
+    ],
+    "labelledBy": "UNVERIFIED-draft (Claude from RSS + dlogos.xyz search; a person must verify every speaker and slug)",
+    "labelledAt": "2026-10-07"
+  },
+  {
+    "podcastSlug": "call-her-daddy-60984bec",
+    "episodeGuid": "42193dfb-7f35-4c00-ace9-b5c4c469f9f0",
+    "title": "Sonja & Luann: Pirates, Palm Beach & Picking Up Men",
+    "audioUrl": "https://dts.podtrac.com/redirect.mp3/stitcher.simplecastaudio.com/f09b6967-f720-4383-a6cf-42d1f475bd95/episodes/ec79e116-5b9d-4f51-9278-80fd7bbd3862/audio/128/default.mp3?aid=rss_feed&awCollectionId=f09b6967-f720-4383-a6cf-42d1f475bd95&awEpisodeId=ec79e116-5b9d-4f51-9278-80fd7bbd3862&feed=mKn_QmLS",
+    "publishedAt": "2026-09-30T09:00:00Z",
+    "format": "interview",
+    "speakers": [
+      {
+        "name": "Alex Cooper",
+        "role": "host",
+        "profileSlug": null
+      },
+      {
+        "name": "Sonja Morgan",
+        "role": "guest",
+        "profileSlug": null
+      },
+      {
+        "name": "Luann de Lesseps",
+        "role": "guest",
+        "profileSlug": null
+      }
+    ],
+    "labelledBy": "UNVERIFIED-draft (Claude from RSS + dlogos.xyz search; a person must verify every speaker and slug)",
+    "labelledAt": "2026-10-07"
+  }
+]

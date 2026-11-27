@@ -1,0 +1,1203 @@
+/*
+ * /for-hosts — the marketing shapes the browse register does not carry.
+ *
+ * The page wears components/explore-delphi/explore.module.css's `.root`, which
+ * owns every token, the container, the section rhythm, the buttons, the marks
+ * and the hero type ramp. That file is shared with /explore, /podcasts and
+ * /speakers and is never edited from here (the j423 collision rule); this
+ * stylesheet only adds what a marketing page needs and a browse index does
+ * not: the search field, the pull statement, numbered steps, the feature
+ * figures, the stage cards and the closing band.
+ *
+ * Every value below resolves from a site token, so a retune of the register
+ * moves this page with it. No literal colour appears here except inside the
+ * two dark grounds, which are dark in BOTH themes by design (the .closer
+ * precedent in explore.module.css) and so cannot be token-driven.
+ */
+
+/* Mark sizing.
+ *
+ * PersonMark / ShowMark set no size of their own — explore.module.css sizes
+ * them per surface with descendant selectors (`.nomMarks .markPerson`), and a
+ * descendant selector written HERE cannot match those hashed class names from
+ * another module. So every mark slot on this page is a sized wrapper whose
+ * only child fills it. `> *` is deliberate: it depends on the DOM shape the
+ * mark components guarantee, not on a class name we do not own. */
+.markSlot > * {
+  width: 100%;
+  height: 100%;
+}
+
+/* ── Hero ────────────────────────────────────────────────────────── */
+
+.heroSub {
+  margin: 18px auto 0;
+  max-width: 620px;
+  font-size: 17.5px;
+  line-height: 1.6;
+  color: var(--body-c);
+}
+
+.heroSearchRow {
+  margin: 30px auto 0;
+  max-width: 560px;
+}
+
+.heroAside {
+  margin-top: 12px;
+  font-size: 13.5px;
+  color: var(--ink-muted);
+}
+
+.heroAsideLink {
+  color: var(--accent-strong);
+  font-weight: 550;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+}
+
+.heroAsideLink:hover {
+  color: var(--accent);
+}
+
+.heroProof {
+  margin-top: 34px;
+  padding-top: 26px;
+  border-top: 1px solid var(--hairline);
+}
+
+/* ── Search field ────────────────────────────────────────────────── */
+
+.searchField {
+  position: relative;
+  width: 100%;
+}
+
+.searchBox {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 18px;
+  width: 18px;
+  height: 18px;
+  color: var(--ink-muted);
+  pointer-events: none;
+}
+
+.searchInputEl {
+  width: 100%;
+  font-family: var(--sans);
+  font-size: 16px;
+  color: var(--ink);
+  background: var(--field);
+  border: 0;
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  padding: 16px 46px 16px 46px;
+  transition: box-shadow 0.16s ease, background 0.16s ease;
+}
+
+.searchInputEl::placeholder {
+  color: var(--ink-muted);
+}
+
+.searchInputEl:focus {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--accent), 0 0 0 4px var(--accent-glow);
+}
+
+.searchSpinner {
+  position: absolute;
+  right: 18px;
+  width: 15px;
+  height: 15px;
+  border: 2px solid var(--hairline-strong);
+  border-top-color: var(--accent);
+  border-radius: 999px;
+  animation: podSpin 0.7s linear infinite;
+}
+
+@keyframes podSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.searchMenu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  z-index: 40;
+  background: var(--raised);
+  border-radius: 14px;
+  box-shadow: 0 0 0 1px var(--hairline), 0 18px 40px var(--shadow-c);
+  overflow: hidden;
+  text-align: left;
+}
+
+.searchRow {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  text-align: left;
+  transition: background 0.12s ease;
+}
+
+.searchRowOn {
+  background: var(--wash);
+}
+
+.searchRowArt {
+  composes: markSlot;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+}
+
+.searchRowText {
+  flex: 1;
+  min-width: 0;
+}
+
+.searchRowName {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.searchRowMeta {
+  margin-top: 1px;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.searchEmpty {
+  padding: 20px 16px;
+  text-align: center;
+  font-size: 13.5px;
+  color: var(--ink-muted);
+}
+
+/* ── Pull statement ──────────────────────────────────────────────── */
+
+.pull {
+  padding: clamp(56px, 7vw, 92px) 0 clamp(8px, 1vw, 16px);
+  text-align: center;
+}
+
+.pullTitle {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(28px, 3.4vw, 46px);
+  line-height: 1.13;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  margin: 0 auto;
+  max-width: 15ch;
+}
+
+.pullBody {
+  margin: 20px auto 0;
+  max-width: 560px;
+  font-size: 17px;
+  line-height: 1.62;
+  color: var(--body-c);
+}
+
+/* ── Section heads that centre (the browse heads are left-axis) ──── */
+
+.centreHead {
+  text-align: center;
+  margin-bottom: clamp(28px, 3.4vw, 44px);
+}
+
+.centreTitle {
+  font-family: var(--serif);
+  font-weight: 550;
+  font-size: clamp(26px, 3vw, 40px);
+  line-height: 1.14;
+  letter-spacing: -0.022em;
+  color: var(--ink);
+  margin: 0;
+}
+
+.centreSub {
+  margin: 14px auto 0;
+  max-width: 560px;
+  font-size: 16.5px;
+  line-height: 1.6;
+  color: var(--body-c);
+}
+
+.blockGap {
+  padding-top: clamp(64px, 8vw, 112px);
+}
+
+/* ── Numbered steps ──────────────────────────────────────────────── */
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.step {
+  composes: card from "./explore.module.css";
+  padding: 26px 24px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.stepNum {
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  color: var(--gold-ink);
+}
+
+.stepGlyph {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  color: var(--accent);
+}
+
+.stepTitle {
+  font-family: var(--serif);
+  font-weight: 550;
+  font-size: 21px;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  margin: 0;
+}
+
+.stepBody {
+  font-size: 15px;
+  line-height: 1.58;
+  color: var(--body-c);
+  margin: 0;
+}
+
+/* Step glyph parts — the page's own mark language, reused as a legend. */
+.glyphPerson {
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #947845, #ffcc5f, #e0c995);
+  flex: 0 0 auto;
+}
+
+.glyphShow {
+  width: 26px;
+  height: 26px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #a78bfa, #7c3aed, #6d28d9);
+  flex: 0 0 auto;
+}
+
+.glyphHex {
+  fill: none;
+  stroke: var(--ink-muted);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+.glyphHexLast {
+  stroke: var(--accent);
+}
+
+.glyphRing {
+  fill: none;
+  stroke-width: 1.6;
+}
+
+.glyphRingGold {
+  stroke: var(--gold-ink);
+}
+
+.glyphRingViolet {
+  stroke: var(--accent);
+}
+
+.stepsCta {
+  margin-top: 30px;
+  display: flex;
+  justify-content: center;
+}
+
+/* ── Feature cards ───────────────────────────────────────────────── */
+
+.featureGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.feature {
+  composes: card from "./explore.module.css";
+  padding: 26px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.featureTitle {
+  font-family: var(--serif);
+  font-weight: 550;
+  font-size: 22px;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  margin: 0;
+}
+
+.featureBody {
+  font-size: 15px;
+  line-height: 1.58;
+  color: var(--body-c);
+  margin: 0;
+}
+
+/* The figure sits on its own inset ground so the illustrative content is
+   visibly a picture of the product, not a reading of it. */
+.featureFig {
+  margin-top: auto;
+  background: var(--surface2);
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  padding: 18px;
+}
+
+.figRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.figMetrics {
+  display: flex;
+  gap: 28px;
+}
+
+.figN {
+  font-family: var(--serif);
+  font-weight: 550;
+  font-size: 24px;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.figL {
+  margin-top: 2px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.figFaces {
+  display: flex;
+  margin-left: auto;
+}
+
+.figFace {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background: var(--placeholder);
+  box-shadow: 0 0 0 2px var(--surface2);
+  object-fit: cover;
+}
+
+.figFace + .figFace {
+  margin-left: -9px;
+}
+
+.figPair {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.figPairMark {
+  composes: markSlot;
+  width: 54px;
+  height: 54px;
+}
+
+.figCaption {
+  margin-top: 14px;
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+.figCaptionN {
+  font-weight: 650;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.figSources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.figSource {
+  font-size: 11.5px;
+  font-weight: 550;
+  color: var(--ink-muted);
+  background: var(--paper);
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  padding: 4px 10px;
+}
+
+.figFeed {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.figFeedRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+}
+
+.figFeedRow + .figFeedRow {
+  border-top: 1px solid var(--hairline);
+}
+
+.figFeedText {
+  font-size: 13.5px;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.figFeedN {
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--accent-strong);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.figOrbit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.figOrbitMark {
+  composes: markSlot;
+  width: 62px;
+  height: 62px;
+}
+
+.figStack {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.figStat {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.figStatN {
+  font-family: var(--serif);
+  font-weight: 550;
+  font-size: 17px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Signal band (the "noise to signal" figure) ──────────────────── */
+
+.signal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  padding: clamp(34px, 4vw, 54px) 24px;
+  background: var(--surface);
+  border-radius: 24px;
+  box-shadow: 0 0 0 1px var(--hairline);
+}
+
+.signalPair {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2.4vw, 30px);
+}
+
+.signalMark {
+  composes: markSlot;
+  width: clamp(78px, 9vw, 116px);
+  height: clamp(78px, 9vw, 116px);
+}
+
+.signalNames {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2.4vw, 30px);
+  font-size: 14px;
+  font-weight: 550;
+  color: var(--ink);
+}
+
+.signalName {
+  width: clamp(78px, 9vw, 116px);
+  text-align: center;
+}
+
+.signalFans {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.signalFanRow {
+  display: flex;
+}
+
+.signalFanRow > * + * {
+  margin-left: -8px;
+}
+
+.signalFanText {
+  font-size: 13.5px;
+  color: var(--ink-muted);
+}
+
+.signalFanN {
+  font-weight: 650;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Stat band ───────────────────────────────────────────────────── */
+
+.statGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.statCard {
+  composes: card from "./explore.module.css";
+  padding: 26px 18px;
+  text-align: center;
+}
+
+.statCardN {
+  font-family: var(--serif);
+  font-weight: 550;
+  font-size: clamp(26px, 2.6vw, 34px);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.statCardL {
+  margin-top: 7px;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+/* ── Stage cards ─────────────────────────────────────────────────── */
+
+.stageGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.stage {
+  composes: card from "./explore.module.css";
+  padding: 26px 24px 28px;
+  display: flex;
+  flex-direction: column;
+}
+
+.stageHead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.stageGlyph {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: var(--surface2);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  color: var(--gold-ink);
+  flex: 0 0 auto;
+}
+
+.stageTitle {
+  font-family: var(--serif);
+  font-weight: 550;
+  font-size: 21px;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  margin: 0;
+}
+
+.stageCaption {
+  margin-top: 1px;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+.stageSub {
+  margin: 16px 0 0;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--body-c);
+}
+
+.stageList {
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.stageItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.stageTick {
+  flex: 0 0 auto;
+  margin-top: 2px;
+  color: var(--accent-strong);
+}
+
+/* ── Closing band ────────────────────────────────────────────────── */
+
+.cta {
+  position: relative;
+  margin: clamp(72px, 9vw, 120px) 0 56px;
+  padding: clamp(44px, 5.4vw, 74px) clamp(28px, 4vw, 56px);
+  border-radius: 24px;
+  overflow: hidden;
+  text-align: center;
+  /* Dark in both themes, like the browse closer: the ground the arcs live on. */
+  background: #171226;
+}
+
+.ctaArcs {
+  position: absolute;
+  top: -50px;
+  right: -70px;
+  pointer-events: none;
+  opacity: 0.4;
+  color: #ffcc5f;
+}
+
+.ctaInner {
+  position: relative;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.ctaTitle {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(28px, 3.4vw, 46px);
+  line-height: 1.12;
+  letter-spacing: -0.024em;
+  color: #f4eefb;
+  margin: 0;
+}
+
+.ctaBody {
+  margin: 18px auto 0;
+  max-width: 500px;
+  font-size: 16px;
+  line-height: 1.62;
+  color: rgba(244, 238, 251, 0.66);
+}
+
+.ctaBtns {
+  margin-top: 30px;
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.ctaGhost {
+  composes: btn from "./explore.module.css";
+  flex-direction: column;
+  gap: 3px;
+  padding: 12px 22px;
+  border-radius: 12px;
+  color: #f4eefb;
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+}
+
+.ctaGhost:hover {
+  background: rgba(255, 255, 255, 0.13);
+}
+
+.ctaGhostSub {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: rgba(244, 238, 251, 0.6);
+}
+
+.ctaSearchSlot {
+  margin: 26px auto 0;
+  max-width: 520px;
+  overflow: visible;
+  transition: opacity 0.34s ease, max-height 0.34s ease, transform 0.34s ease,
+    visibility 0.34s;
+}
+
+/* `visibility: hidden` is what takes the collapsed field OUT OF THE TAB ORDER.
+   opacity + max-height + pointer-events hide it from the eye and the mouse but
+   leave the input keyboard-focusable, which inside an aria-hidden container is
+   an ARIA violation and sends a Tab into a control the user cannot see. It is
+   still transitionable, so the reveal does not flash. */
+.ctaSearchHidden {
+  opacity: 0;
+  max-height: 0;
+  transform: translateY(6px);
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.ctaSearchShown {
+  opacity: 1;
+  max-height: 260px;
+  transform: none;
+  visibility: visible;
+}
+
+.ctaFoot {
+  margin-top: 22px;
+  font-size: 12px;
+  color: rgba(244, 238, 251, 0.42);
+}
+
+/* The dark band hosts the light-token search field, so it needs the dark
+   token values locally regardless of the page theme. */
+.ctaSearchSlot {
+  --field: #221b33;
+  --ink: #f1ecf7;
+  --ink-muted: #a89dba;
+  --hairline: rgba(255, 255, 255, 0.14);
+  --hairline-strong: rgba(255, 255, 255, 0.24);
+  --raised: #221b33;
+  --wash: rgba(255, 255, 255, 0.08);
+  --placeholder: #2c2442;
+  --surface2: #2c2442;
+  --paper: #171226;
+  --shadow-c: rgba(0, 0, 0, 0.5);
+}
+
+/* ── Claim modal ─────────────────────────────────────────────────── */
+
+/* The modal portals to <body>, outside any `.root`, so the scrim carries
+ * explore.module.css's `.root` to bring the token set with it (class names are
+ * hashed, not scoped to a subtree — g106).
+ *
+ * But `.root` also declares `position: relative`, `min-height: 100vh` and
+ * `background: var(--paper)`, all at (0,1,0) — the same weight as a single
+ * class here, so which one wins would come down to module source order and an
+ * overlay laid out IN FLOW is indistinguishable from a modal that never
+ * mounted (g105). The doubled selector is (0,2,0) and therefore always beats
+ * `.root`, whichever stylesheet the bundler emits first. Only the three
+ * properties that must differ are repeated; every token, the font and the
+ * colour-scheme are inherited from `.root` untouched. */
+.modalScrim.modalScrim {
+  position: fixed;
+  inset: 0;
+  min-height: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: var(--overlay);
+  backdrop-filter: blur(3px);
+}
+
+.modal {
+  width: 100%;
+  max-width: 660px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--paper);
+  border-radius: 20px;
+  box-shadow: 0 0 0 1px var(--hairline), 0 24px 60px var(--shadow-c);
+}
+
+.modalHead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 22px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.modalTitle {
+  font-family: var(--serif);
+  font-weight: 550;
+  font-size: 24px;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  margin: 0;
+}
+
+.modalClose {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  color: var(--ink-muted);
+  flex: 0 0 auto;
+}
+
+.modalClose:hover {
+  background: var(--wash);
+  color: var(--ink);
+}
+
+.modalBody {
+  padding: 20px 22px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Why claim: the one paragraph of value copy, read before anything is asked. */
+.modalLead {
+  margin: 0;
+  font-size: 17.5px;
+  line-height: 1.45;
+  font-weight: 450;
+  color: var(--ink);
+}
+
+.modalPod {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: var(--surface);
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 1px var(--hairline);
+}
+
+.modalPodArt {
+  composes: markSlot;
+  width: 52px;
+  height: 52px;
+  flex: 0 0 auto;
+}
+
+.modalPodName {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.modalPodMeta {
+  margin-top: 1px;
+  font-size: 14.5px;
+  color: var(--ink-muted);
+}
+
+/* The show's real fan activity as a quiet stat band: the explore hero's
+   .statN / .statL treatment (Author numerals over muted labels) between two
+   hairlines. No fill: a coloured wash here read as a callout, and this is a
+   fact, not an argument. */
+.modalActivity {
+  padding: 16px 2px 18px;
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.modalActivityHead {
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.modalActivityRow {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: 14px;
+}
+
+.modalActivityItem {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-right: 26px;
+  margin-right: 26px;
+  border-right: 1px solid var(--hairline);
+}
+
+.modalActivityItem:last-child {
+  padding-right: 0;
+  margin-right: 0;
+  border-right: 0;
+}
+
+.modalActivityN {
+  font-family: var(--serif);
+  font-weight: 550;
+  font-size: 26px;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.modalActivityL {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.modalLink {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 15px 16px;
+  text-align: left;
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  transition: background 0.14s ease;
+}
+
+.modalLink:hover {
+  background: var(--surface2);
+}
+
+.modalLinkIcon {
+  color: var(--accent-strong);
+  flex: 0 0 auto;
+}
+
+.modalLinkTitle {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.modalLinkSub {
+  margin-top: 1px;
+  font-size: 14.5px;
+  color: var(--ink-muted);
+}
+
+.modalRule {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.modalRule::before,
+.modalRule::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--hairline);
+}
+
+.modalPerson {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.modalPersonMark {
+  composes: markSlot;
+  width: 56px;
+  height: 56px;
+  flex: 0 0 auto;
+}
+
+.modalPersonName {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.modalPersonRole {
+  margin-top: 1px;
+  font-size: 14.5px;
+  color: var(--ink-muted);
+}
+
+.modalFieldHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 11px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.modalFieldIcon {
+  color: var(--accent-strong);
+}
+
+.modalCal {
+  width: 100%;
+  height: 660px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+}
+
+.modalEmailRow {
+  display: flex;
+  gap: 8px;
+}
+
+.modalEmailInput {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--sans);
+  font-size: 16px;
+  color: var(--ink);
+  background: var(--field);
+  border: 0;
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  padding: 12px 14px;
+}
+
+.modalEmailInput::placeholder {
+  color: var(--ink-muted);
+}
+
+.modalEmailInput:focus {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.modalDone {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--ok);
+}
+
+/* ── Responsive ──────────────────────────────────────────────────── */
+
+@media (max-width: 1000px) {
+  .statGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .steps,
+  .featureGrid,
+  .stageGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .signalNames,
+  .signalPair {
+    gap: 14px;
+  }
+
+  .modalCal {
+    height: 520px;
+  }
+}
+
+@media (max-width: 520px) {
+  .statGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .figMetrics {
+    gap: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .searchSpinner {
+    animation-duration: 2s;
+  }
+
+  /* Delays too, not just durations: a staged reveal with its delay intact
+     holds each element at its from-state (opacity 0) for the full stagger. */
+  .ctaSearchSlot {
+    transition-duration: 0.001ms;
+    transition-delay: 0s;
+  }
+}

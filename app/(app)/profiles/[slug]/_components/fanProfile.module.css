@@ -1,0 +1,438 @@
+/*
+ * Fan profile — only the shapes /explore's stylesheet does not already carry.
+ *
+ * The page wears components/explore-delphi/explore.module.css's `.root`, the
+ * same seam components/browse-delphi and components/polls use, so the hero,
+ * container, section heads, buttons, cards and empty state all come from there
+ * and cannot drift from /explore, /podcasts, /speakers and /polls. That file is
+ * never edited from here — four live routes share it (j423).
+ *
+ * Everything below reads ONLY site tokens, so a retune of the register moves
+ * this page with it.
+ */
+
+/* ── Hero identity ─────────────────────────────────────────────────── */
+
+.identity {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+/* The hexagon is the fan mark app-wide (HexagonVoterAvatar), so the hero keeps
+   it rather than inventing a profile-only shape. */
+.avatar {
+  width: 104px;
+  height: 104px;
+}
+
+.bio {
+  max-width: 54ch;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--body-c);
+}
+
+.socials {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.social {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  color: var(--ink-muted);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  transition: color 0.14s ease, background 0.14s ease;
+}
+
+.social:hover {
+  color: var(--ink);
+  background: var(--surface);
+}
+
+/* The owner's buttons can wrap where a visitor's do not: the page's viewer fit gives their rows
+   (`--sk-oar` on a phone, `--sk-oard` from md; `_lib/skeletonFit.ts`), so the box is the owner's
+   before their buttons stream in. A row is a 40 px button. */
+.actions {
+  --rows: var(--sk-oar, 1);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  /* The box holds the rows the fit reserved; the buttons keep their own height inside it. */
+  align-content: flex-start;
+  gap: 10px;
+  margin-top: 2px;
+  min-height: calc(var(--rows) * 40px + (var(--rows) - 1) * 10px);
+}
+
+@media (min-width: 768px) {
+  .actions {
+    --rows: var(--sk-oard, 1);
+  }
+}
+
+/* A phone: the buttons fill the column in a fixed shape instead of a wrap that guesses at text
+   widths. Two (a visitor's) share one row; three (the owner's) give the first a row of its own, so
+   the owner's box is always the two rows the fit reserves (`ownerFitVars`). */
+@media (max-width: 767.98px) {
+  .actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    max-width: 360px;
+  }
+  .actions > :first-child:nth-last-child(3) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* A phone: the hero sits close under Back and close over the first section (explore's `.hero` is
+   spaced for a wide page). The element type outranks that one class. */
+@media (max-width: 767.98px) {
+  :is(section, div).hero {
+    padding: 16px 0 8px;
+  }
+}
+
+/* A stat cell is a tooltip trigger, so it needs the affordance; the numbers
+   themselves are explore's own .statN / .statL. */
+.stat {
+  cursor: help;
+  text-align: center;
+}
+
+/* ── Favorites quadrants ───────────────────────────────────────────── */
+
+.quadGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 30px 34px;
+}
+
+.quadHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.quadTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.quadCount {
+  font-weight: 500;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.quadTools {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Text control for "See all" / "Show less" and the quadrant's Add. */
+.quadLink {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--accent-strong);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.quadLink:hover {
+  text-decoration: underline;
+}
+
+.quadEmpty {
+  margin: 0;
+  padding: 18px 0 4px;
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+
+/* ── Rows (favorites, activity, comments all share this) ───────────── */
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--hairline);
+  transition: background 0.14s ease, box-shadow 0.14s ease;
+}
+
+.row:hover {
+  background: var(--surface2);
+  box-shadow: 0 0 0 1px var(--hairline-strong);
+}
+
+/* The activity feed puts its marks on the same baseline as its one-line copy. */
+.rowTight {
+  align-items: center;
+  padding: 10px 12px;
+}
+
+.rowBody {
+  flex: 1;
+  min-width: 0;
+}
+
+.rowName {
+  display: block;
+  font-size: 14.5px;
+  font-weight: 550;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rowSub {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rowLine {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.rowTitle {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 550;
+  color: var(--ink);
+}
+
+.rowQuote {
+  margin: 4px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--body-c);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.rowWhen {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.rowArt {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.rowArt img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.rowGo {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--ink-muted);
+  opacity: 0;
+  transition: opacity 0.14s ease;
+}
+
+.row:hover .rowGo {
+  opacity: 1;
+}
+
+/* Trailing per-row control (remove a favourite, save an episode). */
+.rowAction {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  color: var(--ink-muted);
+  transition: color 0.14s ease, background 0.14s ease;
+}
+
+.rowAction:hover {
+  color: var(--ink);
+  background: var(--wash);
+}
+
+.rowAction:disabled {
+  opacity: 0.5;
+}
+
+/* ── Episodes favourites/watchlist switch ──────────────────────────── */
+
+.miniSeg {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px var(--hairline);
+}
+
+.miniSegBtn {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  transition: color 0.14s ease, background 0.14s ease;
+}
+
+.miniSegOn {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* ── Back link ─────────────────────────────────────────────────────── */
+
+.backRow {
+  padding-top: 18px;
+  display: flex;
+  align-items: center;
+  /* Only ever one child (Back) unless the admin hub button is present, in
+     which case it lands at the opposite end — same anatomy as the speaker
+     view's pencil + hub pairing. */
+  justify-content: space-between;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  transition: color 0.14s ease;
+}
+
+.back:hover {
+  color: var(--ink);
+}
+
+@media (max-width: 720px) {
+  .quadGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+  }
+
+  .avatar {
+    width: 84px;
+    height: 84px;
+  }
+
+  .bio {
+    font-size: 15px;
+  }
+}
+
+/* ── The owner-only pledges strip (P6a U8) ──────────────────────────────────
+   Rendered for nobody but the profile's owner, and only when they have pledges,
+   so no rule here reserves space: an empty labelled slot is what P6a's display
+   law forbids. Reads site tokens only, like the rest of this module. */
+.pledgeList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.pledgeRow {
+  border-top: 1px solid var(--hairline);
+}
+.pledgeRow:last-child {
+  border-bottom: 1px solid var(--hairline);
+}
+
+.pledgeRowLink {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 11px 2px;
+  text-decoration: none;
+  color: inherit;
+}
+.pledgeRowLink:hover .pledgeTarget {
+  color: var(--ink);
+}
+
+.pledgeAmount {
+  font-family: var(--serif);
+  font-weight: 550;
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+  color: var(--gold-ink);
+  flex: 0 0 auto;
+}
+
+.pledgeTarget {
+  font-size: 13.5px;
+  color: var(--ink-muted);
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* A state a fan can reconcile against their own record, not a missing row. */
+.pledgeState {
+  flex: 0 0 auto;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--faint);
+}
+
+.signOutRow {
+  display: flex;
+  justify-content: center;
+  padding-top: 8px;
+  border-top: 1px solid var(--hairline, rgba(0, 0, 0, 0.08));
+}

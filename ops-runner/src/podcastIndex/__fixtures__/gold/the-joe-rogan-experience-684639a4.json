@@ -1,0 +1,68 @@
+[
+  {
+    "podcastSlug": "the-joe-rogan-experience-684639a4",
+    "episodeGuid": "5771b05c-c1f7-11f1-93bf-4bf5d16f6f9a",
+    "title": "#2562 - Dan McClellan",
+    "audioUrl": "https://traffic.megaphone.fm/GLT6084226127.mp3",
+    "publishedAt": "2026-10-07T17:00:00Z",
+    "format": "interview",
+    "speakers": [
+      {
+        "name": "Joe Rogan",
+        "role": "host",
+        "profileSlug": "joe-rogan-960499"
+      },
+      {
+        "name": "Dan McClellan",
+        "role": "guest",
+        "profileSlug": null
+      }
+    ],
+    "labelledBy": "UNVERIFIED-draft (Claude from RSS + dlogos.xyz search; a person must verify every speaker and slug)",
+    "labelledAt": "2026-10-07"
+  },
+  {
+    "podcastSlug": "the-joe-rogan-experience-684639a4",
+    "episodeGuid": "2013800e-c120-11f1-a768-6f890ba0aaa8",
+    "title": "#2561 - LL Cool J",
+    "audioUrl": "https://traffic.megaphone.fm/GLT5582771746.mp3",
+    "publishedAt": "2026-10-06T17:00:00Z",
+    "format": "interview",
+    "speakers": [
+      {
+        "name": "Joe Rogan",
+        "role": "host",
+        "profileSlug": "joe-rogan-960499"
+      },
+      {
+        "name": "LL Cool J",
+        "role": "guest",
+        "profileSlug": "ll-cool-j-abd118"
+      }
+    ],
+    "labelledBy": "UNVERIFIED-draft (Claude from RSS + dlogos.xyz search; a person must verify every speaker and slug)",
+    "labelledAt": "2026-10-07"
+  },
+  {
+    "podcastSlug": "the-joe-rogan-experience-684639a4",
+    "episodeGuid": "2089f348-bd41-11f1-a7c5-d7bc7ba22f90",
+    "title": "JRE MMA Show #186 with Sean Sharaf",
+    "audioUrl": "https://traffic.megaphone.fm/GLT1692440444.mp3",
+    "publishedAt": "2026-10-01T17:00:00Z",
+    "format": "interview",
+    "speakers": [
+      {
+        "name": "Joe Rogan",
+        "role": "host",
+        "profileSlug": "joe-rogan-960499"
+      },
+      {
+        "name": "Sean Sharaf",
+        "role": "guest",
+        "profileSlug": null
+      }
+    ],
+    "labelledBy": "UNVERIFIED-draft (Claude from RSS + dlogos.xyz search; a person must verify every speaker and slug)",
+    "labelledAt": "2026-10-07"
+  }
+]

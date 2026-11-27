@@ -1,0 +1,143 @@
+/*
+ * Token bridge for the delphi-landing <Nav>, mounted by AppLayout for
+ * signed-out visitors on /explore, /podcasts and /speakers.
+ *
+ * The Nav carries its own hashed classes from landing.module.css but resolves
+ * every colour through var() lookups, so an ancestor that declares the landing
+ * token NAMES feeds it (the explore-delphi trick, j466; same shape as
+ * prototypes/fan-home/components/footerBridge.module.css).
+ *
+ * The gate lives in AppLayout rather than in the three page components because
+ * it has to agree with `shellWillShow` — if the two ever disagree the page
+ * wears two navbars or none. That puts the Nav OUTSIDE the pages' own
+ * explore.module.css `.root`, which is why the tokens have to come from here.
+ *
+ * Values are copied verbatim from explore.module.css `.root` — the sanctioned
+ * mapping for landing components living outside the landing root. Do not
+ * re-derive them here; if that file's palette moves, move these with it.
+ */
+.bridge {
+  --paper: #fbf6f0;
+  --surface: #f5efe7;
+  --surface2: #f0e9e0;
+  --placeholder: #e5ddd0;
+  --btn2: #efe7dc;
+  --ink: #251633;
+  --ink-muted: #7e7287;
+  --body-c: #6e6577;
+  --faint: #6f677e;
+  --accent: #826bff;
+  --accent-strong: #5b41d6;
+  --accent-soft: #a594ff;
+  --accent-glow: rgba(130, 107, 255, 0.39);
+  --gold-fill: #ffcc5f;
+  --gold-ink: #947845;
+  --hairline: rgba(52, 34, 73, 0.1);
+  --hairline-strong: rgba(52, 34, 73, 0.22);
+  /* Surfaces the landing prototype's shared Nav / SignInModal / Footer read.
+     They render inside this root (or the bridge) rather than the landing's
+     own, so the tokens have to exist here too — see the header note: this
+     palette and landing.module.css move together. */
+  --raised: #fdfaf5;
+  --raised-soft: #faf5ee;
+  --wash: rgba(52, 34, 73, 0.05);
+  --wash-strong: rgba(52, 34, 73, 0.09);
+  --field: #fff;
+  --overlay: rgba(37, 22, 51, 0.34);
+  --ok: #3d7a37;
+  --ok-line: rgba(80, 184, 72, 0.35);
+  --ok-wash: rgba(80, 184, 72, 0.08);
+  --danger: #b3261e;
+  --shadow-c: rgba(37, 22, 51, 0.1);
+  --glass: color-mix(in srgb, #fbf6f0 78%, transparent);
+  --serif: var(--font-author, "Author"), "Iowan Old Style", Georgia, serif;
+  --sans: var(--font-author, "Author"), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  font-family: var(--sans);
+  color: var(--ink);
+  color-scheme: light;
+}
+
+:global(.dark) .bridge {
+  --paper: #0e0b16;
+  --surface: #171226;
+  --surface2: #1d1730;
+  --placeholder: #251d3a;
+  --btn2: #221b33;
+  --ink: #f1ecf7;
+  --ink-muted: #a89dba;
+  --body-c: #b5abc6;
+  --faint: #9c91b0;
+  --accent: #826bff;
+  --accent-strong: #a594ff;
+  --accent-soft: #826bff;
+  --accent-glow: rgba(130, 107, 255, 0.45);
+  --gold-ink: #e3bd6a;
+  --hairline: rgba(255, 255, 255, 0.1);
+  --hairline-strong: rgba(255, 255, 255, 0.22);
+  --raised: #171226;
+  --raised-soft: #141020;
+  --wash: rgba(255, 255, 255, 0.06);
+  --wash-strong: rgba(255, 255, 255, 0.1);
+  --field: #171226;
+  --overlay: rgba(6, 4, 12, 0.62);
+  --ok: #7fd07a;
+  --ok-line: rgba(120, 200, 114, 0.4);
+  --ok-wash: rgba(120, 200, 114, 0.12);
+  --danger: #ff9c93;
+  --shadow-c: rgba(0, 0, 0, 0.45);
+  --glass: color-mix(in srgb, #0e0b16 72%, transparent);
+  color-scheme: dark;
+}
+
+/*
+ * The fixed bar's height, handed to the page content that follows it. The bar
+ * and the page content are SIBLINGS in the shell column, so a var set on
+ * `.bridge` reaches the bar's own spacer but never crosses to the page — this
+ * sibling rule is what carries it over. Consumers (the browse toolbars, whose
+ * sticky top has to clear the bar) read var(--delphi-nav-h) and fall back to
+ * no offset where the bar is inline or absent, i.e. the signed-in shell.
+ * Same numbers as .spacer below — they move together.
+ */
+.bridge[data-delphi-nav="fixed"] ~ * {
+  --delphi-nav-h: 76px;
+}
+
+@media (max-width: 900px) {
+  .bridge[data-delphi-nav="fixed"] ~ * {
+    --delphi-nav-h: 64px;
+  }
+}
+
+/*
+ * `.nav` is position: fixed, so it contributes nothing to the flow. The
+ * landing pays for that with padding-top on its hero (76px, 64px at <=900px);
+ * these pages were built under an in-flow navbar and have none, so the spacer
+ * is what keeps the fixed bar off the top of the page's own hero.
+ *
+ * It carries --paper because it sits above the page's `.root` and would
+ * otherwise show the app canvas as a band across the top.
+ */
+.spacer {
+  height: 76px;
+  background: var(--paper);
+}
+
+@media (max-width: 900px) {
+  .spacer {
+    height: 64px;
+  }
+}
+
+/*
+ * Inline variant (DelphiNavChrome variant="inline"): the bar joins the page
+ * flow and scrolls away, so the detail pages' own sticky elements keep
+ * sticking at the scrollport top. `relative`, not `static`, because the
+ * dropdown panels and the scrolled shadow inside the Nav are positioned
+ * against `.nav` as their containing block. The landing's `top/left/right: 0`
+ * are inert offsets on a relative box. No spacer — an in-flow bar pays for
+ * its own height.
+ */
+.inFlow header {
+  position: relative;
+}

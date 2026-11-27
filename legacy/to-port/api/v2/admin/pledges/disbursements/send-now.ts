@@ -1,0 +1,50 @@
+import type { NextApiRequest, NextApiResponse } from "next";
+import { z } from "zod";
+import type { ApiResponse } from "@/types/api";
+import { successResponse, errorResponse } from "@/utils/apiHelpers";
+import { requirePledgeAdmin } from "@/admin-legacy/lib/pledging/http";
+import { markSendNowDisbursed } from "@/services/pledges";
+import { getDb } from "@/db/client";
+
+const SendNowDisburseSchema = z.object({
+  organization_id: z.string().uuid("organization_id must be a UUID"),
+  reference: z.string().trim().min(3, "Reference number is required (ACH trace, check number, etc.)").max(200),
+});
+
+/**
+ * POST /api/v2/admin/pledges/disbursements/send-now
+ *
+ * Admin records that dLogos sent an ACH / check for every pending send-now
+ * pledge for the given org. Body: { organization_id, reference }.
+ */
+export default async function handler(
+  req: NextApiRequest,
+  res: NextApiResponse<ApiResponse<{ updated_count: number; pledge_ids: string[] } | null>>
+) {
+  const gate = await requirePledgeAdmin(req, res, { allowedMethods: ["POST"] });
+  if (!gate) return;
+
+  const validation = SendNowDisburseSchema.safeParse(req.body);
+  if (!validation.success) {
+    return res.status(400).json(errorResponse(validation.error.issues.map((i) => i.message).join(", ")));
+  }
+
+  try {
+    const result = await markSendNowDisbursed(await getDb(), {
+      organizationId: validation.data.organization_id,
+      reference: validation.data.reference,
+      actorId: gate.adminProfileId,
+    });
+    return res.status(200).json(
+      successResponse({
+        updated_count: result.updatedCount,
+        pledge_ids: result.pledgeIds,
+      })
+    );
+  } catch (error) {
+    console.error("Failed to mark send-now disbursement:", error);
+    return res
+      .status(500)
+      .json(errorResponse("disbursement_mark_failed", "Couldn't mark the disbursement. Please try again."));
+  }
+}

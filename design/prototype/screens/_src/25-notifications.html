@@ -1,0 +1,77 @@
+<!-- @screen name="Notifications" -->
+<style>
+  .nt-wrap { max-width: 880px; margin: 0 auto; padding: 34px 24px 90px; }
+  .nt-grid { display: grid; grid-template-columns: minmax(0,1fr) 300px; gap: 28px; align-items: start; }
+  .day-label { font-family: var(--dld-font-display); font-weight: 600; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--dld-text-mute); margin: 18px 0 6px; }
+  .pref-row { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--dld-rule); }
+  html.mobile .nt-grid { grid-template-columns: 1fr; }
+  html.mobile .nt-wrap { padding: 22px 16px 100px; }
+  body { padding-bottom: 60px; }
+</style>
+
+<div class="app-shell">
+  <div id="rail"></div>
+  <div class="main-col">
+    <div id="top"></div>
+    <div class="nt-wrap">
+      <div class="row" style="justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:14px;margin-bottom:18px">
+        <div>
+          <div class="eyebrow" style="margin-bottom:8px">Notifications</div>
+          <h1 class="type-h4">The rooms kept moving.</h1>
+        </div>
+        <button class="btn btn-sm btn-ghost js-readall"><span class="lbl">Mark all read</span></button>
+      </div>
+      <div class="tabs" id="filters" style="margin-bottom:14px">
+        <button class="tab active" data-k="all">All</button>
+        <button class="tab" data-k="milestone">Milestones</button>
+        <button class="tab" data-k="capital">Capital</button>
+        <button class="tab" data-k="rooms">Rooms</button>
+      </div>
+      <div class="nt-grid">
+        <div class="card" style="padding:10px 12px" id="list"></div>
+        <aside>
+          <div class="card" style="padding:16px">
+            <div class="mono-label" style="margin-bottom:6px">Delivery</div>
+            <div class="pref-row" style="border-top:none"><span style="flex:1;font-size:13.5px">Milestones in my rooms</span><span class="switch on js-sw"></span></div>
+            <div class="pref-row"><span style="flex:1;font-size:13.5px">Pledge &amp; boost activity</span><span class="switch on js-sw"></span></div>
+            <div class="pref-row"><span style="flex:1;font-size:13.5px">Topic replies</span><span class="switch on js-sw"></span></div>
+            <div class="pref-row"><span style="flex:1;font-size:13.5px">Friends' activity</span><span class="switch js-sw"></span></div>
+            <div class="pref-row"><span style="flex:1;font-size:13.5px">Weekly digest email</span><span class="switch on js-sw"></span></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const { C, DB, icon, railNav, topNav, chiron, showToast } = window.LIB;
+  document.getElementById("rail").outerHTML = railNav("activity");
+  document.getElementById("top").outerHTML = topNav({});
+
+  const ICON_BY_KIND = { milestone: ["milestone", "flame"], boost: ["boost", "zap"], "pledge-confirm": ["pledge", "check"], poll: ["poll", "trend"], "episode-live": ["episode", "mic"], "topic-reply": ["social", "msg"], "org-invite": ["social", "plus"], streak: ["milestone", "flame"] };
+  const GROUP = { milestone: "milestone", streak: "milestone", boost: "capital", "pledge-confirm": "capital", poll: "rooms", "episode-live": "rooms", "topic-reply": "rooms", "org-invite": "rooms" };
+  const DAY = (iso) => { const d = iso.slice(0, 10); return d >= "2026-07-14" ? "Today-ish" : d >= "2026-07-08" ? "This week" : "Earlier"; };
+
+  function paint(kind) {
+    const items = C.notifications.filter(n => kind === "all" || GROUP[n.kind] === kind);
+    const groups = {};
+    items.forEach(n => (groups[DAY(n.at)] = groups[DAY(n.at)] || []).push(n));
+    document.getElementById("list").innerHTML = Object.entries(groups).map(([day, ns]) => `
+      <div class="day-label" style="padding:0 6px">${day}</div>
+      ${ns.map(n => { const [cls, ic] = ICON_BY_KIND[n.kind] || ["social", "bell"]; return `
+        <div class="notif ${n.unread ? "unread" : ""}">
+          <div class="nf-icon ${cls}">${icon(ic, 15, 2)}</div>
+          <div style="flex:1"><div class="nf-text">${n.text}</div><div class="nf-time">${n.at.slice(5, 10).replace("-", "/")}</div></div>
+          <button class="btn btn-xs btn-ghost"><span class="lbl">→</span></button>
+        </div>`; }).join("")}`).join("");
+  }
+  paint("all");
+  document.addEventListener("click", (e) => {
+    const t = e.target.closest("#filters .tab");
+    if (t) { document.querySelectorAll("#filters .tab").forEach(x => x.classList.remove("active")); t.classList.add("active"); paint(t.dataset.k); }
+    if (e.target.closest(".js-readall")) { document.querySelectorAll(".notif.unread").forEach(n => n.classList.remove("unread")); showToast("All caught up"); }
+    const sw = e.target.closest(".js-sw"); if (sw) sw.classList.toggle("on");
+  });
+  document.body.insertAdjacentHTML("beforeend", chiron());
+</script>

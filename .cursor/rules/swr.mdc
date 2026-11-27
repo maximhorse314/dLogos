@@ -1,0 +1,196 @@
+---
+description: SWR data fetching best practices to prevent stale data issues
+globs: hooks/**/*.ts,hooks/**/*.tsx,pages/**/*.tsx,components/**/*.tsx
+alwaysApply: false
+---
+# SWR Data Fetching Best Practices
+
+## Critical Configuration Requirements
+
+When using SWR for data fetching, **always include these four essential options** to prevent data from going stale or disappearing:
+
+```typescript
+useSWR(key, fetcher, {
+  revalidateOnFocus: true,      // Re-fetch when tab regains focus
+  revalidateOnReconnect: true,  // Re-fetch when network reconnects
+  revalidateIfStale: true,      // Revalidate stale data
+  keepPreviousData: true,       // KEY: Keep showing old data while revalidating
+  // ... other options
+});
+```
+
+## Why These Options Matter
+
+| Option | Default | Issue When Disabled |
+|--------|---------|---------------------|
+| `keepPreviousData` | `false` | **Data disappears** during revalidation, showing empty state |
+| `revalidateOnFocus` | `true` | Data never refreshes when user returns to tab after being away |
+| `revalidateOnReconnect` | `true` | Data stays stale after network reconnection |
+| `revalidateIfStale` | `true` | Stale data doesn't trigger automatic refresh |
+
+### The Most Important Option: `keepPreviousData: true`
+
+This is the **most critical option** to prevent stale data issues. Without it:
+- When cache expires, data immediately becomes `undefined`
+- When revalidating, UI shows loading/empty state instead of existing data
+- When SWR key changes, old data disappears before new data arrives
+
+## Standard SWR Configuration Template
+
+Use this template for all SWR hooks:
+
+```typescript
+const { data, error, isLoading, mutate } = useSWR(
+  swrKey,
+  fetcher,
+  {
+    // Core stability options (ALWAYS include these)
+    revalidateOnFocus: true,
+    revalidateOnReconnect: true,
+    revalidateIfStale: true,
+    keepPreviousData: true,
+
+    // Deduplication (adjust based on data freshness needs)
+    dedupingInterval: 30000,        // 30 seconds default
+
+    // Optional: Background refresh for long-lived data
+    // refreshInterval: 5 * 60 * 1000,  // 5 minutes
+
+    // Error handling
+    errorRetryCount: 2,
+    errorRetryInterval: 3000,
+
+    // Optional: Throttle focus events
+    focusThrottleInterval: 60000,   // 1 minute
+  }
+);
+```
+
+## Configuration by Data Type
+
+### Frequently Updated Data (votes, comments, real-time feeds)
+```typescript
+{
+  revalidateOnFocus: true,
+  revalidateOnReconnect: true,
+  revalidateIfStale: true,
+  keepPreviousData: true,
+  dedupingInterval: 5000,           // 5 seconds
+  refreshInterval: 30000,           // 30 second background refresh
+}
+```
+
+### Static/Slow-Changing Data (counts, user profiles, settings)
+```typescript
+{
+  revalidateOnFocus: true,
+  revalidateOnReconnect: true,
+  revalidateIfStale: true,
+  keepPreviousData: true,
+  dedupingInterval: 60000,          // 1 minute
+  focusThrottleInterval: 120000,    // 2 minutes
+}
+```
+
+### User-Specific Data (favorites, preferences)
+```typescript
+{
+  revalidateOnFocus: true,
+  revalidateOnReconnect: true,
+  revalidateIfStale: true,
+  keepPreviousData: true,
+  dedupingInterval: 5000,
+  refreshInterval: 5 * 60 * 1000,   // 5 minute background refresh
+}
+```
+
+## Common Mistakes to Avoid
+
+### DO NOT disable revalidation without `keepPreviousData`
+```typescript
+// BAD: Data will go stale and never refresh
+useSWR(key, fetcher, {
+  revalidateOnFocus: false,
+  revalidateOnReconnect: false,
+});
+
+// GOOD: If you must disable revalidation, always keep previous data
+useSWR(key, fetcher, {
+  revalidateOnFocus: false,
+  revalidateOnReconnect: false,
+  keepPreviousData: true,
+  refreshInterval: 60000, // Use background refresh instead
+});
+```
+
+### DO NOT rely solely on `fallbackData`
+```typescript
+// BAD: fallbackData only helps on first load, not revalidation
+useSWR(key, fetcher, {
+  fallbackData: [],
+});
+
+// GOOD: Combine fallbackData with keepPreviousData
+useSWR(key, fetcher, {
+  fallbackData: [],
+  keepPreviousData: true,
+  revalidateOnFocus: true,
+});
+```
+
+### Handle auth-dependent keys carefully
+```typescript
+// BAD: Key becomes null during auth state changes, data disappears
+const swrKey = userInfo?.id ? `/api/user/${userInfo.id}` : null;
+useSWR(swrKey, fetcher);
+
+// GOOD: keepPreviousData prevents data loss during brief auth resets
+const swrKey = userInfo?.id ? `/api/user/${userInfo.id}` : null;
+useSWR(swrKey, fetcher, {
+  keepPreviousData: true,
+  revalidateOnFocus: true,
+});
+```
+
+## Custom Hook Pattern
+
+When creating reusable data fetching hooks, export with proper defaults:
+
+```typescript
+export function useMyData(options: Options = {}) {
+  const swrKey = buildKey(options);
+
+  const { data, error, isLoading, mutate } = useSWR(
+    swrKey,
+    fetcher,
+    {
+      // Always include stability options
+      revalidateOnFocus: true,
+      revalidateOnReconnect: true,
+      revalidateIfStale: true,
+      keepPreviousData: true,
+
+      // Hook-specific defaults
+      dedupingInterval: 30000,
+      errorRetryCount: 2,
+    }
+  );
+
+  return {
+    data: data ?? [],  // Provide safe default
+    isLoading,
+    error,
+    mutate,
+  };
+}
+```
+
+## Testing for Stale Data Issues
+
+To verify your SWR configuration prevents stale data:
+
+1. Load the page and verify data appears
+2. Switch to another tab for 2+ minutes
+3. Switch back - data should still be visible (and refresh in background)
+4. Disconnect/reconnect network - data should persist and refresh
+5. Leave page idle for 10+ minutes - data should remain visible

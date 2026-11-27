@@ -1,0 +1,9 @@
+/* The skeleton bone (`Bone` in SectionSkeleton.tsx): the tint and the pulse every bone repeats, as
+   one short class. A page draws hundreds of bones, each paid in its HTML and again in each RSC
+   payload; the utility string this replaces was 53 characters a bone. */
+.bone {
+  @apply animate-pulse bg-[#342249]/[0.07];
+}
+:global(.dark) .bone {
+  @apply bg-white/[0.06];
+}

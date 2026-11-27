@@ -1,0 +1,201 @@
+<!-- @screen name="Home Dashboard — logged-in fan" -->
+<style>
+  .dash-head { padding: 36px 0 24px; display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+  .impact-strip { display: flex; gap: 30px; flex-wrap: wrap; padding: 18px 22px; }
+  .impact-strip .im .n { font-family: var(--dld-font-display); font-weight: 700; font-size: 24px; }
+  .impact-strip .im .l { font-size: 11.5px; color: var(--dld-text-mute); margin-top: 2px; }
+  .dash-grid { display: grid; grid-template-columns: minmax(0,1fr) 330px; gap: 26px; align-items: start; margin-top: 24px; }
+  @media (max-width: 980px) { .dash-grid { grid-template-columns: 1fr; } }
+  .sec-mini { font-family: var(--dld-font-display); font-weight: 600; font-size: 15px; margin-bottom: 12px; display: flex; align-items: baseline; justify-content: space-between; }
+  .sec-mini .more { font-size: 12px; color: var(--dld-primary); font-weight: 500; }
+  .myroom { display: flex; gap: 12px; padding: 14px 16px; border-top: 1px solid var(--dld-rule); align-items: center; }
+  .myroom:first-of-type { border-top: none; }
+  .booked-banner { border-radius: 16px; padding: 20px 24px; background: linear-gradient(120deg, #FFEECA 0%, #FFF7E8 60%, #fff 100%); border: 1px solid rgba(234,182,85,.4); display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  .fav-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .side-card { margin-bottom: 16px; }
+  body { padding-bottom: 60px; }
+  html.mobile .dash-grid { grid-template-columns: 1fr; gap: 16px; }
+  html.mobile .impact-strip { gap: 18px; padding: 16px; }
+  html.mobile .myroom { flex-wrap: wrap; }
+  html.mobile .dash-head { padding: 26px 0 16px; }
+</style>
+
+<div class="app-shell">
+  <div id="rail"></div>
+  <div class="main-col">
+    <div id="top"></div>
+    <div class="container">
+      <div id="head"></div>
+      <div id="booked"></div>
+      <div class="dash-grid">
+        <div id="main"></div>
+        <aside id="side"></aside>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const { C, DB, fmtN, fmtUsd, icon, railNav, topNav, chiron, goldRing, tealHex, podMark, podShort, roomCard, sourceMix, wireVotes, countUpAll, showToast } = window.LIB;
+  const me = C.me;
+  const meFan = C.fans.find(f => f.id === me.fan);
+  const firstName = meFan.name.split(" ")[0];
+
+  document.getElementById("rail").outerHTML = railNav("activity");
+  document.getElementById("top").outerHTML = topNav({});
+
+  document.getElementById("head").innerHTML = `
+    <div class="dash-head">
+      ${tealHex(meFan.initials, 56)}
+      <div style="flex:1;min-width:240px">
+        <div class="row gap10" style="flex-wrap:wrap">
+          <h1 class="type-h4">Evening, ${firstName}.</h1>
+          <span class="since-pill">${me.impact.streakWeeks}-week streak</span>
+          <span class="badge badge-gold" style="height:24px">${me.impact.rankLine}</span>
+        </div>
+        <p class="type-bodyS" style="color:var(--dld-text-mute);margin-top:4px">Your votes are moving rooms. Here's the needle you've pushed.</p>
+      </div>
+    </div>
+    <div class="card impact-strip">
+      <div class="im"><div class="n tnum" data-countup="${me.impact.rallied}">0</div><div class="l">people you've rallied</div></div>
+      <div class="im"><div class="n tnum">${me.impact.roomsBooked}</div><div class="l">room you backed → booked</div></div>
+      <div class="im"><div class="n tnum" style="color:#946c12">${fmtUsd(me.impact.totalPledgedUsd)}</div><div class="l">conditional capital riding</div></div>
+      <div class="im"><div class="n tnum">${me.impact.sharesDriven}</div><div class="l">signatures via your shares</div></div>
+      <div class="im mla" style="min-width:150px"><div class="l" style="margin-bottom:5px">your reach by platform</div>${sourceMix({ voteSources: { x: 58, reddit: 24, youtube: 6, direct: 12 } })}</div>
+    </div>`;
+
+  /* it happened — the payoff banner */
+  const ep = C.episodes.find(e => e.id === me.impact.bookedExample);
+  const epPod = DB.podcasts[ep.podcast];
+  document.getElementById("booked").innerHTML = `
+    <div class="booked-banner" style="margin-top:18px">
+      <span style="font-size:30px">🏆</span>
+      <div style="flex:1;min-width:260px">
+        <div style="font-family:var(--dld-font-display);font-weight:600;font-size:15.5px">It happened: ${ep.title}</div>
+        <div class="type-captionS" style="color:#946c12;margin-top:3px">You voted for this ${ep.fromCampaign.daysToBook} days before it aired · ${fmtN(ep.fromCampaign.votes)} fans got it booked · ${fmtUsd(ep.fromCampaign.pledgedUsd)} released</div>
+      </div>
+      <button class="btn btn-sm btn-dark"><span class="lbl">Listen with the room</span></button>
+    </div>`;
+
+  /* main column */
+  const statusChip = (c) => c.status === "closing-in" ? '<span class="badge badge-violet" style="height:22px;font-size:11px">closing in</span>'
+    : c.status === "surging" ? '<span class="badge badge-clay" style="height:22px;font-size:11px">surging</span>'
+    : '<span class="badge badge-tag" style="height:22px;font-size:11px">' + c.status + "</span>";
+  document.getElementById("main").innerHTML = `
+    <div class="card" style="padding:6px 0 0;margin-bottom:18px">
+      <div class="sec-mini" style="padding:14px 16px 2px"><span>Rooms you're shaping</span><span class="more">All activity →</span></div>
+      ${me.votes.map(v => { const c = DB.campaign(v.campaign); const pct = Math.min(100, Math.round((c.votes / c.goal) * 100)); return `
+        <div class="myroom">
+          ${goldRing(c.g.initials, 42)}
+          <div style="flex:1;min-width:180px">
+            <div class="row gap8"><span style="font-family:var(--dld-font-display);font-weight:600;font-size:14px">${c.g.name} → ${podShort(c.p)}</span>${statusChip(c)}</div>
+            <div class="bar" style="max-width:300px;margin-top:7px"><div class="fill" style="width:${pct}%"></div></div>
+            <div class="row gap10" style="margin-top:5px;font-size:11.5px;color:var(--dld-text-mute)">
+              <span class="tnum">${fmtN(c.votes)} / ${fmtN(c.goal)} · ${pct}%</span>
+              <span class="since-pill" style="font-size:10.5px;padding:1px 8px">+${v.sinceDelta} since you left</span>
+            </div>
+          </div>
+          <div class="col gap6">
+            <button class="btn btn-xs btn-secondary js-nudge"><span class="lbl">${icon("share", 11, 2)} Nudge</span></button>
+            <button class="btn btn-xs btn-ghost"><span class="lbl">Open room</span></button>
+          </div>
+        </div>`; }).join("")}
+    </div>
+
+    <div class="card" style="padding:16px;margin-bottom:18px">
+      <div class="sec-mini"><span>Your pledges</span><span class="tnum type-captionS" style="color:var(--dld-text-mute)">total riding: <strong style="color:#946c12">${fmtUsd(me.impact.totalPledgedUsd)}</strong></span></div>
+      ${me.pledges.map(pid => { const p = C.pledges.find(x => x.id === pid); const c = DB.campaign(p.campaign); return `
+        <div class="row gap12" style="padding:10px 0;border-top:1px solid var(--dld-rule)">
+          ${goldRing(c.g.initials, 34)}
+          <div style="flex:1">
+            <div style="font-family:var(--dld-font-display);font-weight:600;font-size:13.5px">${fmtUsd(p.amountUsd)} → ${c.g.name} · ${podShort(c.p)}</div>
+            <div class="type-captionS" style="color:var(--dld-teal-deep)">Active — charged only if the episode airs</div>
+          </div>
+          <button class="btn btn-xs btn-ghost js-edit"><span class="lbl">Edit</span></button>
+          <button class="btn btn-xs btn-ghost js-del" style="color:var(--dld-destructive)"><span class="lbl">Delete</span></button>
+        </div>`; }).join("")}
+      <div class="row" style="margin-top:12px">
+        <span class="type-captionS" style="color:var(--dld-text-mute)">Pledges are yours to change until a booking is confirmed.</span>
+        <button class="btn btn-sm btn-gold mla"><span class="gleam"></span><span class="lbl">${icon("zap", 12, 2)} Add capital</span></button>
+      </div>
+    </div>
+
+    <div class="card" style="padding:16px;margin-bottom:18px">
+      <div class="sec-mini"><span>Your topics &amp; questions</span><span class="more">Suggest more →</span></div>
+      ${me.topics.map(tid => { const t = C.topics.find(x => x.id === tid); const c = DB.campaign(t.campaign); return `
+        <div class="row gap12" style="align-items:flex-start">
+          <button class="upvote voted" style="display:flex;flex-direction:column;align-items:center;gap:2px;min-width:44px;padding:7px 0;border-radius:9px;background:rgba(130,107,255,.1);box-shadow:inset 0 0 0 1px rgba(130,107,255,.35);font-family:var(--dld-font-display);font-weight:700;font-size:13px;color:var(--dld-primary)">${icon("up", 13, 2.4)}<span class="tnum">${t.votes}</span></button>
+          <div style="flex:1">
+            <div style="font-size:14px;font-weight:500;line-height:1.45">${t.text}</div>
+            <div class="row gap8" style="margin-top:4px">
+              <span class="type-captionS" style="color:var(--dld-text-mute)">in ${c.g.name} → ${podShort(c.p)}</span>
+              <span class="badge badge-violet" style="height:20px;font-size:10.5px">${t.comments} comments · 3 new</span>
+            </div>
+          </div>
+        </div>`; }).join("")}
+    </div>
+
+    <div class="sec-mini" style="margin-top:24px"><span>Suggested for you</span><span class="type-captionS" style="color:var(--dld-text-mute)">because you back ${DB.guests["vaclavsmil"].name} &amp; follow ${podShort(DB.podcasts["dwarkesh"])}</span></div>
+    <div class="row gap16" style="align-items:stretch;flex-wrap:wrap">
+      ${me.suggestions.campaigns.map(id => `<div style="flex:1;min-width:300px">${roomCard(DB.campaign(id))}</div>`).join("")}
+    </div>`;
+
+  /* side column */
+  const favG = me.favorites.guests.map(id => DB.guests[id]);
+  const favP = me.favorites.podcasts.map(id => DB.podcasts[id]);
+  const followG = DB.guests[me.suggestions.speakers[0]];
+  document.getElementById("side").innerHTML = `
+    <div class="card side-card" style="padding:16px">
+      <div class="sec-mini"><span>Your corner</span><span class="more">Show it off →</span></div>
+      <div class="mono-label" style="margin-bottom:8px">Speakers</div>
+      <div class="fav-row" style="margin-bottom:14px">
+        ${favG.map(g => `<span class="col" style="align-items:center;gap:4px">${goldRing(g.initials, 40)}<span class="type-captionS" style="font-family:var(--dld-font-display)">${g.name.split(" ")[0]}</span></span>`).join("")}
+        <button class="rail-btn" style="width:40px;height:40px;box-shadow:inset 0 0 0 1.5px var(--dld-rule)">${icon("plus", 16, 2)}</button>
+      </div>
+      <div class="mono-label" style="margin-bottom:8px">Shows</div>
+      <div class="fav-row">
+        ${favP.map(p => `${podMark(podShort(p), 40, 11)}`).join("")}
+        <button class="rail-btn" style="width:40px;height:40px;box-shadow:inset 0 0 0 1.5px var(--dld-rule)">${icon("plus", 16, 2)}</button>
+      </div>
+    </div>
+
+    <div class="card side-card" style="padding:16px">
+      <div class="sec-mini"><span>Friends are moving</span></div>
+      ${me.friends.map(fr => { const f = C.fans.find(x => x.id === fr.fan); return `
+        <div class="row gap10" style="padding:8px 0;border-top:1px solid var(--dld-rule);align-items:flex-start">
+          ${tealHex(f.initials, 28)}
+          <div style="flex:1;font-size:12.5px;line-height:1.45"><strong style="font-family:var(--dld-font-display)">${f.name.split(" ")[0]}</strong> ${fr.action}<div class="type-captionS" style="color:var(--dld-text-mute);margin-top:1px">${fr.at}</div></div>
+        </div>`; }).join("")}
+    </div>
+
+    <div class="card side-card" style="padding:16px">
+      <div class="sec-mini"><span>Follow next</span></div>
+      <div class="row gap10">
+        ${goldRing(followG.initials, 44)}
+        <div style="flex:1"><div style="font-family:var(--dld-font-display);font-weight:600;font-size:14px">${followG.name}</div>
+        <div class="type-captionS" style="color:var(--dld-text-mute)">${followG.bio}</div></div>
+      </div>
+      <button class="btn btn-sm btn-teal js-follow" style="width:100%;margin-top:12px"><span class="lbl">Follow</span></button>
+    </div>
+
+    <div class="card side-card" style="padding:16px">
+      <div class="sec-mini"><span>Latest</span><span class="more">All notifications →</span></div>
+      ${C.notifications.slice(0, 2).map(n => `
+        <div class="notif ${n.unread ? "unread" : ""}" style="padding:10px 12px">
+          <div class="nf-icon ${n.kind === "milestone" ? "milestone" : "boost"}">${icon(n.kind === "milestone" ? "flame" : "zap", 15, 2)}</div>
+          <div><div class="nf-text" style="font-size:12.5px">${n.text}</div></div>
+        </div>`).join("")}
+    </div>`;
+
+  /* interactions + liveliness */
+  wireVotes();
+  countUpAll();
+  document.addEventListener("click", (e) => {
+    if (e.target.closest(".js-nudge")) showToast("Card copied — nudge your corner of the internet");
+    if (e.target.closest(".js-edit")) showToast("Pledge editor would open — amount & conditions");
+    if (e.target.closest(".js-del")) showToast("Pledge cancelled — nothing was ever charged");
+    const fo = e.target.closest(".js-follow");
+    if (fo) { fo.querySelector(".lbl").textContent = "Following ✓"; showToast(`Following ${followG.name}`); }
+  });
+  document.body.insertAdjacentHTML("beforeend", chiron());
+</script>

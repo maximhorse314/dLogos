@@ -1,0 +1,1265 @@
+/*
+ * Explore (delphi restyle) — the landing prototype's design system carried
+ * onto the app's /explore surface. Light tokens are the measured delphi set
+ * (app/(app)/(home)/_components/landing/landing.module.css); the dark set is
+ * the brand-pattern family (near-black + dark navy grounds, gold arcs), since
+ * Ankit's ruling is light-first with dark as a real secondary.
+ *
+ * This file deliberately does NOT share landing.module.css: that stylesheet is
+ * concurrently edited by landing sessions, and coupling two surfaces to one
+ * file is the collision class j423 documents. Token NAMES match the landing's
+ * on purpose — imported landing components (Footer, CyclingWord) resolve their
+ * var() lookups from whichever ancestor defines them, so this root feeds them.
+ */
+
+.root {
+  --paper: #fbf6f0;
+  --surface: #f5efe7;
+  --surface2: #f0e9e0;
+  --placeholder: #e5ddd0;
+  --btn2: #efe7dc;
+  --ink: #251633;
+  --ink-muted: #7e7287;
+  --body-c: #6e6577;
+  --faint: #6f677e;
+  --accent: #826bff;
+  --accent-strong: #5b41d6;
+  --accent-soft: #a594ff;
+  --accent-glow: rgba(130, 107, 255, 0.39);
+  --gold-fill: #ffcc5f;
+  --gold-ink: #947845;
+  --hairline: rgba(52, 34, 73, 0.1);
+  --hairline-strong: rgba(52, 34, 73, 0.22);
+  /* Surfaces the landing prototype's shared Nav / SignInModal / Footer read.
+     They render inside this root (or the bridge) rather than the landing's
+     own, so the tokens have to exist here too — see the header note: this
+     palette and landing.module.css move together. */
+  --raised: #fdfaf5;
+  --raised-soft: #faf5ee;
+  --wash: rgba(52, 34, 73, 0.05);
+  --wash-strong: rgba(52, 34, 73, 0.09);
+  --field: #fff;
+  --overlay: rgba(37, 22, 51, 0.34);
+  --ok: #3d7a37;
+  --ok-line: rgba(80, 184, 72, 0.35);
+  --ok-wash: rgba(80, 184, 72, 0.08);
+  --danger: #b3261e;
+  --shadow-c: rgba(37, 22, 51, 0.1);
+  --glass: color-mix(in srgb, #fbf6f0 78%, transparent);
+  --serif: var(--font-author, "Author"), "Iowan Old Style", Georgia, serif;
+  --sans: var(--font-author, "Author"), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  font-family: var(--sans);
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  font-size: 16px;
+  line-height: 1.5;
+  min-height: 100vh;
+  color-scheme: light;
+}
+
+:global(.dark) .root {
+  --paper: #0e0b16;
+  --surface: #171226;
+  --surface2: #1d1730;
+  --placeholder: #251d3a;
+  --btn2: #221b33;
+  --ink: #f1ecf7;
+  --ink-muted: #a89dba;
+  --body-c: #b5abc6;
+  --faint: #9c91b0;
+  --accent: #826bff;
+  --accent-strong: #a594ff;
+  --accent-soft: #826bff;
+  --accent-glow: rgba(130, 107, 255, 0.45);
+  --gold-ink: #e3bd6a;
+  --hairline: rgba(255, 255, 255, 0.1);
+  --hairline-strong: rgba(255, 255, 255, 0.22);
+  --raised: #171226;
+  --raised-soft: #141020;
+  --wash: rgba(255, 255, 255, 0.06);
+  --wash-strong: rgba(255, 255, 255, 0.1);
+  --field: #171226;
+  --overlay: rgba(6, 4, 12, 0.62);
+  --ok: #7fd07a;
+  --ok-line: rgba(120, 200, 114, 0.4);
+  --ok-wash: rgba(120, 200, 114, 0.12);
+  --danger: #ff9c93;
+  --shadow-c: rgba(0, 0, 0, 0.45);
+  --glass: color-mix(in srgb, #0e0b16 72%, transparent);
+  color-scheme: dark;
+}
+
+.root *,
+.root *::before,
+.root *::after {
+  box-sizing: border-box;
+}
+
+/* :where keeps these at zero specificity so single-class rules win (the
+   landing's specificity lesson). */
+:where(.root a) {
+  color: inherit;
+  text-decoration: none;
+}
+
+:where(.root button) {
+  font-family: inherit;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: inherit;
+}
+
+.root a:focus-visible,
+.root button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+.root img {
+  display: block;
+  max-width: 100%;
+}
+
+.container {
+  max-width: 1376px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+/* ── Buttons ─────────────────────────────────────────────────────── */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 14.5px;
+  line-height: 1;
+  border-radius: 12px;
+  padding: 12px 22px;
+  transition: background 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+  white-space: nowrap;
+}
+
+.btnPrimary {
+  composes: btn;
+  composes: gradient-btn from global;
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 1px 2px rgba(20, 10, 35, 0.2), 0 0 8px var(--accent-glow);
+}
+
+.btnPrimary:hover {
+  background: var(--accent-strong);
+}
+
+.btnPrimary:active {
+  transform: scale(0.97);
+}
+
+.btnSecondary {
+  composes: btn;
+  background: var(--btn2);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+}
+
+.btnSecondary:hover {
+  background: var(--surface2);
+}
+
+/* On-dark secondary: hairline as inset shadow so both buttons stay one height.
+   Still used outside this module by components/profile/FanPledgesStrip.tsx
+   for its manage-pledges link, so do not delete this even if nothing in
+   explore-delphi references it anymore. */
+.btnGhost {
+  composes: btn;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+}
+
+.btnGhost:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* ── Hero ────────────────────────────────────────────────────────── */
+
+.hero {
+  position: relative;
+  padding: 58px 0 30px;
+  overflow: hidden;
+}
+
+.heroArcs {
+  position: absolute;
+  top: -60px;
+  right: -80px;
+  pointer-events: none;
+  opacity: 0.55;
+  color: var(--gold-ink);
+}
+
+.heroInner {
+  position: relative;
+  text-align: center;
+}
+
+.heroTitle {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(36px, 4.6vw, 62px);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+
+/* The delphi two-tone head: ink line over a muted secondary line (the gold
+   version was cut per Ankit, 2026-08-04). */
+.heroTail {
+  display: block;
+  color: var(--ink-muted);
+}
+
+.heroStats {
+  display: flex;
+  justify-content: center;
+  gap: clamp(24px, 4vw, 52px);
+  margin-top: 26px;
+  flex-wrap: wrap;
+}
+
+.statN {
+  font-family: var(--serif);
+  font-weight: 550;
+  font-size: 25px;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.statL {
+  margin-top: 2px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+/* ── Toolbar (sticky, glass — the treatment Ankit likes) ─────────── */
+
+.toolbar {
+  /* top-0 was written for AppShell's scrollport, whose padding already clears
+     the signed-in TopNavbar (g58) — and still is that, since the signed-in
+     shell has no fixed delphi bar and the var falls back to an offset of 0.
+     Signed-out browse pages do wear one (9317c7605 laid it over these routes),
+     so there the offset is the bar height minus the toolbar content above the
+     filter row, less the 8px bar-to-pill gap (Ankit, option B, 2026-09-18:
+     only the pill/sort row clears the bar, the search row tucks behind it).
+     58.5px = padding-top 12 + search row 44.5 (11 + 15px font at the inherited
+     1.5 line-height + 11) + filterRow margin 10, less that 8px gap. The
+     fallback is the offset itself on purpose: no fixed bar, no offset.
+     The App Router shell scrolls the document, not <main>, so its signed-in
+     top bar (fixed, opaque) overlaps the viewport top instead of being cleared
+     by padding: it publishes its height as --shell-top (unset on the Pages
+     shell, so + 0px there). Without it the toolbar sticks under that bar and
+     its glass row is half hidden. */
+  position: sticky;
+  top: calc(var(--delphi-nav-h, 58.5px) - 58.5px + var(--shell-top, 0px));
+  z-index: 30;
+  background: var(--glass);
+  backdrop-filter: blur(14px) saturate(1.25);
+  -webkit-backdrop-filter: blur(14px) saturate(1.25);
+  border-bottom: 1px solid var(--hairline);
+  padding: 12px 0;
+}
+
+.toolbarRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.searchWrap {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 11px 18px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 62%, transparent);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  color: var(--ink-muted);
+  transition: box-shadow 0.16s ease;
+}
+
+.searchWrap:focus-within {
+  box-shadow: inset 0 0 0 1px var(--accent), 0 0 8px var(--accent-glow);
+}
+
+.searchInput {
+  flex: 1 1 auto;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  outline: none;
+  font-family: var(--sans);
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.searchInput::placeholder {
+  color: var(--faint);
+}
+
+.filterRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.pillRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  flex: 1 1 auto;
+  min-width: 0;
+  /* Room for a focused pill's outline (2px solid, outline-offset 2px = 4px
+     of extent past the button's own box) to render fully — overflow-x:auto
+     forces overflow-y to compute as "auto" too, so anything past this
+     padding box gets hard-clipped, same mechanism as g112 on .railScroller.
+     The old 2px padding covered exactly half of what the outline needs. */
+  padding: 5px;
+  margin: -5px;
+}
+
+.pillRow::-webkit-scrollbar {
+  display: none;
+}
+
+.pill {
+  flex: 0 0 auto;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 550;
+  color: var(--body-c);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  background: transparent;
+  transition: background 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.pill:hover {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.pillActive {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--accent-strong);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.sortSeg {
+  flex: 0 0 auto;
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+}
+
+.sortSegBtn {
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.sortSegOn {
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 1px 3px var(--shadow-c), inset 0 0 0 1px var(--hairline);
+}
+
+.clearBtn {
+  flex: 0 0 auto;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--gold-ink);
+  padding: 6px 10px;
+}
+
+/* ── One-row browse toolbar (BrowseToolbar: /explore, /podcasts, /speakers) ──
+   Categories dropdown, search, sort on one row. The whole row clears the fixed
+   bar with the same 8px gap the pill row had (so the offset is padding-top 12
+   less that gap), instead of tucking a search row behind it. Under 720px the
+   search takes its own first row again and tucks as before (see the media
+   block). Scoped to .toolbarOne because /polls still wears the two-row shape. */
+.toolbarOne {
+  top: calc(var(--delphi-nav-h, 4px) - 4px);
+}
+
+/* Three columns with equal side tracks, so the search (its original 560px
+   length) sits on the page's centre line whatever Categories on the left and
+   sort + Clear on the right measure. */
+.toolbarOneRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 560px) minmax(0, 1fr);
+  grid-template-areas: "cat search end";
+  align-items: center;
+  column-gap: 12px;
+}
+
+.toolbarOneRow .searchWrap {
+  grid-area: search;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+
+.toolbarEnd {
+  grid-area: end;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  min-width: 0;
+}
+
+.catDrop {
+  grid-area: cat;
+  justify-self: start;
+}
+
+.catTrigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.catMenu {
+  z-index: 60;
+  min-width: 220px;
+  max-height: min(60vh, 420px);
+  overflow-y: auto;
+  padding: 6px;
+  border-radius: 16px;
+  background: var(--raised);
+  color: var(--ink);
+  box-shadow:
+    0 0 0 1px var(--hairline),
+    0 14px 34px rgba(37, 22, 51, 0.14);
+}
+
+.catOption {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 550;
+  text-align: left;
+  color: var(--body-c);
+}
+
+.catOption:hover {
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  color: var(--ink);
+}
+
+.catOption[aria-selected="true"] {
+  color: var(--accent-strong);
+}
+
+/* ── Section chrome ──────────────────────────────────────────────── */
+
+.section {
+  padding-top: 44px;
+}
+
+.sectionHeadRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.sectionTitle {
+  font-family: var(--serif);
+  font-weight: 550;
+  font-size: clamp(22px, 2.3vw, 28px);
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+  color: var(--ink);
+  margin: 0;
+}
+
+.sectionMeta {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.railBtns {
+  display: inline-flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.railBtn {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-muted);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.railBtn:hover {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+/* ── Nominations grid ────────────────────────────────────────────── */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(236px, 1fr));
+  gap: 16px;
+}
+
+/*
+ * The NOMINATION grid's own column cap: four per row, never five (Ankit,
+ * review round 2026-08-18 — five 236px cards read as a crowd). A modifier
+ * rather than a change to `.grid`, which /podcasts, /speakers search results
+ * and /polls also wear; only grid-template-columns is set here, so the
+ * <=720px rule below that turns `.grid` into a flex snap rail is untouched
+ * (grid-template-columns is inert on a flex container).
+ */
+.gridNom {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (max-width: 1140px) {
+  .gridNom {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .gridNom {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.showMoreRow {
+  display: flex;
+  justify-content: center;
+  margin-top: 22px;
+}
+
+.empty {
+  padding: 44px 24px;
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--hairline);
+  text-align: center;
+  color: var(--body-c);
+  font-size: 15px;
+}
+
+.empty .clearBtn {
+  display: inline-block;
+  margin-top: 8px;
+}
+
+/* ── Cards (shared skin) ─────────────────────────────────────────── */
+
+.card {
+  position: relative;
+  background: var(--surface);
+  border-radius: 16px;
+  box-shadow: 0 0 0 1px var(--hairline);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 0 1px var(--hairline), 0 12px 28px var(--shadow-c);
+}
+
+/* Whole-card overlay link under the real controls (the app's card pattern). */
+.cardLink {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 16px;
+}
+
+.cardUi {
+  position: relative;
+  z-index: 2;
+}
+
+/* ── Marks: gold ring = person, violet plate = show ──────────────── */
+
+.markPerson {
+  display: block;
+  border-radius: 999px;
+  padding: 2px;
+  background: linear-gradient(135deg, #947845, #ffcc5f, #e0c995);
+  flex: 0 0 auto;
+}
+
+.markShow {
+  display: block;
+  border-radius: 14px;
+  padding: 2px;
+  background: linear-gradient(135deg, #a78bfa, #7c3aed, #6d28d9);
+  flex: 0 0 auto;
+}
+
+.markSpacer {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 2px;
+  background: var(--paper);
+  overflow: hidden;
+}
+
+.markPerson .markSpacer,
+.markPerson .markFace {
+  border-radius: 999px;
+}
+
+.markShow .markSpacer {
+  border-radius: 12px;
+}
+
+.markShow .markFace {
+  border-radius: 9px;
+}
+
+.markFace {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.markInitials {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--serif);
+  font-weight: 550;
+  background: var(--placeholder);
+  color: var(--gold-ink);
+}
+
+.markShow .markInitials {
+  color: var(--accent-strong);
+}
+.nomName {
+  margin-top: 13px;
+  font-size: 17px;
+  font-weight: 550;
+  line-height: 1.25;
+  color: var(--ink);
+}
+@keyframes countTick {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.16);
+    color: var(--gold-ink);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.nomActions {
+  /* Above the whole-card overlay link so Vote and View take their own taps. */
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  margin-top: 13px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+}
+.viewLink {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gold-ink);
+}
+
+.viewLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+/* ── Rails ───────────────────────────────────────────────────────── */
+
+.railScroller {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  /* overflow-x:auto forces overflow-y to compute as "auto" too (never
+     "visible"), so a hovered card's shadow (0 12px 28px, plus its own -2px
+     lift) needs real top/bottom room or it hard-clips instead of softening
+     out. Pure additive space, no matching margin — vertical margins between
+     block siblings can collapse unpredictably, unlike horizontal ones.
+     Deliberately NOT mirrored left/right: an earlier version bled 20px past
+     the container on both sides for the same reason (first/last card's
+     shadow), but that widened the scrollport itself, so at rest the row's
+     right edge sat 20px closer to the viewport edge than every other
+     section (closer band, grid, hero) — the row visibly wasn't the same
+     width as the rest of the page. Flush edges across the whole page win
+     over fully softening the outer side of the first/last card's shadow. */
+  padding: 16px 0 36px;
+}
+
+.railScroller::-webkit-scrollbar {
+  display: none;
+}
+
+.railScroller > * {
+  scroll-snap-align: start;
+}
+
+.podCard {
+  composes: card;
+  flex: 0 0 208px;
+  padding: 20px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.podCard .markShow {
+  width: 86px;
+  height: 86px;
+}
+
+.podCard .markInitials {
+  font-size: 24px;
+}
+
+.podName {
+  margin-top: 12px;
+  font-size: 15px;
+  font-weight: 550;
+  line-height: 1.3;
+  color: var(--ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.podFact {
+  margin-top: 5px;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.spkCard {
+  composes: card;
+  flex: 0 0 168px;
+  padding: 20px 14px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.spkCard .markPerson {
+  width: 84px;
+  height: 84px;
+}
+
+.spkCard .markInitials {
+  font-size: 24px;
+}
+.qCard {
+  composes: card;
+  flex: 0 0 300px;
+  padding: 18px 18px 16px;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.qText {
+  font-size: 15.5px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.qVotes {
+  margin-top: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--gold-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.qWho {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--hairline);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.qWho .markPerson,
+.qWho .markShow {
+  width: 30px;
+  height: 30px;
+}
+
+.qWho .markSpacer {
+  padding: 1px;
+}
+
+/* At 30px the base 14px plate radius reads as a circle — a show must stay a
+   purple SQUARE at every size, so small marks scale their radii down. */
+.qWho .markShow {
+  border-radius: 9px;
+}
+
+.qWho .markShow .markSpacer {
+  border-radius: 7px;
+}
+
+.qWho .markShow .markFace {
+  border-radius: 5px;
+}
+
+.qWho .markInitials {
+  font-size: 10px;
+}
+
+.qWhoText {
+  min-width: 0;
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: var(--body-c);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.qWhoText strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* ── Closer band ─────────────────────────────────────────────────── */
+
+.closer {
+  position: relative;
+  margin: 64px 0 56px;
+  padding: clamp(40px, 5vw, 64px) clamp(28px, 4vw, 56px);
+  border-radius: 24px;
+  overflow: hidden;
+  /* Dark in both themes — the brand-pattern ground the arcs live on. */
+  background: #171226;
+}
+
+.closerArcs {
+  position: absolute;
+  top: -40px;
+  right: -60px;
+  pointer-events: none;
+  opacity: 0.8;
+  color: #caa85e;
+}
+
+.closerInner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* Sized so the single-line title fits even with the sidebar expanded (a vw
+   clamp can't see the sidebar, so the slope leaves margin); below 860px it
+   wraps naturally instead of shrinking into a caption. */
+.closerTitle {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(26px, 2.55vw, 40px);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: #f4eefb;
+  margin: 0;
+}
+
+@media (min-width: 861px) {
+  .closerTitle {
+    white-space: nowrap;
+  }
+}
+
+/* The rotating speaker » show pair — one whole-stage link to the nomination
+   page. Marks sit on the dark band, so their paper spacer and initials plate
+   are re-grounded to the band's surface. touch-action: pan-y lets a vertical
+   drag keep scrolling the page while a horizontal one is still read as a
+   swipe by the pointer handlers (QA-20); user-select/user-drag: none stop a
+   swipe from being eaten as a text selection or a native link drag instead. */
+.closerPairLink {
+  position: relative;
+  display: block;
+  margin-top: 28px;
+  border-radius: 16px;
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* The entrance lives on the BODY, not on the anchor. The anchor has to be a
+   stable DOM node across a rotation tick — a press whose mousedown and mouseup
+   land on two different nodes produces no click — so the keyed, remounting,
+   animated part is this wrapper inside it. */
+.closerPairBody {
+  display: block;
+  animation: pairIn 0.45s ease;
+}
+
+.closerPair {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: clamp(12px, 1.5vw, 20px);
+}
+
+.closerFig {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: clamp(120px, 11vw, 150px);
+}
+
+.closerFig .markPerson,
+.closerFig .markShow {
+  width: 96px;
+  height: 96px;
+}
+
+.closerPair .markSpacer {
+  background: #171226;
+}
+
+.closerPair .markInitials {
+  background: #241d38;
+  color: #e3bd6a;
+  font-size: 26px;
+}
+
+.closerFigName {
+  color: #f4eefb;
+  font-size: 16.5px;
+  font-weight: 550;
+  line-height: 1.25;
+}
+
+.closerFigRole {
+  color: rgba(244, 238, 251, 0.55);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.closerArrow {
+  display: flex;
+  align-items: center;
+  height: 96px;
+}
+
+.closerWant {
+  margin: 18px 0 0;
+  font-size: 14.5px;
+  color: rgba(244, 238, 251, 0.72);
+}
+
+.closerBadges {
+  justify-content: center;
+  margin-top: 6px;
+}
+
+.closerWant strong {
+  color: #f4eefb;
+  font-weight: 600;
+}
+
+/* Standing primary, always visible, on every device (QA-20). There is no
+   hover on touch, so the old center-reveal-on-hover treatment left touch
+   visitors a band that names two people and never says it can be voted on.
+   Same .btnPrimary recipe (var(--accent), see the browseCta comment below)
+   so it reads as the one action on the band. Centred by .closerInner's own
+   text-align; pointer-events: none keeps the tap passing through to the
+   stage link around it. */
+.closerVoteCta {
+  composes: btnPrimary;
+  margin-top: 22px;
+  pointer-events: none;
+}
+
+@keyframes pairIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* ── Footer wrap ─────────────────────────────────────────────────── */
+
+.footerWrap {
+  border-top: 1px solid var(--hairline);
+}
+
+@media (max-width: 720px) {
+  .container {
+    padding: 0 20px;
+  }
+
+  .hero {
+    padding-top: 40px;
+  }
+
+  .toolbarRow {
+    flex-wrap: wrap;
+  }
+
+  /* Search on its own row (tucked behind the bar like before: 58.5px =
+     padding 12 + search row 44.5 + row gap 10, less the 8px gap), then
+     categories left and sort right. */
+  .toolbarOne {
+    top: calc(var(--delphi-nav-h, 58.5px) - 58.5px);
+  }
+
+  /* A grid, not a wrapping flex row: flex decides line breaks from each
+     item's natural width before any shrinking, so a long sort segment would
+     drop to a third line instead of scrolling. The grid pins it to the
+     categories row and lets it scroll inside its own cell. */
+  .toolbarOneRow {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      "search search"
+      "cat end";
+    row-gap: 10px;
+    column-gap: 10px;
+  }
+
+  .toolbarOneRow .sortSeg {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .toolbarOneRow .sortSeg::-webkit-scrollbar {
+    display: none;
+  }
+
+  .toolbarOneRow .sortSegBtn {
+    flex: 0 0 auto;
+    padding: 6px 10px;
+    white-space: nowrap;
+  }
+
+  .searchWrap {
+    max-width: none;
+  }
+
+  .filterRow {
+    flex-wrap: wrap;
+  }
+
+  /* Trending now is a horizontal snap rail on mobile (Ankit, 2026-08-04),
+     edge-bleeding past the container padding like the landing's mobile rail.
+     The rail owns its overflow, so the page gains no horizontal scroll. */
+  .grid {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    margin-inline: -20px;
+    padding: 4px 20px 12px;
+    scroll-padding-left: 20px;
+  }
+
+  .grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .grid > * {
+    flex: 0 0 78%;
+    scroll-snap-align: start;
+  }
+
+  .closer {
+    border-radius: 18px;
+  }
+
+  .closerFig .markPerson,
+  .closerFig .markShow {
+    width: 74px;
+    height: 74px;
+  }
+
+  .closerArrow {
+    height: 74px;
+  }
+
+  .closerFigName {
+    font-size: 14.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .card:hover {
+    transform: none;
+    transition: none;
+  }
+
+  /* The card's own count-tick animation moved out with the card
+     (app/_shared/sections/nominationCard/nominationCard.module.css carries its own
+     reduced-motion guard); the closer band's entrance is what is left here.
+     It sits on .closerPairBody, not on the anchor — the anchor is deliberately
+     a stable node now, and this guard has to follow the animation. */
+  .closerPairBody {
+    animation: none;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   Browse pages (/podcasts, /speakers) — components/browse-delphi.
+   Appended as a delimited block: these pages wear this module's root
+   and compose its cards/marks, so the two surfaces cannot drift.
+   ══════════════════════════════════════════════════════════════════ */
+
+.browsePodCard {
+  composes: card;
+  padding: 24px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.browsePodCard .markShow {
+  width: 96px;
+  height: 96px;
+}
+
+.browsePodCard .markInitials {
+  font-size: 26px;
+}
+
+.browseSpkCard {
+  composes: card;
+  padding: 24px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.browseSpkCard .markPerson {
+  width: 96px;
+  height: 96px;
+}
+
+.browseSpkCard .markInitials {
+  font-size: 26px;
+}
+
+/*
+ * The browse card's primary. It used to `composes: voteBtn` from the nomination
+ * card that lived in this file; that card is components/nomination/card now, so
+ * the declarations land here rather than reaching into another module. Same
+ * measured values, including the navbar CTA's brand violet (#826bff, per Ankit).
+ */
+.browseCta {
+  composes: btnPrimary;
+  width: 100%;
+  padding: 10px 14px;
+  font-size: 13.5px;
+  border-radius: 10px;
+  background: #826bff;
+}
+
+.browseCta:hover {
+  background: #715af5;
+}
+
+/* Real momentum line ("N votes this month") — renders only when > 0. */
+.browseUp {
+  margin-top: 4px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--accent-strong);
+}
+
+/* "Searching..." inside the search pill — the browse pages ask the server now,
+   so the field says so while a request is in flight. */
+.searching {
+  flex: 0 0 auto;
+  margin-left: auto;
+  padding-left: 10px;
+  font-size: 12.5px;
+  color: var(--faint, var(--body-c));
+  white-space: nowrap;
+}
+
+/* The money badges' box on a card is GONE: a card states its pledged and
+   boosted figures as its own two rows now (components/pledges/
+   NominationCardStats), and carrying the pill as well made a money card three
+   visual grammars tall next to the vote-only card beside it. The badges live on
+   the leaderboard ROWS, which style their own box. */

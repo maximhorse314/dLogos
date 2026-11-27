@@ -1,0 +1,82 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.js
+
+# testing
+/coverage
+
+# next.js
+/.next/
+# next.config.js reads NEXT_DIST_DIR, so a second dev server on the same
+# checkout builds into .next-<name> — those are build output too.
+/.next-*/
+/out/
+
+# production
+/build
+
+# share-card previews (scripts/share-cards/preview-pledge-cards.ts)
+/.card-previews/
+
+# typescript
+*.tsbuildinfo
+.tsbuildinfo-gate
+
+# PWA build files
+/public/builds
+
+# misc
+.DS_Store
+*.swp
+*.swo
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# local env files
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+**/.env
+
+# Go build artifacts
+services/**/bin/
+services/**/*.exe
+*storybook.log
+storybook-static
+
+# Snyk Security Extension - AI Rules (auto-generated)
+.cursor/rules/snyk_rules.mdc
+
+# Claude Code local settings
+.claude/settings.local.json
+
+# Wikidata speakers import — temp source file + per-run reports
+.tmp_*.jsonl
+/imports/
+
+# Worker sub-package dependencies
+worker/node_modules/
+ops-runner/node_modules/
+
+# Sentry Config File
+.env.sentry-build-plugin
+
+# demo-mode verification screenshots
+mocks/demo/verify/shots/
+
+# Throwaway debug scripts and captured process output. Scratch, never source:
+# a WIP commit once swept 43 of these into a PR.
+*.tmp.mjs
+*_out.log
+*_err.log
+build_full.log
+
+# drizzle-kit introspection scratch (scripts/db-schema.mjs)
+db/.introspect/

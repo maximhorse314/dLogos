@@ -1,0 +1,173 @@
+<!-- @screen name="Podcast Shaper — shape the booked episode" -->
+<style>
+  .shp-head { padding: 34px 0 22px; display: flex; gap: 20px; align-items: flex-start; flex-wrap: wrap; }
+  .countdown { display: flex; gap: 10px; }
+  .countdown .cd { text-align: center; background: #14121F; color: #fff; border-radius: 10px; padding: 8px 12px; min-width: 54px; }
+  .countdown .cd .n { font-family: var(--dld-font-display); font-weight: 700; font-size: 20px; color: #FFCC5F; }
+  .countdown .cd .l { font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.55); }
+  .shp-grid { display: grid; grid-template-columns: minmax(0,1fr) 340px; gap: 28px; align-items: start; margin-top: 8px; }
+  .seg-row { display: flex; gap: 12px; padding: 13px 15px; border-top: 1px solid var(--dld-rule); align-items: center; }
+  .seg-row .drag { color: var(--dld-text-mute); cursor: grab; font-size: 15px; letter-spacing: 2px; }
+  .seg-rank { font-family: var(--dld-font-display); font-weight: 700; font-size: 13px; color: var(--dld-text-mute); width: 18px; }
+  .locked { background: linear-gradient(90deg, rgba(255,238,202,.5), transparent); border-radius: 10px; }
+  .upvote { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 42px; padding: 6px 0; border-radius: 9px;
+    background: #fff; box-shadow: inset 0 0 0 1px var(--dld-border); font-family: var(--dld-font-display); font-weight: 700; font-size: 12.5px;
+    color: var(--dld-text-soft); transition: all .15s; }
+  .upvote:hover { box-shadow: inset 0 0 0 1px #a78bfa; color: var(--dld-primary); }
+  .upvote.voted { background: rgba(130,107,255,.1); color: var(--dld-primary); box-shadow: inset 0 0 0 1px rgba(130,107,255,.35); }
+  section.blk { margin-bottom: 26px; }
+  .side-sticky { position: sticky; top: 84px; display: flex; flex-direction: column; gap: 14px; }
+  html.mobile .shp-grid { grid-template-columns: 1fr; }
+  html.mobile .side-sticky { position: static; }
+  body { padding-bottom: 60px; }
+</style>
+
+<div class="app-shell">
+  <div id="rail"></div>
+  <div class="main-col">
+    <div id="top"></div>
+    <div class="container">
+      <div id="head"></div>
+      <div class="shp-grid">
+        <div id="main"></div>
+        <aside class="side-sticky" id="side"></aside>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const { C, DB, fmtN, fmtUsd, icon, railNav, topNav, chiron, goldRing, tealHex, podMark, podShort, sourceMix, showToast, startLiveToasts } = window.LIB;
+  /* fiction: the Lily room converted — booking confirmed, records in 18 days */
+  const c = DB.campaign("lily4liberty-jre");
+  const topics = C.topics.filter(t => t.campaign === c.id).sort((a, b) => b.votes - a.votes);
+  const poll = C.polls.find(p => p.id === "poll2");
+
+  document.getElementById("rail").outerHTML = railNav("shows");
+  document.getElementById("top").outerHTML = topNav({});
+
+  document.getElementById("head").innerHTML = `
+    <div class="row gap6" style="font-size:12.5px;color:var(--dld-text-mute);margin-top:16px">Explore <span>›</span> ${c.p.name} <span>›</span> ${c.g.name} <span>›</span> <span style="color:var(--dld-text-soft);font-weight:500">Shaper</span></div>
+    <div class="shp-head">
+      ${goldRing(c.g.initials, 66)}
+      <div style="flex:1;min-width:280px">
+        <div class="row gap10" style="flex-wrap:wrap">
+          <h1 class="type-h4">Shape the episode</h1>
+          <span class="badge badge-live"><span class="live-dot" style="width:6px;height:6px"></span> Booking confirmed</span>
+        </div>
+        <div style="font-size:14px;color:var(--dld-text-mute);margin-top:5px">
+          <strong style="font-family:var(--dld-font-display);color:var(--dld-text-soft)">${c.g.name} → ${c.p.name}</strong> · records Aug 2 ·
+          the crowd got this booked with <span class="tnum" style="color:#946c12;font-weight:600">${fmtN(c.votes)} signatures + ${fmtUsd(c.pledgedUsd + c.boostUsd)}</span>
+        </div>
+        <p class="type-bodyS" style="color:var(--dld-text-mute);margin-top:8px;max-width:540px">Now the room writes the run-of-show: rank topics, load questions, lock segments with pledges.</p>
+      </div>
+      <div class="countdown">
+        <div class="cd"><div class="n tnum">18</div><div class="l">days</div></div>
+        <div class="cd"><div class="n tnum">06</div><div class="l">hrs</div></div>
+        <div class="cd"><div class="n tnum">42</div><div class="l">min</div></div>
+      </div>
+    </div>`;
+
+  document.getElementById("main").innerHTML = `
+    <section class="blk">
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:12px">
+        <div><div class="eyebrow" style="margin-bottom:6px">Vote-ranked · updates live</div><h2 class="sec-title">Segment board</h2></div>
+        <span class="type-captionS" style="color:var(--dld-text-mute)">top segments make the host's brief</span>
+      </div>
+      <div class="card" style="padding:4px 0">
+        ${topics.map((t, i) => `
+          <div class="seg-row ${i === 0 ? "locked" : ""}">
+            <span class="drag">⋮⋮</span><span class="seg-rank">${i + 1}</span>
+            <button class="upvote js-up" data-votes="${t.votes}">${icon("up", 12, 2.4)}<span class="uv tnum">${t.votes}</span></button>
+            <div style="flex:1;min-width:180px">
+              <div style="font-size:14px;font-weight:500;line-height:1.4">${t.text}</div>
+              <div class="row gap8" style="margin-top:3px">
+                <span class="node-chip ${t.type === "question" ? "node-host" : "node-sponsor"}" style="text-transform:none;letter-spacing:.02em">${t.type}</span>
+                ${i === 0 ? `<span class="badge badge-gold" style="height:20px;font-size:10.5px">🔒 SEGMENT LOCKED — ${fmtUsd(500)} pledged</span>` : `<span class="type-captionS" style="color:var(--dld-text-mute)">${t.comments} comments</span>`}
+              </div>
+            </div>
+            ${i !== 0 ? `<button class="btn btn-xs btn-gold js-lock"><span class="gleam"></span><span class="lbl">${icon("zap", 11, 2)} Lock it</span></button>` : ""}
+          </div>`).join("")}
+      </div>
+      <div class="row gap10" style="margin-top:14px">
+        <input class="field" placeholder="Add a topic or question for the booked episode…" style="flex:1">
+        <button class="btn btn-md btn-secondary js-add"><span class="lbl">Suggest</span></button>
+      </div>
+    </section>
+
+    <section class="blk">
+      <div class="eyebrow" style="margin-bottom:6px">Community poll</div>
+      <h2 class="sec-title" style="margin-bottom:12px">Format call</h2>
+      <div class="card" style="padding:18px">
+        <div class="type-h6" style="margin-bottom:12px">${poll.question.replace("a Saylor episode", "this episode")}</div>
+        <div class="poll" id="poll">
+          ${poll.options.map((o, i) => `<button class="poll-option ${i === 0 ? "leading" : ""}" data-pct="${o.pct}"><span class="po-fill"></span><span class="po-label">${o.label}</span><span class="po-pct">${o.pct}%</span></button>`).join("")}
+        </div>
+        <div class="poll-meta" style="margin-top:10px"><span>${fmtN(poll.votes)} votes</span><span>·</span><span>host sees the split</span></div>
+      </div>
+    </section>
+
+    <section class="blk">
+      <div class="eyebrow" style="margin-bottom:6px">Draft run-of-show</div>
+      <h2 class="sec-title" style="margin-bottom:12px">What the host will see</h2>
+      <div class="card card-paper" style="padding:18px">
+        ${topics.slice(0, 3).map((t, i) => `
+          <div class="row gap12" style="padding:9px 0;${i ? "border-top:1px solid var(--dld-rule)" : ""}">
+            <span class="mono-label" style="min-width:66px">SEG ${i + 1} · ${["0:00", "0:45", "1:40"][i]}</span>
+            <span style="font-size:13.5px;color:var(--dld-text-soft);flex:1">${t.text}</span>
+            <span class="tnum type-captionS" style="color:var(--dld-text-mute)">${fmtN(t.votes)} ✍</span>
+          </div>`).join("")}
+        <div class="type-captionS" style="color:var(--dld-text-mute);margin-top:10px">Auto-compiled from the board · refreshed nightly until record day</div>
+      </div>
+    </section>`;
+
+  document.getElementById("side").innerHTML = `
+    <div class="card" style="padding:18px">
+      <div class="mono-label" style="margin-bottom:10px">Rally the record</div>
+      <p style="font-family:var(--dld-font-serif);font-style:italic;font-size:16px;line-height:1.45;color:var(--dld-text-soft);margin-bottom:12px">“The booking is real. Now make the questions unmissable.”</p>
+      <button class="btn btn-md btn-dark js-rally" style="width:100%"><span class="lbl">${icon("share", 14, 2)} Make your card</span></button>
+      <div class="row gap8" style="margin-top:10px;justify-content:center">
+        <span class="type-captionS" style="color:var(--dld-text-mute)">288 cards posted this week</span>
+      </div>
+    </div>
+    <div class="card" style="padding:18px">
+      <div class="mono-label" style="margin-bottom:10px">Segment pledges</div>
+      <p class="type-bodyS" style="color:var(--dld-text-mute);margin-bottom:12px">Lock a topic into the brief — released only if the segment airs.</p>
+      <div class="row" style="justify-content:space-between;padding:8px 0;border-top:1px solid var(--dld-rule)">
+        <span class="type-bodyS">🔒 Mao warning signs</span><strong class="tnum" style="font-family:var(--dld-font-display);color:#946c12">${fmtUsd(500)}</strong>
+      </div>
+      <div class="row" style="justify-content:space-between;padding:8px 0;border-top:1px solid var(--dld-rule)">
+        <span class="type-bodyS">Social-credit playbook</span><span class="type-captionS" style="color:var(--dld-text-mute)">${fmtUsd(340)} of ${fmtUsd(500)}</span>
+      </div>
+      <div class="bar" style="margin-top:8px"><div class="fill gold" style="width:68%"></div></div>
+      <button class="btn btn-sm btn-gold" style="width:100%;margin-top:12px"><span class="gleam"></span><span class="lbl">${icon("zap", 12, 2)} Pledge to a segment</span></button>
+    </div>
+    <div class="card card-paper" style="padding:16px">
+      <div class="mono-label" style="margin-bottom:8px">Room vitals</div>
+      <div class="row" style="justify-content:space-between;padding:6px 0"><span class="type-bodyS" style="color:var(--dld-text-mute)">Shapers active</span><strong class="tnum" style="font-family:var(--dld-font-display)">214</strong></div>
+      <div class="row" style="justify-content:space-between;padding:6px 0;border-top:1px solid var(--dld-rule)"><span class="type-bodyS" style="color:var(--dld-text-mute)">Topic votes</span><strong class="tnum" style="font-family:var(--dld-font-display)">${fmtN(topics.reduce((s, t) => s + t.votes, 0))}</strong></div>
+      <div style="padding-top:10px;border-top:1px solid var(--dld-rule);margin-top:4px">
+        <div class="mono-label" style="margin-bottom:6px">Where shapers come from</div>
+        ${sourceMix(c)}
+      </div>
+    </div>`;
+
+  /* interactions */
+  document.addEventListener("click", (e) => {
+    const up = e.target.closest(".js-up");
+    if (up && !up.classList.contains("voted")) { up.classList.add("voted"); up.querySelector(".uv").textContent = +up.dataset.votes + 1; }
+    if (e.target.closest(".js-lock")) showToast("Segment pledge started — released only if it airs");
+    if (e.target.closest(".js-rally")) showToast("Card copied — the record date sells itself");
+    if (e.target.closest(".js-add")) showToast("Added to the board — the room votes on it now");
+  });
+  const pollEl = document.getElementById("poll");
+  requestAnimationFrame(() => setTimeout(() => pollEl.querySelectorAll(".poll-option").forEach(o => o.querySelector(".po-fill").style.width = o.dataset.pct + "%"), 150));
+  pollEl.addEventListener("click", (e) => { const o = e.target.closest(".poll-option"); if (!o) return;
+    pollEl.querySelectorAll(".poll-option").forEach(x => x.classList.remove("chosen")); o.classList.add("chosen"); showToast("Format vote counted"); });
+  document.body.insertAdjacentHTML("beforeend", chiron());
+  startLiveToasts([
+    { initials: "SA", text: "<strong>Sofia</strong> locked $150 on the social-credit segment" },
+    { initials: "JM", text: "<strong>Jake</strong> upvoted “what would you have done?”" },
+    { initials: "CW", text: "<strong>Chen</strong> posted a rally card to r/JoeRogan" },
+  ]);
+</script>

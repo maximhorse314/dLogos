@@ -1,0 +1,205 @@
+<!-- @screen name="Explore" -->
+<style>
+  .hero { padding: 64px 0 40px; }
+  .hero .type-h1 { max-width: 720px; }
+  .stat-strip { display: flex; gap: 40px; margin-top: 34px; flex-wrap: wrap; }
+  .stat-strip .stat .num { font-family: var(--dld-font-display); font-weight: 700; font-size: 30px; letter-spacing: -.01em; }
+  .stat-strip .stat .lbl { font-size: 12.5px; color: var(--dld-text-mute); margin-top: 2px; }
+  .ticker-band { border-top: 1px solid var(--dld-rule); border-bottom: 1px solid var(--dld-rule); padding: 9px 0; background: rgba(255,255,255,.5); }
+  .spotlight { border-radius: 18px; background: linear-gradient(135deg, #1E1252 0%, #311C83 78%, #45278f 100%); color: #fff; padding: 34px 36px; position: relative; overflow: hidden; }
+  .spotlight::after { content: ""; position: absolute; right: -80px; top: -80px; width: 320px; height: 320px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,204,95,.22), transparent 65%); }
+  .spotlight .sq { font-family: var(--dld-font-serif); font-style: italic; font-weight: 500; font-size: 27px; line-height: 1.35; max-width: 560px; }
+  .rooms-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; }
+  .cat-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .cat-chip { font-family: var(--dld-font-display); font-weight: 500; font-size: 13px; padding: 7px 14px; border-radius: 9999px;
+    background: #fff; box-shadow: inset 0 0 0 1px var(--dld-border); color: var(--dld-text-soft); transition: all .15s; }
+  .cat-chip:hover { box-shadow: inset 0 0 0 1px #a78bfa; }
+  .cat-chip.active { background: #14121F; color: #fff; box-shadow: none; }
+  .cause-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; }
+  .cause-card { padding: 16px; display: flex; gap: 12px; align-items: flex-start; }
+  .cause-card .ci { font-size: 22px; width: 40px; height: 40px; border-radius: 10px; background: var(--dld-news-wash); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .queue-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+  .queue-row { display: flex; align-items: center; gap: 8px; padding: 7px 0; border-top: 1px solid var(--dld-rule); font-size: 13.5px; }
+  .cta-band { border-radius: 18px; padding: 30px 34px; }
+  section.block { margin: 46px 0; }
+  body { padding-bottom: 60px; }
+  html.mobile .hero { padding: 38px 0 26px; }
+  html.mobile .stat-strip { gap: 20px; }
+  html.mobile .spotlight { padding: 24px 20px; }
+  html.mobile section.block { margin: 34px 0; }
+</style>
+
+<div class="app-shell">
+  <div id="rail"></div>
+  <div class="main-col">
+    <div id="top"></div>
+    <div class="ticker-band"><div class="ticker"><div class="ticker-track" id="tick"></div></div></div>
+
+    <div class="container">
+      <section class="hero">
+        <div class="eyebrow" style="margin-bottom:14px">Fan-run campaign rooms · live now</div>
+        <h1 class="type-h1">The internet decides<br>who talks next.</h1>
+        <p class="type-subheadline" style="max-width:600px;margin-top:16px;color:var(--dld-text-soft)">
+          Nominate a guest, sign in public, put conditional money on the table.
+          When a room gets loud enough, the episode gets booked.
+        </p>
+        <div class="row gap12" style="margin-top:26px">
+          <button class="btn btn-lg btn-primary"><span class="gleam"></span><span class="lbl">Start a campaign</span></button>
+          <button class="btn btn-lg btn-ghost"><span class="lbl">Browse the rooms ↓</span></button>
+        </div>
+        <div class="stat-strip" id="stats"></div>
+      </section>
+
+      <section class="block" id="spotlight"></section>
+
+      <section class="block">
+        <div id="rooms-head"></div>
+        <div class="cat-chips" id="cats" style="margin-bottom:20px"></div>
+        <div class="rooms-grid" id="rooms"></div>
+      </section>
+
+      <section class="block">
+        <div id="causes-head"></div>
+        <div class="cause-grid" id="causes"></div>
+      </section>
+
+      <section class="block">
+        <div id="queues-head"></div>
+        <div class="queue-grid" id="queues"></div>
+      </section>
+
+      <section class="block">
+        <div class="card-ink cta-band row" style="gap:24px;flex-wrap:wrap">
+          <div style="flex:1;min-width:260px">
+            <div class="eyebrow" style="color:rgba(255,255,255,.55);margin-bottom:8px">Your turn</div>
+            <div class="type-h4" style="color:#fff">Someone you'd cross the internet to hear?</div>
+            <p class="type-bodyS" style="color:rgba(255,255,255,.65);margin-top:8px;max-width:460px">Open a room. Make the case. We'll bring the crowd, the capital, and the megaphone.</p>
+          </div>
+          <button class="btn btn-lg btn-gold"><span class="gleam"></span><span class="lbl">Start a campaign</span></button>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script>
+  const { C, DB, fmtN, fmtUsd, icon, roomCard, railNav, topNav, chiron, startLiveToasts, countUpAll, wireVotes, pledgeMeter, goldRing, podMark, podShort, showToast } = window.LIB;
+
+  document.getElementById("rail").outerHTML = railNav("explore");
+  document.getElementById("top").outerHTML = topNav({});
+
+  /* ticker: recent capital + signatures */
+  const fanName = (id) => { const f = C.fans.find(x => x.id === id); return f ? f.name.split(" ")[0] + " " + f.name.split(" ")[1][0] + "." : "A fan"; };
+  const tickItems = C.pledges.slice(0, 8).map(p => {
+    const c = DB.campaign(p.campaign);
+    const who = p.org ? DB.orgs[p.org].name : fanName(p.fan);
+    return `<span class="ticker-item"><span class="live-dot" style="width:6px;height:6px"></span> <strong>${who}</strong> ${p.type === "boost" ? "boosted" : "pledged"} ${fmtUsd(p.amountUsd)} → ${c.g.name} · ${podShort(c.p)}</span>`;
+  });
+  document.getElementById("tick").innerHTML = [...tickItems, ...tickItems].join("");
+
+  /* stats */
+  const totVotes = C.campaigns.reduce((s, c) => s + c.votes, 0);
+  const totUsd = C.campaigns.reduce((s, c) => s + c.pledgedUsd + c.boostUsd, 0);
+  document.getElementById("stats").innerHTML = [
+    [totVotes, "public signatures live"],
+    [C.campaigns.length, "rooms open right now"],
+    [totUsd, "pledged if episodes air", true],
+    [C.causes.length, "causes funded by rooms"],
+  ].map(([n, l, usd]) => `<div class="stat"><div class="num tnum" ${usd ? `>` : `data-countup="${n}">0`}${usd ? fmtUsd(n) : ""}</div><div class="lbl">${l}</div></div>`).join("");
+
+  /* spotlight — the featured room */
+  const sp = DB.campaigns().find(c => c.spotlight);
+  const spTopic = C.topics.find(t => t.campaign === sp.id && t.type === "question");
+  document.getElementById("spotlight").innerHTML = `
+    <div class="spotlight">
+      <div class="row gap10" style="margin-bottom:18px">
+        <span class="badge badge-violet" style="background:rgba(255,255,255,.14);color:#fff">Spotlight room</span>
+        <span class="badge" style="background:rgba(255,204,95,.18);color:#FFD880">${fmtUsd(sp.pledgedUsd + sp.boostUsd)} on the table</span>
+        <span class="row gap6 mla" style="font-size:12.5px;color:rgba(255,255,255,.6)"><span class="live-dot gold"></span> boost window live</span>
+      </div>
+      <div class="row" style="gap:28px;flex-wrap:wrap;position:relative;z-index:1">
+        <div style="flex:1;min-width:300px">
+          <div class="row gap12" style="margin-bottom:14px">
+            ${goldRing(sp.g.initials, 56)}
+            <div>
+              <div style="font-family:var(--dld-font-display);font-weight:700;font-size:20px">${sp.g.name} → ${sp.p.name}</div>
+              <div style="font-size:13px;color:rgba(255,255,255,.6);margin-top:2px">${sp.g.bio}</div>
+            </div>
+          </div>
+          <p class="sq">“${spTopic.text}” <span style="font-family:var(--dld-font-display);font-style:normal;font-weight:500;font-size:13px;color:rgba(255,255,255,.55)">— the room's top question, ${fmtN(spTopic.votes)} votes</span></p>
+        </div>
+        <div style="width:320px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:18px">
+          ${pledgeMeter(sp, { pulse: true })}
+          <div class="row gap8" style="margin-top:14px">
+            <button class="btn btn-md btn-gold js-vote" data-room="${sp.id}" style="flex:1"><span class="gleam"></span><span class="lbl">Sign this one</span></button>
+            <button class="btn btn-md" style="background:rgba(255,255,255,.12);color:#fff"><span class="lbl">${icon("share", 15)}</span></button>
+          </div>
+        </div>
+      </div>
+    </div>`;
+
+  /* rooms grid + category filter */
+  document.getElementById("rooms-head").innerHTML = `
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:16px">
+      <div><div class="eyebrow" style="margin-bottom:7px">Live campaigns · synced from Orchestrator</div>
+      <h2 class="sec-title">Rooms heating up</h2></div>
+      <span class="type-linkS">All ${fmtN(C.podcasts.reduce((s,p)=>s+p.nominations,0))} rooms →</span>
+    </div>`;
+  const cats = ["All", ...new Set(C.podcasts.flatMap(p => p.categories))];
+  document.getElementById("cats").innerHTML = cats.map((c, i) => `<button class="cat-chip ${i === 0 ? "active" : ""}" data-cat="${c}">${c}</button>`).join("");
+  const order = { surging: 0, "closing-in": 1, spotlight: 2, steady: 3, early: 4 };
+  const rooms = DB.campaigns().sort((a, b) => order[a.status] - order[b.status]);
+  document.getElementById("rooms").innerHTML = rooms.map(roomCard).join("");
+  document.getElementById("cats").addEventListener("click", (e) => {
+    const chip = e.target.closest(".cat-chip"); if (!chip) return;
+    document.querySelectorAll(".cat-chip").forEach(c => c.classList.remove("active"));
+    chip.classList.add("active");
+    const cat = chip.dataset.cat;
+    document.querySelectorAll(".room-card").forEach(rc => {
+      rc.style.display = (cat === "All" || rc.dataset.cats.split("|").includes(cat)) ? "" : "none";
+    });
+  });
+
+  /* causes */
+  document.getElementById("causes-head").innerHTML = `
+    <div style="margin-bottom:16px"><div class="eyebrow" style="margin-bottom:7px">Conversation with consequences</div>
+    <h2 class="sec-title">Causes funded by rooms</h2></div>`;
+  document.getElementById("causes").innerHTML = C.causes.map(cz => {
+    const backing = C.campaigns.filter(c => c.cause === cz.id).length;
+    return `<div class="card card-hover cause-card">
+      <div class="ci">${cz.icon}</div>
+      <div style="flex:1"><div style="font-family:var(--dld-font-display);font-weight:600;font-size:14.5px">${cz.name}</div>
+      <div class="type-captionS" style="color:var(--dld-text-mute);margin-top:2px">${cz.blurb}</div>
+      <div class="row gap10" style="margin-top:8px"><span class="badge badge-gold" style="height:22px;font-size:11px">${fmtUsd(cz.raisedUsd)} raised</span>
+      ${backing ? `<span class="type-captionS" style="color:var(--dld-text-mute)">${backing} room${backing > 1 ? "s" : ""} backing</span>` : ""}</div></div>
+    </div>`;
+  }).join("");
+
+  /* next-guest queues */
+  document.getElementById("queues-head").innerHTML = `
+    <div style="margin-bottom:16px"><div class="eyebrow" style="margin-bottom:7px">Next guests</div>
+    <h2 class="sec-title">Every show's queue, ranked by the crowd</h2></div>`;
+  document.getElementById("queues").innerHTML = C.podcasts.map(p => {
+    const q = (C.nextGuests[p.id] || []).map(id => DB.campaign(id));
+    if (!q.length) return "";
+    return `<div class="card" style="padding:16px">
+      <div class="row gap10" style="margin-bottom:8px">${podMark(podShort(p), 40)}
+        <div style="flex:1;min-width:0"><div style="font-family:var(--dld-font-display);font-weight:600;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${p.name}</div>
+        <div class="type-captionS" style="color:var(--dld-text-mute)">${fmtN(p.nominations)} nominations all-time</div></div></div>
+      ${q.map((c, i) => `<div class="queue-row"><span class="mono-label" style="width:18px">${i + 1}</span>${goldRing(c.g.initials, 26)}
+        <span style="font-family:var(--dld-font-display);font-weight:500;flex:1">${c.g.name}</span>
+        <span class="tnum" style="font-size:12px;color:var(--dld-text-mute)">${fmtN(c.votes)} ✍</span></div>`).join("")}
+    </div>`;
+  }).join("");
+
+  /* liveliness */
+  document.body.insertAdjacentHTML("beforeend", chiron());
+  const feed = C.pledges.filter(p => p.fan).map(p => {
+    const f = C.fans.find(x => x.id === p.fan), c = DB.campaign(p.campaign);
+    return { initials: f.initials, text: `<strong>${f.name.split(" ")[0]}</strong> ${p.type === "boost" ? "boosted" : "pledged"} ${fmtUsd(p.amountUsd)} → ${c.g.name}` };
+  });
+  startLiveToasts(feed);
+  countUpAll();
+  wireVotes();
+</script>

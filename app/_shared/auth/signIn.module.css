@@ -1,0 +1,255 @@
+/*
+ * The sign-in sheet: the landing's sign-in look (paper surface, Author display,
+ * hairline fields), in its own small module. It used to arrive through
+ * landing.module.css (~117 KB) on the nav and through the shadcn dialog on
+ * pages. Light only: sign-in is shown to signed-out visitors, who are pinned
+ * to light (app/providers.tsx).
+ */
+
+.overlay {
+  --paper: #fbf6f0;
+  --surface: #f5efe7;
+  --btn2: #efe7dc;
+  --ink: #251633;
+  --body-c: #6e6577;
+  --faint: #6f677e;
+  --accent: #826bff;
+  --accent-strong: #5b41d6;
+  --accent-glow: rgba(130, 107, 255, 0.39);
+  --hairline: rgba(126, 114, 135, 0.24);
+  --danger: #b3261e;
+
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(37, 22, 51, 0.34);
+  backdrop-filter: blur(3px);
+  font-family: var(--font-author, "Author"), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  animation: fade 0.18s ease both;
+}
+
+.sheet {
+  position: relative;
+  width: min(430px, 100%);
+  max-height: calc(100dvh - 40px);
+  overflow-y: auto;
+  padding: 34px 32px 30px;
+  border-radius: 20px;
+  background: var(--paper);
+  box-shadow: 0 24px 60px -24px rgba(37, 22, 51, 0.35);
+  text-align: left;
+  color: var(--ink);
+  animation: rise 0.26s cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+.close {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  line-height: 1;
+  color: var(--faint);
+  transition: background-color 0.18s, color 0.18s;
+}
+
+.close:hover {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.title {
+  margin: 0;
+  padding-right: 28px;
+  font-family: var(--font-author, "Author"), "Iowan Old Style", Georgia, serif;
+  font-weight: 500;
+  font-size: 27px;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.sub {
+  margin: 9px 0 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--body-c);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 22px;
+}
+
+.label {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--faint);
+}
+
+.input {
+  width: 100%;
+  height: 46px;
+  padding: 0 14px;
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px rgba(126, 114, 135, 0.34);
+  color: var(--ink);
+  font-size: 15px;
+  transition: box-shadow 0.18s;
+}
+
+.input::placeholder {
+  color: var(--faint);
+}
+
+.input:focus {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  border-radius: 12px;
+  padding: 12px 18px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition-property: transform, background-color, box-shadow, color;
+  transition-duration: 0.18s;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.primary {
+  composes: btn;
+  composes: gradient-btn from global;
+  margin-top: 6px;
+  background: rgba(130, 107, 255, 0.91);
+  color: #fff;
+  box-shadow: 0 0 8px 0 var(--accent-glow);
+}
+
+.primary:hover:not(:disabled) {
+  background: rgba(109, 40, 217, 0.96);
+  box-shadow: 0 0 14px 0 var(--accent-glow);
+}
+
+.secondary {
+  composes: btn;
+  background: var(--btn2);
+  color: var(--ink);
+}
+
+.secondary:hover:not(:disabled) {
+  background: #e9e0d2;
+}
+
+/* Inside the button, so it is part of its accessible name and takes the
+   button's own text colour on either variant. */
+.lastUsed {
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 500;
+  background: color-mix(in srgb, currentColor 16%, transparent);
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0 16px;
+  font-size: 12.5px;
+  color: var(--faint);
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--hairline);
+}
+
+.providers {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.otp {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.textLink {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.textLink:hover {
+  color: var(--accent-strong);
+}
+
+.error {
+  margin: 16px 0 0;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--danger);
+}
+
+@media (max-width: 480px) {
+  .sheet {
+    padding: 30px 22px 26px;
+  }
+
+  .title {
+    font-size: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay,
+  .sheet {
+    animation: none;
+  }
+}

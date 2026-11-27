@@ -1,0 +1,35 @@
+import { z } from "zod";
+import { guardRequest, preflight, routeHeaders, toResponse, type RouteGuardConfig } from "@/lib/guard";
+import { callService } from "@/lib/services/callService";
+import { listSitemapGuests } from "@/services/discovery";
+
+const NoQuery = z.object({});
+/** For crawlers: no CORS, no origin or bot check, the crawler budget. */
+const CONFIG: RouteGuardConfig<typeof NoQuery> = { schema: NoQuery, methods: ["GET", "HEAD"], cors: false, origin: false, bots: false, limit: { key: "/api/sitemap-guests.xml", max: 120 } };
+const baseUrl = () => process.env.NEXT_PUBLIC_SITE_URL || process.env.NEXT_PUBLIC_BASE_URL || "https://dlogos.xyz";
+const XML = { "Content-Type": "text/xml", "Cache-Control": "public, s-maxage=1200, stale-while-revalidate=600" };
+
+export const OPTIONS = (request: Request) => preflight(request, CONFIG);
+
+/** GET /sitemap-guests.xml: every nomination page by its canonical address (`services/discovery`). */
+export async function GET(request: Request) {
+  try {
+    const { headers } = await guardRequest(request, CONFIG);
+    const { data: pairs } = await callService(listSitemapGuests, {});
+    const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pairs
+      .map(
+        (pair) => `
+  <url>
+    <loc>${baseUrl()}/podcasts/${pair.podcastSlug}/guests/${pair.nomineeSlug}</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>`,
+      )
+      .join("")}
+</urlset>`;
+    return new Response(xml, { headers: { ...Object.fromEntries(headers), ...XML } });
+  } catch (error) {
+    return toResponse(error, { headers: routeHeaders(request, CONFIG) });
+  }
+}

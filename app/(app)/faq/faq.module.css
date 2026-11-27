@@ -1,0 +1,42 @@
+/*
+ * /faq's page root: the landing's `.root` (app/(app)/(home)/_components/landing/landing.module.css),
+ * cut to what this page renders: the tokens the FAQ block and this root read, light and dark,
+ * and the root's own rules, values verbatim. If the landing's palette moves, move these with it.
+ */
+.root {
+  --paper: #fbf6f0;
+  --ink: #251633;
+  --ink-muted: #7e7287;
+  --body-c: #6e6577;
+  --accent: #826bff;
+  --hairline: rgba(52, 34, 73, 0.1);
+  --serif: var(--font-author, "Author"), "Iowan Old Style", Georgia, serif;
+  --sans: var(--font-author, "Author"), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  font-family: var(--sans);
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  font-size: 16px;
+  line-height: 1.5;
+  min-height: 100vh;
+  min-height: 100dvh;
+  color-scheme: light;
+  padding-bottom: 110px;
+}
+
+:global(.dark) .root {
+  --paper: #0e0b16;
+  --ink: #f1ecf7;
+  --ink-muted: #a89dba;
+  --body-c: #b5abc6;
+  --accent: #826bff;
+  --hairline: rgba(255, 255, 255, 0.1);
+  color-scheme: dark;
+}
+
+.root *,
+.root *::before,
+.root *::after {
+  box-sizing: border-box;
+}

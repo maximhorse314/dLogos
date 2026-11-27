@@ -1,0 +1,186 @@
+<!-- @screen name="Start a Campaign" -->
+<style>
+  .sac-wrap { max-width: 960px; margin: 0 auto; padding: 36px 24px 90px; }
+  .sac-grid { display: grid; grid-template-columns: minmax(0,1fr) 340px; gap: 30px; align-items: start; }
+  section[data-scene] { display: none; }
+  section[data-scene].on { display: block; animation: fadeUp .5s cubic-bezier(.16,1,.3,1) both; }
+  .who-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  .pick { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 16px 10px 13px;
+    border-radius: 14px; background: #fff; border: 1.5px solid var(--dld-border); cursor: pointer; transition: all .16s; text-align: center; }
+  .pick:hover { border-color: #a78bfa; transform: translateY(-2px); }
+  .pick.sel { border-color: var(--dld-primary); box-shadow: 0 0 0 3px rgba(130,107,255,.16); background: #faf8ff; }
+  .pick .pk-name { font-family: var(--dld-font-display); font-weight: 600; font-size: 13px; line-height: 1.25; }
+  .pick .pk-sub { font-size: 10.5px; color: var(--dld-text-mute); }
+  .starter { display: inline-flex; font-family: var(--dld-font-body); font-size: 12.5px; padding: 7px 12px; border-radius: 9999px;
+    background: var(--dld-surface-deep); color: var(--dld-text-soft); cursor: pointer; transition: all .15s; }
+  .starter:hover { background: #eae4d6; }
+  .starter.sel { background: #14121F; color: #fff; }
+  .preview-rail { position: sticky; top: 84px; }
+  .sac-foot { display: flex; gap: 12px; margin-top: 24px; }
+  html.mobile .sac-grid { grid-template-columns: 1fr; }
+  html.mobile .preview-rail { position: static; }
+  html.mobile .sac-wrap { padding: 22px 16px 100px; }
+  html.mobile .who-grid { grid-template-columns: repeat(2, 1fr); }
+</style>
+
+<div class="app-shell">
+  <div id="rail"></div>
+  <div class="main-col">
+    <div id="top"></div>
+    <div class="sac-wrap">
+      <div class="eyebrow" style="margin-bottom:8px">Start a campaign</div>
+      <div class="type-h3" style="margin-bottom:6px">Open a room. Bring the crowd.</div>
+      <p class="type-bodyS" style="color:var(--dld-text-mute);margin-bottom:22px">Three choices and the room is live — the case can grow after launch.</p>
+      <div class="stepper" id="stepper" style="margin-bottom:26px">
+        <div class="step active"><span class="step-num">1</span><span class="step-lbl">Who</span></div><div class="step-link"></div>
+        <div class="step"><span class="step-num">2</span><span class="step-lbl">Which show</span></div><div class="step-link"></div>
+        <div class="step"><span class="step-num">3</span><span class="step-lbl">The case</span></div><div class="step-link"></div>
+        <div class="step"><span class="step-num">4</span><span class="step-lbl">Launch</span></div>
+      </div>
+      <div class="sac-grid">
+        <div>
+          <section data-scene="who" class="on" id="sc-who"></section>
+          <section data-scene="show" id="sc-show"></section>
+          <section data-scene="case" id="sc-case"></section>
+          <section data-scene="launch" id="sc-launch"></section>
+        </div>
+        <aside class="preview-rail" id="preview"></aside>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const { C, DB, fmtN, icon, railNav, topNav, goldRing, podMark, podShort, pledgeMeter, showToast } = window.LIB;
+  const draft = { guestId: null, custom: null, showId: null, caseText: "", starters: new Set(), cause: null };
+
+  document.getElementById("rail").outerHTML = railNav("explore");
+  document.getElementById("top").outerHTML = topNav({});
+
+  const freshGuests = ["vaclavsmil", "karlfriston", "leemonbaird", "shreyasdoshi", "anandmahindra", "lily4liberty"];
+  document.getElementById("sc-who").innerHTML = `
+    <div class="type-h5" style="margin-bottom:4px">Who should be on the mic?</div>
+    <p class="type-bodyS" style="color:var(--dld-text-mute);margin-bottom:14px">Anyone with something to say. Pick or type.</p>
+    <input class="field" id="who-input" placeholder="Name or @handle — e.g. @naval" style="margin-bottom:14px">
+    <div class="who-grid">
+      ${freshGuests.map(id => { const g = DB.guests[id]; return `<div class="pick" data-guest="${id}">
+        ${goldRing(g.initials, 48)}<span class="pk-name">${g.name}</span><span class="pk-sub">${g.tags.slice(0, 2).join(" · ")}</span></div>`; }).join("")}
+    </div>
+    <div class="sac-foot"><button class="btn btn-md btn-primary mla js-to" data-to="show"><span class="gleam"></span><span class="lbl">Next: pick the show</span></button></div>`;
+
+  document.getElementById("sc-show").innerHTML = `
+    <div class="type-h5" style="margin-bottom:4px">Which mic should it be?</div>
+    <p class="type-bodyS" style="color:var(--dld-text-mute);margin-bottom:14px">Pick the show whose audience needs this conversation.</p>
+    <div class="who-grid">
+      ${C.podcasts.map(p => `<div class="pick" data-show="${p.id}">
+        ${podMark(podShort(p), 48, 12)}<span class="pk-name">${p.name}</span><span class="pk-sub">${fmtN(p.followers)} fans on dLogos</span></div>`).join("")}
+    </div>
+    <div class="sac-foot">
+      <button class="btn btn-md btn-ghost js-to" data-to="who"><span class="lbl">Back</span></button>
+      <button class="btn btn-md btn-primary mla js-to" data-to="case"><span class="gleam"></span><span class="lbl">Next: the case</span></button></div>`;
+
+  const starterChips = [
+    "The audience has never heard this story",
+    "Two worlds that need to collide",
+    "The follow-up the internet demanded",
+    "A debate, not an interview",
+    "Rare guest — scarcity is the pitch",
+  ];
+  document.getElementById("sc-case").innerHTML = `
+    <div class="type-h5" style="margin-bottom:4px">Make the opening argument.</div>
+    <p class="type-bodyS" style="color:var(--dld-text-mute);margin-bottom:14px">One honest paragraph. The room sharpens it together after launch.</p>
+    <textarea class="field" id="case-input" placeholder="Why this guest, why this show, why now…" style="min-height:120px;margin-bottom:12px"></textarea>
+    <div class="mono-label" style="margin-bottom:8px">Angle starters</div>
+    <div class="row gap8 wrap" style="margin-bottom:16px">${starterChips.map(s => `<span class="starter" data-starter="${s}">${s}</span>`).join("")}</div>
+    <div class="mono-label" style="margin-bottom:8px">Route a slice of pledges to a cause (optional)</div>
+    <div class="row gap8 wrap">
+      ${C.causes.map(cz => `<span class="starter" data-cause="${cz.id}">${cz.icon} ${cz.name}</span>`).join("")}
+    </div>
+    <div class="sac-foot">
+      <button class="btn btn-md btn-ghost js-to" data-to="show"><span class="lbl">Back</span></button>
+      <button class="btn btn-md btn-primary mla js-to" data-to="launch"><span class="gleam"></span><span class="lbl">Preview launch</span></button></div>`;
+
+  function renderLaunch() {
+    document.getElementById("sc-launch").innerHTML = `
+      <div class="type-h5" style="margin-bottom:4px">Ready to go live.</div>
+      <p class="type-bodyS" style="color:var(--dld-text-mute);margin-bottom:16px">You'll be the room's first activist — signature #1, with the founder badge to prove it.</p>
+      <div class="card card-paper" style="padding:16px;margin-bottom:16px">
+        <div class="mono-label" style="margin-bottom:10px">What happens at launch</div>
+        <div class="col gap8" style="font-size:13.5px;color:var(--dld-text-soft)">
+          <span class="row gap8">${icon("check", 14, 2.4)} Room page goes live with your case + topics open</span>
+          <span class="row gap8">${icon("check", 14, 2.4)} Share cards auto-generated for your first rally</span>
+          <span class="row gap8">${icon("check", 14, 2.4)} Vote + pledge meters start at zero — every signature is public</span>
+        </div>
+      </div>
+      <div class="row gap10">
+        <button class="btn btn-md btn-ghost js-to" data-to="case"><span class="lbl">Back</span></button>
+        <button class="btn btn-lg btn-primary mla js-launch" style="flex:1"><span class="gleam"></span><span class="lbl">Open the room 🎙</span></button>
+      </div>`;
+  }
+
+  /* live preview rail */
+  function paintPreview() {
+    const g = draft.guestId ? DB.guests[draft.guestId] : null;
+    const p = draft.showId ? DB.podcasts[draft.showId] : null;
+    const cz = draft.cause ? DB.causes[draft.cause] : null;
+    const name = draft.custom || (g ? g.name : "Your guest");
+    const initials = draft.custom ? draft.custom.split(/\s+/).map(w => w[0]).join("").slice(0, 2).toUpperCase() : (g ? g.initials : "?");
+    document.getElementById("preview").innerHTML = `
+      <div class="mono-label" style="margin-bottom:10px">Live preview — your room</div>
+      <div class="card" style="padding:18px">
+        <div class="row gap10" style="align-items:flex-start">
+          ${goldRing(initials, 46)}
+          <div style="flex:1;min-width:0">
+            <div style="font-family:var(--dld-font-display);font-weight:600;font-size:16px">${name}</div>
+            <div style="font-size:12.5px;color:var(--dld-text-mute);margin-top:2px">on <strong style="color:var(--dld-text-soft)">${p ? p.name : "— pick a show —"}</strong></div>
+          </div>
+          <span class="node-chip node-activist">Founder</span>
+        </div>
+        <p class="serif-italic" style="font-size:15px;color:var(--dld-text-soft);margin:12px 0;min-height:40px">
+          ${draft.caseText ? "“" + draft.caseText.slice(0, 110) + (draft.caseText.length > 110 ? "…”" : "”") : "“Your case appears here as the room's opening argument.”"}
+        </p>
+        ${cz ? `<span class="badge badge-clay" style="margin-bottom:12px">${cz.icon} slice → ${cz.name}</span>` : ""}
+        <div class="pledge-meter">
+          <div class="pm-row"><span class="pm-label">Signatures</span><span class="pm-value tnum">1 <span class="goal">/ 100</span></span></div>
+          <div class="bar"><div class="fill" style="width:2%"></div></div>
+        </div>
+        <button class="btn btn-sm btn-primary" style="width:100%;margin-top:12px" disabled><span class="lbl">Add your signature</span></button>
+      </div>
+      <p class="type-captionS" style="color:var(--dld-text-mute);margin-top:10px">This is exactly what fans will see. It updates as you build.</p>`;
+  }
+
+  const stepOrder = ["who", "show", "case", "launch"];
+  function go(name) {
+    if (name === "launch") renderLaunch();
+    document.querySelectorAll("[data-scene]").forEach(s => s.classList.toggle("on", s.dataset.scene === name));
+    const idx = stepOrder.indexOf(name);
+    document.querySelectorAll("#stepper .step").forEach((st, i) => {
+      st.classList.toggle("active", i === idx); st.classList.toggle("done", i < idx);
+      if (i < idx) st.querySelector(".step-num").innerHTML = icon("check", 12, 3);
+    });
+    window.scrollTo({ top: 0 });
+  }
+  document.addEventListener("click", (e) => {
+    const to = e.target.closest(".js-to"); if (to) go(to.dataset.to);
+    const gp = e.target.closest("[data-guest]");
+    if (gp) { document.querySelectorAll("[data-guest]").forEach(x => x.classList.remove("sel")); gp.classList.add("sel");
+      draft.guestId = gp.dataset.guest; draft.custom = null; document.getElementById("who-input").value = ""; paintPreview(); }
+    const sp = e.target.closest("[data-show]");
+    if (sp) { document.querySelectorAll("[data-show]").forEach(x => x.classList.remove("sel")); sp.classList.add("sel");
+      draft.showId = sp.dataset.show; paintPreview(); }
+    const st = e.target.closest("[data-starter]");
+    if (st) { st.classList.toggle("sel");
+      const inp = document.getElementById("case-input");
+      if (st.classList.contains("sel") && !inp.value.includes(st.dataset.starter)) inp.value = (inp.value ? inp.value + " " : "") + st.dataset.starter + ".";
+      draft.caseText = inp.value; paintPreview(); }
+    const cz = e.target.closest("[data-cause]");
+    if (cz) { document.querySelectorAll("[data-cause]").forEach(x => x.classList.remove("sel"));
+      if (draft.cause === cz.dataset.cause) { draft.cause = null; } else { cz.classList.add("sel"); draft.cause = cz.dataset.cause; } paintPreview(); }
+    if (e.target.closest(".js-launch")) showToast("Room is live — you're signature #1. Now rally.");
+  });
+  document.addEventListener("input", (e) => {
+    if (e.target.id === "who-input") { draft.custom = e.target.value || null; if (draft.custom) { draft.guestId = null; document.querySelectorAll("[data-guest]").forEach(x => x.classList.remove("sel")); } paintPreview(); }
+    if (e.target.id === "case-input") { draft.caseText = e.target.value; paintPreview(); }
+  });
+  paintPreview();
+</script>

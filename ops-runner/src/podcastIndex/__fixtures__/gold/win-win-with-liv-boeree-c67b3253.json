@@ -1,0 +1,78 @@
+[
+  {
+    "podcastSlug": "win-win-with-liv-boeree-c67b3253",
+    "episodeGuid": "6bd3bba0-4161-4ae0-988b-77583e5279a8",
+    "title": "#56 - Txana Tuwe - Amazon Indigenous Elder on Ancient Technologies and AI",
+    "audioUrl": "https://anchor.fm/s/eefcd0ac/podcast/play/124091894/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-7-11%2F429662312-44100-2-321c3c267ad05.mp3",
+    "publishedAt": "2026-08-30T16:46:34Z",
+    "format": "interview",
+    "speakers": [
+      {
+        "name": "Liv Boeree",
+        "role": "host",
+        "profileSlug": "liv-boeree-1d8060"
+      },
+      {
+        "name": "Txana Tuwe",
+        "role": "guest",
+        "profileSlug": null
+      },
+      {
+        "name": "Leah",
+        "role": "unknown",
+        "profileSlug": null
+      }
+    ],
+    "labelledBy": "UNVERIFIED-draft (Claude from RSS + dlogos.xyz search; a person must verify every speaker and slug; Leah is Txana Tuwe's translator)",
+    "labelledAt": "2026-10-28"
+  },
+  {
+    "podcastSlug": "win-win-with-liv-boeree-c67b3253",
+    "episodeGuid": "f6002d09-1ef5-4ed4-b4f3-b900a9b786da",
+    "title": "#55 - Dean Ball x Daniel Kokotajlo Anti-Debate - Should GOVERNMENTS or MARKETS control AI?",
+    "audioUrl": "https://anchor.fm/s/eefcd0ac/podcast/play/117762854/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-2-31%2F421149392-44100-2-823b2bba1ceff.mp3",
+    "publishedAt": "2026-04-01T19:32:09Z",
+    "format": "interview",
+    "speakers": [
+      {
+        "name": "Liv Boeree",
+        "role": "host",
+        "profileSlug": "liv-boeree-1d8060"
+      },
+      {
+        "name": "Dean Ball",
+        "role": "guest",
+        "profileSlug": null
+      },
+      {
+        "name": "Daniel Kokotajlo",
+        "role": "guest",
+        "profileSlug": null
+      }
+    ],
+    "labelledBy": "UNVERIFIED-draft (Claude from RSS + dlogos.xyz search; a person must verify every speaker and slug; Leah is Txana Tuwe's translator)",
+    "labelledAt": "2026-10-28"
+  },
+  {
+    "podcastSlug": "win-win-with-liv-boeree-c67b3253",
+    "episodeGuid": "c30be487-40cf-4a95-8e3a-5fe1947b012c",
+    "title": "#54 - Greg Lukianoff - Free Speech in the Age of AI",
+    "audioUrl": "https://anchor.fm/s/eefcd0ac/podcast/play/116762993/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-2-11%2F419802290-44100-2-5f9a9cdf60e3c.mp3",
+    "publishedAt": "2026-03-11T18:00:40Z",
+    "format": "interview",
+    "speakers": [
+      {
+        "name": "Liv Boeree",
+        "role": "host",
+        "profileSlug": "liv-boeree-1d8060"
+      },
+      {
+        "name": "Greg Lukianoff",
+        "role": "guest",
+        "profileSlug": null
+      }
+    ],
+    "labelledBy": "UNVERIFIED-draft (Claude from RSS + dlogos.xyz search; a person must verify every speaker and slug; Leah is Txana Tuwe's translator)",
+    "labelledAt": "2026-10-28"
+  }
+]

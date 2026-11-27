@@ -1,0 +1,11 @@
+{
+  // Jest compiles each file on its own (no type check): `npm run typecheck` is the type gate.
+  // A type-checking ts-jest builds a language service over everything a test reaches, which now
+  // includes the app's services and db (db/schema.ts and its Drizzle types), and runs out of memory.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "isolatedModules": true
+  }
+}

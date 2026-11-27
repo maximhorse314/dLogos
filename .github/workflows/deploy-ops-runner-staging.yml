@@ -1,0 +1,32 @@
+name: Deploy ops-runner (staging) to DigitalOcean
+
+on:
+  # Deploy the STAGING ops-runner app on every merge to develop. Same droplet and SSH
+  # secrets as prod; only the base dir, branch, and PM2 app differ. No paths filter on
+  # purpose: a deploy is cheap, idempotent, and near-zero-downtime (git reset + npm ci +
+  # pm2 restart + health gate), so an occasional redeploy is harmless and there is no
+  # "keep a paths filter in sync with imports" footgun. See CI.md.
+  push:
+    branches:
+      - develop
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy over SSH
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.OPS_RUNNER_SSH_HOST }}
+          username: ${{ secrets.OPS_RUNNER_SSH_USER }}
+          key: ${{ secrets.OPS_RUNNER_SSH_KEY }}
+          port: ${{ secrets.OPS_RUNNER_SSH_PORT || 22 }}
+          script_stop: true
+          # OPS_RUNNER_BASE/BRANCH (exported on the droplet) select the staging base dir
+          # + develop branch; the staging env file (PORT=8081,
+          # OPS_RUNNER_APP_NAME=ops-runner-staging) does the rest.
+          script: |
+            export OPS_RUNNER_BASE="$HOME/ops-runner-staging"
+            export OPS_RUNNER_BRANCH=develop
+            "$OPS_RUNNER_BASE/app/ops-runner/deploy/deploy.sh"

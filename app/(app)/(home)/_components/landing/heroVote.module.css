@@ -1,0 +1,14 @@
+/*
+ * Thin wrapper around the create-nomination flow's own stylesheet root.
+ *
+ * `composes: root` pulls in every token the vote step renders against — they
+ * are the landing's own values, copied rather than imported (see
+ * nominate.module.css's header comment), so nothing here has to restate them.
+ * The only thing this file adds is clearing the landing Nav, which is
+ * `position: fixed` and otherwise paints over the top of the rails — the
+ * exact 76px the old hero (`.heroV2` in landing.module.css) also used.
+ */
+.wrap {
+  composes: root from "../../../../(standalone)/nominate/_components/nominate.module.css";
+  padding-top: 76px;
+}

@@ -1,0 +1,32 @@
+/*
+ * The section column's rhythm — the Pages route's
+ * `[&>section]:border-t [&>section]:pt-12 [&>section]:pb-12
+ *  [&>section:first-child]:border-t-0 [&>section:first-child]:pt-2 [&>section:last-child]:pb-0`.
+ *
+ * Here every section's anchor is always in the column (the registry renders
+ * it; the body streams in), and one with nothing to show stays EMPTY. So the
+ * rule is keyed on content, not position: an empty anchor takes no space, the
+ * first section WITH content sheds its rule and sits tighter, and every later
+ * one gets the rule. (`:empty` ignores the comment nodes Suspense leaves.)
+ */
+.column > section:empty {
+  display: none;
+}
+
+.column > section {
+  padding-top: 0.5rem;
+  padding-bottom: 3rem;
+}
+
+.column > section:not(:empty) ~ section {
+  border-top: 1px solid rgb(229 231 235);
+  padding-top: 3rem;
+}
+
+:global(.dark) .column > section:not(:empty) ~ section {
+  border-top-color: rgb(255 255 255 / 0.1);
+}
+
+.column > section:last-child {
+  padding-bottom: 0;
+}

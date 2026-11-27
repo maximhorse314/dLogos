@@ -1,0 +1,64 @@
+/*
+ * A chapter tick or comment marker on the waveform: its moment (`--at`,
+ * seconds, set on the element) over the episode's duration (`--duration`, set
+ * on the track by the player island once it knows it).
+ */
+.at {
+  left: calc(100% * var(--at) / var(--duration));
+}
+
+/*
+ * The compact hero's one-line title (`sm` up): a title too long for its line
+ * slides to its end and back instead of being cut off. Pure CSS: the title is
+ * an inline-size container, so `100cqw - 100%` (its width minus the text's) is
+ * how far the text overflows — and `min(0px, …)` makes it 0 for a title that
+ * fits, which then never moves. Reduced motion keeps the ellipsis.
+ */
+@media (min-width: 640px) {
+  .marquee {
+    container-type: inline-size;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .marquee > span {
+    display: inline-block;
+    animation: marquee 14s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes marquee {
+  0%,
+  20% {
+    transform: translateX(0);
+  }
+  80%,
+  100% {
+    transform: translateX(min(0px, calc(100cqw - 100%)));
+  }
+}
+
+@media (min-width: 640px) and (prefers-reduced-motion: reduce) {
+  .marquee {
+    text-overflow: ellipsis;
+  }
+  .marquee > span {
+    display: inline;
+    animation: none;
+  }
+}
+
+/*
+ * `?description=1` (a summary card's way in to the full description): `PageEffects` un-hides the
+ * flag (`data-url-flag`), and the description after it shows whole with no toggle. A cached page
+ * cannot read the query string, so the flag is applied in the browser.
+ */
+.openFlag:not([hidden]) ~ .whenOpen {
+  display: block !important;
+  overflow: visible !important;
+  -webkit-line-clamp: none !important;
+  -webkit-box-orient: horizontal !important;
+}
+
+.openFlag:not([hidden]) ~ .toggle {
+  display: none !important;
+}

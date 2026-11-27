@@ -1,0 +1,120 @@
+<!-- @screen name="Pledge — conditional capital" -->
+<style>
+  .plg-wrap { max-width: 1020px; margin: 0 auto; padding: 36px 24px 90px; }
+  .plg-grid { display: grid; grid-template-columns: minmax(0,1fr) 360px; gap: 30px; align-items: start; }
+  .how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .how .hw { padding: 16px; }
+  .how .hw .n { font-family: var(--dld-font-display); font-weight: 700; font-size: 12px; color: var(--dld-text-mute); letter-spacing: .1em; margin-bottom: 8px; }
+  .amt { font-family: var(--dld-font-display); font-weight: 700; font-size: 16px; padding: 12px 20px; border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 1px var(--dld-border); transition: all .15s; }
+  .amt.on { background: #14121F; color: #FFCC5F; box-shadow: 0 0 0 3px rgba(255,204,95,.25); }
+  .ledger-row { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-top: 1px solid var(--dld-rule); font-size: 13.5px; }
+  .release-row { display: flex; gap: 12px; padding: 12px 14px; border-radius: 12px; background: linear-gradient(120deg, rgba(255,238,202,.55), transparent); align-items: center; }
+  section.blk { margin-bottom: 30px; }
+  html.mobile .plg-grid { grid-template-columns: 1fr; }
+  html.mobile .how { grid-template-columns: 1fr; }
+  html.mobile .plg-wrap { padding: 22px 16px 100px; }
+  body { padding-bottom: 60px; }
+</style>
+
+<div class="app-shell">
+  <div id="rail"></div>
+  <div class="main-col">
+    <div id="top"></div>
+    <div class="plg-wrap">
+      <div class="eyebrow" style="margin-bottom:8px">Conditional capital</div>
+      <h1 class="type-h3" style="margin-bottom:6px">Money that only moves<br>if the conversation happens.</h1>
+      <p class="type-bodyL" style="color:var(--dld-text-soft);max-width:560px;margin-bottom:26px">Pledge to a room. If the episode airs, you're charged and the capital releases — to the campaign push and its cause. If it never airs, you never pay.</p>
+
+      <section class="blk">
+        <div class="how">
+          <div class="card hw"><div class="n">01 · PLEDGE</div><div class="type-bodyS" style="color:var(--dld-text-soft)">Pick a room, pick an amount. Nothing is charged — your card is only authorized.</div></div>
+          <div class="card hw"><div class="n">02 · IT AIRS</div><div class="type-bodyS" style="color:var(--dld-text-soft)">The episode ships within the window (default 6 months). Now — and only now — you're charged.</div></div>
+          <div class="card hw"><div class="n">03 · IT RELEASES</div><div class="type-bodyS" style="color:var(--dld-text-soft)">Capital releases to the booking push; a slice routes to the room's cause. Every release is public.</div></div>
+        </div>
+      </section>
+
+      <div class="plg-grid">
+        <div>
+          <section class="blk" id="ledger"></section>
+          <section class="blk" id="releases"></section>
+        </div>
+        <aside id="composer" style="position:sticky;top:84px"></aside>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const { C, DB, fmtN, fmtUsd, icon, railNav, topNav, chiron, goldRing, tealHex, orgSeal, podShort, pledgeMeter, showToast } = window.LIB;
+  const c = DB.campaign("saylor-jre");
+  const fan = (id) => C.fans.find(f => f.id === id);
+  const allPledges = C.pledges.map(p => ({ ...p, c: DB.campaign(p.campaign) }));
+
+  document.getElementById("rail").outerHTML = railNav("trending");
+  document.getElementById("top").outerHTML = topNav({});
+
+  /* live ledger across rooms */
+  document.getElementById("ledger").innerHTML = `
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:10px">
+      <div><div class="eyebrow" style="margin-bottom:6px">Public, like everything here</div><h2 class="sec-title">The capital ledger</h2></div>
+      <span class="tnum type-captionS" style="color:#946c12;font-weight:600">${fmtUsd(allPledges.reduce((s, p) => s + p.amountUsd, 0))} riding across ${C.campaigns.length} rooms</span>
+    </div>
+    <div class="card" style="padding:6px 16px 12px">
+      ${allPledges.slice(0, 9).map(p => {
+        const who = p.org ? C.orgs.find(o => o.id === p.org) : fan(p.fan);
+        return `<div class="ledger-row">
+          ${p.org ? orgSeal(who.initials, 28) : tealHex(who.initials, 26)}
+          <span style="font-family:var(--dld-font-display);font-weight:600;font-size:13px">${who.name}</span>
+          ${p.type === "boost" ? '<span class="badge badge-gold" style="height:19px;font-size:10px">BOOST</span>' : ""}
+          <span class="type-captionS" style="color:var(--dld-text-mute);flex:1">→ ${p.c.g.name} · ${podShort(p.c.p)}${p.note ? " — " + p.note : ""}</span>
+          <span class="tnum" style="font-family:var(--dld-font-display);font-weight:700">${fmtUsd(p.amountUsd)}</span>
+        </div>`;
+      }).join("")}
+    </div>`;
+
+  /* releases — proof */
+  const released = C.episodes.slice(0, 3);
+  document.getElementById("releases").innerHTML = `
+    <div class="eyebrow" style="margin-bottom:6px">It works — receipts</div>
+    <h2 class="sec-title" style="margin-bottom:12px">Recent releases</h2>
+    <div class="col gap10">
+      ${released.map(e => { const p = DB.podcasts[e.podcast]; return `
+        <div class="release-row">
+          <span style="font-size:20px">🏆</span>
+          <div style="flex:1;min-width:220px">
+            <div style="font-family:var(--dld-font-display);font-weight:600;font-size:13.5px">${e.title}</div>
+            <div class="type-captionS" style="color:#946c12">${podShort(p)} · aired ${e.publishedAt} · ${e.fromCampaign.daysToBook} days from campaign to mic</div>
+          </div>
+          <span class="tnum" style="font-family:var(--dld-font-display);font-weight:700;color:#946c12">${fmtUsd(e.fromCampaign.pledgedUsd)} released</span>
+        </div>`; }).join("")}
+    </div>`;
+
+  /* pledge composer */
+  const org = C.orgs.find(o => o.campaignsBacked.includes(c.id));
+  document.getElementById("composer").innerHTML = `
+    <div class="card" style="padding:20px">
+      <div class="mono-label" style="margin-bottom:12px">Pledge to a room</div>
+      <div class="row gap10" style="margin-bottom:14px">
+        ${goldRing(c.g.initials, 44)}
+        <div style="flex:1"><div style="font-family:var(--dld-font-display);font-weight:600;font-size:14.5px">${c.g.name} → ${podShort(c.p)}</div>
+        <div class="type-captionS" style="color:var(--dld-text-mute)">spotlight room · ${fmtN(c.votes)} signatures</div></div>
+      </div>
+      ${pledgeMeter(c, { pulse: false })}
+      <div class="row gap8 wrap" data-grp="amt" style="margin:16px 0 12px">
+        <button class="amt">$25</button><button class="amt on">$50</button><button class="amt">$100</button><button class="amt">$250</button>
+      </div>
+      <div class="row gap8" style="padding:10px 12px;border-radius:10px;background:var(--dld-news-wash);margin-bottom:12px">
+        <span>⚡</span><span style="font-size:12.5px;color:var(--dld-news-ink)"><strong style="font-family:var(--dld-font-display)">${org.name}</strong> matches fan pledges on this room this week.</span>
+      </div>
+      <button class="btn btn-lg btn-gold js-pledge" style="width:100%"><span class="gleam"></span><span class="lbl">${icon("zap", 15, 2)} Pledge $50 — only if it airs</span></button>
+      <p class="type-captionS" style="color:var(--dld-text-mute);margin-top:10px;text-align:center">Cancel or edit any time before booking confirms. No episode → no charge, ever.</p>
+    </div>`;
+
+  document.addEventListener("click", (e) => {
+    const amt = e.target.closest(".amt");
+    if (amt) { amt.parentElement.querySelectorAll(".amt").forEach(x => x.classList.remove("on")); amt.classList.add("on");
+      document.querySelector(".js-pledge .lbl").innerHTML = `${icon("zap", 15, 2)} Pledge ${amt.textContent} — only if it airs`; }
+    if (e.target.closest(".js-pledge")) showToast("Pledge active — it joins the public ledger, charged only if the episode airs");
+  });
+  document.body.insertAdjacentHTML("beforeend", chiron());
+</script>

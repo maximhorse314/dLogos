@@ -1,0 +1,21 @@
+Output format is aligned.
+Border style is 2.
++-----------------------------+-------+---------------+--------------------+-----------------+------------+
+|         table_name          | total | with_x_handle | distinct_x_handles | non_at_prefixed | mixed_case |
++-----------------------------+-------+---------------+--------------------+-----------------+------------+
+| nomination_boosts           |     0 |             0 |                  0 |               0 |          0 |
+| nomination_catalysts        |     0 |             0 |                  0 |               0 |          0 |
+| nomination_shares           |     0 |             0 |                  0 |               0 |          0 |
+| nomination_signatures       |     0 |             0 |                  0 |               0 |          0 |
+| nomination_updates          |     0 |             0 |                  0 |               0 |          0 |
+| nomination_videos           |     0 |             0 |                  0 |               0 |          0 |
+| podcast_embedded_media      |     0 |             0 |                  0 |               0 |          0 |
+| podcast_nomination_metadata |     0 |             0 |                  0 |               0 |          0 |
+| podcast_pledges             |     0 |             0 |                  0 |               0 |          0 |
+| podcasts (host_x_handle)    |    20 |             0 |                  0 |               0 |          0 |
+| profiles                    |    29 |            29 |                 29 |               0 |          0 |
+| reserved_profiles           |    56 |            56 |                 56 |               0 |          0 |
+| topics (speaker_x_handle)   |     0 |             0 |                  0 |               0 |          0 |
++-----------------------------+-------+---------------+--------------------+-----------------+------------+
+(13 rows)
+

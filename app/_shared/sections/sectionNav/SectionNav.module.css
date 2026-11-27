@@ -1,0 +1,21 @@
+/*
+ * The nav pill, as one module class (it was a 442-character utility string on
+ * every pill, paid in the HTML and again in the RSC payload). `data-active` is
+ * the pill's own attribute, so it scopes fine; dark mode is `:global(.dark)`
+ * (perf playbook §7).
+ */
+.pill {
+  @apply cursor-pointer whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-medium transition-all;
+}
+.pill[data-active="true"] {
+  @apply bg-dld-violet/10 text-dld-violet;
+}
+:global(.dark) .pill[data-active="true"] {
+  @apply bg-dld-violet/20 text-white;
+}
+.pill[data-active="false"] {
+  @apply text-gray-500 hover:bg-gray-100 hover:text-gray-700;
+}
+:global(.dark) .pill[data-active="false"]:hover {
+  @apply bg-dld-violet/10 text-gray-300;
+}

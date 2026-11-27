@@ -1,0 +1,80 @@
+/* The grain-by-grain phrase of `CyclingWord` (the landing's hero, the footer
+   tagline, /explore's title, the nominate picker). Moved out of the footer's
+   module, which carried it as an excerpt of the landing's. */
+
+@keyframes grainOut {
+  from {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translate3d(calc(var(--grain-drift) * 0.14em), -0.4em, 0) scale(1.06);
+  }
+}
+
+@keyframes grainIn {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translate3d(calc(var(--grain-drift) * 0.1em), 0.3em, 0) scale(0.97);
+  }
+  55% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+}
+
+.wordSlot {
+  display: inline-grid;
+  vertical-align: baseline;
+}
+
+.wordSlot > * {
+  grid-area: 1 / 1;
+  white-space: nowrap;
+}
+
+.wordSizer {
+  visibility: hidden;
+  pointer-events: none;
+}
+.word {
+  display: inline-block;
+}
+
+.grain {
+  display: inline-block;
+  white-space: pre;
+}
+
+.wordOut .grain {
+  animation: grainOut 460ms cubic-bezier(0.35, 0, 0.55, 1) both;
+  animation-delay: var(--grain-delay);
+}
+
+.wordIn .grain {
+  animation: grainIn 520ms cubic-bezier(0.16, 0.9, 0.3, 1) both;
+  animation-delay: var(--grain-delay);
+}
+@media (min-width: 721px) {
+  .wordOut .grain.grainPrefix,
+  .wordIn .grain.grainPrefix {
+    animation: none;
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wordOut .grain,
+  .wordIn .grain {
+    animation: none;
+  }
+}

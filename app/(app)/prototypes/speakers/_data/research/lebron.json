@@ -1,0 +1,564 @@
+{
+  "key": "lebron",
+  "researchedAt": "2026-10-06",
+  "identity": {
+    "name": "LeBron James",
+    "firstName": "LeBron",
+    "role": "Forward for the Philadelphia 76ers, entering his 24th NBA season. The NBA's all-time leading scorer and a four-time champion.",
+    "domains": [
+      "Basketball",
+      "Business",
+      "Philanthropy"
+    ],
+    "portraitUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/LeBron_James_%2851959977144%29_%28cropped2%29.jpg/500px-LeBron_James_%2851959977144%29_%28cropped2%29.jpg",
+    "sameAs": [
+      "https://en.wikipedia.org/wiki/LeBron_James",
+      "https://x.com/KingJames",
+      "https://www.lebronjames.com"
+    ],
+    "awards": [
+      "NBA champion (2012, 2013, 2016, 2020)",
+      "NBA Finals MVP (2012, 2013, 2016, 2020)",
+      "NBA Most Valuable Player (2009, 2010, 2012, 2013)",
+      "Olympic gold medal (2008, 2012, 2024)",
+      "Olympics MVP (2024)",
+      "NBA Rookie of the Year (2004)",
+      "NBA Cup MVP (2023)",
+      "NBA All-Star, 22 selections (2005 to 2026)",
+      "Sports Illustrated Sportsperson of the Year (2012, 2016, 2020)",
+      "AP Male Athlete of the Year (2013, 2016, 2018, 2020)",
+      "TIME100 Most Influential People in Sports (2026)"
+    ],
+    "xHandle": "kingjames",
+    "dlogosSlug": {
+      "prod": "lebron-james-16853e",
+      "staging": "lebron-james-a98170"
+    }
+  },
+  "appearances": [
+    {
+      "id": "app-boardroom-game-plan-2026",
+      "show": {
+        "name": "Boardroom with Rich Kleiman",
+        "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/15/54/70/155470ca-9df1-a6a5-cb1d-bd4200f297c8/mza_2184597982581157035.png/600x600bb.jpg"
+      },
+      "title": "LeBron James Opens Up on Why He Chose Philly, Jay-Z, Bronny & NBA Legacy",
+      "date": "2026-07-20",
+      "durationSec": 1663,
+      "url": "https://www.youtube.com/watch?v=bwd7BeZ8BE8",
+      "youtubeId": "bwd7BeZ8BE8",
+      "takeaways": [
+        "He said he will know his career is over when the routine of early arrivals, cold plunges and summer training in July and August becomes too much.",
+        "He named Jay-Z, whom he met at 16, as one of his biggest inspirations in business and said he thinks of him when making business decisions.",
+        "He said he wants to open golf to inner-city kids, starting with two golf simulators and a putting green at his foundation's Akron housing community."
+      ],
+      "moments": [
+        {
+          "atSec": 192,
+          "label": "Explains the sign that will tell him his career is over",
+          "quote": "I'm not training in August to get ready for a season in October."
+        },
+        {
+          "atSec": 931,
+          "label": "Lays out his plan to open golf to inner-city kids",
+          "quote": "My goal is to open doors for kids that look like me"
+        }
+      ],
+      "source": {
+        "url": "https://www.youtube.com/watch?v=bwd7BeZ8BE8",
+        "publisher": "Boardroom"
+      }
+    },
+    {
+      "id": "app-everybodys-crazy-part-two",
+      "show": {
+        "name": "Everybody's Crazy",
+        "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/8f/e8/ed/8fe8ed76-036e-b54b-577e-4062acb0f11e/mza_13406997266975941624.jpg/600x600bb.jpg"
+      },
+      "title": "It’s Giving… Guys Edition with LeBron, Kai, Fanum, and Taco (Part Two)",
+      "date": "2025-10-21",
+      "durationSec": 3010,
+      "url": "https://www.youtube.com/watch?v=MHbFqbo5jrg",
+      "youtubeId": "MHbFqbo5jrg",
+      "takeaways": [
+        "He said early on he needed a partner to raise the family, but if he were single today, at 40, he could not have a stay-at-home partner.",
+        "He described Savannah balancing time at home with their daughter, her own work and college visits with their son Bryce.",
+        "Asked about heartbreak, he said he would never remarry and told the group his marriage to Savannah is for life."
+      ],
+      "moments": [
+        {
+          "atSec": 450,
+          "label": "Says he could not date a stay-at-home partner if single today",
+          "quote": "I could not have a stay-at-home woman."
+        },
+        {
+          "atSec": 1650,
+          "label": "Tells the group he would never remarry",
+          "quote": "I'm not getting remarried."
+        }
+      ],
+      "source": {
+        "url": "https://www.youtube.com/watch?v=MHbFqbo5jrg",
+        "publisher": "Everybody's Crazy"
+      }
+    },
+    {
+      "id": "app-everybodys-crazy-part-one",
+      "show": {
+        "name": "Everybody's Crazy",
+        "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/8f/e8/ed/8fe8ed76-036e-b54b-577e-4062acb0f11e/mza_13406997266975941624.jpg/600x600bb.jpg"
+      },
+      "title": "It’s Giving… Guys Edition with LeBron, Kai, Fanum, and Taco (Part One)",
+      "date": "2025-10-14",
+      "durationSec": 2621,
+      "url": "https://www.youtube.com/watch?v=blSdBm6YiUw",
+      "youtubeId": "blSdBm6YiUw",
+      "takeaways": [
+        "He rated his appetite for business risk about five out of ten, saying that as the first in his family to build wealth, losing it would be devastating.",
+        "He called settling down with Savannah at 19 and sharing a home with her a real risk, since he grew up without a two-parent household.",
+        "As an only child raised by a single parent, he said he would fight to keep his relationship rather than be alone."
+      ],
+      "moments": [],
+      "source": {
+        "url": "https://www.youtube.com/watch?v=blSdBm6YiUw",
+        "publisher": "Everybody's Crazy"
+      }
+    },
+    {
+      "id": "app-pat-mcafee-2025",
+      "show": {
+        "name": "The Pat McAfee Show",
+        "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/d4/1e/fd/d41efd6c-1286-3647-be02-e53a3f349d6e/mza_14569431522144413673.jpg/600x600bb.jpg"
+      },
+      "title": "The LeBron James Unfiltered Full Interview With The Pat McAfee Show",
+      "date": "2025-03-26",
+      "durationSec": 4361,
+      "url": "https://www.youtube.com/watch?v=vH0OetsEZ7A",
+      "youtubeId": "vH0OetsEZ7A",
+      "takeaways": [
+        "He disputed the widely cited claim that he spends more than $1 million a year on his body, while confirming he invests in recovery.",
+        "He announced that Mind the Game would return with Hall of Famer Steve Nash as his co-host.",
+        "He said he and Michael Jordan are on good terms but not close, comparing it to Kobe Bryant, with whom he bonded on the Olympic team."
+      ],
+      "moments": [],
+      "source": {
+        "url": "https://www.cbssports.com/nba/news/lebron-james-on-the-pat-mcafee-show-lakers-star-brings-up-nba-conspiracy-talks-relationship-with-mj-and-more/",
+        "publisher": "CBS Sports"
+      }
+    },
+    {
+      "id": "app-new-heights-ep-120",
+      "show": {
+        "name": "New Heights with Jason & Travis Kelce",
+        "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/fe/f0/a1/fef0a1bc-8f0b-0403-6a88-ceb2ef96105f/mza_7187386809510357080.jpeg/600x600bb.jpg"
+      },
+      "title": "LeBron James on Playing in the NFL, Jordan's Pick-Up Games and Favorite Career Milestone | Ep 120",
+      "date": "2025-01-15",
+      "durationSec": 4436,
+      "url": "https://www.youtube.com/watch?v=EmCsCKOpNx4",
+      "youtubeId": "EmCsCKOpNx4",
+      "takeaways": [
+        "He said the only time he seriously considered playing in the NFL was during the 2011 NBA lockout.",
+        "He called playing in the NBA alongside his son Bronny probably the number one accomplishment of his career, apart from championships.",
+        "He laughed about a 2015 post predicting his career would soon end, noting the same user repeated it when he turned 40."
+      ],
+      "moments": [
+        {
+          "atSec": 1700,
+          "label": "Ranks the 2016 Cleveland title above his other championships",
+          "quote": "It's nothing better for me than that Cleveland one"
+        },
+        {
+          "atSec": 2300,
+          "label": "Recalls getting on the court with Michael Jordan at 16",
+          "quote": "I was nervous as hell like being out there with MJ"
+        }
+      ],
+      "source": {
+        "url": "https://www.inquirer.com/eagles/new-heights-podcast-jason-kelce-travis-kelce-lebron-james-20250115.html",
+        "publisher": "The Philadelphia Inquirer"
+      }
+    },
+    {
+      "id": "app-road-trippin-2020-part-two",
+      "show": {
+        "name": "Road Trippin’ Show",
+        "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/0a/8f/0f/0a8f0f9e-5c13-e67c-f304-f2508ef95216/mza_15327499637275671544.jpg/600x600bb.jpg"
+      },
+      "title": "Part 2: LeBron James joins Road Trippin' to talk Space Jam 2, Proving Haters Wrong, and more",
+      "date": "2020-12-07",
+      "durationSec": 2989,
+      "url": "https://www.youtube.com/watch?v=fFSYs274f84",
+      "youtubeId": "fFSYs274f84",
+      "takeaways": [
+        "He tied his call for respect after the 2020 title to the whole Lakers organization, crediting Jeanie Buss, Rob Pelinka and Frank Vogel.",
+        "He said he started Uninterrupted because outlets would air a two-minute clip from a 20-minute answer.",
+        "He said he was returning to the set for Space Jam: A New Legacy reshoots and hoped theaters would reopen by its July 2021 release."
+      ],
+      "moments": [],
+      "source": {
+        "url": "https://www.youtube.com/watch?v=fFSYs274f84",
+        "publisher": "UNINTERRUPTED"
+      }
+    },
+    {
+      "id": "app-road-trippin-2020-part-one",
+      "show": {
+        "name": "Road Trippin’ Show",
+        "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/0a/8f/0f/0a8f0f9e-5c13-e67c-f304-f2508ef95216/mza_15327499637275671544.jpg/600x600bb.jpg"
+      },
+      "title": "LeBron James on Winning Ring #4, Offseason Moves, and Lakers Repeat Chances | ROAD TRIPPIN'",
+      "date": "2020-12-01",
+      "durationSec": 2723,
+      "url": "https://www.youtube.com/watch?v=yQ5oVj3DrUc",
+      "youtubeId": "yQ5oVj3DrUc",
+      "takeaways": [
+        "He said More Than A Vote never told people whom to back; it educated voters, including people with past convictions who wrongly believed they could not vote.",
+        "He said More Than A Vote would continue after the 2020 election, starting with Georgia's Senate runoffs in January 2021.",
+        "He defended the 2020 bubble title as a real championship, saying he saw how hard it was, while regretting the missed parade."
+      ],
+      "moments": [],
+      "source": {
+        "url": "https://www.youtube.com/watch?v=yQ5oVj3DrUc",
+        "publisher": "UNINTERRUPTED"
+      }
+    }
+  ],
+  "clips": [
+    {
+      "id": "clip-steph-team-usa",
+      "title": "LeBron and Steph on Teaming Up for Team USA’s 2024 Gold Medal Run",
+      "youtubeId": "V_tqh3elTDQ",
+      "showName": "Mind the Game",
+      "date": "2026-06-30",
+      "durationSec": 606,
+      "startSec": 0,
+      "source": {
+        "url": "https://www.youtube.com/watch?v=V_tqh3elTDQ",
+        "publisher": "Mind the Game"
+      }
+    },
+    {
+      "id": "clip-track-star",
+      "title": "Testing LeBron James' Music Knowledge | Track Star*",
+      "youtubeId": "vXaI8W0jnkA",
+      "showName": "Track Star",
+      "date": "2026-03-20",
+      "durationSec": 401,
+      "startSec": 0,
+      "source": {
+        "url": "https://www.youtube.com/watch?v=vXaI8W0jnkA",
+        "publisher": "Track Star"
+      }
+    },
+    {
+      "id": "clip-sixers-teammates",
+      "title": "LeBron on Jaylen Brown, Tyrese Maxey and the Philadelphia 76ers | BEST OF MIND THE GAME",
+      "youtubeId": "GynHFqssp-I",
+      "showName": "Mind the Game",
+      "date": "2026-07-28",
+      "durationSec": 521,
+      "startSec": 0,
+      "source": {
+        "url": "https://www.youtube.com/watch?v=GynHFqssp-I",
+        "publisher": "Mind the Game"
+      }
+    },
+    {
+      "id": "clip-stephen-a-smith",
+      "title": "LeBron Addresses Confronting Stephen A Smith At Lakers Game | Pat McAfee",
+      "youtubeId": "PmHCeeIrXfs",
+      "showName": "The Pat McAfee Show",
+      "date": "2025-03-26",
+      "durationSec": 592,
+      "startSec": 0,
+      "source": {
+        "url": "https://www.youtube.com/watch?v=PmHCeeIrXfs",
+        "publisher": "The Pat McAfee Show"
+      }
+    },
+    {
+      "id": "clip-media-day-haynes",
+      "title": "LeBron James Talks With Chris Haynes at 76ers Media Day 👑",
+      "youtubeId": "At0R-gr16iY",
+      "showName": "NBA TV",
+      "date": "2026-09-28",
+      "durationSec": 312,
+      "startSec": 0,
+      "source": {
+        "url": "https://www.youtube.com/watch?v=At0R-gr16iY",
+        "publisher": "NBA TV"
+      }
+    },
+    {
+      "id": "clip-lakers-exit",
+      "title": "LeBron James on His Future After the Lakers’ Playoff Exit | NBA on Prime",
+      "youtubeId": "aSvbFjRxqsA",
+      "showName": "NBA on Prime",
+      "date": "2026-05-11",
+      "durationSec": 400,
+      "startSec": 0,
+      "source": {
+        "url": "https://www.youtube.com/watch?v=aSvbFjRxqsA",
+        "publisher": "Sports On Prime"
+      }
+    }
+  ],
+  "briefing": {
+    "synthesis": [
+      "He left the Lakers for a two-year, $8 million deal with the 76ers, framing Philadelphia as his final NBA stop.",
+      "At 41, he opens his 24th season on Oct. 20 against the champion Knicks while managing foot arthritis and back issues.",
+      "TIME called him the athlete of the century, and his new golf YouTube channel passed 530,000 subscribers within days."
+    ],
+    "items": [
+      {
+        "id": "brief-sixers-camp-routine",
+        "kind": "news",
+        "title": "Inside his first 76ers camp: helicopter commutes and daily foot care",
+        "summary": "ESPN reports he flies about 40 minutes from New York to practice and starts each day around 7:45 a.m. treating his arthritic left foot and back.",
+        "whyItMatters": "How his body holds up at 41 will shape his minutes and Philadelphia's title chances.",
+        "date": "2026-10-05",
+        "publisher": "ESPN",
+        "url": "https://www.espn.com/nba/story/_/id/50104877/lebron-james-philadelphia-76ers-training-camp"
+      },
+      {
+        "id": "brief-media-day",
+        "kind": "news",
+        "title": "At media day, he names Tyrese Maxey a main reason for Philadelphia",
+        "summary": "He called Maxey one of the main deciding factors among five teams on his list and said he did not leave his family to lose in the second round.",
+        "whyItMatters": "He set a championship standard for a roster that also added Jaylen Brown.",
+        "date": "2026-09-28",
+        "publisher": "NBC Sports",
+        "url": "https://sports.yahoo.com/articles/did-lebron-james-philadelphia-76ers-181434312.html"
+      },
+      {
+        "id": "brief-mind-the-game-s4",
+        "kind": "podcast",
+        "title": "Season four of his podcast opens with why he chose Philly",
+        "summary": "On the Mind the Game premiere with Steve Nash, he walks through his return for a 24th season and how he fits with Maxey, Jaylen Brown and Joel Embiid.",
+        "whyItMatters": "His own podcast remains the main place he explains big decisions at length.",
+        "date": "2026-09-25",
+        "publisher": "Mind the Game",
+        "url": "https://www.youtube.com/watch?v=rGGq11K40Gw"
+      },
+      {
+        "id": "brief-golf-youtube",
+        "kind": "news",
+        "title": "Launches a golf YouTube channel that passes 530,000 subscribers in days",
+        "summary": "His @LeBron channel debuted Aug. 15 with a 2016 Cavaliers reunion scramble in Scotland that drew more than 2 million views.",
+        "whyItMatters": "Golf is becoming a business line for him, alongside his stated plan to open the sport to inner-city kids.",
+        "date": "2026-08-18",
+        "publisher": "Front Office Sports",
+        "url": "https://frontofficesports.com/article/lebron-james-quickly-ascending-golf-content-creator-ranks/"
+      },
+      {
+        "id": "brief-sixers-debut-date",
+        "kind": "news",
+        "title": "His 76ers debut is set for Oct. 20 at the champion Knicks",
+        "summary": "Philadelphia opens at Madison Square Garden on the night the Knicks receive their championship rings, at 7 p.m. ET on NBC and Peacock.",
+        "whyItMatters": "Opening night puts him against the defending champions in a nationally televised game.",
+        "date": "2026-08-11",
+        "publisher": "NBC Sports",
+        "url": "https://www.nbcsports.com/nba/news/when-is-lebron-james-philadelphia-76ers-debut-date-tv-stream-info-for-sixers-vs-knicks-opening-night"
+      },
+      {
+        "id": "brief-espn-documentary",
+        "kind": "news",
+        "title": "Report says ESPN is near a deal for a documentary on him",
+        "summary": "The Athletic reported cameras would follow his first 76ers season; Maverick Carter rejected comparisons to The Last Dance, saying he does not know when his last season is.",
+        "whyItMatters": "A documentary would extend his media business while he keeps his retirement timeline open.",
+        "date": "2026-07-30",
+        "publisher": "PhillyVoice",
+        "url": "https://www.phillyvoice.com/lebron-james-sixers-espn-documentary-negotiations/"
+      },
+      {
+        "id": "brief-signs-sixers",
+        "kind": "news",
+        "title": "Signs a two-year, $8 million deal with the 76ers",
+        "summary": "After eight seasons with the Lakers, he announced the move on X and called it his last decision, joining Joel Embiid, Tyrese Maxey and Jaylen Brown.",
+        "whyItMatters": "The steep pay cut signals he is chasing a fifth championship rather than salary.",
+        "date": "2026-07-24",
+        "publisher": "NBC News",
+        "url": "https://www.nbcnews.com/sports/nba/lebron-james-signs-philadelphia-76ers-rcna353083"
+      },
+      {
+        "id": "brief-rich-paul-game-over",
+        "kind": "podcast",
+        "title": "Agent Rich Paul explains how the Philadelphia deal came together",
+        "summary": "On Game Over with Max Kellerman, Paul breaks down how the deal was made, why James chose Philadelphia and how the move shifts the East.",
+        "whyItMatters": "It offers an account of the decision from inside his own camp.",
+        "date": "2026-07-24",
+        "publisher": "The Ringer",
+        "url": "https://podcasts.apple.com/us/podcast/lebron-james-to-the-76ers-game-over/id1855648416?i=1000778236797"
+      },
+      {
+        "id": "brief-halloween-book",
+        "kind": "book",
+        "title": "Publishes his fourth children's book, a Halloween picture book",
+        "summary": "The 32-page book, illustrated by Ariel Landy, follows Zara and friends as they turn a school Halloween party that gets too scary into fun through teamwork.",
+        "whyItMatters": "It extends a children's publishing line that began with the bestseller I Promise in 2020.",
+        "date": "2026-07-21",
+        "publisher": "HarperCollins Children's Books",
+        "url": "https://www.nba.com/news/the-athletic-lebron-james-announces-happy-spooky-halloween-a-new-childrens-book"
+      },
+      {
+        "id": "brief-the-shop-fanatics",
+        "kind": "podcast",
+        "title": "Hosts The Shop live at Fanatics Fest with Novak Djokovic",
+        "summary": "With Maverick Carter, Djokovic and Folarin Balogun, he discusses what drives him, whether a fan base would sway his signing and what he will miss after retiring.",
+        "whyItMatters": "His own shows let him frame his free agency in public before announcing a team.",
+        "date": "2026-07-20",
+        "publisher": "The Shop",
+        "url": "https://www.youtube.com/watch?v=wKCDXbdRjE8"
+      },
+      {
+        "id": "brief-time100-gala",
+        "kind": "talk",
+        "title": "Toasts the power of sports at the TIME100 Sports Gala",
+        "summary": "At the New York gala he credited sports with bringing families together and inspiring generations, saying he would not be here without it.",
+        "whyItMatters": "The toast capped TIME's recognition of his influence beyond basketball.",
+        "date": "2026-07-16",
+        "publisher": "TIME",
+        "url": "https://time.com/article/2026/07/16/time100-sports-gala-toast-roundup/"
+      },
+      {
+        "id": "brief-leaves-lakers",
+        "kind": "news",
+        "title": "Tells the Lakers he will continue his career elsewhere",
+        "summary": "Agent Rich Paul said he would play a 24th season but not in Los Angeles, ending an eight-year run that included the 2020 title.",
+        "whyItMatters": "It ended retirement speculation and started the fourth free agency of his career.",
+        "date": "2026-06-30",
+        "publisher": "NBA.com",
+        "url": "https://www.nba.com/news/lebron-james-free-agency-2026"
+      },
+      {
+        "id": "brief-time100-sports",
+        "kind": "news",
+        "title": "TIME names him athlete of the century in TIME100 Sports",
+        "summary": "TIME put him on the cover of its first TIME100 Sports list, citing how he redefined the professional athlete's role in public life.",
+        "whyItMatters": "The designation frames his legacy around business, activism and longevity, not only records on the court.",
+        "date": "2026-06-09",
+        "publisher": "TIME",
+        "url": "https://time.com/article/2026/06/04/how-we-chose-time100-sports/"
+      },
+      {
+        "id": "brief-lakers-swept",
+        "kind": "news",
+        "title": "Thunder sweep the Lakers as his future goes undecided",
+        "summary": "He had 24 points and 14 rebounds in the Game 4 loss that ended his 23rd season, then said he would decide his future with his family.",
+        "whyItMatters": "The second-round exit set up the summer decision that took him to Philadelphia.",
+        "date": "2026-05-12",
+        "publisher": "Associated Press",
+        "url": "https://abc7.com/post/champion-thunder-hold-off-tenacious-lakers-115-110-game-4-another-playoff-series-sweep/19085054/"
+      }
+    ]
+  },
+  "causes": [
+    {
+      "id": "cause-akron-education",
+      "name": "Public education in Akron",
+      "org": {
+        "name": "LeBron James Family Foundation",
+        "url": "https://www.lebronjamesfamilyfoundation.org",
+        "logoUrl": "https://www.lebronjamesfamilyfoundation.org/img/logos/logo-ljff.png",
+        "everyOrgSlug": "lebronjamesfamilyfoundation"
+      },
+      "why": {
+        "context": "He says his work in Akron is for the families and children it serves, not for headlines, and he wants I Promise students to reach college.",
+        "quote": "I only cared about the families and the kids that we were helping",
+        "source": {
+          "url": "https://www.youtube.com/watch?v=BkPjhV6k3_A",
+          "publisher": "LeBron James Family Foundation"
+        }
+      },
+      "giving": [
+        {
+          "label": "His foundation and its partners contributed $2 million for I Promise School building upgrades, extra staffing and other needs",
+          "amountUsd": 2000000,
+          "year": 2018,
+          "source": {
+            "url": "https://money.com/lebron-james-i-promise-school-akron/",
+            "publisher": "Money"
+          }
+        },
+        {
+          "label": "Partnered with the University of Akron on full-tuition scholarships for qualifying I Promise graduates",
+          "amountUsd": null,
+          "year": 2015,
+          "source": {
+            "url": "https://fortune.com/2015/08/14/lebron-james-scholarship/",
+            "publisher": "Fortune"
+          }
+        }
+      ],
+      "initiatives": [
+        "I Promise School",
+        "I Promise Institute",
+        "I Promise Village",
+        "House Three Thirty"
+      ]
+    },
+    {
+      "id": "cause-african-american-history",
+      "name": "African American history",
+      "org": {
+        "name": "National Museum of African American History and Culture",
+        "url": "https://nmaahc.si.edu",
+        "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/3/36/National_Museum_of_African_American_History_and_Culture_Logo.jpg",
+        "everyOrgSlug": null
+      },
+      "why": {
+        "context": "He names Muhammad Ali, whose impact outside the ring he calls greater than his boxing, as the model for his own legacy off the court.",
+        "quote": "He's somebody who inspires me to be who I am off the floor",
+        "source": {
+          "url": "https://www.youtube.com/watch?v=BkPjhV6k3_A",
+          "publisher": "LeBron James Family Foundation"
+        }
+      },
+      "giving": [
+        {
+          "label": "Gave $2.5 million through his foundation and business partner Maverick Carter for the museum's Muhammad Ali exhibit",
+          "amountUsd": 2500000,
+          "year": 2016,
+          "source": {
+            "url": "https://www.washingtonian.com/2016/11/17/lebron-james-donates-2-5-million-smithsonians-african-american-history-museum/",
+            "publisher": "Washingtonian"
+          }
+        }
+      ],
+      "initiatives": [
+        "Muhammad Ali: A Force for Change"
+      ]
+    },
+    {
+      "id": "cause-youth-clubs",
+      "name": "Youth clubs",
+      "org": {
+        "name": "Boys & Girls Clubs of America",
+        "url": "https://www.bgca.org",
+        "logoUrl": "https://res.cloudinary.com/everydotorg/image/upload/c_lfill,w_96,h_96,dpr_2/c_crop,ar_24:24/q_auto,f_auto,fl_progressive/faja_profile/nqbddtc6h2272zznpsrf",
+        "everyOrgSlug": "bgca"
+      },
+      "why": {
+        "context": "He had partnered with the Boys & Girls Clubs for most of his career when he used ad revenue from his 2010 free-agency special to fund clubs in the cities that recruited him.",
+        "quote": null,
+        "source": {
+          "url": "https://andscape.com/features/how-lebron-james-used-the-decision-to-raise-millions-for-the-boys-girls-club/",
+          "publisher": "Andscape"
+        }
+      },
+      "giving": [
+        {
+          "label": "His foundation gave $2 million from The Decision's ad revenue to the clubs' national office",
+          "amountUsd": 2000000,
+          "year": 2010,
+          "source": {
+            "url": "https://andscape.com/features/how-lebron-james-used-the-decision-to-raise-millions-for-the-boys-girls-club/",
+            "publisher": "Andscape"
+          }
+        }
+      ],
+      "initiatives": []
+    }
+  ]
+}

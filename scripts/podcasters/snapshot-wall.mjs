@@ -1,0 +1,137 @@
+#!/usr/bin/env node
+/**
+ * Snapshots the /for-hosts wall of shows into the repo.
+ *
+ * The wall is 119 real show covers. Served live, each cover went through the
+ * image optimizer (`/_next/image`), and the project's Vercel Firewall allows 50
+ * optimizer requests per 10 seconds per visitor: one visit asked for ~155 and
+ * most of the wall came back 429. As committed static files the covers load
+ * from the CDN with no optimizer and no rate limit, and the page needs no
+ * artwork checks at request time.
+ *
+ * Same order the live wall used: the shows fans nominate guests for most, then
+ * the most popular. Covers that fail to download or decode are skipped.
+ *
+ * Read-only against production's public API. From the repo root:
+ *   node scripts/podcasters/snapshot-wall.mjs [--base https://dlogos.xyz]
+ * then commit public/podcasters/wall/ and app/(standalone)/for-hosts/_lib/wallShows.ts.
+ */
+import fs from "node:fs/promises";
+import path from "node:path";
+import sharp from "sharp";
+
+/** WALL_SIZE - 1 in `_lib/content.ts`: one tile is "your show". */
+const WALL_SHOWS = 119;
+const STOCK_ARTWORK = "/images/podcast_banner.png";
+const OUT_DIR = "public/podcasters/wall";
+const LIST_FILE = "app/(standalone)/for-hosts/_lib/wallShows.ts";
+const UA =
+  "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36";
+const CONCURRENCY = 6;
+const TIMEOUT_MS = 20_000;
+
+const baseArg = process.argv.indexOf("--base");
+const BASE = baseArg > -1 ? process.argv[baseArg + 1] : "https://dlogos.xyz";
+
+/** The first `pages` pages of a list (the API caps `limit` at 100). */
+async function listPodcasts(sort, pages = 2) {
+  const out = [];
+  for (let page = 1; page <= pages; page++) {
+    const res = await fetch(`${BASE}/api/v2/podcasts?sort_by=${sort}&limit=100&page=${page}`, {
+      headers: { "user-agent": UA },
+      signal: AbortSignal.timeout(60_000),
+    });
+    if (!res.ok) throw new Error(`${sort} page ${page}: HTTP ${res.status}`);
+    const body = await res.json();
+    const data = body?.data;
+    out.push(...((Array.isArray(data) ? data : data?.podcasts) ?? []));
+  }
+  return out;
+}
+
+/** The cover's own URL (the list API hands back the source, an old proxied value unwrapped). */
+function coverUrl(raw) {
+  if (!raw || raw.endsWith(STOCK_ARTWORK)) return null;
+  return new URL(raw, BASE).href;
+}
+
+async function snapshot(show) {
+  const source = coverUrl(show.image_url);
+  if (!source) return null;
+  try {
+    const res = await fetch(source, { headers: { "user-agent": UA }, signal: AbortSignal.timeout(TIMEOUT_MS) });
+    if (!res.ok || !(res.headers.get("content-type") ?? "").startsWith("image/")) return null;
+    const input = Buffer.from(await res.arrayBuffer());
+    const meta = await sharp(input).metadata();
+    if (!meta.width || !meta.height) return null;
+    const cover = (size, quality) =>
+      sharp(input).resize(size, size, { fit: "cover" }).webp({ quality }).toBuffer();
+    return { large: await cover(192, 72), small: await cover(96, 70) };
+  } catch {
+    return null;
+  }
+}
+
+async function main() {
+  const candidates = [];
+  const seen = new Set();
+  for (const sort of ["votes_count", "popularity"]) {
+    for (const p of await listPodcasts(sort)) {
+      if (!p?.id || seen.has(p.id)) continue;
+      seen.add(p.id);
+      candidates.push({ id: p.id, name: String(p.name ?? "").trim(), image_url: p.image_url });
+    }
+  }
+  console.log(`${candidates.length} candidate shows from ${BASE}`);
+
+  // In list order, a few at a time, until the wall is full.
+  const kept = [];
+  for (let i = 0; i < candidates.length && kept.length < WALL_SHOWS; i += CONCURRENCY) {
+    const batch = candidates.slice(i, i + CONCURRENCY);
+    const shots = await Promise.all(batch.map(snapshot));
+    batch.forEach((show, k) => {
+      if (shots[k] && show.name && kept.length < WALL_SHOWS) kept.push({ ...show, ...shots[k] });
+    });
+    process.stdout.write(`\r${kept.length}/${WALL_SHOWS}`);
+  }
+  process.stdout.write("\n");
+  if (kept.length < WALL_SHOWS) throw new Error(`only ${kept.length} covers; the wall needs ${WALL_SHOWS}`);
+
+  await fs.mkdir(OUT_DIR, { recursive: true });
+  for (const file of await fs.readdir(OUT_DIR)) {
+    if (file.endsWith(".webp")) await fs.unlink(path.join(OUT_DIR, file));
+  }
+  const rows = [];
+  let bytes = 0;
+  for (const [i, show] of kept.entries()) {
+    const n = String(i + 1).padStart(3, "0");
+    await fs.writeFile(path.join(OUT_DIR, `${n}-192.webp`), show.large);
+    await fs.writeFile(path.join(OUT_DIR, `${n}-96.webp`), show.small);
+    bytes += show.large.length + show.small.length;
+    rows.push(
+      `  { id: ${JSON.stringify(show.id)}, name: ${JSON.stringify(show.name)}, image: "/podcasters/wall/${n}-192.webp", imageSmall: "/podcasters/wall/${n}-96.webp" },`,
+    );
+  }
+
+  const today = new Date().toISOString().slice(0, 10);
+  const source = `// Generated by scripts/podcasters/snapshot-wall.mjs on ${today} from ${BASE}. Do not edit by hand;
+// re-run the script to refresh the wall.
+import type { WallShow } from "./types";
+
+/**
+ * The wall's shows, in wall order: the shows fans nominate guests for most,
+ * then the most popular. Covers are committed under public/podcasters/wall/ at
+ * 192px and 96px, served as static files (no image optimizer).
+ */
+export const WALL_SHOWS: WallShow[] = [
+${rows.join("\n")}
+];
+`;
+  await fs.writeFile(LIST_FILE, source);
+  console.log(`wrote ${kept.length} covers (${(bytes / 1024).toFixed(0)} KB) and ${LIST_FILE}`);
+}
+
+main().catch((error) => {
+  console.error(error);
+  process.exit(1);
+});

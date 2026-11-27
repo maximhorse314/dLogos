@@ -1,0 +1,78 @@
+[
+  {
+    "podcastSlug": "dwarkesh-podcast-417b8c2c",
+    "episodeGuid": "substack:post:218345956",
+    "title": "Si Sheppard – How did a few hundred Spanish soldiers topple two empires?",
+    "audioUrl": "https://api.substack.com/feed/podcast/218345956/4b5f7bc6865a6ab2f2eeea047dff6d8b.mp3",
+    "publishedAt": "2026-10-01T15:28:28Z",
+    "format": "interview",
+    "speakers": [
+      {
+        "name": "Dwarkesh Patel",
+        "role": "host",
+        "profileSlug": "dwarkesh-patel-63d128"
+      },
+      {
+        "name": "Si Sheppard",
+        "role": "guest",
+        "profileSlug": null
+      }
+    ],
+    "labelledBy": "UNVERIFIED-draft (Claude from RSS + dlogos.xyz search; a person must verify every speaker and slug)",
+    "labelledAt": "2026-10-07"
+  },
+  {
+    "podcastSlug": "dwarkesh-podcast-417b8c2c",
+    "episodeGuid": "substack:post:216149332",
+    "title": "Noam Brown – Agent swarms, alignment, & recursive self-improvement",
+    "audioUrl": "https://api.substack.com/feed/podcast/216149332/7d69c76fc9ac6716e7931d0de12ec324.mp3",
+    "publishedAt": "2026-09-17T15:38:13Z",
+    "format": "interview",
+    "speakers": [
+      {
+        "name": "Dwarkesh Patel",
+        "role": "host",
+        "profileSlug": "dwarkesh-patel-63d128"
+      },
+      {
+        "name": "Noam Brown",
+        "role": "guest",
+        "profileSlug": null
+      }
+    ],
+    "labelledBy": "UNVERIFIED-draft (Claude from RSS + dlogos.xyz search; a person must verify every speaker and slug)",
+    "labelledAt": "2026-10-07"
+  },
+  {
+    "podcastSlug": "dwarkesh-podcast-417b8c2c",
+    "episodeGuid": "substack:post:215199144",
+    "title": "AI researchers debate how close we are to recursive self-improvement",
+    "audioUrl": "https://api.substack.com/feed/podcast/215199144/a0f47ff12d3d6420b3180f18adb9bfa3.mp3",
+    "publishedAt": "2026-09-11T16:28:11Z",
+    "format": "panel",
+    "speakers": [
+      {
+        "name": "Dwarkesh Patel",
+        "role": "host",
+        "profileSlug": "dwarkesh-patel-63d128"
+      },
+      {
+        "name": "John Schulman",
+        "role": "guest",
+        "profileSlug": null
+      },
+      {
+        "name": "Beren Millidge",
+        "role": "guest",
+        "profileSlug": "beren-millidge-c9d19a"
+      },
+      {
+        "name": "Charlie O'Neill",
+        "role": "guest",
+        "profileSlug": null
+      }
+    ],
+    "labelledBy": "UNVERIFIED-draft (Claude from RSS + dlogos.xyz search; a person must verify every speaker and slug)",
+    "labelledAt": "2026-10-07"
+  }
+]

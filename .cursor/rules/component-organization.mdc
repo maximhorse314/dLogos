@@ -1,0 +1,508 @@
+---
+description: Component organization guidelines based on Atomic Design principles for the dLogos project. Defines where components should live based on their complexity and composition.
+alwaysApply: true
+---
+# Component Organization - Atomic Design
+
+## Overview
+
+This document defines the component organization structure for the dLogos project following **Atomic Design** principles by Brad Frost. Understanding the correct categorization ensures maintainable, scalable, and predictable code architecture.
+
+## Atomic Design Hierarchy
+
+```
+Atoms → Molecules → Organisms → Templates → Pages
+```
+
+**Principle**: Each level builds upon the previous one, increasing in complexity and specificity.
+
+---
+
+## 1. Atoms (`components/ui/atoms/`)
+
+### Definition
+**Basic building blocks** that cannot be broken down further without losing their meaning. These are the fundamental HTML elements styled as React components.
+
+### Characteristics
+- ✅ Single, indivisible UI element
+- ✅ No business logic
+- ✅ Highly reusable
+- ✅ Props-driven styling
+- ✅ No dependencies on other custom components (except utility functions)
+
+### Examples in dLogos
+
+#### ✅ CORRECT - These ARE Atoms:
+- **Button** (`atoms/button/`) - Single interactive element
+- **Text** (`atoms/typography/Text`) - Typography element
+- **Link** (`atoms/typography/Link`) - Navigation element
+- **Icon** (`atoms/icons/`) - Single visual symbol
+- **Avatar** (`atoms/avatars/Avatar`) - Single user image representation
+- **Tag** (`atoms/tag/`) - Label/badge element (uses Text internally for composition)
+- **ProgressBar** (`atoms/progressbar/`) - Single progress indicator
+- **Grid** (`atoms/grid/`) - Layout primitive
+- **Input** (`ui/input.tsx`) - Form field
+- **Badge** (`ui/badge.tsx`) - Label/status indicator
+- **Separator** (`ui/separator.tsx`) - Visual divider
+
+#### ✅ CORRECT - Already moved to Molecules:
+- **AvatarGroup** (`molecules/avatar-group/`) ✅
+  - **Status**: Correctly placed as molecule
+  - **Why**: Combines multiple Avatar atoms
+
+### Guidelines
+- Can use HTML elements, CSS, and utility functions
+- Can use Radix UI primitives (they're like "super atoms")
+- **Can use other atoms for composition** (e.g., Tag uses Text internally)
+  - Key: Single-purpose component, even if composed of other atoms
+  - Example: `Tag` atom uses `Text` atom, but Tag itself is still an atom
+- Should work in isolation with just props
+- Typically render a single DOM element (or primitive wrapper)
+
+### Atom vs Molecule Distinction
+**Atom using another atom** = Composition for single purpose (✅ OK)
+- Example: `Tag` (atom) uses `Text` (atom) → Still an atom
+- Example: `Button` (atom) uses `Text` (atom) internally → Still an atom
+
+**Molecule** = Combines multiple atoms for a functional purpose
+- Example: `Comment` = Avatar + Text + Icon → Multiple distinct parts → Molecule
+- Example: `TagGroup` = Multiple Tag atoms together → Molecule
+
+---
+
+## 2. Molecules (`components/ui/molecules/`)
+
+### Definition
+**Simple component combinations** that bring together atoms to form functional units. They serve a single, well-defined purpose.
+
+### Characteristics
+- ✅ Composed of 2-5 atoms
+- ✅ Single, clear purpose
+- ✅ Limited internal logic
+- ✅ Still highly reusable
+- ✅ Self-contained functionality
+
+### Current Structure
+
+#### ✅ CORRECT - These ARE Molecules:
+- **Comment** (`molecules/comment/`)
+  - Combines: Avatar + Text + Icon (likes)
+  - Purpose: Display single user comment
+  
+- **AvatarGroup** (`molecules/avatar-group/`) ✅
+  - Combines: Multiple Avatar atoms
+  - Purpose: Show collection of user avatars
+  - **Status**: Correctly placed
+
+- **CommentList** (`molecules/comment-list/`) ✅
+  - Combines: Multiple Comment molecules
+  - Purpose: Display list of comments
+  - **Status**: Correctly placed
+  - **Why**: Simple list wrapper, not complex enough to be an organism
+
+- **TagGroup** (`molecules/tag-group/`)
+  - Combines: Multiple Tag atoms
+  - Purpose: Display group of tags with layout options
+
+### Guidelines
+- Combine 2-5 atoms together
+- Have a single, clear purpose
+- Can have minimal state (like hover, open/close)
+- Should work anywhere in the app
+- Examples: Search field (input + icon), Form field (label + input + error), Menu item (icon + text)
+
+---
+
+## 3. Organisms (`components/ui/organisms/`)
+
+### Definition
+**Complex, distinct sections** of the interface that are composed of atoms and molecules. These form major sections and have more complex functionality.
+
+### Characteristics
+- ✅ Composed of multiple molecules and/or atoms
+- ✅ Self-contained functionality
+- ✅ Moderate complexity and logic
+- ✅ Reusable across different contexts
+- ✅ Can manage internal state
+- ✅ May connect to data sources
+
+### Current Structure
+
+#### ✅ CORRECT - These ARE Organisms:
+
+**Navigation & Structure:**
+- **Navbar** (`organisms/navbar/`)
+  - Complex: Auth, search, notifications, menu
+  - Has state, data fetching, user context
+  
+- **Footer** (`components/footer/SiteFooter`)
+  - Contains: Links, branding, social icons
+  - Self-contained section
+
+**Hero Sections:**
+- **Hero** (`organisms/hero/Hero`)
+  - Complex: Search, CTAs, headings, overlays
+  
+- **PodcastersHero** (`organisms/hero/PodcastersHero`)
+  - Contains: Hero + Carousel of cards
+  
+- **TrendingCarousel** (`organisms/hero/TrendingCarousel`)
+  - Complex: Auto-play, controls, card display
+  
+- **PodcastersHeroCarousel** (`organisms/hero/PodcastersHeroCarousel`)
+  - Complex: Auto-play carousel with cards
+
+**Banners:**
+- **HowItWorksBanner** (`organisms/banners/`)
+  - Educational sections with multiple elements
+  - **VoteBanner, ShareBanner, ShapeBanner** - Each is a complete section
+  
+- **PodcasterBanner** (`organisms/banners/`)
+  - Promotional section with multiple cards
+
+**Cards (Complex ones):**
+- **SpeakerCard** with variants (`organisms/cards/speaker-card/`)
+  - Multiple variants (hero, standard, simple, trending, live)
+  - Complex props, metrics, actions, state
+  
+- **PodcasterCard** (`organisms/cards/podcaster-card/`)
+  - Self-contained card with image, metrics, interactions
+
+**Showcase:**
+- **ShowcaseCover** (`organisms/showcase-cover/`)
+  - Complex three-column layout
+  - Combines multiple molecules (AvatarGroup, CommentList, ProgressBar)
+  - Configurable sections (top, center image, content)
+  - Generic for podcasts, speakers, products
+  - Has business logic and state management
+
+#### 🤔 DEBATABLE (Could be Molecules):
+
+**AnimatedCardGroups:**
+- **AnimatedCardGroups** (`organisms/animated-card-groups/`)
+  - **Current**: Organisms
+  - **Consideration**: Could be molecules (just animation wrapper + cards)
+  - **Decision**: **Keep in Organisms**
+  - **Reasoning**: 
+    - Complex animation logic
+    - Multiple card orchestration
+    - Looping mechanism
+    - Performance optimizations
+    - It's more than just a simple list
+
+- **AnimatedPodcasterLoop** (same as above)
+
+### Guidelines
+- Combine molecules and atoms into complex sections
+- Have specific functionality and purpose
+- Can fetch data or manage state
+- Should still be reusable (not page-specific)
+- Examples: Navigation bar, Product card, Comment thread, Search results
+
+---
+
+## 4. Templates (`components/ui/layouts/`)
+
+### Definition
+**Page-level layouts** that define structure without content. They're the wireframe/skeleton of a page.
+
+### Characteristics
+- ✅ Define page structure
+- ✅ Compose organisms into layouts
+- ✅ No real content (slots/children)
+- ✅ Reusable across multiple pages
+
+### Current Structure
+
+#### ✅ CORRECT:
+- **AppLayout** (`layouts/AppLayout`)
+  - Main app shell with sidebar, content area
+  
+- **LandingLayout** (`layouts/LandingLayout`)
+  - Landing page structure with hero slot
+
+### Guidelines
+- Focus on layout structure, not content
+- Use `children` props for content slots
+- Examples: Two-column layout, Dashboard layout, Marketing layout
+
+---
+
+## 5. Pages (`components/ui/pages/`)
+
+### Definition
+**Specific page implementations** that combine templates with real content and data.
+
+### Characteristics
+- ✅ Template + real content
+- ✅ Connected to data/APIs
+- ✅ Business logic
+- ✅ Route-specific
+- ✅ NOT reusable
+
+### Current Structure
+
+#### ✅ CORRECT:
+- **LandingPage** (`pages/LandingPage`)
+- **PodcastersPage** (`pages/PodcastersPage`)
+
+### Note
+Most pages should actually live in `pages/` directory (Next.js routing).
+The ones in `components/ui/pages/` are complex page components.
+
+---
+
+## 📋 Recommended Reorganization
+
+### Current Issues & Fixes
+
+#### ✅ Completed Migrations:
+
+1. **AvatarGroup** ✅
+```
+✅ Current: components/ui/molecules/avatar-group/AvatarGroup.tsx
+Status: CORRECTLY PLACED
+```
+**Reason**: Combines multiple Avatar atoms
+
+2. **CommentList** ✅
+```
+✅ Current: components/ui/molecules/comment-list/CommentList.tsx
+Status: CORRECTLY PLACED
+```
+**Reason**: Simple list of Comment molecules, no complex logic
+
+#### 3. Comment
+```
+✅ Current: components/ui/molecules/comment/Comment.tsx
+✅ Correct location - already in molecules
+```
+
+#### 4. Keep in Organisms (These are correct):
+- ✅ Navbar, Footer
+- ✅ Hero sections (Hero, PodcastersHero, TrendingCarousel, PodcastersHeroCarousel)
+- ✅ Banners (HowItWorksBanner, PodcasterBanner, VoteBanner, etc.)
+- ✅ Cards (SpeakerCard, PodcasterCard) - complex with variants
+- ✅ AnimatedCardGroups - complex animation orchestration
+
+---
+
+## Decision Matrix
+
+**Use this to determine where a component belongs:**
+
+### Is it an Atom?
+- [ ] Single-purpose UI element?
+- [ ] Serves one specific function?
+- [ ] Highly reusable everywhere?
+- [ ] May use other atoms for composition (e.g., Tag uses Text)?
+- [ ] Focus is on single purpose, not combining multiple parts?
+
+→ **YES to all** = `components/ui/atoms/`
+
+**Key Insight:** Atoms CAN use other atoms internally for composition (like Tag using Text). What matters is that the component itself serves a single purpose.
+
+### Is it a Molecule?
+- [ ] Combines 2-5 **distinct** atoms or parts?
+- [ ] Each part serves a different purpose?
+- [ ] Single, clear functional purpose?
+- [ ] Simple internal logic?
+- [ ] Still very reusable?
+
+→ **YES to all** = `components/ui/molecules/`
+
+**Key Distinction from Atom:**
+- **Atom** = Single purpose, may compose atoms internally (Tag uses Text → still atom)
+- **Molecule** = Combines multiple **distinct** parts (Comment = Avatar + Text + Icon → molecule)
+
+### Is it an Organism?
+- [ ] Complex combination of molecules/atoms?
+- [ ] Has business logic or state?
+- [ ] Self-contained section?
+- [ ] Reusable but specific?
+- [ ] Could be a page section?
+
+→ **YES to all** = `components/ui/organisms/`
+
+### Is it a Template?
+- [ ] Defines page structure?
+- [ ] Uses children/slots?
+- [ ] No real content?
+- [ ] Reusable layout?
+
+→ **YES to all** = `components/ui/layouts/`
+
+### Is it a Page?
+- [ ] Template + real content?
+- [ ] Route-specific?
+- [ ] Not reusable?
+- [ ] Has data fetching?
+
+→ **YES to all** = `components/ui/pages/` or `pages/`
+
+---
+
+## Special Cases
+
+### Feature-Specific Components
+Components in `components/` (not in `ui/`) are feature-specific:
+- `components/petition/` - Petition feature
+- `components/podcast/` - Podcast feature
+- `components/profile/` - Profile feature
+- `components/auth/` - Authentication feature
+- `components/logo/` - Logo/NFT feature
+
+**These follow their own organization** but internally can use atomic design principles.
+
+### Common Components
+Components in `components/common/` are shared utilities:
+- Often similar to organisms but used across features
+- Examples: MediaCards, MediaGridBase, CrowdsourceBase
+
+---
+
+## File Structure Template
+
+### Atom Structure
+```
+components/ui/atoms/
+  ├── button/
+  │   ├── Button.tsx
+  │   ├── Button.stories.tsx
+  │   └── index.ts (optional)
+  ├── typography/
+  │   ├── Text.tsx
+  │   ├── Text.stories.tsx
+  │   ├── Link.tsx
+  │   └── Link.stories.tsx
+```
+
+### Molecule Structure
+```
+components/ui/molecules/
+  ├── comment/
+  │   ├── Comment.tsx
+  │   ├── Comment.stories.tsx
+  │   ├── Comment.types.ts (if needed)
+  │   └── index.ts (optional)
+  ├── avatar-group/
+  │   ├── AvatarGroup.tsx
+  │   └── AvatarGroup.stories.tsx
+```
+
+### Organism Structure
+```
+components/ui/organisms/
+  ├── navbar/
+  │   ├── Navbar.tsx
+  │   ├── Navbar.stories.tsx
+  │   └── Navbar.types.ts
+  ├── cards/
+  │   ├── speaker-card/
+  │   │   ├── SpeakerCard.tsx
+  │   │   ├── SpeakerCard.stories.tsx
+  │   │   ├── SpeakerCard.types.ts
+  │   │   └── variants/
+  │   │       ├── SpeakerCardHero.tsx
+  │   │       └── SpeakerCardHero.stories.tsx
+```
+
+---
+
+## Migration Guide
+
+### Step-by-Step Process
+
+1. **Assess Current Component**
+   - Use the decision matrix
+   - Identify dependencies
+   - Check complexity
+
+2. **Plan the Move**
+   - Determine new location
+   - Check for breaking changes
+   - Update import paths
+
+3. **Execute Migration**
+   ```bash
+   # Example: Moving AvatarGroup
+   git mv components/ui/atoms/avatars/AvatarGroup.tsx components/ui/molecules/avatar-group/AvatarGroup.tsx
+   git mv components/ui/atoms/avatars/AvatarGroup.stories.tsx components/ui/molecules/avatar-group/AvatarGroup.stories.tsx
+   ```
+
+4. **Update Imports**
+   - Search for all imports: `@/components/ui/atoms/avatars/AvatarGroup`
+   - Replace with: `@/components/ui/molecules/avatar-group/AvatarGroup`
+
+5. **Update Storybook Title**
+   ```typescript
+   // Before
+   title: "Atoms/AvatarGroup"
+   
+   // After
+   title: "Molecules/AvatarGroup"
+   ```
+
+6. **Test**
+   - Run Storybook
+   - Check all pages using component
+   - Verify builds
+
+---
+
+## Storybook Title Convention
+
+Match your Storybook titles to the atomic design structure:
+
+```typescript
+// Atoms
+title: "Atoms/Button"
+title: "Atoms/Typography/Text"
+
+// Molecules  
+title: "Molecules/Comment"
+title: "Molecules/AvatarGroup"
+title: "Molecules/CommentList"
+
+// Organisms
+title: "Organisms/Navbar"
+title: "Organisms/Cards/SpeakerCard"
+title: "Organisms/Banners/HowItWorksBanner"
+title: "Organisms/Hero/TrendingCarousel"
+
+// Layouts (Templates)
+title: "Layouts/AppLayout"
+title: "Layouts/LandingLayout"
+
+// Pages
+title: "Pages/LandingPage"
+```
+
+---
+
+## Summary
+
+### ✅ Current Correct Placements
+- Atoms: Button, Text, Link, Icon, Avatar, Tag, ProgressBar, Grid
+- Molecules: Comment, AvatarGroup, CommentList, TagGroup
+- Organisms: Navbar, Footer, Hero sections, Banners, Complex Cards, AnimatedCardGroups
+
+### ✅ Completed Migrations
+1. **AvatarGroup**: ✅ atoms → molecules (COMPLETE)
+2. **CommentList**: ✅ organisms → molecules (COMPLETE)
+
+### 🔄 Remaining Recommendations
+- Review feature-specific components for migration opportunities
+
+### ✅ Keep As-Is
+- Cards (SpeakerCard, PodcasterCard) - Stay in organisms (complex)
+- Banners - Stay in organisms (complex sections)
+- AnimatedCardGroups - Stay in organisms (complex orchestration)
+
+---
+
+## References
+
+- [Atomic Design by Brad Frost](https://atomicdesign.bradfrost.com/)
+- [Atomic Design Methodology](https://atomicdesign.bradfrost.com/chapter-2/)
+- [Pattern Lab](https://patternlab.io/)

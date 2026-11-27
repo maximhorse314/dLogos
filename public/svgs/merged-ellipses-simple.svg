@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1094" height="1125" fill="none" viewBox="0 0 1094 1125">
+  <!-- Large outer ellipse -->
+  <path stroke="#ffcc5f" stroke-width="2" d="M87.433 800.203c-178.251-308.74-73.63-702.85 233.671-880.27s700.916-70.97 879.176 237.77c178.25 308.74 73.63 702.849-233.676 880.267-307.301 177.42-700.92 70.97-879.171-237.767Z"/>
+  
+  <!-- Small inner ellipse (positioned in top-left of the large one) -->
+  <g transform="translate(200, 200) scale(0.9)">
+    <path stroke="#e0c995" stroke-width="2" d="M14.525 511.094C-43.51 294.504 84.161 72.113 299.679 14.365s437.279 71.014 495.314 287.603c58.035 216.59-69.635 438.981-285.153 496.729S72.56 727.683 14.525 511.094Z"/>
+  </g>
+</svg>

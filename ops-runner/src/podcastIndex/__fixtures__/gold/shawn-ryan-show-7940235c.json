@@ -1,0 +1,68 @@
+[
+  {
+    "podcastSlug": "shawn-ryan-show-7940235c",
+    "episodeGuid": "10d3b526-beb6-11f1-bad1-a3c56a2bc47c",
+    "title": "#345 Wynonna Judd - Dolly Parton, Naomi Judd's Death & Finding Her Biological Father",
+    "audioUrl": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/pdrl.fm/55dc8e/pscrb.fm/rss/p/mgln.ai/e/433/www.claritaspod.com/measure/arttrk.com/p/QCDM1/traffic.megaphone.fm/QCD7713839709.mp3",
+    "publishedAt": "2026-10-05T10:00:00Z",
+    "format": "interview",
+    "speakers": [
+      {
+        "name": "Shawn Ryan",
+        "role": "host",
+        "profileSlug": "shawn-ryan-a7e76d"
+      },
+      {
+        "name": "Wynonna Judd",
+        "role": "guest",
+        "profileSlug": "wynonna-judd-3c7245"
+      }
+    ],
+    "labelledBy": "UNVERIFIED-draft (Claude from RSS + dlogos.xyz search; a person must verify every speaker and slug)",
+    "labelledAt": "2026-10-07"
+  },
+  {
+    "podcastSlug": "shawn-ryan-show-7940235c",
+    "episodeGuid": "9d278f5a-bcf1-11f1-8543-e35e4cc146d9",
+    "title": "#344 Dusty Slay - Moon Landing Conspiracies, Flat Earth, Aliens and the Nephilim",
+    "audioUrl": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/pdrl.fm/55dc8e/pscrb.fm/rss/p/mgln.ai/e/433/www.claritaspod.com/measure/arttrk.com/p/QCDM1/traffic.megaphone.fm/QCD8723661062.mp3",
+    "publishedAt": "2026-10-01T10:00:00Z",
+    "format": "interview",
+    "speakers": [
+      {
+        "name": "Shawn Ryan",
+        "role": "host",
+        "profileSlug": "shawn-ryan-a7e76d"
+      },
+      {
+        "name": "Dusty Slay",
+        "role": "guest",
+        "profileSlug": "dusty-slay-f430af"
+      }
+    ],
+    "labelledBy": "UNVERIFIED-draft (Claude from RSS + dlogos.xyz search; a person must verify every speaker and slug)",
+    "labelledAt": "2026-10-07"
+  },
+  {
+    "podcastSlug": "shawn-ryan-show-7940235c",
+    "episodeGuid": "76a07750-ad71-11f1-81d5-7755c7f4e494",
+    "title": "#343 Jimmy Watson - John McAfee's Bodyguard Reveals the Dead Man's Switch",
+    "audioUrl": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/pdrl.fm/55dc8e/pscrb.fm/rss/p/mgln.ai/e/433/www.claritaspod.com/measure/arttrk.com/p/QCDM1/traffic.megaphone.fm/QCD4409812084.mp3",
+    "publishedAt": "2026-09-28T10:00:00Z",
+    "format": "interview",
+    "speakers": [
+      {
+        "name": "Shawn Ryan",
+        "role": "host",
+        "profileSlug": "shawn-ryan-a7e76d"
+      },
+      {
+        "name": "Jimmy Watson",
+        "role": "guest",
+        "profileSlug": null
+      }
+    ],
+    "labelledBy": "UNVERIFIED-draft (Claude from RSS + dlogos.xyz search; a person must verify every speaker and slug)",
+    "labelledAt": "2026-10-07"
+  }
+]

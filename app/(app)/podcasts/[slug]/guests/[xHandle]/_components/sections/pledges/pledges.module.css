@@ -1,0 +1,770 @@
+/*
+ * The Pledges section (docs/archive/superpowers/specs/2026-10-07-pledges-section-ledger-design.md).
+ * Module classes, not inline utility strings: every server-rendered class string is paid twice
+ * (HTML + RSC payload). Dark rules are :global(.dark) ancestors, never `@apply dark:` (g202).
+ * The --p-* tokens are declared on .shell, further down.
+ */
+
+/* ── The ledger: a tray inset in the card, concentric with it ───────────── */
+.ledger {
+  --tray-r: 16px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 6px;
+  border-radius: var(--tray-r);
+  background: var(--p-tray);
+  box-shadow: inset 0 0 0 1px var(--p-hair);
+}
+.ledgerHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 40px;
+  padding: 4px 8px 6px 12px;
+}
+.ledgerLabel {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--p-muted);
+}
+.ledgerPause {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  color: var(--p-muted);
+  box-shadow: inset 0 0 0 1px var(--p-hair-2);
+  transition-property: color, background-color;
+  transition-duration: 200ms;
+}
+.ledgerPause::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+}
+.ledgerPause:hover {
+  color: var(--p-ink);
+  background: var(--p-raise);
+}
+.ledgerPause:focus-visible {
+  outline: 2px solid var(--p-ink);
+  outline-offset: 2px;
+}
+.ledgerPauseIcon {
+  width: 12px;
+  height: 12px;
+}
+.rows {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.row {
+  position: relative;
+  border-radius: calc(var(--tray-r) - 6px);
+  transition-property: background-color, box-shadow;
+  transition-duration: 350ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+.row[data-open="true"] {
+  background: var(--p-raise);
+  box-shadow: 0 0 0 1px var(--p-hair), 0 10px 24px -14px rgba(37, 22, 51, 0.28);
+}
+:global(.dark) .row[data-open="true"] {
+  box-shadow: 0 0 0 1px var(--p-hair-2), 0 14px 30px -14px rgba(0, 0, 0, 0.7);
+}
+.row[data-open="false"]:hover {
+  background: color-mix(in oklab, var(--p-raise) 50%, transparent);
+}
+
+/* The line: one per cause; it fills beside the open cause, then hands over. */
+.line {
+  position: absolute;
+  top: 14px;
+  bottom: 14px;
+  left: 15px;
+  width: 3px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--p-hair-2);
+}
+.fill {
+  position: absolute;
+  inset: 0;
+  background: var(--p-gold-line);
+  transform: scaleY(0);
+  transform-origin: top;
+}
+.fill[data-state="running"],
+.fill[data-state="held"] {
+  animation: ledgerFill var(--ledger-ms, 6500ms) linear forwards;
+}
+.fill[data-state="held"] {
+  animation-play-state: paused;
+}
+.fill[data-state="full"] {
+  transform: scaleY(1);
+}
+@keyframes ledgerFill {
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/* A row's head. The line sits in its left 34px; one cause has no line. */
+.rowHead {
+  display: block;
+  width: 100%;
+  padding: 13px 16px 13px 34px;
+  border-radius: inherit;
+  text-align: left;
+}
+.single .rowHead {
+  padding-left: 16px;
+}
+button.rowHead {
+  cursor: pointer;
+}
+button.rowHead:focus-visible {
+  outline: 2px solid var(--p-ink);
+  outline-offset: -2px;
+}
+
+/* The detail opens 0fr -> 1fr, so nothing is measured. Indented to the name column. */
+.detail {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 550ms cubic-bezier(0.2, 0, 0, 1);
+}
+.detail[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+.detailClip {
+  min-height: 0;
+  overflow: hidden;
+}
+.detailIn {
+  padding: 2px 16px 16px 90px;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition-property: opacity, transform;
+  transition-duration: 300ms, 450ms;
+  transition-timing-function: ease, cubic-bezier(0.2, 0, 0, 1);
+}
+.detail[data-open="true"] .detailIn {
+  opacity: 1;
+  transform: none;
+  transition-delay: 120ms;
+}
+.single .detailIn {
+  padding-left: 72px;
+}
+.ledgerFoot {
+  margin: auto 0 0;
+  padding: 12px 10px 4px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--p-muted);
+}
+
+@container (min-width: 760px) {
+  .ledger {
+    --tray-r: 18px;
+  }
+}
+@container (max-width: 759px) {
+  .detailIn {
+    padding-left: 34px;
+    padding-right: 14px;
+  }
+  .single .detailIn {
+    padding-left: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .row,
+  .detail,
+  .detailIn {
+    transition: none;
+  }
+}
+
+/* ── Tokens: the delphi set, light then dark ─────────────────────────────── */
+.shell {
+  container-type: inline-size;
+}
+/* The cause sheet portals to <body>, outside .shell, so it carries the same tokens. */
+.shell,
+.causeSheet {
+  --p-surface: #fffdf9;
+  --p-tray: #f6efe5;
+  --p-raise: #ffffff;
+  --p-ink: #251633;
+  --p-muted: #6f677e;
+  --p-hair: rgba(52, 34, 73, 0.1);
+  --p-hair-2: rgba(52, 34, 73, 0.15);
+  --p-gold-ink: #7a5c22;
+  --p-gold-line: #e2a634;
+  --p-img-outline: rgba(0, 0, 0, 0.1);
+  --pledge-surface: var(--p-surface);
+}
+:global(.dark) .shell,
+:global(.dark) .causeSheet {
+  --p-surface: #171122;
+  --p-tray: #1f1830;
+  --p-raise: #2a2140;
+  --p-ink: #f6f2fb;
+  --p-muted: #a89dba;
+  --p-hair: rgba(255, 255, 255, 0.08);
+  --p-hair-2: rgba(255, 255, 255, 0.14);
+  --p-gold-ink: #ecc777;
+  --p-gold-line: #ffcc5f;
+  --p-img-outline: rgba(255, 255, 255, 0.1);
+}
+
+/* ── The card: one column, two from 760px of its own width ───────────────── */
+.card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "top" "ledger" "cta" "latest";
+  overflow: hidden;
+  border-radius: 24px;
+  background: var(--p-surface);
+  box-shadow: 0 0 0 1px var(--p-hair), 0 1px 2px rgba(37, 22, 51, 0.05), 0 16px 40px -14px rgba(37, 22, 51, 0.14);
+}
+:global(.dark) .card {
+  box-shadow: 0 0 0 1px var(--p-hair), 0 22px 50px -18px rgba(0, 0, 0, 0.7);
+}
+.top {
+  grid-area: top;
+  padding: 26px 22px 0;
+}
+.ledgerCol {
+  grid-area: ledger;
+  padding: 18px 8px 0;
+}
+.cta {
+  grid-area: cta;
+  padding: 22px 22px 0;
+}
+.latestCol {
+  grid-area: latest;
+  padding: 24px 22px;
+}
+@container (min-width: 760px) {
+  .card {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: "top ledger" "latest ledger" "cta ledger";
+    grid-template-rows: auto auto 1fr;
+    border-radius: 28px;
+  }
+  .cardSolo {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "top" "latest" "cta";
+  }
+  .top {
+    padding: 42px 36px 0 44px;
+  }
+  .ledgerCol {
+    padding: 10px;
+  }
+  .latestCol {
+    padding: 30px 36px 0 44px;
+  }
+  .cta {
+    align-self: end;
+    padding: 28px 36px 36px 44px;
+  }
+}
+
+/* ── The money ──────────────────────────────────────────────────────────── */
+.total {
+  margin: 0;
+  font: 700 clamp(56px, 19cqi, 80px) / 0.9 var(--font-author, "Author"), sans-serif;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--p-ink);
+}
+@container (min-width: 760px) {
+  .total {
+    font-size: clamp(72px, 11cqi, 104px);
+  }
+}
+.currency {
+  margin-right: 0.07em;
+  font-size: 0.5em;
+  font-weight: 600;
+  letter-spacing: 0;
+  vertical-align: 0.62em;
+  color: var(--p-muted);
+}
+.backers {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 14px;
+  margin-top: 20px;
+}
+.backersText {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--p-muted);
+}
+.strong {
+  font-weight: 600;
+  color: var(--p-ink);
+  font-variant-numeric: tabular-nums;
+}
+.emptyHeadline {
+  margin: 0;
+  font: 700 30px/1.15 var(--font-author, "Author"), sans-serif;
+  letter-spacing: -0.02em;
+  color: var(--p-ink);
+  text-wrap: balance;
+}
+.emptyLead {
+  margin: 8px 0 0;
+  max-width: 40ch;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--p-muted);
+}
+.readFailed,
+.allPrivate {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--p-muted);
+}
+
+/* ── Latest pledges ─────────────────────────────────────────────────────── */
+.latestHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+.latestLabel {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--p-ink);
+}
+.seeAll {
+  font-size: 13px;
+  font-weight: 600;
+  text-underline-offset: 3px;
+  @apply text-dld-violet hover:underline;
+}
+.latestList {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.latestRow {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 7px 0;
+  font-size: 14px;
+  color: var(--p-muted);
+}
+.latestText {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.latestName,
+.latestAmount {
+  font-weight: 600;
+  color: var(--p-ink);
+}
+.latestAmount {
+  font-variant-numeric: tabular-nums;
+}
+.latestTime {
+  flex: none;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--p-muted);
+}
+
+/* ── The button and what sits under it ──────────────────────────────────── */
+.pledgeButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 58px;
+  padding: 0 28px;
+  border-radius: 999px;
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+.pledgeButton[data-pending="true"] {
+  opacity: 0.5;
+}
+.pledgeButton:focus-visible {
+  outline: 2px solid var(--p-ink);
+  outline-offset: 3px;
+}
+.pledgeIcon {
+  position: relative;
+  z-index: 2;
+  width: 20px;
+  height: 20px;
+}
+.chargeNote {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  max-width: 44ch;
+  margin: 14px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--p-muted);
+}
+.chargeIcon {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin-top: 2px;
+  color: var(--p-gold-ink);
+}
+.how {
+  margin-top: 8px;
+}
+.howSummary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 0;
+  cursor: pointer;
+  list-style: none;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--p-muted);
+  transition: color 300ms;
+}
+.howSummary::-webkit-details-marker {
+  display: none;
+}
+.howSummary:hover {
+  color: var(--p-ink);
+}
+.howChevron {
+  width: 13px;
+  height: 13px;
+  transition: transform 300ms;
+}
+.how[open] .howChevron {
+  transform: rotate(180deg);
+}
+.howBody {
+  margin-top: 10px;
+  padding-top: 12px;
+  box-shadow: 0 -1px 0 var(--p-hair);
+}
+.howList {
+  display: grid;
+  gap: 8px;
+  max-width: 46ch;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--p-muted);
+}
+.howItem {
+  display: flex;
+  gap: 8px;
+}
+.howBullet {
+  color: var(--p-gold-ink);
+}
+.howNote {
+  max-width: 46ch;
+  margin: 12px 0 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--p-muted);
+}
+
+/* ── A cause: head and detail ───────────────────────────────────────────── */
+.head {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+}
+.headText {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+.causeName {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.25;
+  color: var(--p-ink);
+  text-wrap: balance;
+}
+/* Wraps rather than truncates: who chose the cause is read in full, whatever the show's name. */
+.causeChosen {
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: var(--p-muted);
+  text-wrap: pretty;
+}
+.causeAmount {
+  font: 700 22px/1 var(--font-author, "Author"), sans-serif;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--p-ink);
+}
+.causeFirst {
+  font-size: 14px;
+  font-weight: 650;
+  white-space: nowrap;
+  color: var(--p-gold-ink);
+}
+.logo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 0 0 1px var(--p-hair-2);
+}
+.logoLarge {
+  width: 72px;
+  height: 72px;
+  box-shadow: 0 0 0 1px var(--p-hair-2), 0 10px 22px -10px rgba(37, 22, 51, 0.4);
+}
+.logoInitials {
+  font: 700 13px/1 var(--font-author, "Author"), sans-serif;
+  letter-spacing: 0.04em;
+  color: #947845;
+}
+.logoLarge .logoInitials {
+  font-size: 20px;
+}
+.logoImg {
+  object-fit: contain;
+  padding: 5px;
+  background: #ffffff;
+}
+.logoLarge .logoImg {
+  padding: 9px;
+}
+.media {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 2 / 1;
+  border-radius: 10px;
+}
+.media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--p-img-outline);
+  pointer-events: none;
+}
+.plate {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(120% 90% at 50% 0%, #fbe7b8 0%, #f3dcc0 45%, #ead8c6 100%);
+}
+:global(.dark) .plate {
+  background: radial-gradient(120% 90% at 50% 0%, #3b2d57 0%, #261d3a 55%, #1b1429 100%);
+}
+.mediaImg {
+  object-fit: cover;
+}
+.mission {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  min-height: 3em;
+  margin: 12px 0 0;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--p-muted);
+  text-wrap: pretty;
+}
+.causeMeta {
+  min-height: 1.5em;
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--p-muted);
+}
+.trust {
+  display: grid;
+  gap: 4px;
+  margin-top: 12px;
+  padding-top: 12px;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--p-muted);
+  box-shadow: 0 -1px 0 var(--p-hair);
+}
+.trustLine {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  min-height: 18px;
+}
+.einIcon {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  color: var(--p-gold-ink);
+}
+.einText {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.website {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 600;
+  color: var(--p-muted);
+}
+.website:hover {
+  color: var(--p-ink);
+}
+.websiteIcon {
+  width: 12px;
+  height: 12px;
+}
+
+/* ── The cause's sheet: the cover and mission open it ─────────────────────── */
+.causeOpen {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.causeOpen:focus-visible {
+  outline: 2px solid var(--p-gold-line);
+  outline-offset: 3px;
+  border-radius: 10px;
+}
+.mediaWrap {
+  display: block;
+  position: relative;
+}
+.readMore {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  color: var(--p-ink);
+  background: color-mix(in srgb, var(--p-raise) 88%, transparent);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+  transition: transform 0.15s ease;
+}
+.causeOpen:hover .readMore {
+  transform: translateY(-1px);
+}
+.readMoreIcon {
+  width: 12px;
+  height: 12px;
+}
+.sheetPanel {
+  color: var(--p-ink);
+  background: var(--p-surface);
+  border: 1px solid var(--p-hair-2);
+}
+/* Sits inside the cover's top-right corner (the body's 16/20 padding + 8), clear of its edge. */
+.sheetClose {
+  position: absolute;
+  top: 24px;
+  right: 28px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  color: var(--p-ink);
+  background: var(--p-raise);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+}
+.sheetBody {
+  position: relative;
+  padding: 16px 20px 24px;
+}
+.sheetName {
+  margin: 16px 0 0;
+  font-family: var(--font-author), "Author", serif;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--p-ink);
+  text-wrap: balance;
+}
+.sheetChosen {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--p-muted);
+}
+.sheetMission {
+  margin: 12px 0 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--p-ink);
+  text-wrap: pretty;
+}
+.sheetMeta {
+  margin: 12px 0 0;
+  font-size: 13px;
+  color: var(--p-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .readMore {
+    transition: none;
+  }
+}

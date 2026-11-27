@@ -1,0 +1,165 @@
+/*
+ * SectionShell's repeated utility strings, as classes.
+ *
+ * Measured from the live document: `className` is 28% of the RSC flight payload
+ * (2,674 occurrences, 138,243 chars, only 701 distinct), and every one of those
+ * strings is ALSO in the HTML as a `class` attribute — so a utility string on a
+ * server-rendered element is paid twice. Counting both copies, ~29% of the
+ * 944 KB document was Tailwind class strings.
+ *
+ * This file holds the worst offenders on the page: the sticky header row was
+ * 301 chars x12 uses, the title 190 x9, the subtitle 148 x10. As module classes
+ * they are ~25 chars each. Nothing renders differently and no crawler can tell
+ * the difference — no text, link, attribute or element count changes.
+ *
+ * ── THE TRAP, AND WHY EVERY ANCESTOR BELOW IS `:global()` ────────────────────
+ *
+ * Do NOT write `@apply dark:text-gray-400` or `@apply group-data-[…]/hdr:hidden`
+ * in a CSS module. Tailwind expands those to an ANCESTOR selector —
+ * `.dark .subtitle`, `.group\/hdr[data-stuck=true] .subtitle` — and CSS Modules
+ * then scopes the ancestor too, emitting `.SectionShell_dark__bXnT8 .subtitle`.
+ * That never matches the real `.dark` on <html> or the `group/hdr` utility on
+ * the row, so the rule silently never applies: dark mode and every stuck/hover
+ * state quietly stop working, with no error and no build warning. The first
+ * version of this file shipped exactly that bug and it was caught by grepping
+ * the emitted CSS, not by anything automated.
+ *
+ * So: the element's OWN state stays in `@apply` (`[data-stuck=true]:` on the
+ * row itself is an attribute, not a class, and scopes fine), and anything that
+ * depends on an ancestor is written out with `:global(...)`. This is the same
+ * discipline `avatars.module.css` already uses for `:global(.dark) .hexFill`.
+ */
+
+/* `leading-[1.15]` stays LAST: tailwind-merge drops a leading-* that precedes a
+   font-size class, and the canonical HEADING_CLASS has the same order. */
+.title {
+  @apply font-author text-[22px] sm:text-[28px] font-[550] text-gray-900 tracking-[-0.015em] leading-[1.15];
+}
+:global(.dark) .title {
+  @apply text-white;
+}
+
+/* Stuck title sizes. `editable` is what every section rendered through
+   EditableSectionHeading shrinks to; `default` is V3SectionHeader's own. */
+:global(.group\/hdr[data-stuck="true"]) .stuckEditable {
+  @apply text-xl;
+}
+@media (min-width: 640px) {
+  :global(.group\/hdr[data-stuck="true"]) .stuckEditable {
+    @apply text-2xl;
+  }
+}
+:global(.group\/hdr[data-stuck="true"]) .stuckDefault {
+  @apply text-lg;
+}
+@media (min-width: 640px) {
+  :global(.group\/hdr[data-stuck="true"]) .stuckDefault {
+    @apply text-xl;
+  }
+}
+
+:global(.group\/toggle:hover) .titleCollapsible {
+  @apply text-gray-700;
+}
+:global(.dark) :global(.group\/toggle:hover) .titleCollapsible {
+  @apply text-gray-200;
+}
+
+.subtitle {
+  @apply font-dm-sans text-sm text-gray-500 mt-1.5 leading-relaxed;
+}
+:global(.dark) .subtitle {
+  @apply text-gray-400;
+}
+:global(.group\/hdr[data-stuck="true"]) .subtitle,
+:global(.section-collapse:checked ~ div) .subtitle {
+  @apply hidden;
+}
+
+.subtitleInner {
+  @apply font-dm-sans text-sm text-gray-500 leading-relaxed;
+}
+:global(.dark) .subtitleInner {
+  @apply text-gray-400;
+}
+
+/* `data-[stuck=true]` here is the element's OWN attribute, so it scopes fine. */
+.stickyRow {
+  @apply sticky top-0 md:top-[calc(var(--shell-top,0px)+47px)] z-20 mb-5 sm:mb-8;
+  @apply data-[stuck=true]:mb-0 sm:data-[stuck=true]:mb-0;
+  @apply data-[stuck=true]:bg-[#fbf6f0];
+  @apply data-[stuck=true]:border-b data-[stuck=true]:border-[#342249]/10;
+}
+:global(.dark) .stickyRow[data-stuck="true"] {
+  @apply bg-[#0e0b16] border-white/10;
+}
+
+.headerRow {
+  @apply flex items-center justify-between gap-4;
+}
+:global(.group\/hdr[data-stuck="true"]) .headerRow {
+  @apply h-14;
+}
+
+.toggleLabel {
+  @apply flex items-start gap-2.5 sm:gap-3 text-left min-w-0 cursor-pointer;
+}
+.headingWrap {
+  @apply flex items-start gap-2.5 sm:gap-3 min-w-0;
+}
+
+.chevron {
+  @apply w-5 h-5 mt-1.5 sm:mt-2 text-gray-400 flex-shrink-0 transition-transform duration-200 rotate-90;
+}
+:global(.group\/toggle:hover) .chevron {
+  @apply text-gray-600;
+}
+:global(.dark) :global(.group\/toggle:hover) .chevron {
+  @apply text-gray-300;
+}
+:global(.group\/hdr[data-stuck="true"]) .chevron {
+  @apply hidden;
+}
+:global(.section-collapse:checked ~ div) .chevron {
+  @apply rotate-0;
+}
+
+.headerRight {
+  @apply flex-shrink-0 origin-right hidden sm:block;
+}
+:global(.group\/hdr[data-stuck="true"]) .headerRight {
+  @apply block scale-[0.88];
+}
+:global(.section-collapse:checked ~ div) .headerRight {
+  @apply !hidden;
+}
+
+.headerRightMobile {
+  @apply mt-4 sm:hidden;
+}
+:global(.group\/hdr[data-stuck="true"]) .headerRightMobile,
+:global(.section-collapse:checked ~ div) .headerRightMobile {
+  @apply hidden;
+}
+
+.anchorGuard {
+  @apply relative;
+  overflow-anchor: none;
+}
+.anchorGuard * {
+  overflow-anchor: none;
+}
+
+/* The canonical "show more / show less" pill, shared by Voices, Catalysts,
+   Shape, Supporters and Context. */
+.pill {
+  @apply px-5 py-2 text-sm font-medium rounded-full;
+  @apply bg-gray-100 border border-gray-200 text-gray-500;
+  @apply hover:text-gray-900 hover:border-dld-violet/40 transition-all;
+}
+:global(.dark) .pill {
+  @apply backdrop-blur-sm bg-dld-white/[0.06] border-dld-white/10 text-gray-400;
+}
+:global(.dark) .pill:hover {
+  @apply text-white;
+}

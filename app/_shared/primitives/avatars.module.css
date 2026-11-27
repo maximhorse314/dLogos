@@ -1,0 +1,27 @@
+/* The hexagon clip, as one class rather than an inline style repeated on
+   every voter avatar (hundreds per page, each paid in HTML and RSC payload). */
+.hexMask {
+  -webkit-mask: url("/svgs/hexagon.svg") no-repeat center / contain;
+  mask: url("/svgs/hexagon.svg") no-repeat center / contain;
+}
+
+/* HexagonVoterAvatar's repeated utility strings (same declarations). */
+.hexRoot {
+  @apply relative inline-block overflow-visible;
+}
+.hexMask {
+  @apply absolute inset-0 pointer-events-none;
+}
+.hexFill {
+  @apply w-full h-full flex items-center justify-center bg-gray-200 text-gray-600 font-medium;
+}
+:global(.dark) .hexFill {
+  @apply bg-gray-700 text-gray-300;
+}
+.hexImg {
+  @apply absolute inset-0 h-full w-full object-cover;
+}
+.hexRing {
+  @apply absolute inset-0 pointer-events-none w-full h-full;
+  overflow: visible;
+}

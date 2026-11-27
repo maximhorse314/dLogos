@@ -1,0 +1,148 @@
+<!-- @screen name="Host Studio — The Joe Rogan Experience" -->
+<style>
+  .hs-head { padding: 34px 0 24px; display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+  .hs-tabs { display: flex; gap: 6px; margin-bottom: 24px; border-bottom: 1px solid var(--dld-rule); padding-bottom: 8px; }
+  .demand-row { display: flex; gap: 14px; padding: 16px 18px; border-top: 1px solid var(--dld-rule); align-items: center; }
+  .overlap { min-width: 92px; text-align: center; }
+  .overlap .n { font-family: var(--dld-font-display); font-weight: 700; font-size: 17px; color: var(--dld-teal-deep); }
+  .overlap .l { font-size: 9.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--dld-text-mute); }
+  .dossier { border-radius: 16px; background: linear-gradient(135deg, #1E1252, #311C83); color: #fff; padding: 22px; }
+  .hs-grid { display: grid; grid-template-columns: minmax(0,1fr) 340px; gap: 28px; align-items: start; }
+  section.blk { margin-bottom: 28px; }
+  html.mobile .hs-grid { grid-template-columns: 1fr; }
+  body { padding-bottom: 60px; }
+</style>
+
+<div class="app-shell">
+  <div id="rail"></div>
+  <div class="main-col">
+    <div id="top"></div>
+    <div class="container">
+      <div id="head"></div>
+      <div class="hs-grid">
+        <div id="main"></div>
+        <aside id="side" style="position:sticky;top:84px"></aside>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const { C, DB, fmtN, fmtUsd, icon, railNav, topNav, chiron, goldRing, podMark, podShort, sourceMix, showToast } = window.LIB;
+  const P = DB.podcasts["jre"];
+  const rooms = (C.nextGuests[P.id] || []).map(id => DB.campaign(id));
+  const capital = rooms.reduce((s, c) => s + c.pledgedUsd + c.boostUsd, 0);
+  const overlaps = { "richardheart-jre": 71, "lily4liberty-jre": 64, "saylor-jre": 58 };
+
+  document.getElementById("rail").outerHTML = railNav("activity");
+  document.getElementById("top").outerHTML = topNav({});
+
+  document.getElementById("head").innerHTML = `
+    <div class="hs-head">
+      ${podMark(podShort(P), 72, 16)}
+      <div style="flex:1;min-width:260px">
+        <div class="row gap10" style="flex-wrap:wrap">
+          <h1 class="type-h4">Host Studio</h1>
+          <span class="badge badge-live">${icon("check", 12, 2.6)} Verified host · ${P.name}</span>
+        </div>
+        <p class="type-bodyS" style="color:var(--dld-text-mute);margin-top:5px">Your audience has been busy. Here's what they want — and what they'll fund.</p>
+      </div>
+      <div class="card card-paper" style="padding:12px 18px;text-align:right">
+        <div class="mono-label">On the table for you</div>
+        <div class="tnum gold-text" style="font-family:var(--dld-font-display);font-weight:700;font-size:26px">${fmtUsd(capital)}</div>
+        <div class="type-captionS" style="color:var(--dld-text-mute)">across ${rooms.length} live rooms</div>
+      </div>
+    </div>
+    <div class="hs-tabs">
+      <button class="tab active">Demand</button><button class="tab">Booked</button><button class="tab">Outreach</button><button class="tab">Manage page</button><button class="tab">Analytics</button>
+    </div>`;
+
+  document.getElementById("main").innerHTML = `
+    <section class="blk">
+      <div class="eyebrow" style="margin-bottom:6px">Ranked by your actual audience</div>
+      <h2 class="sec-title" style="margin-bottom:12px">The demand board</h2>
+      <div class="card" style="padding:4px 0">
+        ${rooms.map(c => `
+          <div class="demand-row">
+            ${goldRing(c.g.initials, 46)}
+            <div style="flex:1;min-width:200px">
+              <div class="row gap8"><span style="font-family:var(--dld-font-display);font-weight:600;font-size:15px">${c.g.name}</span>
+              <span class="badge badge-vote" style="height:20px;font-size:10.5px">${fmtN(c.votes)} signatures</span></div>
+              <div class="row gap12" style="margin-top:5px;font-size:12px;color:var(--dld-text-mute)">
+                <span style="color:#946c12;font-weight:600">${fmtUsd(c.pledgedUsd + c.boostUsd)} conditional</span>
+                <span>${C.topics.filter(t => t.campaign === c.id).length} crowd topics ready</span>
+              </div>
+            </div>
+            <div class="overlap"><div class="n tnum">${overlaps[c.id] || 44}%</div><div class="l">audience overlap</div></div>
+            <div style="min-width:120px">${sourceMix(c)}</div>
+            <div class="col gap6">
+              <button class="btn btn-xs btn-primary js-accept" data-g="${c.g.name}"><span class="gleam"></span><span class="lbl">Open to it</span></button>
+              <button class="btn btn-xs btn-ghost js-pass"><span class="lbl">Pass quietly</span></button>
+            </div>
+          </div>`).join("")}
+      </div>
+      <p class="type-captionS" style="color:var(--dld-text-mute);margin-top:8px">"Open to it" is private until you confirm — fans only see momentum, never your inbox.</p>
+    </section>
+
+    <section class="blk">
+      <div class="eyebrow" style="margin-bottom:6px">AI-prepped, crowd-sourced</div>
+      <h2 class="sec-title" style="margin-bottom:12px">Guest dossier — ready for you</h2>
+      <div class="dossier">
+        <div class="row gap12" style="margin-bottom:14px">
+          ${goldRing("LW", 52)}
+          <div style="flex:1"><div style="font-family:var(--dld-font-display);font-weight:700;font-size:18px">Lily Tang Williams</div>
+          <div style="font-size:12.5px;color:rgba(255,255,255,.6)">booking confirmed · records Aug 2 · dossier updated nightly</div></div>
+          <span class="badge" style="background:rgba(255,204,95,.18);color:#FFD880">BOOKED</span>
+        </div>
+        <div class="row" style="gap:18px;flex-wrap:wrap">
+          <div style="flex:1;min-width:220px">
+            <div class="mono-label" style="color:rgba(255,255,255,.5);margin-bottom:6px">The crowd's top 3</div>
+            ${C.topics.filter(t => t.campaign === "lily4liberty-jre").slice(0, 3).map((t, i) => `
+              <div style="font-size:13px;line-height:1.45;color:rgba(255,255,255,.85);padding:6px 0;border-top:1px solid rgba(255,255,255,.1)">${i + 1}. ${t.text} <span style="color:rgba(255,255,255,.45)">· ${t.votes} votes</span></div>`).join("")}
+          </div>
+          <div style="width:220px">
+            <div class="mono-label" style="color:rgba(255,255,255,.5);margin-bottom:6px">Angles that land</div>
+            <div class="col gap6" style="font-size:12.5px;color:rgba(255,255,255,.75)">
+              <span>· Childhood under Mao — first-person, not textbook</span>
+              <span>· Social-credit mechanics, step by step</span>
+              <span>· The immigrant's read on U.S. drift</span>
+            </div>
+          </div>
+        </div>
+        <div class="row gap10" style="margin-top:16px">
+          <button class="btn btn-sm btn-gold js-brief"><span class="gleam"></span><span class="lbl">Open full brief</span></button>
+          <button class="btn btn-sm" style="background:rgba(255,255,255,.12);color:#fff"><span class="lbl">Run-of-show →</span></button>
+        </div>
+      </div>
+    </section>`;
+
+  document.getElementById("side").innerHTML = `
+    <div class="card" style="padding:16px;margin-bottom:14px">
+      <div class="mono-label" style="margin-bottom:10px">Outreach pipeline</div>
+      ${[["Lily Tang Williams", "BOOKED", "badge-live"], ["Michael Saylor", "CONSIDERING", "badge-gold"], ["Richard Heart", "INVITED", "badge-violet"]].map(([n, s, cls]) => `
+        <div class="row gap10" style="padding:8px 0;border-top:1px solid var(--dld-rule)">
+          ${goldRing(n.split(" ").map(w => w[0]).join("").slice(0, 2).toUpperCase(), 28)}
+          <span style="flex:1;font-family:var(--dld-font-display);font-weight:600;font-size:12.5px">${n}</span>
+          <span class="badge ${cls}" style="height:19px;font-size:9px">${s}</span>
+        </div>`).join("")}
+    </div>
+    <div class="card card-paper" style="padding:16px;margin-bottom:14px">
+      <div class="mono-label" style="margin-bottom:8px">This month</div>
+      <div class="row" style="justify-content:space-between;padding:6px 0"><span class="type-bodyS" style="color:var(--dld-text-mute)">New signatures</span><strong class="tnum" style="font-family:var(--dld-font-display)">+412</strong></div>
+      <div class="row" style="justify-content:space-between;padding:6px 0;border-top:1px solid var(--dld-rule)"><span class="type-bodyS" style="color:var(--dld-text-mute)">New conditional $</span><strong class="tnum" style="font-family:var(--dld-font-display);color:#946c12">+${fmtUsd(8400)}</strong></div>
+      <div class="row" style="justify-content:space-between;padding:6px 0;border-top:1px solid var(--dld-rule)"><span class="type-bodyS" style="color:var(--dld-text-mute)">Episode from campaign</span><strong class="tnum" style="font-family:var(--dld-font-display)">1 aired</strong></div>
+    </div>
+    <div class="card card-ink" style="padding:16px">
+      <div class="mono-label" style="color:rgba(255,255,255,.5);margin-bottom:8px">Put the queue anywhere</div>
+      <p class="type-bodyS" style="color:rgba(255,255,255,.75);margin-bottom:12px">Embed your live guest queue on your site — fans vote without leaving.</p>
+      <button class="btn btn-sm btn-gold" style="width:100%"><span class="gleam"></span><span class="lbl">Get the widget</span></button>
+    </div>`;
+
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest(".js-accept");
+    if (a) { a.querySelector(".lbl").textContent = "Noted ✓"; showToast(`Marked open to ${a.dataset.g} — outreach drafted, private until you send`); }
+    if (e.target.closest(".js-pass")) showToast("Passed quietly — the room keeps running, fans never see this");
+    if (e.target.closest(".js-brief")) showToast("Full dossier: bio, positions, contested claims, crowd questions");
+  });
+  document.body.insertAdjacentHTML("beforeend", chiron());
+</script>

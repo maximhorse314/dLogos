@@ -1,0 +1,85 @@
+<!-- @screen name="Orgs — pooled fan capital" -->
+<style>
+  .oo-wrap { max-width: 1020px; margin: 0 auto; padding: 36px 24px 90px; }
+  .org-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 18px; }
+  .org-card { padding: 22px; display: flex; flex-direction: column; gap: 12px; }
+  .backs { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 11px; background: var(--dld-surface-deep); }
+  section.blk { margin-bottom: 32px; }
+  html.mobile .oo-wrap { padding: 22px 16px 100px; }
+  body { padding-bottom: 60px; }
+</style>
+
+<div class="app-shell">
+  <div id="rail"></div>
+  <div class="main-col">
+    <div id="top"></div>
+    <div class="oo-wrap">
+      <div class="row" style="justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;margin-bottom:24px">
+        <div>
+          <div class="eyebrow" style="margin-bottom:8px">Organizations</div>
+          <h1 class="type-h3">Fans are loud.<br>Orgs are undeniable.</h1>
+          <p class="type-bodyM" style="color:var(--dld-text-soft);margin-top:10px;max-width:540px">Pool capital with people who want the same conversations. Orgs boost rooms, match pledges, and steward causes — in public, like everything here.</p>
+        </div>
+        <button class="btn btn-lg btn-dark"><span class="lbl">Start an org</span></button>
+      </div>
+
+      <section class="blk"><div class="org-grid" id="grid"></div></section>
+
+      <section class="blk">
+        <div class="card card-paper" id="how" style="padding:20px 24px;display:flex;gap:26px;flex-wrap:wrap"></div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script>
+  const { C, DB, fmtN, fmtUsd, icon, railNav, topNav, chiron, goldRing, orgSeal, podShort, showToast } = window.LIB;
+  document.getElementById("rail").outerHTML = railNav("trending");
+  document.getElementById("top").outerHTML = topNav({});
+
+  document.getElementById("grid").innerHTML = C.orgs.map(o => {
+    const rooms = o.campaignsBacked.map(id => DB.campaign(id));
+    const cz = o.cause ? DB.causes[o.cause] : null;
+    return `<div class="card card-hover org-card">
+      <div class="row gap12">
+        ${orgSeal(o.initials, 52)}
+        <div style="flex:1;min-width:0">
+          <div style="font-family:var(--dld-font-display);font-weight:600;font-size:16.5px">${o.name}</div>
+          <div class="type-captionS" style="color:var(--dld-text-mute)">${fmtN(o.members)} members</div>
+        </div>
+        ${cz ? `<span style="font-size:20px" title="${cz.name}">${cz.icon}</span>` : ""}
+      </div>
+      <p class="serif-italic" style="font-size:15px;line-height:1.45;color:var(--dld-text-soft)">“${o.mission}”</p>
+      <div class="capital-row">
+        <span class="cap gold"><strong>${fmtUsd(o.pooledUsd)}</strong> pooled</span>
+        <span class="cap teal"><strong>${rooms.length}</strong> room${rooms.length !== 1 ? "s" : ""} backed</span>
+      </div>
+      <div class="backs">
+        <span class="mono-label">Backing</span>
+        <span class="stack">${rooms.map(c => goldRing(c.g.initials, 26)).join("")}</span>
+        <span class="type-captionS" style="color:var(--dld-text-mute);flex:1">${rooms.map(c => c.g.name.split(" ").pop()).join(", ")}</span>
+      </div>
+      <div class="row gap8">
+        <button class="btn btn-sm btn-secondary" style="flex:1"><span class="lbl">View org</span></button>
+        <button class="btn btn-sm btn-clay js-join" style="flex:1"><span class="lbl">Join</span></button>
+      </div>
+    </div>`;
+  }).join("");
+
+  const HOW = [
+    ["POOL", "Members contribute to a shared treasury — every dollar visible on the ledger."],
+    ["VOTE", "The org votes on which rooms deserve the pool (a poll, naturally)."],
+    ["BOOST", "Boosts land with weight: matched pledges, sponsor credit, a seat in the room's ecosystem."],
+  ];
+  document.getElementById("how").innerHTML = HOW.map(([s, txt], i) => `
+    <div style="flex:1;min-width:200px">
+      <div class="mono-label" style="margin-bottom:6px">0${i + 1} · ${s}</div>
+      <p class="type-bodyS" style="color:var(--dld-text-soft)">${txt}</p>
+    </div>`).join("");
+
+  document.addEventListener("click", (e) => {
+    const j = e.target.closest(".js-join");
+    if (j) { j.querySelector(".lbl").textContent = "Requested ✓"; showToast("Join request sent — orgs admit in weekly batches"); }
+  });
+  document.body.insertAdjacentHTML("beforeend", chiron());
+</script>

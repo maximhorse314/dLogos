@@ -1,0 +1,243 @@
+/*
+ * The discourse-market field behind /links on desktop. The mark, vortex and
+ * hit-target rules are copied from prototypes/vision-2/components/vision.module.css
+ * (see vortexLogic.ts); the layer, tokens and light palette are this page's.
+ */
+
+/* Fixed to the viewport, behind the link card (the card sits at z-index 1). */
+.field {
+  --paper: #fbf6f0;
+  --ink: #251633;
+  --accent: #826bff;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --label-glow: rgba(240, 233, 224, 0.95);
+
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  opacity: 0;
+  animation: fieldIn 1.2s var(--ease) 0.1s forwards;
+}
+
+@keyframes fieldIn {
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .field {
+    --paper: #0e0b16;
+    --ink: #f1ecf7;
+    --label-glow: rgba(14, 11, 22, 0.9);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .field {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.mk {
+  position: relative;
+  width: var(--mk, 48px);
+  height: var(--mk, 48px);
+  flex: none;
+  --mk-radius: 50%;
+}
+
+.mkRing {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--mk-radius);
+  padding: 2px;
+  background: var(--mk-grad);
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.35));
+}
+
+.mkInner {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--paper);
+  padding: 2px;
+}
+
+.mkImg {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+  display: block;
+  outline: 1px solid rgba(255, 255, 255, 0.1);
+  outline-offset: -1px;
+}
+
+.mkFallback {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(var(--mk, 48px) * 0.3);
+  font-weight: 600;
+  color: var(--mk-ink);
+  background: var(--mk-wash);
+}
+
+.mkGlyph {
+  width: 48%;
+  height: 48%;
+}
+
+.mkGold {
+  --mk-grad: linear-gradient(90deg, #947845, #ffcc5f, #e0c995);
+  --mk-ink: #e3bd6a;
+  --mk-wash: rgba(255, 204, 95, 0.12);
+}
+
+.mkBlue {
+  --mk-grad: linear-gradient(90deg, #9ccbff, #47a0ff, #1f6fe0);
+  --mk-ink: #9ccbff;
+  --mk-wash: rgba(71, 160, 255, 0.12);
+}
+
+.mkCoral {
+  --mk-grad: linear-gradient(90deg, #ffb199, #ff8a6b, #e0503a);
+  --mk-ink: #ff9b80;
+  --mk-wash: rgba(255, 138, 107, 0.12);
+}
+
+.mkShow {
+  --mk-grad: linear-gradient(135deg, #a78bfa, #7c3aed, #6d28d9);
+  --mk-ink: #c4b5fd;
+  --mk-wash: rgba(130, 107, 255, 0.14);
+  --mk-radius: calc(var(--mk, 48px) * 0.26);
+}
+
+.mkShow .mkInner {
+  border-radius: calc(var(--mk, 48px) * 0.26 - 2px);
+}
+
+.mkShow .mkImg,
+.mkShow .mkFallback {
+  border-radius: calc(var(--mk, 48px) * 0.26 - 4px);
+}
+
+.mkHex {
+  --mk-grad: linear-gradient(180deg, #5eead4, #14b8a6, #0d9488);
+  --mk-ink: #5eead4;
+  --mk-wash: rgba(20, 184, 166, 0.14);
+}
+
+.mkHex .mkRing,
+.mkHex .mkInner,
+.mkHex .mkImg,
+.mkHex .mkFallback {
+  border-radius: 0;
+  clip-path: polygon(50% 0, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%);
+}
+
+.mkHex .mkRing {
+  padding: 2.5px;
+  filter: none;
+}
+
+.mkHex .mkInner {
+  padding: 2.5px;
+}
+
+.mkHex .mkImg {
+  outline: none;
+}
+
+.vortexLayer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.nodeHit {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  border-radius: 50%;
+  cursor: pointer;
+  opacity: 0;
+  will-change: transform;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity 0.4s var(--ease);
+}
+
+.nodeHit:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.nodeMark {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--mk);
+  height: var(--mk);
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.3);
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+.nodeLabel {
+  position: absolute;
+  left: 50%;
+  top: -8px;
+  transform: translate(-50%, -100%);
+  font-size: 13.5px;
+  color: var(--ink);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.25s var(--ease);
+  pointer-events: none;
+  text-shadow: 0 1px 10px var(--label-glow), 0 0 2px var(--label-glow);
+}
+
+.nodeHit:hover .nodeLabel,
+.nodeHit:focus-visible .nodeLabel {
+  opacity: 1;
+}
+
+.nodeMark .markName {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  transform: translate(-50%, 6px);
+  font-size: 12.5px;
+  color: var(--ink);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.2s var(--ease);
+  text-shadow: 0 1px 10px var(--label-glow), 0 0 2px var(--label-glow);
+  pointer-events: none;
+}
+
+.nodeMark:hover .markName {
+  opacity: 1;
+}
+
+/* Labels read at a glance on either theme. */
+.nodeLabel {
+  font-weight: 600;
+}

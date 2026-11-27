@@ -1,0 +1,44 @@
+{
+  "$comment": "Files allowed to break a backend boundary today (scripts/boundaries.js, eslint dlogos/boundaries). Shrink only: boundaryAllowlists.test.ts fails on an entry that no longer breaks its rule. servicesNoNext and supabaseClients are emptied by the services sweep except Auth, Storage and the pledge engine (docs/tech-debt.md). peopleByHandle lists the files that match a person on x_handle or username today (docs/features/people-identity/audit.md); peopleByHandleAllowed maps each file whose lookups take a handle that comes from X (or the people search) to its reason.",
+  "servicesNoNext": [],
+  "supabaseClients": [
+    "app/(standalone)/c/_lib/actions.ts",
+    "lib/guard/steps.ts",
+    "services/admin/hub/cards.ts",
+    "services/backendAuthService.ts",
+    "services/frontendAuthService.ts",
+    "services/pledges/backer.ts",
+    "services/profilePhotoService.ts",
+    "services/shareCards/draw/generate.ts",
+    "services/uploads/storage.ts",
+    "utils/auth.ts"
+  ],
+  "peopleByHandleAllowed": {
+    "services/catalysts/claim.ts": "X-sourced: the catalyst claim; the handle is proven by the claimer’s X session",
+    "services/votes/import.ts": "X-sourced: votes imported from X posts name voters and nominees by handle",
+    "services/votes/viewer.ts": "X-sourced: countVotesByHandle counts the votes of the profile whose handle an X sign-in just proved",
+    "services/seeding/saves.ts": "X-sourced: authorFor finds the platform seeder by its own X account (@dlogosxyz); its id and slug differ per environment and no config names them (same lookup as ops-runner getDlogosPlatformProfileId)"
+  },
+  "peopleByHandle": [
+    "services/auth/profiles.ts",
+    "services/campaigns/index.ts",
+    "services/catalysts/page.ts",
+    "services/catalysts/profiles.ts",
+    "services/discovery/activity.ts",
+    "services/discovery/featured.ts",
+    "services/discovery/feeds.ts",
+    "services/discovery/landing.ts",
+    "services/discovery/rankings.ts",
+    "services/discovery/recommendations.ts",
+    "services/discovery/showcase.ts",
+    "services/favorites/speakers.ts",
+    "services/notifications/enrich.ts",
+    "services/profiles/address.ts",
+    "services/profiles/person.ts",
+    "services/profiles/resolve.ts",
+    "services/profiles/writes.ts",
+    "services/search/index.ts",
+    "services/spin/pool.ts",
+    "services/topics/reads.ts"
+  ]
+}

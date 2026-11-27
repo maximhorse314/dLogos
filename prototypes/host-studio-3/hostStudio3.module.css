@@ -1,0 +1,581 @@
+/*
+ * Host Studio v3 design system.
+ *
+ * Ported from the supplied static mock (dlogos-host-studio-v3.html): its
+ * tokens, its surface recipes, its hairline treatment, its arcs. v3 is a
+ * VISUAL redesign of v2 — every tab, section and interaction v2 has, v3 has.
+ * Only the skin changed.
+ *
+ * Two layers, deliberately separate:
+ *
+ *  1. TOKENS + COMPONENT CLASSES (`hs3-*`, declared `:global` so the TSX can
+ *     carry plain class strings and a reviewer can diff v2 against v3 without
+ *     chasing a CSS-module import into every one of fifty files).
+ *
+ *  2. A PALETTE REMAP. v2 states its colours as Tailwind palette utilities
+ *     (`text-gray-500 dark:text-gray-400`, `bg-white dark:bg-gray-900`,
+ *     `border-gray-200 dark:border-white/10`) and states its LAYOUT the same
+ *     way. Re-authoring fifty files to strip only the colour half of that
+ *     vocabulary would produce a diff nobody could review and would drop
+ *     v2's spacing on the floor. So layout stays Tailwind and the palette
+ *     half is re-pointed at v3 tokens inside this scope. Specificity is
+ *     `.root.root` (0,2,0) + the utility (0,3,0), which beats Tailwind's own
+ *     dark variant `.dark .dark\:x` (0,2,0) regardless of sheet order.
+ *
+ * Theme: next-themes runs `attribute="class"`, so dark is an ancestor
+ * `.dark`, NOT prefers-color-scheme. The mock's default is dark and light is
+ * its override; that is inverted here so the cascade matches the app.
+ */
+
+/* ===== tokens ===== */
+
+.root {
+  --hs3-amber: #ffcc5f;
+  --hs3-violet: #826bff;
+  --hs3-gold-a: #947845;
+  --hs3-gold-b: #ffcc5f;
+  --hs3-gold-c: #e0c995;
+  --hs3-vg-a: #272630;
+  --hs3-vg-b: #5d4fab;
+  --hs3-vg-c: #7963f5;
+  --hs3-gold-grad: linear-gradient(100deg, var(--hs3-gold-a) 0%, var(--hs3-gold-b) 52%, var(--hs3-gold-c) 100%);
+  --hs3-violet-grad: linear-gradient(120deg, var(--hs3-vg-a) 0%, var(--hs3-vg-b) 58%, var(--hs3-vg-c) 100%);
+
+  /* light */
+  --hs3-canvas-top: #f2f1f4;
+  --hs3-canvas-bottom: #e8e6ee;
+  --hs3-surface: #ffffff;
+  --hs3-surface-2: rgba(26, 26, 26, 0.05);
+  --hs3-surface-solid: #ffffff;
+  --hs3-hairline: rgba(26, 26, 26, 0.16);
+  --hs3-hairline-soft: rgba(26, 26, 26, 0.1);
+  --hs3-hairline-strong: rgba(26, 26, 26, 0.28);
+  --hs3-t1: #1a1a1a;
+  --hs3-t2: rgba(26, 26, 26, 0.78);
+  --hs3-t3: rgba(26, 26, 26, 0.56);
+  --hs3-t4: rgba(26, 26, 26, 0.4);
+  --hs3-violet-ink: #5b41d6;
+  --hs3-amber-ink: #8a6113;
+  --hs3-violet-wash: rgba(130, 107, 255, 0.11);
+  --hs3-violet-wash-2: rgba(130, 107, 255, 0.2);
+  --hs3-amber-wash: rgba(255, 204, 95, 0.26);
+  --hs3-amber-wash-2: rgba(224, 201, 149, 0.5);
+  --hs3-arc-a: rgba(148, 120, 69, 0.13);
+  --hs3-arc-b: rgba(130, 107, 255, 0.13);
+  --hs3-on-violet: #ffffff;
+  --hs3-on-gold: #1a1a1a;
+  --hs3-focus: #5b41d6;
+  --hs3-good: #0f7a46;
+  --hs3-shadow: 0 2px 4px -2px rgba(26, 26, 26, 0.06), 0 16px 36px -22px rgba(26, 26, 26, 0.22);
+  --hs3-blur-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.6));
+
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  background: linear-gradient(178deg, var(--hs3-canvas-top) 0%, var(--hs3-canvas-bottom) 100%);
+  color: var(--hs3-t1);
+}
+
+:global(.dark) .root {
+  --hs3-canvas-top: #1a1a1a;
+  --hs3-canvas-bottom: #0e0922;
+  --hs3-surface: rgba(255, 255, 255, 0.035);
+  --hs3-surface-2: rgba(255, 255, 255, 0.06);
+  --hs3-surface-solid: #17161d;
+  --hs3-hairline: rgba(255, 255, 255, 0.11);
+  --hs3-hairline-soft: rgba(255, 255, 255, 0.065);
+  --hs3-hairline-strong: rgba(255, 255, 255, 0.2);
+  --hs3-t1: #ffffff;
+  --hs3-t2: rgba(255, 255, 255, 0.8);
+  --hs3-t3: rgba(255, 255, 255, 0.6);
+  --hs3-t4: rgba(255, 255, 255, 0.4);
+  --hs3-violet-ink: #a594ff;
+  --hs3-amber-ink: #ffcc5f;
+  --hs3-violet-wash: rgba(130, 107, 255, 0.14);
+  --hs3-violet-wash-2: rgba(130, 107, 255, 0.26);
+  --hs3-amber-wash: rgba(255, 204, 95, 0.13);
+  --hs3-amber-wash-2: rgba(255, 204, 95, 0.26);
+  --hs3-arc-a: rgba(255, 204, 95, 0.09);
+  --hs3-arc-b: rgba(130, 107, 255, 0.12);
+  --hs3-focus: #ffcc5f;
+  --hs3-good: #34d399;
+  --hs3-shadow: 0 20px 48px -26px rgba(0, 0, 0, 0.9);
+  --hs3-blur-bg: linear-gradient(180deg, rgba(0, 0, 0, 0.34), rgba(0, 0, 0, 0.08));
+}
+
+/* The mock's ambient brand arcs. Absolute inside `.root`, never fixed: the
+   app shell scrolls its own <main>, so a fixed layer would sit still while
+   the studio scrolled under it. */
+.root :global(.hs3-arcs) {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.root :global(.hs3-arcs i) {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  border: 1px solid transparent;
+}
+.root :global(.hs3-arcs .hs3-a1) {
+  top: -380px;
+  right: -320px;
+  width: 1120px;
+  height: 1120px;
+  background: radial-gradient(circle at 50% 50%, transparent 62%, var(--hs3-arc-a) 63%, transparent 64.5%),
+    radial-gradient(circle at 50% 50%, transparent 76%, var(--hs3-arc-a) 77%, transparent 78%);
+}
+.root :global(.hs3-arcs .hs3-a2) {
+  bottom: -560px;
+  left: -400px;
+  width: 1040px;
+  height: 1040px;
+  background: radial-gradient(circle at 50% 50%, transparent 58%, var(--hs3-arc-b) 59%, transparent 60.5%),
+    radial-gradient(circle at 50% 50%, transparent 72%, var(--hs3-arc-b) 73%, transparent 74%);
+}
+.root :global(.hs3-above) {
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== type ===== */
+
+.root :global(.hs3-eyebrow) {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--hs3-t4);
+}
+/* the gold rule the mock hangs off every eyebrow */
+.root :global(.hs3-eyebrow-rule) {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.root :global(.hs3-eyebrow-rule)::before {
+  content: "";
+  width: 26px;
+  height: 1px;
+  background: var(--hs3-gold-grad);
+  flex-shrink: 0;
+}
+.root :global(.hs3-h-page) {
+  font-size: 30px;
+  line-height: 1.06;
+  font-weight: 700;
+  letter-spacing: -0.028em;
+}
+.root :global(.hs3-h-sec) {
+  font-size: 23px;
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.026em;
+}
+.root :global(.hs3-h-card) {
+  font-size: 17px;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.root :global(.hs3-hl) {
+  color: var(--hs3-amber-ink);
+}
+.root :global(.hs3-big) {
+  font-weight: 700;
+  letter-spacing: -0.032em;
+}
+
+/* ===== primitives ===== */
+
+.root :global(.hs3-panel) {
+  background: var(--hs3-surface);
+  border: 1px solid var(--hs3-hairline-soft);
+  border-radius: 20px;
+  box-shadow: var(--hs3-shadow);
+}
+.root :global(.hs3-hr) {
+  height: 1px;
+  background: var(--hs3-hairline-soft);
+  border: none;
+}
+
+/* stat cells: one hairline grid, not a row of boxes */
+.root :global(.hs3-kpis) {
+  border: 1px solid var(--hs3-hairline-soft);
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--hs3-surface);
+  box-shadow: var(--hs3-shadow);
+}
+.root :global(.hs3-kpi) {
+  border-right: 1px solid var(--hs3-hairline-soft);
+  transition: background 0.18s ease;
+}
+/* Only the LAST cell drops its divider. `.hs3-kpi:last-child` would match
+   every cell, because each one is the sole child of its own rail wrapper —
+   the same trap the list rows hit. Scope it to the wrapper instead. */
+.root :global(.hs3-kpi):only-child:last-child {
+  border-right: 1px solid var(--hs3-hairline-soft);
+}
+.root :global([data-stat-card]):last-child :global(.hs3-kpi),
+.root > :global(.hs3-kpis) > :global(.hs3-kpi):last-child {
+  border-right: none;
+}
+.root :global(.hs3-kpi):hover {
+  background: var(--hs3-surface-2);
+}
+.root :global(.hs3-k) {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--hs3-t4);
+}
+.root :global(.hs3-v) {
+  font-weight: 700;
+  font-size: 27px;
+  line-height: 1;
+  letter-spacing: -0.032em;
+  color: var(--hs3-t1);
+}
+
+/* chips */
+.root :global(.hs3-chip) {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  padding: 4px 9px;
+  border-radius: 7px;
+  line-height: 1;
+  white-space: nowrap;
+  display: inline-block;
+}
+.root :global(.hs3-chip-gold) {
+  background: var(--hs3-gold-grad);
+  color: var(--hs3-on-gold);
+  border-color: transparent;
+}
+.root :global(.hs3-chip-line) {
+  border: 1px solid var(--hs3-hairline);
+  color: var(--hs3-t3);
+}
+.root :global(.hs3-chip-violet) {
+  background: var(--hs3-violet-wash);
+  color: var(--hs3-violet-ink);
+}
+.root :global(.hs3-chip-amber) {
+  background: var(--hs3-amber-wash);
+  color: var(--hs3-amber-ink);
+}
+
+/* the gold-outline button: a masked gradient border, not a solid one */
+.root :global(.hs3-btn-gold) {
+  position: relative;
+  background: transparent;
+  color: var(--hs3-amber-ink);
+  border-color: transparent !important;
+}
+.root :global(.hs3-btn-gold)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: var(--hs3-gold-grad);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+.root :global(.hs3-btn-gold):hover {
+  background: var(--hs3-amber-wash);
+}
+
+/* the mock's list row: a violet edge that grows on hover, no card */
+.root :global(.hs3-lrow) {
+  position: relative;
+  border-bottom: 1px solid var(--hs3-hairline-soft);
+  transition: padding-left 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.root :global(.hs3-lrow)::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  bottom: 9px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--hs3-violet);
+  opacity: 0;
+  transition: opacity 0.22s ease;
+}
+.root :global(.hs3-lrow):hover {
+  padding-left: 14px;
+}
+.root :global(.hs3-lrow):hover::before {
+  opacity: 1;
+}
+/* the last rule in a list is the container's own edge, so it is dropped —
+   covering both a bare row and one wrapped in an <li>, which is the shape
+   the guest pipeline uses */
+.root :global(.hs3-lrow):last-child,
+.root :global(li):last-child > :global(.hs3-lrow) {
+  border-bottom: none;
+}
+
+/* gold ring on an avatar, mask-composited like the app's own */
+.root :global(.hs3-av-ring) {
+  position: relative;
+}
+.root :global(.hs3-av-ring)::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  padding: 1px;
+  background: var(--hs3-gold-grad);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+.root :global(.hs3-av-violet) {
+  background: var(--hs3-violet-grad);
+  color: #fff;
+}
+
+/* show art: violet fill inside a gold hairline */
+.root :global(.hs3-showart) {
+  position: relative;
+  background: var(--hs3-violet-grad);
+}
+.root :global(.hs3-showart)::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 19px;
+  padding: 1px;
+  background: var(--hs3-gold-grad);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* sticky chrome */
+.root :global(.hs3-topbar) {
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  background: var(--hs3-blur-bg);
+  border-bottom: 1px solid var(--hs3-hairline-soft);
+}
+
+/* tabs */
+.root :global(.hs3-tab) {
+  position: relative;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--hs3-t3);
+  border-radius: 0;
+  background: transparent;
+  transition: color 0.2s ease;
+}
+.root :global(.hs3-tab):hover {
+  color: var(--hs3-t1);
+}
+.root :global(.hs3-tab.hs3-tab-on) {
+  color: var(--hs3-t1);
+  font-weight: 700;
+  background: transparent;
+}
+.root :global(.hs3-tab.hs3-tab-on)::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 2px 2px 0 0;
+  background: var(--hs3-violet);
+}
+
+/* meters */
+.root :global(.hs3-meter) {
+  background: var(--hs3-surface-2);
+  border-radius: 99px;
+  overflow: hidden;
+}
+.root :global(.hs3-meter-fill) {
+  background: var(--hs3-violet);
+  border-radius: 99px;
+}
+.root :global(.hs3-meter-gold) :global(.hs3-meter-fill),
+.root :global(.hs3-meter-gold) > i {
+  background: var(--hs3-gold-grad);
+}
+
+/* a rise is gold, a fall is quiet — the mock's delta treatment */
+.root :global(.hs3-delta-up) {
+  color: var(--hs3-amber-ink);
+}
+
+.root :global(.hs3-snip) {
+  background: var(--hs3-surface-2);
+  border: 1px solid var(--hs3-hairline-soft);
+  color: var(--hs3-t3);
+}
+
+.root :global(.hs3-locked-inner) {
+  filter: blur(7px);
+  opacity: 0.5;
+  pointer-events: none;
+  user-select: none;
+}
+
+.root :global(:focus-visible) {
+  outline: 2px solid var(--hs3-focus);
+  outline-offset: 2px;
+  border-radius: 5px;
+}
+
+/* ===== palette remap (layer 2 — see the header note) ===== */
+
+/* text tones */
+.root.root :global(.text-gray-900),
+.root.root :global(.dark\:text-white) {
+  color: var(--hs3-t1);
+}
+.root.root :global(.text-gray-800),
+.root.root :global(.text-gray-700),
+.root.root :global(.dark\:text-gray-100),
+.root.root :global(.dark\:text-gray-200),
+.root.root :global(.dark\:text-gray-300) {
+  color: var(--hs3-t2);
+}
+.root.root :global(.text-gray-600),
+.root.root :global(.text-gray-500),
+.root.root :global(.dark\:text-gray-400) {
+  color: var(--hs3-t3);
+}
+.root.root :global(.text-gray-400),
+.root.root :global(.text-gray-300),
+.root.root :global(.dark\:text-gray-500),
+.root.root :global(.dark\:text-gray-600) {
+  color: var(--hs3-t4);
+}
+
+/* brand accents */
+.root.root :global(.text-dld-violet),
+.root.root :global(.dark\:text-violet-300),
+.root.root :global(.text-violet-300),
+.root.root :global(.text-violet-600),
+.root.root :global(.text-violet-700) {
+  color: var(--hs3-violet-ink);
+}
+.root.root :global(.text-\[\#947845\]),
+.root.root :global(.dark\:text-\[\#FFCC5F\]),
+.root.root :global(.text-\[\#FFCC5F\]) {
+  color: var(--hs3-amber-ink);
+}
+.root.root :global(.text-emerald-700),
+.root.root :global(.text-emerald-600),
+.root.root :global(.dark\:text-emerald-300),
+.root.root :global(.dark\:text-emerald-400),
+.root.root :global(.text-emerald-300) {
+  color: var(--hs3-good);
+}
+
+/* surfaces */
+.root.root :global(.bg-white),
+.root.root :global(.dark\:bg-gray-900),
+.root.root :global(.dark\:bg-gray-950),
+.root.root :global(.dark\:bg-\[\#0b0b0f\]) {
+  background-color: var(--hs3-surface);
+}
+.root.root :global(.bg-gray-50),
+.root.root :global(.bg-gray-100),
+.root.root :global(.bg-gray-200),
+.root.root :global(.bg-white\/5),
+.root.root :global(.bg-white\/10),
+.root.root :global(.bg-white\/\[0\.03\]),
+.root.root :global(.bg-white\/\[0\.06\]),
+.root.root :global(.dark\:bg-white\/5),
+.root.root :global(.dark\:bg-white\/10),
+.root.root :global(.dark\:bg-white\/\[0\.02\]),
+.root.root :global(.dark\:bg-white\/\[0\.03\]),
+.root.root :global(.dark\:bg-white\/\[0\.06\]) {
+  background-color: var(--hs3-surface-2);
+}
+.root.root :global(.bg-dld-violet\/10),
+.root.root :global(.dark\:bg-dld-violet\/10) {
+  background-color: var(--hs3-violet-wash);
+}
+.root.root :global(.bg-dld-violet\/20),
+.root.root :global(.dark\:bg-dld-violet\/20) {
+  background-color: var(--hs3-violet-wash-2);
+}
+.root.root :global(.bg-\[\#FFCC5F\]\/15),
+.root.root :global(.bg-\[\#947845\]\/10),
+.root.root :global(.bg-\[\#947845\]\/5),
+.root.root :global(.dark\:bg-\[\#FFCC5F\]\/5),
+.root.root :global(.dark\:bg-\[\#FFCC5F\]\/15) {
+  background-color: var(--hs3-amber-wash);
+}
+
+/* hairlines */
+.root.root :global(.border-gray-100),
+.root.root :global(.border-gray-200),
+.root.root :global(.border-gray-300),
+.root.root :global(.dark\:border-white\/5),
+.root.root :global(.dark\:border-white\/10),
+.root.root :global(.dark\:border-white\/20) {
+  border-color: var(--hs3-hairline-soft);
+}
+.root.root :global(.divide-gray-100) > :not([hidden]) ~ :not([hidden]),
+.root.root :global(.divide-gray-200) > :not([hidden]) ~ :not([hidden]),
+.root.root :global(.dark\:divide-white\/5) > :not([hidden]) ~ :not([hidden]),
+.root.root :global(.dark\:divide-white\/10) > :not([hidden]) ~ :not([hidden]) {
+  border-color: var(--hs3-hairline-soft);
+}
+.root.root :global(.border-dld-violet\/40),
+.root.root :global(.border-dld-violet\/30) {
+  border-color: var(--hs3-violet-wash-2);
+}
+.root.root :global(.border-\[\#947845\]\/40),
+.root.root :global(.dark\:border-\[\#FFCC5F\]\/40) {
+  border-color: var(--hs3-amber-wash-2);
+}
+
+/* v3 rounds its surfaces harder than v2 did */
+.root.root :global(.rounded-xl),
+.root.root :global(.rounded-2xl) {
+  border-radius: 20px;
+}
+.root.root :global(.rounded-lg) {
+  border-radius: 12px;
+}
+
+/* Author carries display, DM Sans carries UI — the mock's split. Both load
+   app-wide already, so this only re-points what v2 left on the app default. */
+.root :global(.font-author) {
+  letter-spacing: -0.02em;
+}
+.root :global(.font-mono) {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root :global(*),
+  .root :global(*)::before,
+  .root :global(*)::after {
+    transition-duration: 1ms !important;
+    animation-duration: 1ms !important;
+  }
+}

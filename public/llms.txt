@@ -1,0 +1,10 @@
+# dLogos
+
+> Audience-driven podcasting. Vote for guests, suggest topics, and shape the conversations you want to hear on your favorite podcasts.
+
+## Critical resources
+- [Podcasts list](https://dlogos.xyz/podcasts): Browse podcasts where fans nominate guests and vote on demand.
+- [Speakers list](https://dlogos.xyz/speakers): Discover speakers and public figures with real listener demand across podcasts.
+- [Blog](https://dlogos.xyz/blog): Long-form writing on audience-driven podcasting and the conversations shaping our world.
+- [Sitemap](https://dlogos.xyz/sitemap.xml): All public pages.
+- [Full data feed](https://dlogos.xyz/api/llms-full.txt): Up-to-date plaintext index of all podcasts, speakers, and posts.

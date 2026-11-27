@@ -1,0 +1,11 @@
+{
+    "deno.enable": true,
+    "deno.enablePaths": [
+        "./supabase/functions/email-sender",
+        "./supabase/functions/petitions-schedule-trigger",
+        "./supabase/functions/petitions-sign-trigger",
+        "./supabase/functions/signatures-slack-notifier",
+        "./supabase/functions/signatures-email-sender",
+        "./supabase/functions/deep-login-email-sender"
+    ]
+}

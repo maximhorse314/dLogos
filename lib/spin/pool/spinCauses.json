@@ -1,0 +1,134 @@
+{
+  "pulledAt": "2026-09-18",
+  "source": "partners.every.org/v0.2/nonprofit/<slug>",
+  "orgs": [
+    {
+      "slug": "centerforaisafety",
+      "name": "Center for AI Safety",
+      "ein": "881751310",
+      "logoUrl": "https://res.cloudinary.com/everydotorg/image/upload/c_lfill,w_96,h_96,dpr_2/c_crop,ar_24:24/q_auto,f_auto,fl_progressive/profile_pics/xj3tt9jzlxxo6q5fj4we",
+      "profileUrl": "https://www.every.org/centerforaisafety",
+      "description": ""
+    },
+    {
+      "slug": "eff",
+      "name": "Electronic Frontier Foundation (EFF)",
+      "ein": "043091431",
+      "logoUrl": "https://res.cloudinary.com/everydotorg/image/upload/c_lfill,w_96,h_96,dpr_2/c_crop,ar_24:24/q_auto,f_auto,fl_progressive/faja_profile/y8fhgkj9yzfln60ssjfn",
+      "profileUrl": "https://www.every.org/eff",
+      "description": "We defend your civil liberties in a digital world."
+    },
+    {
+      "slug": "cpj",
+      "name": "Committee to Protect Journalists",
+      "ein": "133081500",
+      "logoUrl": "https://res.cloudinary.com/everydotorg/image/upload/c_lfill,w_96,h_96,dpr_2/c_crop,ar_24:24/q_auto,f_auto,fl_progressive/faja_profile/oxrmz2c3sa64ddj9zlsw",
+      "profileUrl": "https://www.every.org/cpj",
+      "description": "Every year, hundreds of journalists are attacked, imprisoned, or killed. For 30+ years, CPJ has been there to defend them and fight for press freedom."
+    },
+    {
+      "slug": "thefire",
+      "name": "Foundation for Individual Rights in Education",
+      "ein": "043467254",
+      "logoUrl": "https://res.cloudinary.com/everydotorg/image/upload/c_lfill,w_96,h_96,dpr_2/c_crop,ar_24:24/q_auto,f_auto,fl_progressive/faja_profile/jk8xkniojrdonudfixgp",
+      "profileUrl": "https://www.every.org/thefire",
+      "description": "FIRE’s mission is to defend and sustain the individual rights of all Americans to free speech and free thought."
+    },
+    {
+      "slug": "alifeinthearts",
+      "name": "Entertainment Community Fund (formerly The Actors Fund)",
+      "ein": "131635251",
+      "logoUrl": "https://res.cloudinary.com/everydotorg/image/upload/c_lfill,w_96,h_96,dpr_2/c_crop,ar_24:24/q_auto,f_auto,fl_progressive/profile_pics/ygmpbrpashrbc2zr2ciz",
+      "profileUrl": "https://www.every.org/alifeinthearts",
+      "description": "National human services organization. Our mission is to foster stability and resiliency, and provide a safety net for performing arts and entertainment professi"
+    },
+    {
+      "slug": "kiva",
+      "name": "Kiva",
+      "ein": "710992446",
+      "logoUrl": "https://res.cloudinary.com/everydotorg/image/upload/c_lfill,w_96,h_96,dpr_2/c_crop,ar_24:24/q_auto,f_auto,fl_progressive/profile_pics/o7wvzfvqevekbtxikd8w",
+      "profileUrl": "https://www.every.org/kiva",
+      "description": "Kiva powers a global movement to expand financial access for a world where all people hold the power to improve their lives."
+    },
+    {
+      "slug": "special-olympics",
+      "name": "Special Olympics",
+      "ein": "520889518",
+      "logoUrl": "https://res.cloudinary.com/everydotorg/image/upload/c_lfill,w_96,h_96,dpr_2/c_crop,ar_24:24/q_auto,f_auto,fl_progressive/faja_profile/jj5cfrow8sywxqi9rzo2",
+      "profileUrl": "https://www.every.org/special-olympics",
+      "description": "Through sport, Special Olympics is building communities of acceptance and inclusion for all people."
+    },
+    {
+      "slug": "societyforscience",
+      "name": "Society for Science & the Public",
+      "ein": "530196483",
+      "logoUrl": "https://res.cloudinary.com/everydotorg/image/upload/c_lfill,w_96,h_96,dpr_2/c_crop,ar_24:24/q_auto,f_auto,fl_progressive/faja_profile/d43d568wm9iofvnd3iqo",
+      "profileUrl": "https://www.every.org/societyforscience",
+      "description": "Society for Science & the Public is a nonprofit membership organization founded in 1921 and dedicated to the public engagement in scientific research and educat"
+    },
+    {
+      "slug": "planetary",
+      "name": "The Planetary Society",
+      "ein": "953423566",
+      "logoUrl": "https://res.cloudinary.com/everydotorg/image/upload/c_lfill,w_96,h_96,dpr_2/c_crop,ar_24:24/q_auto,f_auto,fl_progressive/faja_profile/ughq6lj4izl0y9cn78r5",
+      "profileUrl": "https://www.every.org/planetary",
+      "description": "Empowering the world's citizens to advance space science and exploration."
+    },
+    {
+      "slug": "givedirectly",
+      "name": "GiveDirectly",
+      "ein": "271661997",
+      "logoUrl": "https://res.cloudinary.com/everydotorg/image/upload/c_lfill,w_96,h_96,dpr_2/c_crop,ar_24:24/q_auto,f_auto,fl_progressive/profile_pics/r6fa3ixwt4avyq5tejj3",
+      "profileUrl": "https://www.every.org/givedirectly",
+      "description": "Delivering unconditional cash directly to the world's poorest households via secure mobile transfers."
+    },
+    {
+      "slug": "nami",
+      "name": "NAMI",
+      "ein": "431201653",
+      "logoUrl": "https://res.cloudinary.com/everydotorg/image/upload/c_lfill,w_96,h_96,dpr_2/c_crop,ar_24:24/q_auto,f_auto,fl_progressive/profile_pics/y1zosccknvalrlwkdv5r",
+      "profileUrl": "https://www.every.org/nami",
+      "description": "Building better lives for the millions affected by mental illness."
+    },
+    {
+      "slug": "doctors-without-borders",
+      "name": "Doctors Without Borders/Médecins Sans Frontières (MSF) ",
+      "ein": "133433452",
+      "logoUrl": "https://res.cloudinary.com/everydotorg/image/upload/c_lfill,w_96,h_96,dpr_2/c_crop,ar_24:24/q_auto,f_auto,fl_progressive/profile_pics/yce3slcafmjda1xntzwj",
+      "profileUrl": "https://www.every.org/doctors-without-borders",
+      "description": "Delivering medical aid where it's needed most — independent, neutral, impartial."
+    },
+    {
+      "slug": "wikimediafoundation",
+      "name": "Wikimedia Foundation",
+      "ein": "200049703",
+      "logoUrl": "https://res.cloudinary.com/everydotorg/image/upload/c_lfill,w_96,h_96,dpr_2/c_crop,ar_24:24/q_auto,f_auto,fl_progressive/profile_pics/mfyks8bndfkpbdoswgea",
+      "profileUrl": "https://www.every.org/wikimediafoundation",
+      "description": "A free, collaborative, multilingual Internet encyclopedia."
+    },
+    {
+      "slug": "cleanaircatf",
+      "name": "Clean Air Task Force",
+      "ein": "043512550",
+      "logoUrl": "https://res.cloudinary.com/everydotorg/image/upload/c_lfill,w_96,h_96,dpr_2/c_crop,ar_24:24/q_auto,f_auto,fl_progressive/faja_profile/uqm96xaxu1w7mvyoi4hp",
+      "profileUrl": "https://www.every.org/cleanaircatf",
+      "description": "Catalyzing resilient solutions, scaled to meet the climate challenge."
+    },
+    {
+      "slug": "rainforest-trust",
+      "name": "Rainforest Trust",
+      "ein": "133500609",
+      "logoUrl": "https://res.cloudinary.com/everydotorg/image/upload/c_lfill,w_96,h_96,dpr_2/c_crop,ar_24:24/q_auto,f_auto,fl_progressive/faja_profile/mnjumjnjm1w43frntqet",
+      "profileUrl": "https://www.every.org/rainforest-trust",
+      "description": "Rainforest Trust saves endangered wildlife and protects our planet through partnerships, community engagement and donor support."
+    },
+    {
+      "slug": "khan-academy",
+      "name": "Khan Academy",
+      "ein": "261544963",
+      "logoUrl": "https://res.cloudinary.com/everydotorg/image/upload/c_lfill,w_96,h_96,dpr_2/c_crop,ar_24:24/q_auto,f_auto,fl_progressive/faja_profile/k03uzk9k9yj2ancqoelm",
+      "profileUrl": "https://www.every.org/khan-academy",
+      "description": "Working to make a free, world-class education available for anyone, anywhere with remote learning resources."
+    }
+  ]
+}

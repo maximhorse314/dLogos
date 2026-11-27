@@ -1,0 +1,205 @@
+<!-- @screen name="Podcast Inner — The Joe Rogan Experience" -->
+<style>
+  .show-head { padding: 40px 0 30px; display: flex; gap: 26px; align-items: flex-start; flex-wrap: wrap; }
+  .show-stats { display: flex; gap: 28px; flex-wrap: wrap; margin-top: 14px; }
+  .show-stats .st .n { font-family: var(--dld-font-display); font-weight: 700; font-size: 22px; }
+  .show-stats .st .l { font-size: 11.5px; color: var(--dld-text-mute); margin-top: 1px; }
+  section.block { margin: 44px 0; }
+  .queue-item { display: flex; align-items: center; gap: 14px; padding: 16px 18px; border-top: 1px solid var(--dld-rule); }
+  .queue-item:first-of-type { border-top: none; }
+  .queue-item .qi-rank { font-family: var(--dld-font-display); font-weight: 700; font-size: 15px; color: var(--dld-text-mute); width: 22px; }
+  .queue-item .qi-bar { height: 5px; background: #EEECF1; border-radius: 9999px; overflow: hidden; margin-top: 6px; }
+  .queue-item .qi-bar > span { display: block; height: 100%; border-radius: 9999px; background: linear-gradient(90deg,#7963F5,#826BFF); }
+  .open-slot { border: 1.5px dashed var(--dld-rule-strong); border-radius: 12px; padding: 14px 18px; display: flex; align-items: center; gap: 12px; color: var(--dld-text-mute); }
+  .ep-card { display: flex; gap: 22px; padding: 22px; flex-wrap: wrap; }
+  .cta-band { border-radius: 18px; padding: 28px 32px; }
+  body { padding-bottom: 60px; }
+  html.mobile .queue-item { flex-wrap: wrap; padding: 14px; }
+  html.mobile .show-head { padding: 26px 0 20px; gap: 16px; }
+  html.mobile .show-stats { gap: 18px; }
+  html.mobile section.block { margin: 32px 0; }
+</style>
+
+<div class="app-shell">
+  <div id="rail"></div>
+  <div class="main-col">
+    <div id="top"></div>
+    <div class="container">
+      <div id="head"></div>
+      <section class="block" id="queue"></section>
+      <section class="block" id="booked"></section>
+      <div class="row" style="gap:24px;align-items:flex-start;flex-wrap:wrap">
+        <section class="block" id="poll-sec" style="flex:1;min-width:320px;margin-top:0"></section>
+        <section class="block" id="crowd" style="width:340px;margin-top:0"></section>
+      </div>
+      <section class="block" id="topics-sec"></section>
+      <section class="block">
+        <div class="card-ink cta-band row" style="gap:20px;flex-wrap:wrap">
+          <div style="flex:1;min-width:240px">
+            <div class="type-h5" style="color:#fff">The queue is fan-written. Add a name.</div>
+            <p class="type-bodyS" style="color:rgba(255,255,255,.6);margin-top:6px">Anyone. Seriously — the crowd decides if it matters.</p>
+          </div>
+          <button class="btn btn-lg btn-gold"><span class="gleam"></span><span class="lbl">Start a campaign</span></button>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script>
+  const { C, DB, fmtN, fmtUsd, icon, railNav, topNav, chiron, startLiveToasts, wireVotes, goldRing, tealHex, orgSeal, podMark, podShort, sourceMix, heatChip, showToast } = window.LIB;
+  const P = DB.podcasts["jre"];
+  const rooms = (C.nextGuests[P.id] || []).map(id => DB.campaign(id));
+  const capitalTotal = rooms.reduce((s, c) => s + c.pledgedUsd + c.boostUsd, 0);
+
+  document.getElementById("rail").outerHTML = railNav("shows");
+  document.getElementById("top").outerHTML = topNav({});
+
+  document.getElementById("head").innerHTML = `
+    <div class="row gap6" style="font-size:12.5px;color:var(--dld-text-mute);margin:18px 0 0">Explore <span>›</span> Shows <span>›</span> <span style="color:var(--dld-text-soft);font-weight:500">${P.name}</span></div>
+    <div class="show-head">
+      ${podMark(podShort(P), 104, 22)}
+      <div style="flex:1;min-width:300px">
+        <div class="row gap12" style="flex-wrap:wrap">
+          <h1 class="type-h3">${P.name}</h1>
+          <span class="badge badge-live"><span class="live-dot" style="width:6px;height:6px"></span> ${rooms.length} live rooms</span>
+        </div>
+        <div style="font-size:14.5px;color:var(--dld-text-mute);margin-top:6px">hosted by <strong style="font-family:var(--dld-font-display);color:var(--dld-text-soft)">${P.host}</strong> · <span class="serif-italic">${P.tagline}</span></div>
+        <div class="row gap8" style="margin-top:12px;flex-wrap:wrap">${P.categories.map(c => `<span class="badge badge-tag">${c}</span>`).join("")}</div>
+        <div class="show-stats">
+          <div class="st"><div class="n tnum">${fmtN(P.votes)}</div><div class="l">signatures all-time</div></div>
+          <div class="st"><div class="n tnum">${fmtN(P.nominations)}</div><div class="l">nominations</div></div>
+          <div class="st"><div class="n tnum">${fmtN(P.followers)}</div><div class="l">followers</div></div>
+          <div class="st"><div class="n tnum" style="color:#946c12">${fmtUsd(capitalTotal)}</div><div class="l">conditional capital live</div></div>
+        </div>
+      </div>
+      <div class="col gap10" style="align-items:flex-end">
+        <button class="btn btn-md btn-teal" id="follow"><span class="lbl">Follow show</span></button>
+        <button class="btn btn-md btn-dark"><span class="lbl">Start a campaign here</span></button>
+      </div>
+    </div>`;
+
+  /* the queue */
+  document.getElementById("queue").innerHTML = `
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:14px">
+      <div><div class="eyebrow" style="margin-bottom:7px">Next guests · ranked by the crowd</div><h2 class="sec-title">The queue</h2></div>
+      <span class="type-captionS" style="color:var(--dld-text-mute)">votes decide the order — nothing else</span>
+    </div>
+    <div class="card" style="padding:4px 0">
+      ${rooms.map((c, i) => `
+        <div class="queue-item">
+          <span class="qi-rank">${i + 1}</span>
+          ${goldRing(c.g.initials, 46)}
+          <div style="flex:1;min-width:200px">
+            <div class="row gap8"><span style="font-family:var(--dld-font-display);font-weight:600;font-size:15.5px">${c.g.name}</span>${heatChip(c)}</div>
+            <div class="qi-bar" style="max-width:340px"><span style="width:${Math.min(100, Math.round((c.votes / c.goal) * 100))}%"></span></div>
+            <div class="row gap12" style="margin-top:6px;font-size:12px;color:var(--dld-text-mute)">
+              <span class="tnum"><strong class="js-votes-${c.id}" style="color:var(--dld-text)">${fmtN(c.votes)}</strong> / ${fmtN(c.goal)}</span>
+              <span style="color:#946c12;font-weight:600">${fmtUsd(c.pledgedUsd + c.boostUsd)} riding</span>
+            </div>
+          </div>
+          <div style="min-width:130px">${sourceMix(c)}</div>
+          <button class="btn btn-sm btn-primary js-vote" data-room="${c.id}"><span class="gleam"></span><span class="lbl">Sign</span></button>
+        </div>`).join("")}
+    </div>
+    <div class="open-slot" style="margin-top:12px">
+      ${icon("plus", 16, 2.2)} <span style="font-size:13.5px">Slot ${rooms.length + 1} is open — <strong style="font-family:var(--dld-font-display);color:var(--dld-text-soft)">who should it be?</strong></span>
+      <button class="btn btn-xs btn-secondary mla"><span class="lbl">Nominate someone</span></button>
+    </div>`;
+
+  /* booked by the crowd */
+  const ep = C.episodes.find(e => e.podcast === P.id);
+  document.getElementById("booked").innerHTML = `
+    <div class="eyebrow" style="margin-bottom:7px">Proof it works</div>
+    <h2 class="sec-title" style="margin-bottom:14px">Booked by the crowd</h2>
+    <div class="card ep-card">
+      <div style="width:120px">${podMark(podShort(P), 96, 18)}<div class="badge badge-gold" style="margin-top:10px;height:22px;font-size:10.5px">CAMPAIGN → EPISODE</div></div>
+      <div style="flex:1;min-width:280px">
+        <div class="type-h5">${ep.title}</div>
+        <div class="row gap12" style="margin-top:6px;font-size:12.5px;color:var(--dld-text-mute)">
+          <span>${ep.durationMin} min</span><span>★ ${ep.rating}</span><span>${fmtN(ep.momentsShared)} moments shared</span><span>aired ${ep.publishedAt}</span>
+        </div>
+        <div class="row gap8" style="margin-top:12px;flex-wrap:wrap">${ep.aiTakeaways.map(t => `<span class="badge badge-news">${t}</span>`).join("")}</div>
+        <div class="capital-row" style="margin-top:14px">
+          <span class="cap teal"><strong>${fmtN(ep.fromCampaign.votes)}</strong> votes got it booked</span>
+          <span class="cap gold"><strong>${fmtUsd(ep.fromCampaign.pledgedUsd)}</strong> released</span>
+          <span class="cap clay"><strong>${ep.fromCampaign.daysToBook}</strong> days to book</span>
+        </div>
+      </div>
+      <div class="col gap8" style="justify-content:center">
+        <button class="btn btn-sm btn-dark"><span class="lbl">Relive the room</span></button>
+        <button class="btn btn-sm btn-ghost"><span class="lbl">Episode page →</span></button>
+      </div>
+    </div>`;
+
+  /* community poll */
+  const poll = C.polls.find(p => p.scope === P.id);
+  document.getElementById("poll-sec").innerHTML = `
+    <div class="eyebrow" style="margin-bottom:7px">Community poll</div>
+    <h2 class="sec-title" style="margin-bottom:14px">Where does the push go?</h2>
+    <div class="card" style="padding:18px">
+      <div class="type-h6" style="margin-bottom:14px">${poll.question}</div>
+      <div class="poll" id="poll">
+        ${poll.options.map((o, i) => {
+          const g = o.campaign ? DB.campaign(o.campaign).g : null;
+          return `<button class="poll-option ${i === 0 ? "leading" : ""}" data-pct="${o.pct}"><span class="po-fill"></span>
+            <span class="po-label">${g ? goldRing(g.initials, 22, 8) : ""} ${o.label}</span><span class="po-pct">${o.pct}%</span></button>`;
+        }).join("")}
+      </div>
+      <div class="poll-meta" style="margin-top:12px"><span class="row gap6"><span class="live-dot" style="width:6px;height:6px"></span> ${fmtN(poll.votes)} votes</span><span>·</span><span>closes ${poll.closesAt}</span><span>·</span><span>winner gets the Explore spotlight</span></div>
+    </div>`;
+
+  /* the crowd */
+  const orgs = C.orgs.filter(o => o.campaignsBacked.some(id => rooms.find(r => r.id === id)));
+  const avg = k => Math.round(rooms.reduce((s, c) => s + c.voteSources[k], 0) / rooms.length);
+  const showMix = { voteSources: { x: avg("x"), youtube: avg("youtube"), reddit: avg("reddit"), direct: avg("direct") } };
+  document.getElementById("crowd").innerHTML = `
+    <div class="eyebrow" style="margin-bottom:7px">The crowd</div>
+    <h2 class="sec-title" style="margin-bottom:14px">Who's behind this</h2>
+    <div class="card" style="padding:16px">
+      <div class="row gap8" style="margin-bottom:12px">
+        <span class="stack">${["PR","SA","TO","JM","CW"].map(i => tealHex(i, 26)).join("")}</span>
+        <span class="tnum" style="font-size:12.5px;color:var(--dld-text-mute)">+${fmtN(P.followers - 5)} fans</span>
+      </div>
+      ${orgs.map(o => `<div class="row gap10" style="padding:9px 0;border-top:1px solid var(--dld-rule)">${orgSeal(o.initials, 32)}
+        <div style="flex:1"><div style="font-family:var(--dld-font-display);font-weight:600;font-size:13px">${o.name}</div>
+        <div class="type-captionS" style="color:var(--dld-text-mute)">${o.members} members · ${fmtUsd(o.pooledUsd)} pooled</div></div>
+        <span class="node-chip node-sponsor">Sponsor</span></div>`).join("")}
+      <div style="padding-top:12px;border-top:1px solid var(--dld-rule);margin-top:4px">
+        <div class="mono-label" style="margin-bottom:6px">Where the votes come from</div>
+        ${sourceMix(showMix)}
+      </div>
+    </div>`;
+
+  /* trending topics across this show's rooms */
+  const topics = C.topics.filter(t => rooms.find(r => r.id === t.campaign)).sort((a, b) => b.votes - a.votes);
+  document.getElementById("topics-sec").innerHTML = `
+    <div class="eyebrow" style="margin-bottom:7px">Shape what gets asked</div>
+    <h2 class="sec-title" style="margin-bottom:8px">Trending topics across ${podShort(P)} rooms</h2>
+    ${topics.map(t => { const c = DB.campaign(t.campaign); return `
+      <div class="row" style="gap:12px;padding:13px 0;border-top:1px solid var(--dld-rule)">
+        <button class="upvote js-up" data-votes="${t.votes}" style="display:flex;flex-direction:column;align-items:center;gap:2px;min-width:44px;padding:7px 0;border-radius:9px;background:#fff;box-shadow:inset 0 0 0 1px var(--dld-border);font-family:var(--dld-font-display);font-weight:700;font-size:13px;color:var(--dld-text-soft)">${icon("up", 13, 2.4)}<span class="uv tnum">${t.votes}</span></button>
+        <div style="flex:1"><div style="font-size:14.5px;font-weight:500;line-height:1.4">${t.text}</div>
+        <div class="row gap8" style="margin-top:4px"><span class="type-captionS" style="color:var(--dld-text-mute)">for</span>${goldRing(c.g.initials, 18, 7)}<span class="type-captionS" style="font-family:var(--dld-font-display);font-weight:600">${c.g.name}</span><span class="type-captionS" style="color:var(--dld-text-mute)">· ${t.comments} comments</span></div></div>
+      </div>`; }).join("")}`;
+
+  /* interactions + liveliness */
+  wireVotes();
+  document.getElementById("follow").addEventListener("click", (e) => {
+    const b = e.currentTarget;
+    b.querySelector(".lbl").textContent = "Following ✓";
+    showToast("Following The Joe Rogan Experience — queue updates land in your dashboard");
+  });
+  const pollEl = document.getElementById("poll");
+  requestAnimationFrame(() => setTimeout(() => pollEl.querySelectorAll(".poll-option").forEach(o => o.querySelector(".po-fill").style.width = o.dataset.pct + "%"), 150));
+  pollEl.addEventListener("click", (e) => { const o = e.target.closest(".poll-option"); if (!o) return;
+    pollEl.querySelectorAll(".poll-option").forEach(x => x.classList.remove("chosen")); o.classList.add("chosen"); showToast("Poll vote counted"); });
+  document.addEventListener("click", (e) => { const up = e.target.closest(".js-up");
+    if (up && !up.classList.contains("voted")) { up.classList.add("voted"); up.querySelector(".uv").textContent = +up.dataset.votes + 1; } });
+  document.body.insertAdjacentHTML("beforeend", chiron());
+  const feed = C.pledges.filter(p => p.fan && rooms.find(r => r.id === p.campaign)).map(p => {
+    const f = C.fans.find(x => x.id === p.fan), c = DB.campaign(p.campaign);
+    return { initials: f.initials, text: `<strong>${f.name.split(" ")[0]}</strong> pledged ${fmtUsd(p.amountUsd)} → ${c.g.name}` };
+  });
+  if (feed.length) startLiveToasts(feed);
+</script>

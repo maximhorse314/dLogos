@@ -1,0 +1,10 @@
+# Separate services not deployed via Vercel
+services/og-image-generator
+ops-runner
+scripts/perf-profiler
+# legacy/ is kept out of the build (docs/playbooks/page.md §17), except what /admin runs as is until
+# it is ported (legacy/to-port/README.md): its page, components and API routes, imported by
+# app/(app)/admin/page.tsx and the pages/api stubs.
+legacy/pages-router
+legacy/to-port/prototypes
+legacy/**/__tests__

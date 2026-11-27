@@ -1,0 +1,82 @@
+/*
+ * The candidate card frame (shared by the admin hub's Share Cards gallery and
+ * the share-cards preview prototype). Reads the delphi tokens off
+ * explore-delphi's `.root`, which both hosts wear — the hub panel puts it on
+ * the panel, the prototype page on its page wrapper.
+ */
+
+.frame {
+  border: 1px solid var(--hairline-strong);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.frame canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1200 / 630;
+}
+
+.frameFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-top: 1px solid var(--hairline);
+  font-size: 13px;
+  color: var(--faint);
+}
+
+.download {
+  border: 0;
+  background: var(--accent);
+  color: #fff;
+  font: 600 13px var(--sans);
+  padding: 8px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.download:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.status[data-state="error"] {
+  color: var(--danger);
+}
+
+/* A family withheld by availability(): the same footprint, greyed, with its reason. */
+.frameUnavailable {
+  background: var(--wash);
+  border-style: dashed;
+}
+
+.unavailableBody {
+  aspect-ratio: 1200 / 630;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 24px;
+  text-align: center;
+  color: var(--faint);
+}
+
+.unavailableLabel {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 22px;
+  letter-spacing: -0.015em;
+  color: var(--ink-muted);
+}
+
+.unavailableReason {
+  font-size: 14px;
+  max-width: 480px;
+  line-height: 1.5;
+}

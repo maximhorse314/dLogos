@@ -1,0 +1,58 @@
+<!-- @dsCard group="Liveliness" name="Live Layer" subtitle="Live dots · tickers · chiron lower-third · ambient toasts — the broadcast feeling" width="920" height="660" -->
+<style>
+  .chiron.demo { position: static; left: auto; border-radius: 10px; overflow: hidden; }
+  .live-toast.demo { animation: none; }
+</style>
+<div class="demo-block">
+  <p class="demo-note">Live dots</p>
+  <div class="demo-row">
+    <span class="row gap8"><span class="live-dot"></span><span class="type-bodyS">42 in this room</span></span>
+    <span class="row gap8"><span class="live-dot violet"></span><span class="type-bodyS">Voting open</span></span>
+    <span class="row gap8"><span class="live-dot gold"></span><span class="type-bodyS">Boost window live</span></span>
+  </div>
+</div>
+<div class="demo-block">
+  <p class="demo-note">Activity ticker (pauses on hover)</p>
+  <div class="ticker" style="border-top:1px solid var(--dld-rule);border-bottom:1px solid var(--dld-rule);padding:9px 0">
+    <div class="ticker-track">
+      <span class="ticker-item"><span class="live-dot"></span> <strong>Sofia A.</strong> pledged $250 to Lily → JRE</span>
+      <span class="ticker-item">🔥 Richard Heart room crossed <strong>1,000 signatures</strong></span>
+      <span class="ticker-item"><strong>Sound Money Collective</strong> boosted Saylor → JRE with $5,000</span>
+      <span class="ticker-item">🎙 Sarah Paine episode is <strong>live</strong> — you voted for this</span>
+      <span class="ticker-item"><span class="live-dot"></span> <strong>Sofia A.</strong> pledged $250 to Lily → JRE</span>
+      <span class="ticker-item">🔥 Richard Heart room crossed <strong>1,000 signatures</strong></span>
+      <span class="ticker-item"><strong>Sound Money Collective</strong> boosted Saylor → JRE with $5,000</span>
+      <span class="ticker-item">🎙 Sarah Paine episode is <strong>live</strong> — you voted for this</span>
+    </div>
+  </div>
+</div>
+<div class="demo-block">
+  <p class="demo-note">Chiron — broadcast lower-third (fixed to viewport bottom in screens)</p>
+  <div class="chiron demo">
+    <div class="chiron-label"><span class="live-dot"></span> On the wire</div>
+    <div class="ticker"><div class="ticker-track">
+      <span class="chiron-item"><span class="src">𝕏</span> @priyacurious: “333 of us signed to get Saylor on Rogan” <strong>412 likes</strong></span>
+      <span class="chiron-item"><span class="src">r/</span> r/JoeRogan: “Lily would be a top-10 episode” <strong>340 upvotes</strong></span>
+      <span class="chiron-item"><span class="src">▶</span> RH debate clip referencing the room <strong>2.1M views</strong></span>
+      <span class="chiron-item"><span class="src">𝕏</span> @priyacurious: “333 of us signed to get Saylor on Rogan” <strong>412 likes</strong></span>
+      <span class="chiron-item"><span class="src">r/</span> r/JoeRogan: “Lily would be a top-10 episode” <strong>340 upvotes</strong></span>
+      <span class="chiron-item"><span class="src">▶</span> RH debate clip referencing the room <strong>2.1M views</strong></span>
+    </div></div>
+    <button class="chiron-close">✕</button>
+  </div>
+</div>
+<div class="demo-block">
+  <p class="demo-note">Ambient toast + rotating pulse line</p>
+  <div class="demo-row">
+    <div class="live-toast demo">
+      <div class="teal-hex" style="width:28px;height:28px"><div class="hex-outer"><div class="hex-inner"><div class="hex-fallback" style="font-size:10px">CW</div></div></div></div>
+      <span class="lt-text"><strong>Chen W.</strong> just signed Friston → Dwarkesh</span>
+    </div>
+    <div class="pulse-line"><span class="live-dot"></span><span id="pl">Amara D. pledged $45 to Baird → Lex</span></div>
+  </div>
+</div>
+<script>
+  const pls = ["Amara D. pledged $45 to Baird → Lex", "+11 signatures in the last hour", "Open Inquiry Fund matching pledges 1:1"];
+  let pi = 0;
+  setInterval(() => { pi = (pi + 1) % pls.length; const el = document.getElementById("pl"); if (el) el.textContent = pls[pi]; }, 2600);
+</script>

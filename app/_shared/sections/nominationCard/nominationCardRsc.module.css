@@ -1,0 +1,17 @@
+/*
+ * What the server nomination card needs beyond nominationCard.module.css
+ * (imported unchanged): the share button's icon swap. The Pages card flips a
+ * `copied` state; here `ActionHost` sets `data-copied` on the button for 2s
+ * and the icons trade places in CSS.
+ */
+.iconCheck {
+  display: none;
+}
+
+.shareBtn[data-copied="true"] .iconShare {
+  display: none;
+}
+
+.shareBtn[data-copied="true"] .iconCheck {
+  display: inline;
+}

@@ -1,0 +1,280 @@
+/*
+ * The catalyst card (and its ExpandableText), as short module classes.
+ *
+ * WHY: every rendered card is paid for twice (HTML + RSC payload) and "Show
+ * more" grows the grid 3 / 6 at a time. The declarations are the exact
+ * utilities of `components/nomination/NominationCatalystsSection.tsx`'s card
+ * (and `components/ui/molecules/ExpandableText.tsx`). Written by hand because
+ * module class names are hashed: dark mode (as `:global(.dark)` ancestors),
+ * the avatar's `group-hover/avatar`, the card's `group-hover` (the card root
+ * keeps the literal `group` class) and the Read more toggle (`:checked ~`).
+ */
+
+/* Card */
+
+.card {
+  @apply flex flex-col items-center text-center p-4 relative rounded-xl hover:bg-gray-50 transition-colors;
+}
+:global(.dark) .card:hover {
+  @apply bg-dld-white/[0.05];
+}
+
+/* Avatar */
+
+.avatar {
+  @apply relative mb-3;
+}
+
+.ring {
+  @apply rounded-full p-[3px] transition-shadow;
+  background: linear-gradient(135deg, #2dd4bf, #22d3ee, #34d399);
+}
+/* Only when the avatar links to a profile. */
+.avatar:hover .ringLinked {
+  @apply shadow-lg shadow-teal-500/20;
+}
+
+.ringGap {
+  @apply rounded-full p-[4px] bg-white;
+}
+:global(.dark) .ringGap {
+  @apply bg-[#0e0b16];
+}
+
+.photo {
+  @apply relative w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gray-100 flex items-center justify-center overflow-hidden;
+}
+:global(.dark) .photo {
+  @apply bg-dld-white/10;
+}
+
+.initials {
+  @apply text-xl sm:text-2xl font-bold text-teal-600;
+}
+:global(.dark) .initials {
+  @apply text-teal-400;
+}
+
+.img {
+  @apply absolute inset-0 h-full w-full object-cover;
+}
+
+.badge {
+  @apply absolute bottom-0 right-0 flex items-center justify-center w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-gradient-to-br from-teal-500 to-cyan-500 text-white ring-2 ring-white shadow-sm;
+}
+:global(.dark) .badge {
+  @apply ring-[#0e0b16];
+}
+
+.badgeIcon {
+  @apply w-3 h-3 sm:w-3.5 sm:h-3.5;
+}
+
+/* Text */
+
+.name {
+  @apply font-author font-semibold text-gray-900 text-sm sm:text-base;
+}
+:global(.dark) .name {
+  @apply text-white;
+}
+
+.nameLink {
+  @apply hover:text-teal-600 transition-colors;
+}
+:global(.dark) .nameLink:hover {
+  @apply text-teal-400;
+}
+
+.descriptor {
+  @apply font-dm-sans text-[11px] sm:text-xs text-gray-400 mt-1 text-center max-w-full truncate;
+}
+:global(.dark) .descriptor {
+  @apply text-gray-500;
+}
+
+.comment {
+  @apply w-full mt-3 text-left;
+}
+
+.commentLabel {
+  @apply text-[10px] uppercase tracking-wider font-medium text-gray-500 mb-1.5;
+}
+:global(.dark) .commentLabel {
+  @apply text-gray-400;
+}
+
+.commentText {
+  @apply text-xs sm:text-sm text-gray-700;
+}
+:global(.dark) .commentText {
+  @apply text-gray-200;
+}
+
+.proof {
+  @apply mt-1.5 inline-flex items-center gap-1 whitespace-nowrap text-[11px] text-teal-600/80 hover:text-teal-600 hover:underline;
+}
+:global(.dark) .proof {
+  @apply text-teal-400/80;
+}
+:global(.dark) .proof:hover {
+  @apply text-teal-400;
+}
+
+.social {
+  @apply p-1.5 text-gray-400 hover:text-teal-600 transition-colors;
+}
+:global(.dark) .social:hover {
+  @apply text-teal-400;
+}
+
+/* Rally — `buttonVariants({ size: "sm", className })` as it concatenates
+   (cva doesn't merge: base + default variant + sm size + the extras). */
+
+.rally {
+  @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 bg-primary text-primary-foreground shadow hover:bg-primary/90 h-8 px-3 text-xs w-full gap-1 bg-gradient-to-r from-teal-500 to-cyan-500 hover:from-teal-600 hover:to-cyan-600 text-white border-0 min-w-0 data-[pending=true]:pointer-events-none data-[pending=true]:opacity-50;
+}
+
+.rallyCount {
+  @apply mt-1 text-[11px] text-gray-500;
+}
+:global(.dark) .rallyCount {
+  @apply text-gray-400;
+}
+
+/* ExpandableText (3-line clamp, checkbox-toggled) */
+
+.text {
+  @apply line-clamp-3;
+}
+.toggle:checked ~ .text {
+  @apply line-clamp-none whitespace-pre-wrap;
+}
+
+.showLess {
+  @apply hidden;
+}
+.toggle:checked ~ .text .showLess {
+  @apply inline;
+}
+
+.link {
+  @apply hover:underline cursor-pointer;
+}
+
+/* The fading inline "read more"; its per-breakpoint display stays inline
+   (it depends on the text's length). */
+.readMore {
+  @apply absolute bottom-0 right-0 pl-6 bg-white transition-colors;
+  mask-image: linear-gradient(to right, transparent, black 10%);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 10%);
+}
+:global(.group):hover .readMore {
+  @apply bg-gray-50;
+}
+:global(.dark) .readMore {
+  @apply bg-[#0e0b16];
+}
+:global(.dark) :global(.group):hover .readMore {
+  @apply bg-[#151515];
+}
+.toggle:checked ~ .readMore {
+  display: none !important;
+}
+
+/* ── The rail (below 768px) and the grid ────────────────────────────────────
+ * Phones get one swipe rail: a card and the edge of the next. The rail bleeds to the
+ * screen edge (the page gutter is 24px, Grid's px-6) and carries matching scroll-padding,
+ * or snap-settle eats the padding (g112). The position bar runs on a CSS scroll timeline
+ * and only exists where that is supported. From 768px it is the old 3-column grid.
+ */
+.railWrap {
+  timeline-scope: --catalyst-rail;
+}
+.rail {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.rallyWrap {
+  width: 100%;
+  padding-top: 12px;
+}
+.railBar {
+  display: none;
+}
+@media (max-width: 767px) {
+  .rail {
+    display: flex;
+    gap: 12px;
+    margin: 0 -24px;
+    padding: 6px 24px 18px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 24px;
+    scrollbar-width: none;
+    scroll-timeline: --catalyst-rail x;
+  }
+  .rail::-webkit-scrollbar {
+    display: none;
+  }
+  .rail > .card {
+    flex: 0 0 82%;
+    scroll-snap-align: start;
+    padding: 22px 18px 18px;
+    border-radius: 22px;
+    background: #fffdf9;
+    box-shadow: 0 0 0 1px rgba(52, 34, 73, 0.1), 0 12px 28px -18px rgba(37, 22, 51, 0.35);
+  }
+  :global(.dark) .rail > .card {
+    background: #171122;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 14px 30px -18px rgba(0, 0, 0, 0.7);
+  }
+  .rail > .card:hover {
+    background: #fffdf9;
+  }
+  :global(.dark) .rail > .card:hover {
+    background: #171122;
+  }
+  /* Rally sits on the card's floor, so a rail of uneven cards lines up. */
+  .rallyWrap {
+    margin-top: auto;
+  }
+}
+@supports (animation-timeline: scroll()) {
+  @media (max-width: 767px) {
+    .railBar {
+      display: block;
+      width: 96px;
+      height: 3px;
+      margin: 2px auto 0;
+      overflow: hidden;
+      border-radius: 3px;
+      background: rgba(52, 34, 73, 0.15);
+    }
+    :global(.dark) .railBar {
+      background: rgba(255, 255, 255, 0.14);
+    }
+    .railThumb {
+      display: block;
+      width: 30%;
+      height: 100%;
+      border-radius: 3px;
+      background: rgba(37, 22, 51, 0.55);
+      animation: railThumb linear both;
+      animation-timeline: --catalyst-rail;
+    }
+    :global(.dark) .railThumb {
+      background: rgba(255, 255, 255, 0.6);
+    }
+  }
+}
+@keyframes railThumb {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(233%);
+  }
+}

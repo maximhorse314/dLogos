@@ -1,0 +1,21 @@
+-- A new vote's side effects leave the database (2026-10-30).
+--
+-- `nomination_signatures_notification_hook` (AFTER INSERT, FOR EACH ROW) ran
+-- `call_nomination_signature_notifications()`, which wrote the signer's NOMINATION_SIGNED
+-- notification and called two edge functions through pg_net (`net.http_post`): the Slack
+-- notifier on every insert and the milestone in-app fan-out on a threshold. pg_net's
+-- response table (`net._http_response`) bloated, and its TTL delete took 17.6% of the
+-- database's time.
+--
+-- Every vote writer now sends ONE `vote.recorded` side effect from its own `effects`
+-- (`services/opsRunner` `submitEffect`, ops-runner's `side-effect` job): the fan vote, the
+-- nominate flow, the catalyst claim, the CSV import, the admin bulk add and the campaign vote.
+-- The job writes the same in-app rows (`services/notifications` `notifyNewVotes`) and posts the
+-- Slack notice (one summary per batch), behind ops-runner's external-sends gate.
+-- docs/features/ops-runner/architecture.md, "Side effects".
+--
+-- Only the trigger goes. The function `call_nomination_signature_notifications()` stays (never
+-- dropped), as do both edge functions (their `verify_jwt` is now true in supabase/config.toml, so
+-- nothing anonymous can call them).
+
+DROP TRIGGER IF EXISTS nomination_signatures_notification_hook ON public.nomination_signatures;

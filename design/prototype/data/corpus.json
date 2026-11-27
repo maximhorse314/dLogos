@@ -1,0 +1,1484 @@
+{
+  "_meta": {
+    "generatedAt": "2026-07-15",
+    "purpose": "Shared mock-data fiction for the dLogos Prototype (Claude Design). Every screen inlines this corpus so the whole prototype tells one coherent story.",
+    "real": {
+      "sources": [
+        "GET https://dlogos.xyz/api/v2/podcasts (names, slugs, vote/nomination counts, categories)",
+        "GET https://dlogos.xyz/api/v2/explore/featured-nominations (campaigns: guest, podcast, vote counts)",
+        "GET https://dlogos.xyz/api/v2/explore/spotlight (spotlight campaign)",
+        "GET https://dlogos.xyz/api/v2/pledge-causes (cause names, icons, order)"
+      ],
+      "fields": "podcast names/slugs/categories/vote counts, campaign guest+podcast pairings and vote counts, cause names/icons"
+    },
+    "fabricated": "fan identities, pledge/boost amounts, momentum sparklines, catalysts, topics, episodes (marked seeded:false), polls, orgs, notifications, omni-channel signals — plausible fiction, never real user data. Guest bios rewritten editorially from public profiles.",
+    "rules": [
+      "Never add real user emails or private data.",
+      "Never put words in a real person's mouth (omni signals are fan-authored or aggregate).",
+      "Amounts in USD. Dates ISO. Avatars render as initials + organic gradient (no external images; CSP-safe)."
+    ]
+  },
+  "podcasts": [
+    {
+      "id": "jre",
+      "name": "The Joe Rogan Experience",
+      "slug": "the-joe-rogan-experience-684639a4",
+      "host": "Joe Rogan",
+      "tagline": "The internet's campfire — curiosity runs long and conversations go anywhere.",
+      "categories": [
+        "Film & Media",
+        "Politics",
+        "Philosophy"
+      ],
+      "votes": 3090,
+      "nominations": 217,
+      "followers": 12400,
+      "episodesCount": 1000,
+      "seeded": true
+    },
+    {
+      "id": "dwarkesh",
+      "name": "Dwarkesh Podcast",
+      "slug": "dwarkesh-podcast-417b8c2c",
+      "host": "Dwarkesh Patel",
+      "tagline": "Deeply researched conversations with the people building the future.",
+      "categories": [
+        "Artificial Intelligence",
+        "Biotechnology",
+        "History"
+      ],
+      "votes": 704,
+      "nominations": 345,
+      "followers": 6800,
+      "episodesCount": 112,
+      "seeded": true
+    },
+    {
+      "id": "lex",
+      "name": "Lex Fridman Podcast",
+      "slug": "lex-fridman-podcast-680cae3c",
+      "host": "Lex Fridman",
+      "tagline": "Long-form conversations about technology, science, and the human condition.",
+      "categories": [
+        "Technology",
+        "Science"
+      ],
+      "votes": 254,
+      "nominations": 154,
+      "followers": 9100,
+      "episodesCount": 460,
+      "seeded": true
+    },
+    {
+      "id": "relentless",
+      "name": "Relentless",
+      "slug": "relentless-147d8514",
+      "host": "Patrick Bet-David",
+      "tagline": "Builders, contrarians, and the mindset of people who don't stop.",
+      "categories": [
+        "Entrepreneurship",
+        "Leadership"
+      ],
+      "votes": 193,
+      "nominations": 14,
+      "followers": 2900,
+      "episodesCount": 88,
+      "seeded": true
+    },
+    {
+      "id": "wtf",
+      "name": "WTF is with Nikhil Kamath",
+      "slug": "wtf-is-with-nikhil-kamath-7a0d3fa2",
+      "host": "Nikhil Kamath",
+      "tagline": "India's builders and thinkers, asked the questions everyone avoids.",
+      "categories": [
+        "Entrepreneurship",
+        "Philosophy"
+      ],
+      "votes": 155,
+      "nominations": 15,
+      "followers": 3400,
+      "episodesCount": 64,
+      "seeded": true
+    },
+    {
+      "id": "lennys",
+      "name": "Lenny's Podcast",
+      "slug": "lenny-s-podcast-product-career-growth-200b77c7",
+      "host": "Lenny Rachitsky",
+      "tagline": "Product, career, and growth — advice you'll actually use.",
+      "categories": [
+        "Entrepreneurship",
+        "Product & Design"
+      ],
+      "votes": 165,
+      "nominations": 104,
+      "followers": 5200,
+      "episodesCount": 210,
+      "seeded": true
+    }
+  ],
+  "guests": [
+    {
+      "id": "saylor",
+      "name": "Michael Saylor",
+      "handle": "@saylor",
+      "initials": "MS",
+      "bio": "Strategy founder & chairman. Bitcoin's most relentless corporate advocate.",
+      "tags": [
+        "Bitcoin",
+        "Markets",
+        "Energy"
+      ],
+      "seeded": true
+    },
+    {
+      "id": "richardheart",
+      "name": "Richard Heart",
+      "handle": "@richardheartwin",
+      "initials": "RH",
+      "bio": "Crypto founder and provocateur; loved and loathed in equal measure.",
+      "tags": [
+        "Crypto",
+        "Wealth",
+        "Longevity"
+      ],
+      "seeded": true
+    },
+    {
+      "id": "lily4liberty",
+      "name": "Lily Tang Williams",
+      "handle": "@lily4liberty",
+      "initials": "LW",
+      "bio": "Grew up under Mao; now an American voice against authoritarianism.",
+      "tags": [
+        "Free Speech",
+        "China",
+        "Liberty"
+      ],
+      "seeded": true
+    },
+    {
+      "id": "elonmusk",
+      "name": "Elon Musk",
+      "handle": "@elonmusk",
+      "initials": "EM",
+      "bio": "Tesla, SpaceX, xAI. The most nominated human on the platform.",
+      "tags": [
+        "Space",
+        "AI",
+        "Manufacturing"
+      ],
+      "seeded": true
+    },
+    {
+      "id": "anandmahindra",
+      "name": "Anand Mahindra",
+      "handle": "@anandmahindra",
+      "initials": "AM",
+      "bio": "Chairman of Mahindra Group; India's most-followed industrialist.",
+      "tags": [
+        "Industry",
+        "India",
+        "Leadership"
+      ],
+      "seeded": true
+    },
+    {
+      "id": "vaclavsmil",
+      "name": "Vaclav Smil",
+      "handle": "@vaclavsmil",
+      "initials": "VS",
+      "bio": "Energy realist. The numbers behind how civilization actually runs.",
+      "tags": [
+        "Energy",
+        "Climate",
+        "Systems"
+      ],
+      "seeded": true
+    },
+    {
+      "id": "karlfriston",
+      "name": "Karl Friston",
+      "handle": "@karlfristonnews",
+      "initials": "KF",
+      "bio": "Neuroscientist behind the free energy principle; most-cited living brain scientist.",
+      "tags": [
+        "Neuroscience",
+        "AI",
+        "Theory"
+      ],
+      "seeded": true
+    },
+    {
+      "id": "leemonbaird",
+      "name": "Leemon Baird",
+      "handle": "@leemonbaird",
+      "initials": "LB",
+      "bio": "Inventor of hashgraph consensus; mathematician turned distributed-systems builder.",
+      "tags": [
+        "Distributed Systems",
+        "Math"
+      ],
+      "seeded": true
+    },
+    {
+      "id": "shreyasdoshi",
+      "name": "Shreyas Doshi",
+      "handle": "@shreyas",
+      "initials": "SD",
+      "bio": "Product thinker; ex-Stripe, Twitter, Google. Writes the threads PMs screenshot.",
+      "tags": [
+        "Product",
+        "Career"
+      ],
+      "seeded": false
+    }
+  ],
+  "campaigns": [
+    {
+      "id": "richardheart-jre",
+      "guest": "richardheart",
+      "podcast": "jre",
+      "votes": 1179,
+      "goal": 1500,
+      "pledgedUsd": 18400,
+      "boostUsd": 6500,
+      "supporters": 1179,
+      "status": "surging",
+      "spotlight": false,
+      "cause": null,
+      "momentum": [
+        12,
+        18,
+        25,
+        31,
+        42,
+        58,
+        71,
+        96,
+        120,
+        155,
+        178,
+        214
+      ],
+      "catalysts": [
+        "Clip of RH debating a JRE regular hit 2.1M views this week",
+        "Fan army migrated from a canceled conference Q&A"
+      ],
+      "startedAt": "2026-03-02",
+      "seeded": true,
+      "voteSources": {
+        "x": 34,
+        "youtube": 45,
+        "reddit": 13,
+        "direct": 8
+      }
+    },
+    {
+      "id": "lily4liberty-jre",
+      "guest": "lily4liberty",
+      "podcast": "jre",
+      "votes": 890,
+      "goal": 1000,
+      "pledgedUsd": 9200,
+      "boostUsd": 2500,
+      "supporters": 890,
+      "status": "closing-in",
+      "spotlight": false,
+      "cause": "free-speech",
+      "momentum": [
+        8,
+        11,
+        15,
+        22,
+        30,
+        41,
+        55,
+        68,
+        84,
+        97,
+        110,
+        126
+      ],
+      "catalysts": [
+        "Her congressional testimony clip resurfaced on X",
+        "Free-speech orgs pooling a boost"
+      ],
+      "startedAt": "2026-02-11",
+      "seeded": true,
+      "voteSources": {
+        "x": 44,
+        "youtube": 8,
+        "reddit": 33,
+        "direct": 15
+      }
+    },
+    {
+      "id": "saylor-jre",
+      "guest": "saylor",
+      "podcast": "jre",
+      "votes": 333,
+      "goal": 500,
+      "pledgedUsd": 12750,
+      "boostUsd": 5000,
+      "supporters": 333,
+      "status": "spotlight",
+      "spotlight": true,
+      "cause": null,
+      "momentum": [
+        5,
+        9,
+        14,
+        18,
+        26,
+        38,
+        47,
+        59,
+        72,
+        81,
+        92,
+        104
+      ],
+      "catalysts": [
+        "Sound Money Collective dropped a $5,000 boost",
+        "BTC at new highs — mainstream curiosity spiking"
+      ],
+      "startedAt": "2026-06-01",
+      "seeded": true,
+      "voteSources": {
+        "x": 52,
+        "youtube": 9,
+        "reddit": 21,
+        "direct": 18
+      }
+    },
+    {
+      "id": "elonmusk-relentless",
+      "guest": "elonmusk",
+      "podcast": "relentless",
+      "votes": 172,
+      "goal": 250,
+      "pledgedUsd": 3100,
+      "boostUsd": 0,
+      "supporters": 172,
+      "status": "steady",
+      "spotlight": false,
+      "cause": null,
+      "momentum": [
+        3,
+        5,
+        8,
+        11,
+        13,
+        17,
+        20,
+        24,
+        27,
+        30,
+        33,
+        36
+      ],
+      "catalysts": [
+        "PBD publicly said the invite is open"
+      ],
+      "startedAt": "2026-04-20",
+      "seeded": true,
+      "voteSources": {
+        "x": 61,
+        "youtube": 12,
+        "reddit": 9,
+        "direct": 18
+      }
+    },
+    {
+      "id": "anandmahindra-wtf",
+      "guest": "anandmahindra",
+      "podcast": "wtf",
+      "votes": 95,
+      "goal": 150,
+      "pledgedUsd": 2400,
+      "boostUsd": 1000,
+      "supporters": 95,
+      "status": "steady",
+      "spotlight": false,
+      "cause": null,
+      "momentum": [
+        2,
+        4,
+        6,
+        9,
+        12,
+        15,
+        19,
+        22,
+        26,
+        29,
+        31,
+        34
+      ],
+      "catalysts": [
+        "Nikhil teased a 'legends of Indian industry' season"
+      ],
+      "startedAt": "2026-05-14",
+      "seeded": true,
+      "voteSources": {
+        "x": 57,
+        "youtube": 16,
+        "reddit": 6,
+        "direct": 21
+      }
+    },
+    {
+      "id": "vaclavsmil-dwarkesh",
+      "guest": "vaclavsmil",
+      "podcast": "dwarkesh",
+      "votes": 25,
+      "goal": 100,
+      "pledgedUsd": 1900,
+      "boostUsd": 0,
+      "supporters": 25,
+      "status": "early",
+      "spotlight": false,
+      "cause": "climate",
+      "momentum": [
+        1,
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        10,
+        12,
+        14,
+        16
+      ],
+      "catalysts": [
+        "Smil rarely does podcasts — scarcity is the pitch"
+      ],
+      "startedAt": "2026-06-18",
+      "seeded": true,
+      "voteSources": {
+        "x": 31,
+        "youtube": 11,
+        "reddit": 42,
+        "direct": 16
+      }
+    },
+    {
+      "id": "karlfriston-dwarkesh",
+      "guest": "karlfriston",
+      "podcast": "dwarkesh",
+      "votes": 22,
+      "goal": 100,
+      "pledgedUsd": 850,
+      "boostUsd": 0,
+      "supporters": 22,
+      "status": "early",
+      "spotlight": false,
+      "cause": "science",
+      "momentum": [
+        1,
+        2,
+        2,
+        3,
+        4,
+        6,
+        7,
+        9,
+        10,
+        12,
+        13,
+        15
+      ],
+      "catalysts": [
+        "Active-inference community organizing a vote drive"
+      ],
+      "startedAt": "2026-06-25",
+      "seeded": true,
+      "voteSources": {
+        "x": 48,
+        "youtube": 7,
+        "reddit": 29,
+        "direct": 16
+      }
+    },
+    {
+      "id": "leemonbaird-lex",
+      "guest": "leemonbaird",
+      "podcast": "lex",
+      "votes": 33,
+      "goal": 100,
+      "pledgedUsd": 600,
+      "boostUsd": 0,
+      "supporters": 33,
+      "status": "early",
+      "spotlight": false,
+      "cause": null,
+      "momentum": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        8,
+        10,
+        13,
+        16,
+        20,
+        25,
+        33
+      ],
+      "catalysts": [
+        "Consensus-theory nerds want the 4-hour whiteboard episode"
+      ],
+      "startedAt": "2026-06-10",
+      "seeded": true,
+      "voteSources": {
+        "x": 39,
+        "youtube": 18,
+        "reddit": 24,
+        "direct": 19
+      }
+    },
+    {
+      "id": "shreyasdoshi-lennys",
+      "guest": "shreyasdoshi",
+      "podcast": "lennys",
+      "votes": 41,
+      "goal": 100,
+      "pledgedUsd": 725,
+      "boostUsd": 0,
+      "supporters": 41,
+      "status": "steady",
+      "spotlight": false,
+      "cause": null,
+      "momentum": [
+        2,
+        3,
+        5,
+        7,
+        9,
+        12,
+        15,
+        19,
+        24,
+        30,
+        35,
+        41
+      ],
+      "catalysts": [
+        "His pre-mortem thread went viral again"
+      ],
+      "startedAt": "2026-05-30",
+      "seeded": false,
+      "voteSources": {
+        "x": 66,
+        "youtube": 4,
+        "reddit": 11,
+        "direct": 19
+      }
+    }
+  ],
+  "causes": [
+    {
+      "id": "mental-health",
+      "name": "Mental health access",
+      "icon": "🧠",
+      "blurb": "Fund conversations that destigmatize and route money to access programs.",
+      "raisedUsd": 4200,
+      "seeded": true
+    },
+    {
+      "id": "ai-safety",
+      "name": "AI safety research",
+      "icon": "🤖",
+      "blurb": "Back episodes that take alignment seriously — and the labs working on it.",
+      "raisedUsd": 7900,
+      "seeded": true
+    },
+    {
+      "id": "open-education",
+      "name": "Open source education",
+      "icon": "📚",
+      "blurb": "Every funded episode seeds free curricula and open transcripts.",
+      "raisedUsd": 2100,
+      "seeded": true
+    },
+    {
+      "id": "free-speech",
+      "name": "Free speech advocacy",
+      "icon": "🗽",
+      "blurb": "Support voices that keep hard conversations legal and loud.",
+      "raisedUsd": 11700,
+      "seeded": true
+    },
+    {
+      "id": "climate",
+      "name": "Climate & clean energy",
+      "icon": "🌍",
+      "blurb": "Fund the numbers-first energy conversations policy needs.",
+      "raisedUsd": 5300,
+      "seeded": true
+    },
+    {
+      "id": "science",
+      "name": "Scientific research",
+      "icon": "🔬",
+      "blurb": "Route fan capital to open, reproducible science.",
+      "raisedUsd": 3800,
+      "seeded": true
+    }
+  ],
+  "fans": [
+    {
+      "id": "f1",
+      "name": "Priya Raman",
+      "handle": "@priyacurious",
+      "initials": "PR",
+      "city": "Austin",
+      "votesCast": 34,
+      "pledgedUsd": 250
+    },
+    {
+      "id": "f2",
+      "name": "Marcus Webb",
+      "handle": "@marcuswbb",
+      "initials": "MW",
+      "city": "Denver",
+      "votesCast": 12,
+      "pledgedUsd": 75
+    },
+    {
+      "id": "f3",
+      "name": "Sofia Andersson",
+      "handle": "@sofia_and",
+      "initials": "SA",
+      "city": "Stockholm",
+      "votesCast": 51,
+      "pledgedUsd": 480
+    },
+    {
+      "id": "f4",
+      "name": "Dev Patel",
+      "handle": "@devbuilds",
+      "initials": "DP",
+      "city": "Mumbai",
+      "votesCast": 27,
+      "pledgedUsd": 120
+    },
+    {
+      "id": "f5",
+      "name": "Hana Kim",
+      "handle": "@hanalistens",
+      "initials": "HK",
+      "city": "Seoul",
+      "votesCast": 19,
+      "pledgedUsd": 60
+    },
+    {
+      "id": "f6",
+      "name": "Tom Okafor",
+      "handle": "@tokafor",
+      "initials": "TO",
+      "city": "Lagos",
+      "votesCast": 44,
+      "pledgedUsd": 310
+    },
+    {
+      "id": "f7",
+      "name": "Lucia Ferrari",
+      "handle": "@luciaferrari",
+      "initials": "LF",
+      "city": "Milan",
+      "votesCast": 8,
+      "pledgedUsd": 25
+    },
+    {
+      "id": "f8",
+      "name": "Jake Morrison",
+      "handle": "@jakemorrison",
+      "initials": "JM",
+      "city": "Nashville",
+      "votesCast": 63,
+      "pledgedUsd": 720
+    },
+    {
+      "id": "f9",
+      "name": "Amara Diallo",
+      "handle": "@amaradiallo",
+      "initials": "AD",
+      "city": "Paris",
+      "votesCast": 22,
+      "pledgedUsd": 95
+    },
+    {
+      "id": "f10",
+      "name": "Chen Wei",
+      "handle": "@chenwei_sg",
+      "initials": "CW",
+      "city": "Singapore",
+      "votesCast": 38,
+      "pledgedUsd": 400
+    },
+    {
+      "id": "f11",
+      "name": "Rosa Delgado",
+      "handle": "@rosadelgado",
+      "initials": "RD",
+      "city": "Mexico City",
+      "votesCast": 15,
+      "pledgedUsd": 50
+    },
+    {
+      "id": "f12",
+      "name": "Sam Carter",
+      "handle": "@samcarter",
+      "initials": "SC",
+      "city": "Toronto",
+      "votesCast": 29,
+      "pledgedUsd": 180
+    },
+    {
+      "id": "f13",
+      "name": "Ingrid Vos",
+      "handle": "@ingridvos",
+      "initials": "IV",
+      "city": "Amsterdam",
+      "votesCast": 47,
+      "pledgedUsd": 530
+    },
+    {
+      "id": "f14",
+      "name": "Leo Novak",
+      "handle": "@leonovak",
+      "initials": "LN",
+      "city": "Prague",
+      "votesCast": 11,
+      "pledgedUsd": 40
+    }
+  ],
+  "pledges": [
+    {
+      "id": "p1",
+      "fan": null,
+      "org": "sound-money",
+      "campaign": "saylor-jre",
+      "amountUsd": 5000,
+      "type": "boost",
+      "note": "Org boost — released when the episode is confirmed",
+      "at": "2026-07-08"
+    },
+    {
+      "id": "p2",
+      "fan": "f8",
+      "campaign": "richardheart-jre",
+      "amountUsd": 500,
+      "type": "pledge",
+      "note": "Charged only if the episode airs within 6 months",
+      "at": "2026-07-11"
+    },
+    {
+      "id": "p3",
+      "fan": "f3",
+      "campaign": "lily4liberty-jre",
+      "amountUsd": 250,
+      "type": "pledge",
+      "note": null,
+      "at": "2026-07-10"
+    },
+    {
+      "id": "p4",
+      "fan": "f1",
+      "campaign": "saylor-jre",
+      "amountUsd": 100,
+      "type": "pledge",
+      "note": null,
+      "at": "2026-07-12"
+    },
+    {
+      "id": "p5",
+      "fan": "f6",
+      "campaign": "vaclavsmil-dwarkesh",
+      "amountUsd": 150,
+      "type": "pledge",
+      "note": "Doubled if it's a 3-hour episode",
+      "at": "2026-07-09"
+    },
+    {
+      "id": "p6",
+      "fan": "f10",
+      "campaign": "karlfriston-dwarkesh",
+      "amountUsd": 200,
+      "type": "pledge",
+      "note": null,
+      "at": "2026-07-13"
+    },
+    {
+      "id": "p7",
+      "fan": "f13",
+      "campaign": "elonmusk-relentless",
+      "amountUsd": 300,
+      "type": "pledge",
+      "note": null,
+      "at": "2026-07-07"
+    },
+    {
+      "id": "p8",
+      "fan": "f4",
+      "campaign": "anandmahindra-wtf",
+      "amountUsd": 75,
+      "type": "pledge",
+      "note": null,
+      "at": "2026-07-12"
+    },
+    {
+      "id": "p9",
+      "fan": "f12",
+      "campaign": "shreyasdoshi-lennys",
+      "amountUsd": 60,
+      "type": "pledge",
+      "note": null,
+      "at": "2026-07-14"
+    },
+    {
+      "id": "p10",
+      "fan": "f2",
+      "campaign": "richardheart-jre",
+      "amountUsd": 25,
+      "type": "pledge",
+      "note": null,
+      "at": "2026-07-14"
+    },
+    {
+      "id": "p11",
+      "org": "open-inquiry",
+      "fan": null,
+      "campaign": "lily4liberty-jre",
+      "amountUsd": 2500,
+      "type": "boost",
+      "note": "Matched fan pledges 1:1 this week",
+      "at": "2026-07-06"
+    },
+    {
+      "id": "p12",
+      "fan": "f9",
+      "campaign": "leemonbaird-lex",
+      "amountUsd": 45,
+      "type": "pledge",
+      "note": null,
+      "at": "2026-07-13"
+    }
+  ],
+  "topics": [
+    {
+      "id": "t1",
+      "campaign": "saylor-jre",
+      "type": "question",
+      "text": "Would you debate Peter Schiff live on this show?",
+      "votes": 154,
+      "comments": 23
+    },
+    {
+      "id": "t2",
+      "campaign": "saylor-jre",
+      "type": "statement",
+      "text": "Ask about the 21st-century corporate treasury standard",
+      "votes": 89,
+      "comments": 9
+    },
+    {
+      "id": "t3",
+      "campaign": "lily4liberty-jre",
+      "type": "question",
+      "text": "Growing up under Mao — what warning signs do you see in America today?",
+      "votes": 203,
+      "comments": 41
+    },
+    {
+      "id": "t3b",
+      "campaign": "lily4liberty-jre",
+      "type": "statement",
+      "text": "Walk through the social-credit playbook, step by step, so people recognize it",
+      "votes": 121,
+      "comments": 17
+    },
+    {
+      "id": "t3c",
+      "campaign": "lily4liberty-jre",
+      "type": "question",
+      "text": "What did ordinary neighbors do during the Cultural Revolution — and what would you have done?",
+      "votes": 88,
+      "comments": 12
+    },
+    {
+      "id": "t4",
+      "campaign": "richardheart-jre",
+      "type": "question",
+      "text": "What did the SEC case actually change for you?",
+      "votes": 118,
+      "comments": 35
+    },
+    {
+      "id": "t5",
+      "campaign": "vaclavsmil-dwarkesh",
+      "type": "question",
+      "text": "How many watts does civilization actually need?",
+      "votes": 61,
+      "comments": 7
+    },
+    {
+      "id": "t6",
+      "campaign": "karlfriston-dwarkesh",
+      "type": "statement",
+      "text": "Explain the free energy principle like we're five, then like we're PhDs",
+      "votes": 44,
+      "comments": 6
+    },
+    {
+      "id": "t7",
+      "campaign": "elonmusk-relentless",
+      "type": "question",
+      "text": "Mars timeline vs Optimus priorities — which slips first?",
+      "votes": 97,
+      "comments": 18
+    },
+    {
+      "id": "t8",
+      "campaign": "anandmahindra-wtf",
+      "type": "question",
+      "text": "What would you un-build in Indian industry if you could?",
+      "votes": 38,
+      "comments": 4
+    },
+    {
+      "id": "t9",
+      "campaign": "leemonbaird-lex",
+      "type": "statement",
+      "text": "The 4-hour whiteboard episode on consensus, please",
+      "votes": 29,
+      "comments": 5
+    },
+    {
+      "id": "t10",
+      "campaign": "shreyasdoshi-lennys",
+      "type": "question",
+      "text": "Pre-mortems: where do teams get them wrong?",
+      "votes": 31,
+      "comments": 8
+    }
+  ],
+  "episodes": [
+    {
+      "id": "e1",
+      "podcast": "jre",
+      "title": "Palmer Luckey — Weapons, Headsets, and American Manufacturing",
+      "durationMin": 178,
+      "publishedAt": "2026-06-20",
+      "fromCampaign": {
+        "votes": 2140,
+        "pledgedUsd": 24500,
+        "daysToBook": 94
+      },
+      "aiTakeaways": [
+        "Defense tech recruiting is gated by culture, not salaries",
+        "VR's next leap is haptics, not resolution",
+        "Reindustrialization needs 'boring' factory wins"
+      ],
+      "chapters": [
+        "Anduril origin story",
+        "The headset wars",
+        "Manufacturing sovereignty",
+        "Fan questions"
+      ],
+      "momentsShared": 412,
+      "rating": 4.7,
+      "seeded": false
+    },
+    {
+      "id": "e2",
+      "podcast": "dwarkesh",
+      "title": "Sarah Paine — Why Empires Misread Their Neighbors",
+      "durationMin": 142,
+      "publishedAt": "2026-05-28",
+      "fromCampaign": {
+        "votes": 610,
+        "pledgedUsd": 8800,
+        "daysToBook": 61
+      },
+      "aiTakeaways": [
+        "Continental vs maritime powers see the same map differently",
+        "Blockades win slower but cheaper",
+        "Deterrence fails at cultural blind spots"
+      ],
+      "chapters": [
+        "Maritime vs continental",
+        "Case study: 1930s Japan",
+        "Modern parallels",
+        "Fan topic round"
+      ],
+      "momentsShared": 288,
+      "rating": 4.9,
+      "seeded": false
+    },
+    {
+      "id": "e3",
+      "podcast": "lex",
+      "title": "Rich Sutton — The Bitter Lesson, 20 Years On",
+      "durationMin": 165,
+      "publishedAt": "2026-06-05",
+      "fromCampaign": {
+        "votes": 480,
+        "pledgedUsd": 5200,
+        "daysToBook": 88
+      },
+      "aiTakeaways": [
+        "Compute keeps beating cleverness",
+        "RL's next decade is continual learning",
+        "AGI forecasts underweight embodiment"
+      ],
+      "chapters": [
+        "The bitter lesson revisited",
+        "Reward is enough?",
+        "What he'd bet on now"
+      ],
+      "momentsShared": 197,
+      "rating": 4.8,
+      "seeded": false
+    },
+    {
+      "id": "e4",
+      "podcast": "lennys",
+      "title": "Claire Vo — AI Ate My PM Team (and That's Fine)",
+      "durationMin": 74,
+      "publishedAt": "2026-06-30",
+      "fromCampaign": {
+        "votes": 130,
+        "pledgedUsd": 1400,
+        "daysToBook": 45
+      },
+      "aiTakeaways": [
+        "PM headcount shrinks, PM leverage grows",
+        "Prototype-first beats spec-first",
+        "Career moat = taste + distribution"
+      ],
+      "chapters": [
+        "The new PM stack",
+        "Org design",
+        "Listener questions"
+      ],
+      "momentsShared": 88,
+      "rating": 4.5,
+      "seeded": false
+    }
+  ],
+  "polls": [
+    {
+      "id": "poll1",
+      "scope": "jre",
+      "question": "Which JRE campaign should the community push hardest this week?",
+      "options": [
+        {
+          "label": "Richard Heart",
+          "campaign": "richardheart-jre",
+          "pct": 46
+        },
+        {
+          "label": "Lily Tang Williams",
+          "campaign": "lily4liberty-jre",
+          "pct": 38
+        },
+        {
+          "label": "Michael Saylor",
+          "campaign": "saylor-jre",
+          "pct": 16
+        }
+      ],
+      "votes": 1841,
+      "closesAt": "2026-07-19",
+      "seeded": false
+    },
+    {
+      "id": "poll2",
+      "scope": "saylor-jre",
+      "question": "Best format for a Saylor episode?",
+      "options": [
+        {
+          "label": "Classic 3-hour long-form",
+          "pct": 52
+        },
+        {
+          "label": "Debate: Saylor vs a skeptic",
+          "pct": 41
+        },
+        {
+          "label": "Fan-question AMA",
+          "pct": 7
+        }
+      ],
+      "votes": 512,
+      "closesAt": "2026-07-22",
+      "seeded": false
+    },
+    {
+      "id": "poll3",
+      "scope": "global",
+      "question": "Next cause spotlight on Explore?",
+      "options": [
+        {
+          "label": "AI safety research",
+          "cause": "ai-safety",
+          "pct": 44
+        },
+        {
+          "label": "Mental health access",
+          "cause": "mental-health",
+          "pct": 33
+        },
+        {
+          "label": "Climate & clean energy",
+          "cause": "climate",
+          "pct": 23
+        }
+      ],
+      "votes": 926,
+      "closesAt": "2026-07-25",
+      "seeded": false
+    },
+    {
+      "id": "poll4",
+      "scope": "lily4liberty-jre",
+      "question": "Where should the Lily room's cause slice go?",
+      "options": [
+        {
+          "label": "Free speech advocacy",
+          "cause": "free-speech",
+          "pct": 57
+        },
+        {
+          "label": "Open source education",
+          "cause": "open-education",
+          "pct": 26
+        },
+        {
+          "label": "Mental health access",
+          "cause": "mental-health",
+          "pct": 17
+        }
+      ],
+      "votes": 403,
+      "closesAt": "2026-07-21",
+      "seeded": false
+    }
+  ],
+  "orgs": [
+    {
+      "id": "sound-money",
+      "name": "Sound Money Collective",
+      "initials": "SM",
+      "mission": "Pooling fan capital to get monetary-policy voices on the biggest shows.",
+      "members": 340,
+      "pooledUsd": 21000,
+      "campaignsBacked": [
+        "saylor-jre",
+        "richardheart-jre"
+      ],
+      "seeded": false
+    },
+    {
+      "id": "open-inquiry",
+      "name": "Open Inquiry Fund",
+      "initials": "OI",
+      "mission": "Backing guests who defend hard conversations.",
+      "members": 122,
+      "pooledUsd": 8400,
+      "campaignsBacked": [
+        "lily4liberty-jre"
+      ],
+      "cause": "free-speech",
+      "seeded": false
+    },
+    {
+      "id": "hard-numbers",
+      "name": "Hard Numbers Society",
+      "initials": "HN",
+      "mission": "More watts, fewer vibes — numbers-first science episodes.",
+      "members": 86,
+      "pooledUsd": 5200,
+      "campaignsBacked": [
+        "vaclavsmil-dwarkesh",
+        "karlfriston-dwarkesh"
+      ],
+      "cause": "science",
+      "seeded": false
+    }
+  ],
+  "notifications": [
+    {
+      "id": "n1",
+      "kind": "milestone",
+      "text": "Richard Heart → JRE crossed 1,000 votes 🎉",
+      "campaign": "richardheart-jre",
+      "at": "2026-07-14T18:02:00Z",
+      "unread": true
+    },
+    {
+      "id": "n2",
+      "kind": "boost",
+      "text": "Sound Money Collective boosted Michael Saylor → JRE with $5,000",
+      "campaign": "saylor-jre",
+      "at": "2026-07-08T18:30:00Z",
+      "unread": true
+    },
+    {
+      "id": "n3",
+      "kind": "pledge-confirm",
+      "text": "Your $100 pledge to Saylor → JRE is active. You'll only be charged if the episode airs.",
+      "campaign": "saylor-jre",
+      "at": "2026-07-12T09:15:00Z",
+      "unread": false
+    },
+    {
+      "id": "n4",
+      "kind": "poll",
+      "text": "Poll closing in 48h: which JRE campaign gets the community push?",
+      "poll": "poll1",
+      "at": "2026-07-17T12:00:00Z",
+      "unread": true
+    },
+    {
+      "id": "n5",
+      "kind": "episode-live",
+      "text": "It happened: Sarah Paine on Dwarkesh is live. You voted for this 61 days ago.",
+      "episode": "e2",
+      "at": "2026-05-28T14:00:00Z",
+      "unread": false
+    },
+    {
+      "id": "n6",
+      "kind": "topic-reply",
+      "text": "3 new comments on your topic \"Growing up under Mao…\"",
+      "topic": "t3",
+      "at": "2026-07-13T20:40:00Z",
+      "unread": false
+    },
+    {
+      "id": "n7",
+      "kind": "org-invite",
+      "text": "Open Inquiry Fund invited you to join (122 members)",
+      "org": "open-inquiry",
+      "at": "2026-07-11T16:00:00Z",
+      "unread": false
+    },
+    {
+      "id": "n8",
+      "kind": "streak",
+      "text": "4-week voting streak — you're in the top 5% of JRE shapers",
+      "at": "2026-07-14T08:00:00Z",
+      "unread": false
+    }
+  ],
+  "omniSignals": [
+    {
+      "id": "s1",
+      "platform": "x",
+      "author": "@priyacurious",
+      "authorType": "fan",
+      "text": "333 of us have signed to get Saylor on Rogan. The debate-format poll is 🔥 — go vote",
+      "engagement": {
+        "likes": 412,
+        "reposts": 88
+      },
+      "campaign": "saylor-jre",
+      "at": "2026-07-13"
+    },
+    {
+      "id": "s2",
+      "platform": "reddit",
+      "author": "r/JoeRogan",
+      "authorType": "community",
+      "text": "Thread: 'Lily Tang Williams would be a top-10 episode' — 340 upvotes, 128 comments",
+      "engagement": {
+        "upvotes": 340,
+        "comments": 128
+      },
+      "campaign": "lily4liberty-jre",
+      "at": "2026-07-12"
+    },
+    {
+      "id": "s3",
+      "platform": "x",
+      "author": "@sofia_and",
+      "authorType": "fan",
+      "text": "Pledged $250. Not charged unless the episode actually happens. This is how fandom should work.",
+      "engagement": {
+        "likes": 156,
+        "reposts": 31
+      },
+      "campaign": "lily4liberty-jre",
+      "at": "2026-07-10"
+    },
+    {
+      "id": "s4",
+      "platform": "youtube",
+      "author": "Clip channel",
+      "authorType": "aggregate",
+      "text": "RH debate clip referencing the JRE campaign: 2.1M views in 6 days",
+      "engagement": {
+        "views": 2100000
+      },
+      "campaign": "richardheart-jre",
+      "at": "2026-07-09"
+    },
+    {
+      "id": "s5",
+      "platform": "reddit",
+      "author": "r/DwarkeshPatel",
+      "authorType": "community",
+      "text": "'Smil never does podcasts. That's exactly why this campaign matters.' — 96 upvotes",
+      "engagement": {
+        "upvotes": 96,
+        "comments": 22
+      },
+      "campaign": "vaclavsmil-dwarkesh",
+      "at": "2026-07-11"
+    },
+    {
+      "id": "s6",
+      "platform": "x",
+      "author": "@activeinference",
+      "authorType": "community",
+      "text": "Vote drive: let's get Friston 100 signatures before AGI does it for us",
+      "engagement": {
+        "likes": 203,
+        "reposts": 67
+      },
+      "campaign": "karlfriston-dwarkesh",
+      "at": "2026-07-14"
+    },
+    {
+      "id": "s7",
+      "platform": "x",
+      "author": "@jakemorrison",
+      "authorType": "fan",
+      "text": "My $500 is riding on the Heart episode. 6-month clock is ticking ⏳",
+      "engagement": {
+        "likes": 74,
+        "reposts": 12
+      },
+      "campaign": "richardheart-jre",
+      "at": "2026-07-11"
+    },
+    {
+      "id": "s8",
+      "platform": "reddit",
+      "author": "r/EnergyPolicy",
+      "authorType": "community",
+      "text": "Climate cause has routed $5.3k through episode campaigns this quarter",
+      "engagement": {
+        "upvotes": 58,
+        "comments": 9
+      },
+      "cause": "climate",
+      "at": "2026-07-08"
+    }
+  ],
+  "nextGuests": {
+    "jre": [
+      "richardheart-jre",
+      "lily4liberty-jre",
+      "saylor-jre"
+    ],
+    "dwarkesh": [
+      "vaclavsmil-dwarkesh",
+      "karlfriston-dwarkesh"
+    ],
+    "lex": [
+      "leemonbaird-lex"
+    ],
+    "relentless": [
+      "elonmusk-relentless"
+    ],
+    "wtf": [
+      "anandmahindra-wtf"
+    ],
+    "lennys": [
+      "shreyasdoshi-lennys"
+    ]
+  },
+  "me": {
+    "fan": "f1",
+    "favorites": {
+      "podcasts": [
+        "jre",
+        "dwarkesh",
+        "lennys"
+      ],
+      "guests": [
+        "saylor",
+        "vaclavsmil",
+        "lily4liberty"
+      ]
+    },
+    "votes": [
+      {
+        "campaign": "saylor-jre",
+        "at": "2026-06-28",
+        "sinceDelta": 41
+      },
+      {
+        "campaign": "lily4liberty-jre",
+        "at": "2026-05-19",
+        "sinceDelta": 127
+      },
+      {
+        "campaign": "vaclavsmil-dwarkesh",
+        "at": "2026-06-20",
+        "sinceDelta": 9
+      }
+    ],
+    "pledges": [
+      "p4"
+    ],
+    "topics": [
+      "t2"
+    ],
+    "impact": {
+      "rallied": 23,
+      "roomsBooked": 1,
+      "bookedExample": "e2",
+      "streakWeeks": 4,
+      "rankLine": "Top 5% of JRE shapers",
+      "totalPledgedUsd": 100,
+      "sharesDriven": 11
+    },
+    "suggestions": {
+      "campaigns": [
+        "karlfriston-dwarkesh",
+        "shreyasdoshi-lennys"
+      ],
+      "speakers": [
+        "leemonbaird"
+      ]
+    },
+    "friends": [
+      {
+        "fan": "f3",
+        "action": "pledged $250 to Lily → JRE",
+        "at": "2h ago"
+      },
+      {
+        "fan": "f8",
+        "action": "opened the debate in the Richard Heart room",
+        "at": "yesterday"
+      },
+      {
+        "fan": "f10",
+        "action": "voted Friston → Dwarkesh",
+        "at": "2d ago"
+      }
+    ]
+  }
+}

@@ -1,0 +1,396 @@
+/*
+ * THE NOMINATION CARD — one stylesheet, six surfaces.
+ *
+ * Values are the /explore grid card's, measured off its rendered output before
+ * the move (components/explore-delphi/explore.module.css's `.nomCard` family)
+ * because Ankit named that card the reference anatomy. The rail scale below is
+ * the old `.nomRailCard`'s, so the compact cards keep their dimensions while
+ * gaining the full anatomy.
+ *
+ * TOKENS ONLY. Every colour and face here is a var() whose NAME is declared
+ * identically on components/explore-delphi/explore.module.css `.root` and
+ * app/(app)/(home)/_components/landing/landing.module.css `.root`, which is what
+ * lets one module render on the signed-out landing, /explore, /speakers and the
+ * signed-in fan dashboard without any of them holding a copy.
+ *
+ * THE HEIGHT LAW. A money card, a vote-only card and a quiet card in the same
+ * row must bottom out flat. Three things enforce it and all three are load
+ * bearing: the stat area reserves its meta line (nominationCardStats.module.css),
+ * the ticker reserves its line (nominationActivityTicker.module.css), and the
+ * actions block below carries `margin-top: auto` so whatever difference is left
+ * is absorbed above it rather than below.
+ */
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background: var(--surface);
+  border-radius: 16px;
+  box-shadow: 0 0 0 1px var(--hairline);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 0 1px var(--hairline), 0 12px 28px var(--shadow-c);
+}
+
+.grid {
+  padding: 22px 18px 18px;
+}
+
+.rail {
+  /* The rail's own width. Grid cards take theirs from the grid track. */
+  flex: 0 0 236px;
+  padding: 18px 16px 16px;
+}
+
+/*
+ * The whole-card link, under every real control. It is an overlay SIBLING and
+ * never an ancestor: the card mounts the engage modal, and React portal events
+ * bubble through the REACT tree rather than the DOM one, so a card body wrapped
+ * in a <Link> would navigate the page on every click inside that modal (g135).
+ */
+.cardLink {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 16px;
+}
+
+/* ── Marks ───────────────────────────────────────────────────────────
+ *
+ * PersonMark/ShowMark come from components/explore-delphi/Marks.tsx and wear
+ * that module's hashed class names, which THIS module cannot select. So the
+ * pair is sized with a child selector, and the initials inherit their size:
+ * `.markInitials` sets no font-size of its own, so setting one here reaches it
+ * through inheritance where a descendant selector could not (f42's trap).
+ */
+.marks {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 19px;
+}
+
+/*
+ * First and last child ONLY — the marks. The BlinkerArrow sits between them
+ * and must keep its natural ~22px box: a bare `.marks > *` forced the arrow
+ * into a 58px slot whose chevrons are left-aligned (flex, justify-start), so
+ * the visible » hugged the person ring and left a dead gap before the show
+ * plate on every surface (review fix, 2026-08-19).
+ */
+.marks > :first-child,
+.marks > :last-child {
+  width: 58px;
+  height: 58px;
+}
+
+.rail .marks {
+  gap: 8px;
+  font-size: 15px;
+}
+
+.rail .marks > :first-child,
+.rail .marks > :last-child {
+  width: 46px;
+  height: 46px;
+}
+
+/* ── Identity ────────────────────────────────────────────────────── */
+
+.name {
+  margin-top: 13px;
+  font-size: 17px;
+  font-weight: 550;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.rail .name {
+  margin-top: 12px;
+  font-size: 15px;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.showLine {
+  margin-top: 3px;
+  font-size: 13.5px;
+  color: var(--accent-strong);
+}
+
+.rail .showLine {
+  font-size: 12.5px;
+}
+
+/* ── Stats (the two rows nominationCardStats lays out) ───────────── */
+
+.statRow {
+  margin-top: 13px;
+  padding-top: 13px;
+  width: 100%;
+  border-top: 1px solid var(--hairline);
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 7px;
+}
+
+.statNumeral {
+  font-family: var(--serif);
+  font-weight: 550;
+  font-size: 26px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.statLabel {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+/* Type only — the RESERVED HEIGHT belongs to nominationCardStats.module.css. */
+.statMeta {
+  margin-top: 5px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.rail .statRow {
+  margin-top: 10px;
+  padding-top: 10px;
+  gap: 6px;
+}
+
+.rail .statNumeral {
+  font-size: 20px;
+}
+
+.rail .statLabel {
+  font-size: 12px;
+}
+
+.rail .statMeta {
+  font-size: 12px;
+}
+
+.countTick {
+  animation: countTick 0.5s cubic-bezier(0.3, 1.15, 0.4, 1);
+}
+
+@keyframes countTick {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.16);
+    color: var(--gold-ink);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/*
+ * The hover trigger around a promoted money figure. No shape of its own — only
+ * the z-lift that keeps it above the card's stretched overlay link.
+ */
+.statHover {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+  outline: none;
+  border-radius: 6px;
+}
+
+.statHover:focus-visible {
+  box-shadow: 0 0 0 2px rgba(130, 107, 255, 0.4);
+}
+
+/* ── Activity ────────────────────────────────────────────────────── */
+
+.activity {
+  width: 100%;
+  /* The ticker's lines are nowrap; the card owns the clipping so a long name
+     cannot widen a grid track. */
+  min-width: 0;
+  overflow: hidden;
+  /* Same z-lift as .statHover: the ticker now pauses on hover/press (QA-15),
+     which needs its own pointer events above the card's stretched overlay link. */
+  position: relative;
+  z-index: 2;
+}
+
+/* ── Footer + actions ───────────────────────────────────────────── */
+
+/*
+ * `margin-top: auto` is the height law's third leg: cards in a row stretch to
+ * the tallest, but their CONTENT does not match (a two-line name, a suppressed
+ * stat area, a quiet ticker), so without this the buttons sat at different
+ * heights across a grid.
+ */
+.foot {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 13px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+}
+
+.rail .foot {
+  padding-top: 12px;
+  gap: 8px;
+}
+
+.slot {
+  width: 100%;
+}
+
+.actions {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+}
+
+.rail .actions {
+  gap: 8px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--sans);
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  width: 100%;
+  padding: 10px 14px;
+  font-size: 13.5px;
+  border-radius: 10px;
+  transition: background 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.rail .btn {
+  padding: 9px 12px;
+  font-size: 13px;
+}
+
+/* Card vote buttons wear the navbar CTA's brand violet (#826bff), per Ankit. */
+.voteBtn {
+  composes: btn;
+  composes: gradient-btn from global;
+  background: #826bff;
+  color: #fff;
+  box-shadow: 0 1px 2px rgba(20, 10, 35, 0.2), 0 0 8px var(--accent-glow);
+}
+
+.voteBtn:hover {
+  background: #715af5;
+}
+
+/* Voted = a quiet confirmation, not a disabled control and not green. */
+.voteDone {
+  composes: btn;
+  background: transparent;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--hairline-strong);
+  cursor: default;
+}
+
+.voteDoneIcon {
+  color: var(--gold-ink);
+}
+
+.viewLink {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gold-ink);
+}
+
+.viewLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.rail .viewLink {
+  font-size: 12.5px;
+}
+
+/* ── Share ───────────────────────────────────────────────────────── */
+
+.shareBtn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-muted);
+  background: color-mix(in srgb, var(--paper) 82%, transparent);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+}
+
+.shareBtn:hover {
+  color: var(--ink);
+  background: var(--paper);
+}
+
+@media (hover: hover) {
+  .card .shareBtn {
+    opacity: 0;
+    transition: opacity 0.16s ease;
+  }
+
+  .card:hover .shareBtn,
+  .card:focus-within .shareBtn {
+    opacity: 1;
+  }
+}
+
+/*
+ * Mobile: the grid surfaces turn their container into a snapping rail (the
+ * container owns that; see explore.module.css `.grid` and landing.module.css
+ * `.gridWrap`). The card only needs to stop stretching and start snapping.
+ */
+@media (max-width: 720px) {
+  .grid {
+    padding: 18px 16px 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .card:hover {
+    transform: none;
+    transition: none;
+  }
+
+  .countTick {
+    animation: none;
+  }
+}

@@ -1,0 +1,124 @@
+/*
+ * The money badges, one recipe for every nomination card (the PledgeTotalChip
+ * successor). Same portability constraints as the chip it replaces: this lands
+ * on site-token pages (explore, landing) AND on Tailwind pages (podcast and
+ * speaker leaderboards), so every colour is a fixed value or a `var(--token,
+ * fallback)` — never a bare token only a site-token root defines.
+ *
+ * GOLD IS PLEDGE, BLUE IS BOOST — the page-wide colour language (backing-row
+ * buttons, supporter rings). The fills echo the buttons at badge scale: a soft
+ * wash with the act's own ink, not a saturated block competing with the card's
+ * CTA.
+ */
+
+.badges {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  /*
+   * ABOVE THE CARD'S STRETCHED LINK. Discovery cards make the whole card
+   * clickable with an absolutely-positioned overlay link, which swallows every
+   * pointer event under it — a badge beneath it renders fine and hovers never.
+   * The card's own interactive children (vote button, view link) float with
+   * exactly this pair; the badges need it for the same reason.
+   */
+  position: relative;
+  z-index: 1;
+}
+
+.trigger {
+  display: inline-flex;
+  border-radius: 999px;
+  outline: none;
+}
+
+.trigger:focus-visible {
+  box-shadow: 0 0 0 2px rgba(130, 107, 255, 0.4);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: -0.005em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  cursor: default;
+}
+
+.pledge {
+  background: rgba(227, 189, 106, 0.18);
+  box-shadow: inset 0 0 0 1px rgba(148, 120, 69, 0.38);
+  color: var(--gold-ink, #947845);
+}
+
+:global(.dark) .pledge {
+  background: rgba(227, 189, 106, 0.14);
+  color: var(--gold-ink, #e3bd6a);
+}
+
+.boost {
+  background: rgba(2, 132, 199, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(2, 132, 199, 0.28);
+  color: #215d86;
+}
+
+:global(.dark) .boost {
+  background: rgba(56, 189, 248, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.3);
+  color: #8fcdf0;
+}
+
+/* ── The hover card ─────────────────────────────────────────────────── */
+
+.tip {
+  max-width: 240px;
+}
+
+.tipTitle {
+  margin: 0 0 4px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.tipQuiet {
+  margin: 0;
+  font-size: 12px;
+  opacity: 0.75;
+}
+
+.tipList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.tipRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  font-size: 12.5px;
+}
+
+.tipName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 150px;
+}
+
+.tipAmount {
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,74 @@
+name: Frontend Perf Profile
+
+# Runs the headless CDP performance profiler (scripts/perf-profiler) against a local
+# DEMO_MODE build. Manual-only for now (workflow_dispatch) and non-blocking — it uploads
+# a report artifact so numbers are visible per run. To turn it into a PR gate, record a
+# baseline in THIS environment (CI machine perf differs from a laptop, so a locally
+# recorded baseline won't match) and add `--strict` to the run step. See scripts/perf-profiler/README.md.
+on:
+  workflow_dispatch:
+    inputs:
+      idle_ms:
+        description: "Idle-scenario duration in ms (leak detection)"
+        default: "45000"
+  # pull_request:
+  #   branches: [develop, main]
+
+jobs:
+  perf-profile:
+    runs-on: ubuntu-latest
+    # DEMO_MODE makes the run deterministic with zero backend. NEXT_PUBLIC_* are
+    # build-time inlined so must be present at build. demo.invalid is https-shaped so
+    # supabase-js's module-load URL validation passes; the client is swapped for the
+    # in-memory fake at runtime.
+    env:
+      DEMO_MODE: "1"
+      NEXT_PUBLIC_DEMO_MODE: "1"
+      NEXT_PUBLIC_SUPABASE_URL: https://demo.invalid
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: placeholder-anon-key
+      SUPABASE_SERVICE_ROLE_KEY: placeholder-service-role-key
+      DLOGOS_USER_COOKIE_SECRET: profiler-demo-cookie-secret-0123456789
+      NEXT_PUBLIC_SITE_URL: https://dlogos.xyz
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install app dependencies
+        run: npm ci
+
+      - name: Build Next.js app (DEMO_MODE)
+        run: npm run build
+
+      - name: Start production server (DEMO_MODE)
+        run: PORT=3009 npm run start &
+
+      - name: Wait for server to be ready
+        run: |
+          for i in {1..40}; do
+            if curl -sf -o /dev/null http://localhost:3009/; then echo "server up"; exit 0; fi
+            sleep 2
+          done
+          echo "server did not start"; exit 1
+
+      - name: Install profiler + chromium
+        working-directory: scripts/perf-profiler
+        run: |
+          npm ci || npm install
+          npx playwright install --with-deps chromium
+
+      - name: Run profiler
+        working-directory: scripts/perf-profiler
+        # Non-blocking for now. Add --strict (and a CI-recorded baseline) to gate PRs.
+        continue-on-error: true
+        run: node profile.mjs --url http://localhost:3009 --idle ${{ github.event.inputs.idle_ms || '45000' }}
+
+      - name: Upload profiling report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: perf-report
+          path: scripts/perf-profiler/runs/

@@ -1,0 +1,2 @@
+// Served from legacy/to-port until /admin is ported (legacy/to-port/README.md).
+export { default } from "@/legacy/to-port/api/v2/podcast-nomination-votes/count";

@@ -1,0 +1,104 @@
+/*
+ * THE ACTIVITY TICKER, one stylesheet for every card surface.
+ *
+ * Reads only delphi tokens (--accent, --ink, --faint), which are declared with
+ * identical NAMES on components/explore-delphi/explore.module.css's `.root` and
+ * on app/(app)/(home)/_components/landing/landing.module.css's, so the same
+ * markup renders correctly on the landing, /explore, /speakers and the fan
+ * dashboard without any of them owning a copy of these rules.
+ */
+
+.ticker {
+  /* Every line is laid out in the SAME grid cell and only opacity changes, so
+     advancing the ticker can never resize the card under the reader. */
+  display: grid;
+  margin-top: 10px;
+  /* border-box, and the padding below is charged against THIS min-height (not
+     added on top of it): a live ticker's box and an empty ticker's reserved
+     blank must occupy the identical footprint, or a row mixing a busy and a
+     quiet nomination stops bottoming out level. 20px line + 6px top/bottom
+     padding = 32px. */
+  box-sizing: border-box;
+  min-height: 32px;
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+
+/*
+ * The paper fill (QA-15) only paints when there is something to show. An
+ * EMPTY ticker reserves the identical space above but stays invisible, per
+ * this component's own rule that a quiet nomination says so by staying
+ * quiet rather than inventing a box around nothing.
+ *
+ * On the container, not on .line: every row shares one grid cell and only
+ * cross-fades opacity, so a background on .line would show through and
+ * double up while two lines are mid-transition.
+ */
+.ticker[data-nomination-activity="live"] {
+  background: var(--paper);
+}
+
+/*
+ * An empty ticker still takes its line. That reserved height is what keeps a
+ * quiet nomination level with a busy one in the same grid row — the same
+ * reason the stat area reserves its meta line. The featured poster opts out
+ * (`reserveHeight={false}`): it is a single card, not a row.
+ */
+.tickerFlat {
+  min-height: 0;
+  margin-top: 0;
+}
+
+.line {
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: center;
+  /* Centred in its paper chip, like the rest of the card's anatomy (Ankit,
+     2026-09-29). `safe` keeps an overlong line's start in view: plain
+     `center` would push it past the left edge. */
+  justify-content: center;
+  justify-content: safe center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--faint);
+  opacity: 0;
+  transition: opacity 420ms ease;
+  white-space: nowrap;
+  /* The rail card is 236px wide and a name plus a verb plus an age does not
+     always fit; clipping one line is better than a card that grows a scrollbar. */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.lineActive {
+  opacity: 1;
+}
+
+.name {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.age {
+  color: var(--faint);
+}
+
+/* The rail scale: one notch down, so a 236px card's ticker still reads. Its
+   own smaller box so the 236px card doesn't carry the grid card's padding. */
+.tickerRail {
+  margin-top: 8px;
+  min-height: 26px;
+  padding: 5px 8px;
+  border-radius: 6px;
+}
+
+.tickerRail .line {
+  font-size: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .line {
+    transition: none;
+  }
+}

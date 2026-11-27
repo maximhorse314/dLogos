@@ -1,0 +1,46 @@
+/*
+ * The landing hero's rails, controls on hover — the behaviour the hero shipped
+ * with (17fa5e9a3, `hideControlsUntilHover`), restored on the App Router picker.
+ *
+ * The head (name, search field, tab/category row) already floats over the tile
+ * carousel (`railHeadFloat` in nominate.module.css, which owns its position,
+ * solid paper and fade tail), so hiding it never moves anything: the rail reads
+ * as a picture first, and the controls paint over it once the pointer is on the
+ * rail. Additive on top of that class — the Pages hero keeps its always-visible
+ * head.
+ *
+ * - `.peekOpen` forces the head open while there is a query, whatever the
+ *   pointer does: a fan reading their own results has committed to the field,
+ *   and losing it the moment the cursor drifts is disorienting. The results
+ *   list is pushed below the head (`.railHeadFloat ~ .railBodyList`, the 168px
+ *   padding in nominate.module.css) unconditionally, so it is never under the
+ *   head whether the head is showing or not.
+ * - The trigger is the whole rail (`.hoverRail:hover`), not the head: hidden and
+ *   out of flow, the head has no hit area of its own.
+ * - HOVER ONLY, never `:focus-within`: typing focuses the field, focus does not
+ *   clear when the pointer leaves, so it would keep the head open forever after
+ *   one keystroke. The field is still typeable while hidden.
+ * - An open category menu keeps the head open too (`.peekOpen`), or moving
+ *   toward the menu would hide the control it hangs from.
+ *
+ * Real pointer + hover devices only. On touch there is no hover to reveal with,
+ * and `railHeadFloat` is in flow there (always visible), exactly as on /nominate.
+ */
+@media (hover: hover) and (pointer: fine) {
+  .peek {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+  }
+
+  /* Same specificity as .peek and declared after it: wins when both are on the head. */
+  .peekOpen {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .hoverRail:hover .peek {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}

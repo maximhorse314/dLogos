@@ -1,0 +1,99 @@
+/*
+ * The guest leaderboard's repeated utility strings, as module classes (perf
+ * playbook §4e): each is painted once per row in the table AND once per row in
+ * the mobile cards, and every class string is paid twice (HTML + RSC payload).
+ * The declarations are `V3NominationLeaderboard`'s, unchanged.
+ *
+ * Dark mode is written as `:global(.dark) .x` — `@apply dark:…` inside a CSS
+ * module scopes the `.dark` ancestor and never matches (perf playbook §7).
+ */
+
+/* Vote: `buttonVariants({ variant: "primary", size: "sm" })` + the row's size.
+   `gradient-btn` (a global) stays on the element. */
+.vote,
+.voteMobile {
+  @apply relative inline-flex h-8 items-center justify-center gap-2 overflow-hidden whitespace-nowrap rounded-lg bg-dld-violet px-3 font-author text-sm font-medium text-white shadow-lg transition-transform duration-200 focus:ring-fuchsia-500 focus:ring-offset-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 active:scale-95 disabled:pointer-events-none disabled:opacity-50;
+}
+.vote {
+  @apply w-24;
+}
+.voteMobile {
+  @apply w-20 shrink-0;
+}
+
+.view {
+  @apply inline-flex items-center gap-1.5 rounded-full border border-gray-200 bg-gray-100 px-3 py-1.5 text-xs font-medium text-gray-500 transition-all hover:border-gray-300 hover:text-gray-900;
+}
+:global(.dark) .view {
+  @apply border-dld-white/10 bg-dld-white/5 text-gray-400;
+}
+:global(.dark) .view:hover {
+  @apply border-dld-white/20 text-white;
+}
+
+/* A row's share icon (the table cell and the mobile card). */
+.share {
+  @apply p-1 text-gray-400 transition-colors hover:text-dld-violet;
+}
+:global(.dark) .share {
+  @apply text-gray-600;
+}
+:global(.dark) .share:hover {
+  @apply text-dld-violet;
+}
+
+.row {
+  @apply cursor-pointer transition-colors hover:bg-gray-50;
+}
+:global(.dark) .row:hover {
+  @apply bg-dld-white/[0.02];
+}
+
+.card {
+  @apply flex cursor-pointer items-center gap-2 rounded-xl border border-gray-200 bg-white p-3 shadow-sm transition-colors hover:bg-gray-50;
+}
+:global(.dark) .card {
+  @apply border-dld-white/10 bg-dld-white/[0.03] shadow-none backdrop-blur-sm;
+}
+:global(.dark) .card:hover {
+  @apply bg-dld-white/[0.05];
+}
+
+/* Rank badge: 1–3 are gold / silver / bronze, the rest a quiet circle. */
+.rank {
+  @apply inline-flex h-6 w-6 items-center justify-center rounded-full text-[11px] font-bold;
+}
+.rank1 {
+  @apply bg-gradient-to-br from-dld-gold1 via-dld-gold2 to-dld-gold3 text-gray-900;
+}
+.rank2 {
+  @apply bg-gradient-to-br from-gray-300 via-gray-200 to-gray-400 text-gray-900;
+}
+.rank3 {
+  @apply bg-gradient-to-br from-amber-700 via-amber-600 to-amber-800 text-white;
+}
+.rankN {
+  @apply border border-gray-200 bg-gray-100 text-gray-500;
+}
+:global(.dark) .rankN {
+  @apply border-dld-white/10 bg-dld-white/5;
+}
+
+/* The `Avatar` atom, not in the top three: a plain circle, teal initials. */
+.plain {
+  @apply relative inline-block size-10 shrink-0 rounded-full ring-2 ring-white;
+}
+.initials {
+  @apply flex h-full w-full items-center justify-center rounded-full bg-teal-100 text-sm font-medium text-teal-700;
+}
+:global(.dark) .initials {
+  @apply bg-teal-900/30 text-teal-300;
+}
+
+/* The desktop "+N" that opens every fan. */
+.moreFans {
+  @apply -mb-2 ml-1.5 cursor-pointer border-0 bg-transparent p-0 text-sm font-semibold text-gray-500 transition-colors hover:text-dld-violet;
+}
+:global(.dark) .moreFans {
+  @apply text-gray-400;
+}

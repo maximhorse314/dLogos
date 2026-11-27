@@ -1,0 +1,13 @@
+{
+  "imports": {
+    "@supabase/supabase-js": "jsr:@supabase/supabase-js@^2.49.4",
+    "apify-client": "npm:apify-client@2.14.0"
+  },
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "jsxImportSource": "react",
+    "strict": true,
+    "lib": ["deno.window", "dom"],
+    "types": ["react/jsx-runtime"]
+  }
+}

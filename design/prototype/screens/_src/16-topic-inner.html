@@ -1,0 +1,100 @@
+<!-- @screen name="Topic — single question thread" -->
+<style>
+  .ti-wrap { max-width: 860px; margin: 0 auto; padding: 34px 24px 90px; }
+  .thread-entry { display: flex; gap: 12px; padding: 16px 0; border-top: 1px solid var(--dld-rule); }
+  .thread-entry.reply { margin-left: 44px; }
+  .stance { font-family: var(--dld-font-display); font-weight: 700; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; padding: 2px 7px; border-radius: 5px; }
+  .stance.for { background: rgba(20,184,166,.12); color: var(--dld-teal-deep); }
+  .status-strip { display: flex; gap: 12px; padding: 14px 16px; border-radius: 14px; background: linear-gradient(120deg, rgba(255,238,202,.5), transparent); border: 1px solid rgba(234,182,85,.35); align-items: center; }
+  .upvote-lg { display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 62px; padding: 12px 0; border-radius: 13px;
+    background: #fff; box-shadow: inset 0 0 0 1.5px var(--dld-border); font-family: var(--dld-font-display); font-weight: 700; font-size: 18px; transition: all .15s; }
+  .upvote-lg:hover { box-shadow: inset 0 0 0 1.5px #a78bfa; color: var(--dld-primary); }
+  .upvote-lg.voted { background: rgba(130,107,255,.1); color: var(--dld-primary); box-shadow: inset 0 0 0 1.5px rgba(130,107,255,.4); }
+  html.mobile .ti-wrap { padding: 22px 16px 100px; }
+  body { padding-bottom: 60px; }
+</style>
+
+<div class="app-shell">
+  <div id="rail"></div>
+  <div class="main-col">
+    <div id="top"></div>
+    <div class="ti-wrap" id="page"></div>
+  </div>
+</div>
+
+<script>
+  const { C, DB, fmtN, icon, railNav, topNav, chiron, goldRing, tealHex, podShort, showToast } = window.LIB;
+  const t = C.topics.find(x => x.id === "t3");
+  const c = DB.campaign(t.campaign);
+  const related = C.topics.filter(x => x.campaign === c.id && x.id !== t.id);
+  const fan = (id) => C.fans.find(f => f.id === id);
+
+  document.getElementById("rail").outerHTML = railNav("trending");
+  document.getElementById("top").outerHTML = topNav({});
+
+  document.getElementById("page").innerHTML = `
+    <div class="row gap6" style="font-size:12.5px;color:var(--dld-text-mute);margin-bottom:20px">
+      Topics <span>›</span> ${c.g.name} → ${podShort(c.p)} <span>›</span> <span style="color:var(--dld-text-soft);font-weight:500">This question</span>
+    </div>
+
+    <div class="row gap8" style="margin-bottom:12px">
+      <span class="node-chip node-host" style="text-transform:none;letter-spacing:.02em">question</span>
+      <span class="badge badge-gold" style="height:24px">#1 in the room</span>
+    </div>
+    <h1 class="serif-italic" style="font-size:32px;line-height:1.35;margin-bottom:16px">“${t.text}”</h1>
+
+    <div class="row gap12" style="flex-wrap:wrap;margin-bottom:22px">
+      <button class="upvote-lg js-vote-topic" data-votes="${t.votes}">${icon("up", 17, 2.4)}<span class="uv tnum">${t.votes}</span><span style="font-size:9px;letter-spacing:.1em;color:var(--dld-text-mute)">BACK IT</span></button>
+      <div style="flex:1;min-width:240px">
+        <div class="row gap8">${goldRing(c.g.initials, 34)}
+          <div><div style="font-family:var(--dld-font-display);font-weight:600;font-size:14px">for ${c.g.name} → ${c.p.name}</div>
+          <div class="type-captionS" style="color:var(--dld-text-mute)">room at ${fmtN(c.votes)} signatures · asked by ${fan("f3").name}</div></div></div>
+        <div class="status-strip" style="margin-top:12px">
+          <span style="font-size:18px">📋</span>
+          <span style="font-size:13px;color:var(--dld-news-ink)"><strong style="font-family:var(--dld-font-display)">In the draft run-of-show</strong> — segment 1 of the booked episode brief, locked by a $500 segment pledge.</span>
+        </div>
+      </div>
+      <button class="btn btn-md btn-dark js-share"><span class="lbl">${icon("share", 14, 2)} Rally this question</span></button>
+    </div>
+
+    <div class="eyebrow" style="margin:26px 0 4px">The thread · ${t.comments} comments</div>
+    ${[
+      { f: fan("f3"), text: "Wrote this after her testimony clip. The 'warning signs' framing matters — it's not a history lesson, it's a checklist.", likes: 31, stance: true },
+      { f: fan("f8"), text: "Push her past the standard answer. Everyone says 'censorship' — ask about the neighbor-reporting-neighbor mechanics.", likes: 24 },
+      { f: fan("f1"), text: "Agreed — the social fabric angle is the part that lands with people who've never read about the Cultural Revolution.", likes: 12, reply: true },
+      { f: fan("f10"), text: "Pair it with the social-credit question and it becomes a full segment. That's why I pledged on it.", likes: 18 },
+    ].map(e => `
+      <div class="thread-entry ${e.reply ? "reply" : ""}">
+        ${tealHex(e.f.initials, 32)}
+        <div style="flex:1">
+          <div class="row gap8"><span style="font-family:var(--dld-font-display);font-weight:600;font-size:13.5px">${e.f.name}</span>
+            ${e.stance ? '<span class="stance for">Author</span>' : ""}
+            <span class="type-captionS" style="color:var(--dld-text-mute)">${e.f.city}</span></div>
+          <p style="font-size:14px;line-height:1.55;color:var(--dld-text-soft);margin-top:5px">${e.text}</p>
+          <div class="row gap12" style="margin-top:7px">
+            <span class="type-captionS" style="color:var(--dld-text-mute);cursor:pointer">${icon("heart", 12)} ${e.likes}</span>
+            <span class="type-captionS" style="color:var(--dld-text-mute);cursor:pointer">${icon("msg", 12)} Reply</span>
+          </div>
+        </div>
+      </div>`).join("")}
+    <div class="row gap10" style="margin-top:16px">
+      <input class="field" placeholder="Add to the thread…" style="flex:1">
+      <button class="btn btn-md btn-secondary js-comment"><span class="lbl">Post</span></button>
+    </div>
+
+    <div class="eyebrow" style="margin:34px 0 10px">More from this room</div>
+    ${related.map(r => `
+      <div class="row gap12" style="padding:12px 0;border-top:1px solid var(--dld-rule)">
+        <span class="badge ${r.type === "question" ? "badge-violet" : "badge-tag"}" style="height:22px;font-size:10.5px">${r.type}</span>
+        <span style="flex:1;font-size:14px;font-weight:500">${r.text}</span>
+        <span class="tnum type-captionS" style="color:var(--dld-text-mute)">${fmtN(r.votes)} votes</span>
+      </div>`).join("")}`;
+
+  document.addEventListener("click", (e) => {
+    const v = e.target.closest(".js-vote-topic");
+    if (v && !v.classList.contains("voted")) { v.classList.add("voted"); v.querySelector(".uv").textContent = fmtN(+v.dataset.votes + 1); showToast("Backed — topic votes shape the brief"); }
+    if (e.target.closest(".js-share")) showToast("Question card copied — this one sells itself");
+    if (e.target.closest(".js-comment")) showToast("Posted to the thread");
+  });
+  document.body.insertAdjacentHTML("beforeend", chiron());
+</script>

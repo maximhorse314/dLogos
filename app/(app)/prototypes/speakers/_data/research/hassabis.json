@@ -1,0 +1,739 @@
+{
+  "key": "hassabis",
+  "researchedAt": "2026-10-06",
+  "identity": {
+    "name": "Demis Hassabis",
+    "firstName": "Demis",
+    "role": "Chair and co-founder of Google DeepMind, chief scientist of Alphabet and CEO of Isomorphic Labs. Nobel laureate in Chemistry, 2024.",
+    "domains": [
+      "AI",
+      "Research",
+      "Drug discovery"
+    ],
+    "portraitUrl": "https://pbs.twimg.com/profile_images/1990472620614053888/xrAu0wQL.jpg",
+    "sameAs": [
+      "https://en.wikipedia.org/wiki/Demis_Hassabis",
+      "https://x.com/demishassabis",
+      "https://www.nobelprize.org/prizes/chemistry/2024/hassabis/facts/",
+      "https://www.wikidata.org/wiki/Q3022141"
+    ],
+    "awards": [
+      "Nobel Prize in Chemistry (2024)",
+      "Knight Bachelor (2024)",
+      "Albert Lasker Basic Medical Research Award (2023)",
+      "Breakthrough Prize in Life Sciences (2023)",
+      "Canada Gairdner International Award (2023)",
+      "Princess of Asturias Award for Technical and Scientific Research (2022)",
+      "Fellow of the Royal Society (2018)",
+      "RSA Albert Medal (2026)"
+    ],
+    "xHandle": "demishassabis",
+    "dlogosSlug": {
+      "prod": "demis-hassabis-53f7d8",
+      "staging": "demis-hassabis-c089dd"
+    }
+  },
+  "appearances": [
+    {
+      "id": "view-from-the-top-stanford-2026-06",
+      "show": {
+        "name": "View From The Top",
+        "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/41/d9/82/41d98225-959e-d680-d3e2-cc6e9f189b06/mza_7153856520822162323.jpeg/600x600bb.jpg"
+      },
+      "title": "A Conversation with Demis Hassabis, Co-Founder and CEO of Google DeepMind",
+      "date": "2026-06-02",
+      "durationSec": 3421,
+      "url": "https://www.youtube.com/watch?v=DsewHeVbL-0",
+      "youtubeId": "DsewHeVbL-0",
+      "takeaways": [
+        "He put AGI around 2030, plus or minus a year, and said that in ten years we will see today as the foothills of the singularity.",
+        "He called the free release of 200 million AlphaFold structures the obvious choice, since about 3 million researchers use it and DeepMind trained on public data.",
+        "He warned of a race to the bottom among labs and said regulation must be dynamic, adding that he expected to share his own ideas later in 2026."
+      ],
+      "moments": [
+        {
+          "atSec": 1174,
+          "label": "Explains why DeepMind gave AlphaFold away for free",
+          "quote": null
+        },
+        {
+          "atSec": 1573,
+          "label": "Unpacks his foothills of the singularity line",
+          "quote": "we were standing in the foothills of the singularity now"
+        }
+      ],
+      "source": {
+        "url": "https://www.gsb.stanford.edu/insights/demis-hassabis-thinks-were-foothills-singularity",
+        "publisher": "Stanford Graduate School of Business"
+      }
+    },
+    {
+      "id": "rowans-notes-agi-2030-2026-05",
+      "show": {
+        "name": "Rowan's Notes",
+        "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/3c/ad/d7/3cadd79d-01f1-e904-d0d7-d860fa3bd4a9/mza_6251890879681075729.jpg/600x600bb.jpg"
+      },
+      "title": "Demis Hassabis on AGI by 2030, Curing Every Disease, Life After AGI, and More",
+      "date": "2026-05-26",
+      "durationSec": 1001,
+      "url": "https://www.youtube.com/watch?v=4tVCHeAv0D4",
+      "youtubeId": "4tVCHeAv0D4",
+      "takeaways": [
+        "He narrowed his AGI forecast from 5 to 10 years to 2030, plus or minus a year, saying the field is on the 20-year track DeepMind set in 2010.",
+        "He said Isomorphic Labs has test compounds in preclinical work and aims to cut the roughly 10-year path to a drug candidate to months or weeks.",
+        "After AGI, he wants to use AI tools to study physics and the nature of reality, and to work on what it means to be human."
+      ],
+      "moments": [
+        {
+          "atSec": 106,
+          "label": "Puts AGI at 2030, plus or minus a year",
+          "quote": "these days I'm thinking it's 2030 plus or minus a year"
+        },
+        {
+          "atSec": 650,
+          "label": "Describes what he would work on after AGI",
+          "quote": "my kind of overall scientific goal, which is the nature of reality"
+        }
+      ],
+      "source": {
+        "url": "https://www.youtube.com/watch?v=4tVCHeAv0D4",
+        "publisher": "The Rundown AI"
+      }
+    },
+    {
+      "id": "training-data-ai-ascent-2026-04",
+      "show": {
+        "name": "Training Data",
+        "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/99/be/0a/99be0ae0-444c-2f23-2d75-04944103d600/mza_3492514935618303735.png/600x600bb.jpg"
+      },
+      "title": "Demis Hassabis: We're Three Quarters of the Way to AGI",
+      "date": "2026-04-29",
+      "durationSec": 1611,
+      "url": "https://www.youtube.com/watch?v=AFpeWo1GTeg",
+      "youtubeId": "AFpeWo1GTeg",
+      "takeaways": [
+        "He said Isomorphic aims to run about 99% of drug discovery work in silico, cutting typical timelines from 10 years to months or even days.",
+        "He argued information, not energy or matter, is the most fundamental quantity in the universe, reversing the view held by physicists in the 1920s.",
+        "He said AGI should first be built as a precise tool, with questions of agency and consciousness left for a second step."
+      ],
+      "moments": [
+        {
+          "atSec": 637,
+          "label": "Lays out Isomorphic's plan to design drugs mostly in silico",
+          "quote": "an average of 10 years down to months, maybe even weeks"
+        },
+        {
+          "atSec": 1229,
+          "label": "Argues AGI should be built as a tool first",
+          "quote": "it would be best to build a tool first"
+        }
+      ],
+      "source": {
+        "url": "https://www.youtube.com/watch?v=AFpeWo1GTeg",
+        "publisher": "Sequoia Capital"
+      }
+    },
+    {
+      "id": "yc-how-to-build-the-future-2026-04",
+      "show": {
+        "name": "Y Combinator Startup Podcast",
+        "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/65/d1/1e/65d11ed6-914f-e163-bc7a-d1ea5eda5b79/mza_2184580866640883071.jpg/600x600bb.jpg"
+      },
+      "title": "Demis Hassabis: Agents, AGI & The Next Big Scientific Breakthrough",
+      "date": "2026-04-29",
+      "durationSec": 2457,
+      "url": "https://www.youtube.com/watch?v=JNyuX1zoOgU",
+      "youtubeId": "JNyuX1zoOgU",
+      "takeaways": [
+        "He expects pre-training, RLHF and chain of thought to stay in the final AGI design, with continual learning, long-term reasoning and memory still unsolved.",
+        "He put the odds at about 50/50 that one or two big new ideas are still needed beyond scaling today's methods.",
+        "He estimated a full virtual cell is about 10 years away, and told founders that pairing AI with a hard science is one of the more defensible bets."
+      ],
+      "moments": [
+        {
+          "atSec": 108,
+          "label": "Lists continual learning and memory as unsolved steps to AGI",
+          "quote": "I think all of these are going to be required for AGI"
+        },
+        {
+          "atSec": 1524,
+          "label": "Estimates a full virtual cell is about a decade away",
+          "quote": "I think we're about 10 years away probably from something like a virtual cell"
+        }
+      ],
+      "source": {
+        "url": "https://www.youtube.com/watch?v=JNyuX1zoOgU",
+        "publisher": "Y Combinator"
+      }
+    },
+    {
+      "id": "20vc-agi-industrial-revolution-2026-04",
+      "show": {
+        "name": "The Twenty Minute VC (20VC): Venture Capital | Startup Funding | The Pitch",
+        "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/cb/4a/f9/cb4af9a2-5857-c3f1-30d4-14395af9a14f/mza_11350890235230424535.jpeg/600x600bb.jpg"
+      },
+      "title": "Demis Hassabis: Why AGI is Bigger than the Industrial Revolution & Where Are The Bottlenecks in AI",
+      "date": "2026-04-07",
+      "durationSec": 1942,
+      "url": "https://www.youtube.com/watch?v=SSya123u9Yk",
+      "youtubeId": "SSya123u9Yk",
+      "takeaways": [
+        "He said returns from scaling are smaller than in the early years but still substantial, rejecting the claim that scaling laws have plateaued.",
+        "He estimated AI could make national power grids 30 to 40% more efficient and expects AI to more than pay back its energy costs.",
+        "Given one AI safety wish, he would create an international body, perhaps modeled on the atomic energy agency, that AI safety institutes feed into."
+      ],
+      "moments": [
+        {
+          "atSec": 228,
+          "label": "Rejects the claim that scaling has plateaued",
+          "quote": "No, I don't think so. I think it's a bit more nuanced than that"
+        },
+        {
+          "atSec": 1446,
+          "label": "Says AI could make power grids 30 to 40% more efficient",
+          "quote": "I think we could probably get 30-40% more efficiency out of our national grids"
+        }
+      ],
+      "source": {
+        "url": "https://www.youtube.com/watch?v=SSya123u9Yk",
+        "publisher": "20VC with Harry Stebbings"
+      }
+    },
+    {
+      "id": "fortune-titans-disruptors-2026-02",
+      "show": {
+        "name": "Fortune 500: Titans and Disruptors of Industry",
+        "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/9e/cf/80/9ecf8071-5496-89a3-777f-4eb5aa3127e8/mza_16962667987373391572.jpg/600x600bb.jpg"
+      },
+      "title": "Can Google’s New AI Solve Everything?  | Titans and Disruptors",
+      "date": "2026-02-11",
+      "durationSec": 1759,
+      "url": "https://www.youtube.com/watch?v=BhfTQXMtoZw",
+      "youtubeId": "BhfTQXMtoZw",
+      "takeaways": [
+        "He described a second workday from about 10 p.m. to 4 a.m. for thinking and research, a routine he has kept for about a decade.",
+        "He said Gemini 3 crossed a watershed in capability and that agents handling whole tasks may start to appear by the end of 2026.",
+        "He said AI assistants could be the killer app for smart glasses and expected a breakthrough moment in robotics within about 18 months."
+      ],
+      "moments": [
+        {
+          "atSec": 750,
+          "label": "Describes his second workday from 10 p.m. to 4 a.m.",
+          "quote": null
+        },
+        {
+          "atSec": 1545,
+          "label": "Expects agents that handle whole tasks by the end of 2026",
+          "quote": "maybe by the end of this year we'll really start seeing that"
+        }
+      ],
+      "source": {
+        "url": "https://www.youtube.com/watch?v=BhfTQXMtoZw",
+        "publisher": "Fortune Magazine"
+      }
+    },
+    {
+      "id": "big-technology-davos-2026-01",
+      "show": {
+        "name": "Big Technology Podcast",
+        "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/c3/30/67/c330676b-2402-432b-0505-12490dc3ccc1/mza_4262545472677654397.jpeg/600x600bb.jpg"
+      },
+      "title": "Google DeepMind CEO Demis Hassabis: AI's Next Breakthroughs, AGI Timeline, Google's AI Glasses Bet",
+      "date": "2026-01-21",
+      "durationSec": 2018,
+      "url": "https://www.youtube.com/watch?v=bgBfobN2A7A",
+      "youtubeId": "bgBfobN2A7A",
+      "takeaways": [
+        "He said continual learning has not been cracked and called it critical for a personal assistant that learns from use, beyond holding data in context.",
+        "He rejected calls to declare AGI already reached, defining it as matching every human cognitive ability, including inventing new theories, and put it five to ten years away.",
+        "He said he leans toward needing one or two more big breakthroughs for AGI, but is sure large foundation models will be a key component."
+      ],
+      "moments": [],
+      "source": {
+        "url": "https://www.bigtechnology.com/p/google-deepmind-ceo-demis-hassabis-946",
+        "publisher": "Big Technology"
+      }
+    },
+    {
+      "id": "rowans-notes-gemini-3-2025-11",
+      "show": {
+        "name": "Rowan's Notes",
+        "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/3c/ad/d7/3cadd79d-01f1-e904-d0d7-d860fa3bd4a9/mza_6251890879681075729.jpg/600x600bb.jpg"
+      },
+      "title": "Demis Hassabis on Gemini 3, Google Antigravity, Medical-grade AI, and more",
+      "date": "2025-11-18",
+      "durationSec": 1191,
+      "url": "https://podcasts.apple.com/us/podcast/demis-hassabis-on-gemini-3-google-antigravity-medical/id1689006106?i=1000737265995",
+      "youtubeId": null,
+      "takeaways": [
+        "He framed Gemini 3 as the next step in Gemini's progression, with gains across reasoning, tool calling, reliability and creativity benchmarks.",
+        "He said DeepMind wants to bring its AMIE medical diagnosis system into Gemini, calling Gemini 3's multimodal strength a foundation for health questions.",
+        "He said the Gemini app is not a medical-grade tool but could offer basic health knowledge where primary care is weak, through Google and Android's reach."
+      ],
+      "moments": [],
+      "source": {
+        "url": "https://www.therundown.ai/articles/exclusive-interview-with-google-deepmind-ceo-demis-hassabis",
+        "publisher": "The Rundown AI"
+      }
+    },
+    {
+      "id": "all-in-summit-2025-09",
+      "show": {
+        "name": "All-In with Chamath, Jason, Sacks & Friedberg",
+        "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts124/v4/c7/d2/92/c7d292ea-44b3-47ff-2f5e-74fa5b23db6c/mza_7005270671777648882.png/600x600bb.jpg"
+      },
+      "title": "Inside Google DeepMind: AGI, Robotics, & World Models Explained - Demis Hassabis",
+      "date": "2025-09-12",
+      "durationSec": 1907,
+      "url": "https://www.youtube.com/watch?v=Kr3Sh2PKA8Y",
+      "youtubeId": "Kr3Sh2PKA8Y",
+      "takeaways": [
+        "He walked through Genie 3, a world model that turns a single text prompt into an interactive 3D environment that people can explore and control.",
+        "He said today's AI lacks true creativity because it cannot propose a new conjecture or hypothesis, and named that ability as a test for AGI.",
+        "He said Isomorphic Labs, working with Eli Lilly and Novartis, expected to reach the preclinical phase in 2026 and aims to cut discovery to weeks."
+      ],
+      "moments": [
+        {
+          "atSec": 882,
+          "label": "Names inventing new conjectures as a test for AGI",
+          "quote": "AI today I would say doesn't have true creativity"
+        },
+        {
+          "atSec": 1484,
+          "label": "Gives Isomorphic's timeline for entering preclinical work",
+          "quote": "I think we'll be entering sort of pre-clinical phase sometime next year"
+        }
+      ],
+      "source": {
+        "url": "https://www.youtube.com/watch?v=Kr3Sh2PKA8Y",
+        "publisher": "All-In Podcast"
+      }
+    },
+    {
+      "id": "lex-fridman-475-2025-07",
+      "show": {
+        "name": "Lex Fridman Podcast",
+        "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/3e/e3/9c/3ee39c89-de08-47a6-7f3d-3849cef6d255/mza_16657851278549137484.png/600x600bb.jpg"
+      },
+      "title": "Demis Hassabis: Future of AI, Simulating Reality, Physics and Video Games | Lex Fridman Podcast #475",
+      "date": "2025-07-23",
+      "durationSec": 8894,
+      "url": "https://www.youtube.com/watch?v=-HzgcbRXUK8",
+      "youtubeId": "-HzgcbRXUK8",
+      "takeaways": [
+        "He put the chance of AGI by 2030 at about 50%, using a high bar: matching all the cognitive functions of the human brain.",
+        "He discussed his Nobel lecture conjecture that any pattern found in nature can be efficiently discovered and modeled by a classical learning algorithm.",
+        "He declined to give a p(doom) figure, saying the risk is definitely non-zero and probably non-negligible, and that its level is highly uncertain."
+      ],
+      "moments": [
+        {
+          "atSec": 3135,
+          "label": "Puts the odds of AGI by 2030 at about 50%",
+          "quote": "So I think there’s a good chance that that could happen."
+        },
+        {
+          "atSec": 7087,
+          "label": "Explains why he will not give a p(doom) number",
+          "quote": "it’s definitely non-zero and it’s probably non-negligible"
+        }
+      ],
+      "source": {
+        "url": "https://lexfridman.com/demis-hassabis-2-transcript",
+        "publisher": "Lex Fridman"
+      }
+    }
+  ],
+  "clips": [
+    {
+      "id": "clip-economist-inside-tech",
+      "title": "Google DeepMind’s boss on AI, power, God and what’s next | The Economist",
+      "youtubeId": "aYjXt6iVt70",
+      "showName": "The Economist",
+      "date": "2026-04-12",
+      "durationSec": 385,
+      "startSec": 0,
+      "source": {
+        "url": "https://www.youtube.com/watch?v=aYjXt6iVt70",
+        "publisher": "The Economist"
+      }
+    },
+    {
+      "id": "clip-lex-agi-timeline",
+      "title": "Timeline for AGI: 2030 with 50% chance | Demis Hassabis and Lex Fridman",
+      "youtubeId": "T9Knc3Mdcec",
+      "showName": "Lex Fridman Podcast",
+      "date": "2025-07-24",
+      "durationSec": 1032,
+      "startSec": 0,
+      "source": {
+        "url": "https://www.youtube.com/watch?v=T9Knc3Mdcec",
+        "publisher": "Lex Clips"
+      }
+    },
+    {
+      "id": "clip-fortune-second-workday",
+      "title": "Google DeepMind CEO says he starts his second workday at 10 p.m. and comes alive at 1 a.m. #wlb",
+      "youtubeId": "9W11_yxNLJM",
+      "showName": "Fortune 500: Titans and Disruptors of Industry",
+      "date": "2026-02-12",
+      "durationSec": 41,
+      "startSec": 0,
+      "source": {
+        "url": "https://www.youtube.com/watch?v=9W11_yxNLJM",
+        "publisher": "Fortune Magazine"
+      }
+    },
+    {
+      "id": "clip-all-in-phd-intelligence",
+      "title": "Demis Hassabis: it's “nonsense” to claim that today's AI chatbots have PhD intelligence",
+      "youtubeId": "KXg2oFzaT0M",
+      "showName": "All-In Podcast",
+      "date": "2025-09-16",
+      "durationSec": 62,
+      "startSec": 0,
+      "source": {
+        "url": "https://www.youtube.com/watch?v=KXg2oFzaT0M",
+        "publisher": "All-In Podcast"
+      }
+    },
+    {
+      "id": "clip-sequoia-information",
+      "title": "Is information more fundamental than energy or matter? Demis Hassabis, Google DeepMind",
+      "youtubeId": "Em91EJdvoRA",
+      "showName": "Training Data",
+      "date": "2026-04-30",
+      "durationSec": 88,
+      "startSec": 0,
+      "source": {
+        "url": "https://www.youtube.com/watch?v=Em91EJdvoRA",
+        "publisher": "Sequoia Capital"
+      }
+    },
+    {
+      "id": "clip-royal-society-asimov",
+      "title": "'Isaac Asimov was right' - Demis Hassabis #ai #history #technology #science",
+      "youtubeId": "JAb_1g2j59o",
+      "showName": "The Royal Society",
+      "date": "2026-09-18",
+      "durationSec": 73,
+      "startSec": 0,
+      "source": {
+        "url": "https://www.youtube.com/watch?v=JAb_1g2j59o",
+        "publisher": "The Royal Society"
+      }
+    }
+  ],
+  "briefing": {
+    "synthesis": [
+      "He stepped down as DeepMind CEO in August 2026 to chair the lab and serve as Alphabet's chief scientist.",
+      "He is pushing a mostly industry-funded standards body that would review frontier AI models up to 30 days before release.",
+      "His latest co-authored science extends AlphaFold into protein watermarking in Nature and de novo enzyme design on bioRxiv."
+    ],
+    "items": [
+      {
+        "id": "alphaprotein-novo-preprint",
+        "kind": "paper",
+        "title": "Co-authors AlphaProtein Novo, a pipeline for designing new enzymes",
+        "summary": "The preprint reports de novo enzymes for new-to-nature nitrene transfer and for degrading the toxin DEHP, guided by AlphaFold 3 based metrics.",
+        "whyItMatters": "It moves DeepMind's protein work from predicting structures to designing working enzymes, with Frances Arnold among the co-authors.",
+        "date": "2026-10-05",
+        "publisher": "bioRxiv",
+        "url": "https://doi.org/10.64898/2026.10.01.756017"
+      },
+      {
+        "id": "synthid-bio-nature",
+        "kind": "paper",
+        "title": "Co-authors Nature paper on watermarking AI-designed proteins",
+        "summary": "SynthID Bio embeds detectable watermarks in AI-generated protein sequences and structures while keeping them functional, shown with designed protein binders.",
+        "whyItMatters": "Provenance tracking for designed proteins addresses the biosecurity risks his frontier AI framework asks labs to test for.",
+        "date": "2026-09-30",
+        "publisher": "Nature",
+        "url": "https://www.nature.com/articles/s41586-026-10965-y"
+      },
+      {
+        "id": "king-charles-ai-meeting",
+        "kind": "news",
+        "title": "Joins King Charles's meeting with AI leaders in Scotland",
+        "summary": "At Dumfries House, the King urged leaders from Google DeepMind, OpenAI, Anthropic and Nvidia to keep AI under control and in service of people.",
+        "whyItMatters": "It puts his oversight proposal beside a public royal call for international cooperation on AI safety.",
+        "date": "2026-09-18",
+        "publisher": "Associated Press",
+        "url": "https://www.ajc.com/news/2026/09/the-king-and-ai-uk-monarch-charles-meets-artificial-intelligence-leaders-as-safety-concerns-swirl/"
+      },
+      {
+        "id": "deepmind-institute-launch",
+        "kind": "news",
+        "title": "Becomes a director of the new DeepMind Institute",
+        "summary": "Google DeepMind launched an essay platform on AGI directed by Shane Legg, Hassabis and James Manyika, with his frontier AI framework among its first essays.",
+        "whyItMatters": "It gives him a public outlet for AGI governance ideas that the institute says are not Google's official view.",
+        "date": "2026-09-16",
+        "publisher": "The Next Web",
+        "url": "https://thenextweb.com/news/deepmind-institute-legg-hassabis-agi-essays"
+      },
+      {
+        "id": "rsa-albert-medal",
+        "kind": "talk",
+        "title": "Receives the RSA Albert Medal and talks AI with Hannah Fry",
+        "summary": "The Royal Society of Arts honored his work advancing AI for humanity; in conversation with Hannah Fry he discussed AI in storytelling, architecture and education.",
+        "whyItMatters": "It shows his focus after leaving the CEO role on AI's place in creativity, learning and society.",
+        "date": "2026-09-11",
+        "publisher": "Royal Society of Arts",
+        "url": "https://www.youtube.com/watch?v=rDteJAuKiBI"
+      },
+      {
+        "id": "wsj-ai-safety-body-podcast",
+        "kind": "podcast",
+        "title": "WSJ goes inside his talks on an AI safety body",
+        "summary": "WSJ reporter Amrith Ramkumar describes his discussions with AI lab peers and government officials about forming an independent AI safety entity.",
+        "whyItMatters": "It shows the standards body idea moving from an essay into direct talks with officials and rival labs.",
+        "date": "2026-08-14",
+        "publisher": "The Wall Street Journal",
+        "url": "https://podcasts.apple.com/us/podcast/behind-the-scenes-of-demis-hassabis-ai-safety-body-push/id74844126?i=1000783263582"
+      },
+      {
+        "id": "decoder-google-ai-shakeup",
+        "kind": "podcast",
+        "title": "Decoder asks whether Google wants to win in AI",
+        "summary": "Nilay Patel and The Verge's Hayden Field weigh what the reorganization that moved him to chair says about Google's position in the AI race.",
+        "whyItMatters": "It captures how the tech press read his move away from the CEO role.",
+        "date": "2026-08-13",
+        "publisher": "Decoder with Nilay Patel",
+        "url": "https://podcasts.apple.com/us/podcast/does-google-even-want-to-win-in-ai/id1011668648?i=1000783145709"
+      },
+      {
+        "id": "steps-down-as-deepmind-ceo",
+        "kind": "news",
+        "title": "Steps down as DeepMind CEO to chair the lab",
+        "summary": "Sundar Pichai named him chair of Google DeepMind and chief scientist of Alphabet, with Koray Kavukcuoglu taking over the lab as senior vice president.",
+        "whyItMatters": "He hands off daily operations, including Gemini, to focus on AGI strategy and science, saying he feels AGI is close at hand.",
+        "date": "2026-08-05",
+        "publisher": "9to5Google",
+        "url": "https://9to5google.com/2026/08/05/demis-hassabis-deepmind/"
+      },
+      {
+        "id": "frontier-ai-standards-body-essay",
+        "kind": "news",
+        "title": "Proposes a FINRA-style standards body for frontier AI",
+        "summary": "His essay calls for a mostly industry-funded body to review frontier models up to 30 days before release and says the US is well positioned to take the first step.",
+        "whyItMatters": "It sets out the oversight model he has since pitched to officials and rival AI labs.",
+        "date": "2026-07-14",
+        "publisher": "DeepMind Institute",
+        "url": "https://institute.deepmind.com/essays/a-framework-for-frontier-ai-and-the-dawning-of-a-new-age/"
+      },
+      {
+        "id": "gemma-4-technical-report",
+        "kind": "paper",
+        "title": "Listed author on the Gemma 4 open model technical report",
+        "summary": "The report details open-weight multimodal models from 2.3 billion to 31 billion parameters, including an encoder-free 12 billion parameter model and a thinking mode.",
+        "whyItMatters": "Gemma reflects his case for smaller open models that can run locally on devices for speed and privacy.",
+        "date": "2026-07-02",
+        "publisher": "arXiv",
+        "url": "https://arxiv.org/abs/2607.02770"
+      },
+      {
+        "id": "cannes-lions-talent-interview",
+        "kind": "talk",
+        "title": "Says Google still wins its share of top AI talent",
+        "summary": "On stage at Cannes Lions, he dismissed talk of a talent drain after Noam Shazeer and John Jumper left, citing the largest research bench of any lab.",
+        "whyItMatters": "The exits, including his Nobel co-laureate Jumper, came six weeks before the leadership change that moved him out of the CEO role.",
+        "date": "2026-06-23",
+        "publisher": "Semafor",
+        "url": "https://www.semafor.com/article/06/23/2026/deepmind-chief-demis-hassabis-says-googles-still-winning-ai-talent"
+      },
+      {
+        "id": "tim-ferriss-mallaby",
+        "kind": "podcast",
+        "title": "Tim Ferriss interviews his biographer Sebastian Mallaby",
+        "summary": "Mallaby shares lessons from more than 100 AI insiders on the race to superintelligence, the religion of AI and spotting breakthroughs early.",
+        "whyItMatters": "It brings the biography's account of his career to a business and self-improvement audience beyond AI circles.",
+        "date": "2026-06-16",
+        "publisher": "The Tim Ferriss Show",
+        "url": "https://podcasts.apple.com/us/podcast/870-sebastian-mallaby-biographer-of-demis-hassabis/id863897795?i=1000773029509"
+      },
+      {
+        "id": "nobel-prize-dialogue-london",
+        "kind": "talk",
+        "title": "Discusses AI and the future of science at a Nobel Prize Dialogue",
+        "summary": "With Nobel laureate Paul Nurse and Alison Noble, he discussed how scientists can use AI tools and the challenges they may bring.",
+        "whyItMatters": "It ties his AI for science agenda to the Royal Society's work on science in the age of AI.",
+        "date": "2026-06-07",
+        "publisher": "Nobel Prize",
+        "url": "https://www.youtube.com/watch?v=N8LEewvzmUA"
+      },
+      {
+        "id": "io-2026-dialogues",
+        "kind": "talk",
+        "title": "Expands on his foothills of the singularity line at Google I/O",
+        "summary": "In an I/O Dialogues session with Mike Allen, he said AGI is a few years away and called the singularity a fitting word for the era it starts.",
+        "whyItMatters": "The keynote line became his signature 2026 phrase, echoed at Stanford and in his July essay on frontier AI.",
+        "date": "2026-05-21",
+        "publisher": "Google for Developers",
+        "url": "https://www.youtube.com/watch?v=dgBLVm2L1P4"
+      },
+      {
+        "id": "co-scientist-nature",
+        "kind": "paper",
+        "title": "Co-authors Nature paper on the Co-Scientist research agent",
+        "summary": "Co-Scientist, a multi-agent system built on Gemini, generates and refines hypotheses and helped identify drug repurposing candidates for acute myeloid leukaemia validated in vitro.",
+        "whyItMatters": "It is a working example of his goal of AI as a tool that produces new scientific knowledge.",
+        "date": "2026-05-19",
+        "publisher": "Nature",
+        "url": "https://www.nature.com/articles/s41586-026-10644-y"
+      },
+      {
+        "id": "infinity-machine-biography",
+        "kind": "book",
+        "title": "Sebastian Mallaby publishes The Infinity Machine, his biography",
+        "summary": "The 480-page book, which its publisher says is based on unprecedented access, traces his path from North London chess prodigy to leading DeepMind.",
+        "whyItMatters": "A New York Times bestseller nominated for the FT Business Book of the Year, it has shaped months of coverage of him.",
+        "date": "2026-03-31",
+        "publisher": "Penguin Press",
+        "url": "https://www.penguinrandomhouse.com/books/752231/the-infinity-machine-by-sebastian-mallaby/"
+      }
+    ]
+  },
+  "causes": [
+    {
+      "id": "ai-safety",
+      "name": "AI safety and oversight",
+      "org": {
+        "name": "Center for AI Safety",
+        "url": "https://safe.ai/",
+        "logoUrl": "https://cdn.prod.website-files.com/63fe96aeda6bea77ac7d3000/69cf08b22029149dfc7085f7_CAIS%20Logomark%20256.png",
+        "everyOrgSlug": "centerforaisafety"
+      },
+      "why": {
+        "context": "He argues advances are outpacing understanding of AI, and wants independent testing of frontier models before release as labs race commercially and geopolitically.",
+        "quote": "Nobody in the world knows for sure what is going to happen from here",
+        "source": {
+          "url": "https://institute.deepmind.com/essays/a-framework-for-frontier-ai-and-the-dawning-of-a-new-age/",
+          "publisher": "DeepMind Institute"
+        }
+      },
+      "giving": [
+        {
+          "label": "Signed the Center for AI Safety statement calling AI extinction risk a global priority",
+          "amountUsd": null,
+          "year": 2023,
+          "source": {
+            "url": "https://safe.ai/work/press-release-ai-risk",
+            "publisher": "Center for AI Safety"
+          }
+        },
+        {
+          "label": "Proposed a mostly industry-funded standards body to review frontier models up to 30 days before release",
+          "amountUsd": null,
+          "year": 2026,
+          "source": {
+            "url": "https://institute.deepmind.com/essays/a-framework-for-frontier-ai-and-the-dawning-of-a-new-age/",
+            "publisher": "DeepMind Institute"
+          }
+        }
+      ],
+      "initiatives": [
+        "Statement on AI Risk",
+        "Frontier AI Standards Body proposal"
+      ]
+    },
+    {
+      "id": "chess-in-schools",
+      "name": "Chess education for children",
+      "org": {
+        "name": "Chess in Schools and Communities",
+        "url": "https://www.chessinschools.co.uk/",
+        "logoUrl": "https://images.squarespace-cdn.com/content/v1/66a0db373ce1973b3928072a/0e487fbf-79ab-41d3-b3d8-c4406c298c8b/CSC+logo+transparency.png?format=1500w",
+        "everyOrgSlug": null
+      },
+      "why": {
+        "context": "A chess master at age 13 who captained England's junior teams, he credits the game with teaching him to solve problems, make plans and handle competitive pressure.",
+        "quote": "I’m always very encouraging of children being taught chess as part of the school curriculum",
+        "source": {
+          "url": "https://www.chessinschools.co.uk/supporters",
+          "publisher": "Chess in Schools and Communities"
+        }
+      },
+      "giving": [
+        {
+          "label": "Serves as an ambassador for the charity",
+          "amountUsd": null,
+          "year": null,
+          "source": {
+            "url": "https://www.chessinschools.co.uk/supporters",
+            "publisher": "Chess in Schools and Communities"
+          }
+        },
+        {
+          "label": "Google DeepMind partnered with the charity on a 30-week AI and chess course at UCL Academy",
+          "amountUsd": null,
+          "year": 2023,
+          "source": {
+            "url": "https://www.chessinschools.co.uk/google-deepmind",
+            "publisher": "Chess in Schools and Communities"
+          }
+        },
+        {
+          "label": "Visited UCL Academy for the charity's DeepMind partnership and played a six-board simultaneous display",
+          "amountUsd": null,
+          "year": 2017,
+          "source": {
+            "url": "https://en.chessbase.com/post/deepmind-founder-motivates-children",
+            "publisher": "ChessBase"
+          }
+        }
+      ],
+      "initiatives": [
+        "Google DeepMind Chess Pioneers"
+      ]
+    },
+    {
+      "id": "open-protein-science",
+      "name": "Free protein structures for science",
+      "org": {
+        "name": "EMBL's European Bioinformatics Institute (EMBL-EBI)",
+        "url": "https://www.ebi.ac.uk/",
+        "logoUrl": "https://upload.wikimedia.org/wikipedia/en/1/1b/Ebi_official_logo.png",
+        "everyOrgSlug": null
+      },
+      "why": {
+        "context": "He chose to release AlphaFold's predictions openly, arguing no single organization could realize their downstream impact and that public data had trained the system.",
+        "quote": "It was obviously the right thing to do",
+        "source": {
+          "url": "https://www.gsb.stanford.edu/insights/demis-hassabis-thinks-were-foothills-singularity",
+          "publisher": "Stanford Graduate School of Business"
+        }
+      },
+      "giving": [
+        {
+          "label": "Led DeepMind's free release of over 200 million predicted protein structures with EMBL-EBI",
+          "amountUsd": null,
+          "year": 2022,
+          "source": {
+            "url": "https://www.embl.org/news/science/alphafold-200-million/",
+            "publisher": "EMBL"
+          }
+        },
+        {
+          "label": "Co-launched AlphaFold DB with EMBL-EBI, starting with over 350,000 structures including the human proteome",
+          "amountUsd": null,
+          "year": 2021,
+          "source": {
+            "url": "https://www.embl.org/news/science/alphafold-200-million/",
+            "publisher": "EMBL"
+          }
+        },
+        {
+          "label": "Open sourced the AlphaFold code alongside the database launch",
+          "amountUsd": null,
+          "year": 2021,
+          "source": {
+            "url": "https://deepmind.google/blog/alphafold-reveals-the-structure-of-the-protein-universe/",
+            "publisher": "Google DeepMind"
+          }
+        }
+      ],
+      "initiatives": [
+        "AlphaFold Protein Structure Database"
+      ]
+    }
+  ]
+}

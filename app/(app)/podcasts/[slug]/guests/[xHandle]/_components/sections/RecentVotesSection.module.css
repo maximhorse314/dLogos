@@ -1,0 +1,176 @@
+/*
+ * The "You Might Also Enjoy" vote card, as short module classes instead of
+ * inline utility strings.
+ *
+ * WHY: the carousel renders ~20 cards and every server-rendered element is sent
+ * twice (HTML + RSC payload), so the card's long class strings dominated the
+ * section's bytes. The declarations are the exact utilities the card used
+ * (`components/RecentVotes.tsx`); rule order mirrors Tailwind's variant order so
+ * equal-specificity overrides resolve the same way. Written by hand because a
+ * CSS module hashes class names: the card's `group-hover` interplay (as
+ * `.card:hover .x` rules) and dark mode (as `:global(.dark)` ancestors instead
+ * of `dark:` variants).
+ */
+
+/* CarouselSlide: base + `pl-6` gutter + width per breakpoint. */
+.slide {
+  @apply min-w-0 shrink-0 grow-0 pl-6 basis-full max-w-full sm:basis-1/2 sm:max-w-[50%] lg:basis-1/3 lg:max-w-[33.333333%];
+}
+
+.snap {
+  @apply h-[320px] snap-start;
+}
+
+.link {
+  @apply block h-full;
+}
+
+/* The card (keeps Tailwind's `group` class inline for any descendant `group-*`). */
+.card {
+  @apply relative border border-gray-200/80 bg-white rounded-2xl overflow-hidden cursor-pointer transition-all duration-300 hover:border-dld-violet/25 hover:-translate-y-1 hover:shadow-xl hover:shadow-dld-violet/[0.08] shadow-sm h-full flex flex-col;
+}
+:global(.dark) .card {
+  @apply border-dld-white/[0.07] backdrop-blur-sm bg-dld-white/[0.03] shadow-none;
+}
+:global(.dark) .card:hover {
+  @apply border-dld-violet/20;
+}
+
+.body {
+  @apply px-5 pt-6 pb-5 flex flex-col flex-1;
+}
+
+.pair {
+  @apply flex items-center justify-center gap-4 mb-4;
+}
+
+/* Nominee: gold gradient ring. */
+.goldRing {
+  @apply w-14 h-14 sm:w-[72px] sm:h-[72px] rounded-full bg-gradient-to-r from-dld-gold1 via-dld-gold2 to-dld-gold3 p-[2px] shadow-md shadow-black/5 transition-shadow duration-300 flex-shrink-0;
+}
+:global(.dark) .goldRing {
+  @apply shadow-dld-gold2/10;
+}
+.card:hover .goldRing {
+  @apply shadow-dld-gold2/25;
+}
+
+.goldInner {
+  @apply w-full h-full rounded-full bg-white p-[2px];
+}
+:global(.dark) .goldInner {
+  @apply bg-gray-950;
+}
+
+/* Podcast: purple gradient border. */
+.podRing {
+  @apply w-14 h-14 sm:w-[72px] sm:h-[72px] rounded-xl p-[2px] shadow-md shadow-black/5 transition-shadow duration-300 flex-shrink-0;
+  background: linear-gradient(135deg, #a78bfa, #7c3aed, #6d28d9);
+}
+:global(.dark) .podRing {
+  @apply shadow-dld-violet/10;
+}
+.card:hover .podRing {
+  @apply shadow-dld-violet/25;
+}
+
+.podInner {
+  @apply w-full h-full rounded-[10px] p-[2px] bg-white;
+}
+:global(.dark) .podInner {
+  @apply bg-[#0e0b16];
+}
+
+/* RoundAvatar */
+.avatar {
+  @apply relative w-full h-full rounded-full overflow-hidden;
+}
+
+.avatarImg {
+  @apply absolute inset-0 h-full w-full object-cover;
+}
+
+.nomineeFallback {
+  composes: person-initials from global;
+  @apply w-full h-full flex items-center justify-center text-sm font-bold;
+}
+
+.voterFallback {
+  @apply w-full h-full flex items-center justify-center text-[8px] font-medium bg-gray-100 text-gray-500;
+}
+:global(.dark) .voterFallback {
+  @apply bg-white/10 text-white/70;
+}
+
+/* Name + "on <podcast>" */
+.name {
+  @apply text-center text-[15px] font-semibold text-gray-900 leading-tight truncate;
+}
+:global(.dark) .name {
+  @apply text-white;
+}
+
+.on {
+  @apply text-center text-[11px] text-gray-400 mt-1 truncate;
+}
+:global(.dark) .on {
+  @apply text-gray-500;
+}
+
+.podName {
+  @apply font-semibold bg-clip-text text-transparent;
+  background-image: linear-gradient(135deg, #a78bfa, #7c3aed, #6d28d9);
+}
+
+/* Vote count */
+.votes {
+  @apply flex items-baseline justify-center gap-1.5 mt-4 mb-4;
+}
+
+.count {
+  @apply text-2xl font-bold text-gray-900 tabular-nums tracking-tight;
+}
+:global(.dark) .count {
+  @apply text-white;
+}
+
+.unit {
+  @apply text-[11px] font-medium text-gray-400 uppercase tracking-wide;
+}
+:global(.dark) .unit {
+  @apply text-gray-500;
+}
+
+/* Latest voter row */
+.voter {
+  @apply flex items-center justify-center gap-1.5 mb-3;
+}
+
+.voterAvatar {
+  @apply w-4 h-4 flex-shrink-0;
+}
+
+.voterText {
+  @apply text-[10px] text-gray-400 truncate;
+}
+:global(.dark) .voterText {
+  @apply text-gray-500;
+}
+
+.voterName {
+  @apply transition-colors font-medium hover:text-gray-700;
+}
+:global(.dark) .voterName:hover {
+  @apply text-gray-300;
+}
+
+/* The CTA: `cn(buttonVariants({ variant: "primary", size: "sm" }), "mt-auto
+   font-semibold w-full")` as tailwind-merge resolves it. `gradient-btn` (the
+   global hover band) stays inline next to this class. */
+.cta {
+  @apply inline-flex items-center justify-center gap-2 whitespace-nowrap font-author focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 relative overflow-hidden bg-dld-violet text-white shadow-lg focus:ring-fuchsia-500 focus:ring-offset-gray-900 focus-visible:ring-2 focus-visible:ring-offset-2 transition-transform duration-200 active:scale-95 rounded-lg h-9 px-6 text-base mt-auto font-semibold w-full;
+}
+
+.ctaLabel {
+  @apply relative z-10 flex items-center justify-center gap-2;
+}

@@ -1,0 +1,213 @@
+<!-- @screen name="Vote → Share / Pledge Flow" -->
+<style>
+  .flow-wrap { max-width: 860px; margin: 0 auto; padding: 34px 24px 80px; }
+  section[data-scene] { display: none; }
+  section[data-scene].on { display: block; animation: fadeUp .5s cubic-bezier(.16,1,.3,1) both; }
+  .first-view { position: fixed; inset: 0; z-index: 120; background: rgba(20,18,31,.55); backdrop-filter: blur(3px); display: flex; align-items: center; justify-content: center; padding: 24px; }
+  .fv-card { width: 460px; max-width: 100%; border-radius: 18px; background: var(--dld-surface); padding: 28px; box-shadow: 0 30px 80px -20px rgba(0,0,0,.5); }
+  .fv-row { display: flex; gap: 13px; padding: 13px 0; border-top: 1px solid var(--dld-rule); align-items: flex-start; }
+  .fv-ic { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .studio { display: flex; gap: 26px; flex-wrap: wrap; align-items: flex-start; }
+  .studio .ctrl { flex: 1; min-width: 280px; }
+  .ctrl .grp { margin-bottom: 18px; }
+  .ctrl .grp .gl { font-family: var(--dld-font-display); font-weight: 600; font-size: 10.5px; letter-spacing: .12em; color: var(--dld-text-mute); margin-bottom: 8px; }
+  .chip { font-family: var(--dld-font-display); font-weight: 500; font-size: 13px; padding: 7px 13px; border-radius: 9999px; background: #fff; box-shadow: inset 0 0 0 1px var(--dld-border); color: var(--dld-text-soft); transition: all .15s; }
+  .chip.on { background: #14121F; color: #fff; box-shadow: none; }
+  .dc-card { width: 340px; border-radius: 18px; padding: 22px; color: #fff; background: linear-gradient(150deg, #1E1252 0%, #311C83 70%, #45278f 100%); box-shadow: var(--dld-shadow-violet); }
+  .dc-card .dc-brand { font-family: var(--dld-font-display); font-weight: 600; font-size: 11px; letter-spacing: .14em; color: rgba(255,255,255,.5); }
+  .dc-card .dc-num { font-family: var(--dld-font-display); font-weight: 700; font-size: 64px; letter-spacing: -.02em; color: #a78bfa; line-height: 1; }
+  .dc-card .dc-bar { height: 6px; border-radius: 9999px; background: rgba(255,255,255,.14); overflow: hidden; margin: 14px 0 12px; }
+  .dc-card .dc-bar span { display: block; height: 100%; width: 67%; background: linear-gradient(90deg,#7963F5,#a78bfa); }
+  .dc-card .dc-cap { font-family: var(--dld-font-serif); font-style: italic; font-weight: 500; font-size: 20px; line-height: 1.35; }
+  .amt { font-family: var(--dld-font-display); font-weight: 700; font-size: 16px; padding: 12px 20px; border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 1px var(--dld-border); transition: all .15s; }
+  .amt.on { background: #14121F; color: #FFCC5F; box-shadow: 0 0 0 3px rgba(255,204,95,.25); }
+  .fine { font-size: 12px; color: var(--dld-text-mute); line-height: 1.5; }
+  html.mobile .flow-wrap { padding: 22px 16px 80px; }
+  html.mobile .dc-card { width: 100%; }
+  html.mobile .step .step-lbl { font-size: 11.5px; }
+</style>
+
+<div class="app-shell">
+  <div id="rail"></div>
+  <div class="main-col">
+    <div id="top"></div>
+    <div class="flow-wrap">
+      <div class="stepper" id="stepper" style="margin-bottom:30px">
+        <div class="step active" data-go="vote"><span class="step-num">1</span><span class="step-lbl">Vote</span></div>
+        <div class="step-link"></div>
+        <div class="step" data-go="share"><span class="step-num">2</span><span class="step-lbl">Rally</span></div>
+        <div class="step-link"></div>
+        <div class="step" data-go="pledge"><span class="step-num">3</span><span class="step-lbl">Pledge</span></div>
+      </div>
+      <section data-scene="vote" class="on" id="sc-vote"></section>
+      <section data-scene="share" id="sc-share"></section>
+      <section data-scene="pledge" id="sc-pledge"></section>
+      <section data-scene="done" id="sc-done"></section>
+    </div>
+  </div>
+</div>
+<div class="first-view" id="fv"></div>
+
+<script>
+  const { C, DB, fmtN, fmtUsd, icon, railNav, topNav, goldRing, podMark, podShort, pledgeMeter, sourceMix, roomCard, showToast } = window.LIB;
+  const c = DB.campaign("saylor-jre");
+  const topic = C.topics.find(t => t.campaign === c.id && t.type === "question");
+  const org = C.orgs.find(o => o.campaignsBacked.includes(c.id));
+  let signed = false, pledgedAmt = 0, shared = false;
+
+  document.getElementById("rail").outerHTML = railNav("explore");
+  document.getElementById("top").outerHTML = topNav({});
+
+  /* first-view modal (post-onboarding orientation — BLD-2297) */
+  document.getElementById("fv").innerHTML = `
+    <div class="fv-card">
+      <div class="eyebrow" style="margin-bottom:8px">First time in a room?</div>
+      <div class="type-h5" style="margin-bottom:6px">You just walked into a live campaign.</div>
+      <p class="type-bodyS" style="color:var(--dld-text-mute);margin-bottom:14px">${fmtN(c.votes)} people want ${c.g.name} on ${c.p.name}. Three ways to move the needle:</p>
+      <div class="fv-row" style="border-top:none"><div class="fv-ic" style="background:rgba(130,107,255,.13);color:#5b3fd6">${icon("check", 17, 2.2)}</div>
+        <div><strong style="font-family:var(--dld-font-display)">Vote</strong><div class="fine">Sign in public — like a petition. Free, takes 5 seconds.</div></div></div>
+      <div class="fv-row"><div class="fv-ic" style="background:rgba(20,184,166,.12);color:#0D9488">${icon("share", 16, 2)}</div>
+        <div><strong style="font-family:var(--dld-font-display)">Rally</strong><div class="fine">Make your card, post it anywhere. Signatures move when shared.</div></div></div>
+      <div class="fv-row"><div class="fv-ic" style="background:rgba(255,204,95,.2);color:#946c12">${icon("zap", 16, 2)}</div>
+        <div><strong style="font-family:var(--dld-font-display)">Pledge</strong><div class="fine">Conditional money — charged only if the episode actually airs.</div></div></div>
+      <button class="btn btn-lg btn-primary" id="fv-go" style="width:100%;margin-top:18px"><span class="gleam"></span><span class="lbl">Show me the room</span></button>
+    </div>`;
+
+  /* scene 1 — vote */
+  document.getElementById("sc-vote").innerHTML = `
+    <div class="card" style="padding:26px">
+      <div class="row gap14" style="align-items:flex-start;flex-wrap:wrap">
+        ${goldRing(c.g.initials, 64)}
+        <div style="flex:1;min-width:240px">
+          <div class="type-h5">${c.g.name} → ${c.p.name}</div>
+          <div class="type-bodyS" style="color:var(--dld-text-mute);margin-top:3px">${c.g.bio}</div>
+          <p class="serif-italic" style="font-size:18px;margin-top:12px;color:var(--dld-text-soft)">“${topic.text}” <span style="font-family:var(--dld-font-display);font-style:normal;font-size:12px;color:var(--dld-text-mute)">— top question, ${fmtN(topic.votes)} votes</span></p>
+        </div>
+        <div style="min-width:130px">${sourceMix(c)}</div>
+      </div>
+      <div style="margin:20px 0">${pledgeMeter(c, { pulse: true })}</div>
+      <button class="btn btn-lg btn-primary js-sign" style="width:100%"><span class="gleam"></span><span class="lbl">Add your signature — become #${fmtN(c.votes + 1)}</span></button>
+      <p class="fine" style="text-align:center;margin-top:10px">Public, like signing a petition. Your name joins the room's ledger.</p>
+    </div>`;
+
+  /* scene 2 — rally (share-card studio, from Share Experience June 2026) */
+  const CAPTIONS = {
+    Default: (n) => `${fmtN(n)} fans want this conversation`,
+    Hype: (n) => `${fmtN(n)} strong. ${c.p.host}, your move. 🔥`,
+    Rally: (n) => `We're ${fmtN(c.goal - n)} away. Sign with me.`,
+  };
+  document.getElementById("sc-share").innerHTML = `
+    <div class="eyebrow" style="margin-bottom:8px">You're in — now rally</div>
+    <div class="type-h4" style="margin-bottom:4px">Make your card.</div>
+    <p class="type-bodyS" style="color:var(--dld-text-mute);margin-bottom:20px">Pick a look, then post it wherever. We hand you the asset — you make the move.</p>
+    <div class="studio">
+      <div class="ctrl">
+        <div class="grp"><div class="gl">01 · Template</div><div class="row gap8 wrap" data-grp="tpl">
+          <button class="chip on">Milestone</button><button class="chip">Quote</button></div></div>
+        <div class="grp"><div class="gl">02 · Tone</div><div class="row gap8 wrap" data-grp="tone">
+          <button class="chip on">Default</button><button class="chip">Hype</button><button class="chip">Rally</button></div></div>
+        <div class="grp"><div class="gl">03 · Destination</div><div class="row gap8 wrap" data-grp="dest">
+          <button class="chip on">𝕏</button><button class="chip">Reddit</button><button class="chip">YouTube</button><button class="chip">LinkedIn</button></div></div>
+        <div class="row gap10" style="margin-top:22px">
+          <button class="btn btn-md btn-dark js-post" style="flex:1"><span class="lbl">${icon("share", 14, 2)} Copy card + open <span id="dest-lbl">𝕏</span></span></button>
+          <button class="btn btn-md btn-ghost js-skip-share"><span class="lbl">Skip</span></button>
+        </div>
+      </div>
+      <div class="dc-card">
+        <div class="row" style="justify-content:space-between;margin-bottom:16px">
+          <span class="dc-brand">@dLogos.xyz</span>
+          <span class="row gap6">${goldRing(c.g.initials, 26, 9)}<span style="font-size:11px;color:rgba(255,255,255,.4)">×</span>${podMark(podShort(c.p), 26, 8)}</span>
+        </div>
+        <div id="dc-body">
+          <div class="dc-num" id="dc-num">${fmtN(c.votes + 1)}</div>
+          <div class="dc-bar"><span id="dc-fill"></span></div>
+          <div class="dc-cap" id="dc-cap">${CAPTIONS.Default(c.votes + 1)}</div>
+        </div>
+        <div class="row" style="justify-content:space-between;margin-top:18px">
+          <span style="font-family:var(--dld-font-display);font-size:11px;color:rgba(255,255,255,.45)">${c.g.name} → ${c.p.name}</span>
+          <span style="font-family:var(--dld-font-display);font-size:11px;color:#FFD880">${fmtUsd(c.pledgedUsd + c.boostUsd)} riding</span>
+        </div>
+      </div>
+    </div>`;
+
+  /* scene 3 — pledge */
+  document.getElementById("sc-pledge").innerHTML = `
+    <div class="eyebrow" style="margin-bottom:8px">The strongest signal</div>
+    <div class="type-h4" style="margin-bottom:4px">Put money where your curiosity is.</div>
+    <p class="type-bodyS" style="color:var(--dld-text-mute);margin-bottom:20px">Conditional capital: you're charged <strong>only if the episode airs</strong>${""} within 6 months. No episode, no charge.</p>
+    <div class="card" style="padding:24px">
+      <div class="row gap10 wrap" data-grp="amt" style="margin-bottom:16px">
+        <button class="amt">$25</button><button class="amt on">$50</button><button class="amt">$100</button><button class="amt">$250</button>
+        <input class="field" placeholder="Custom" style="width:110px;height:45px">
+      </div>
+      <div class="row gap10" style="padding:12px 14px;border-radius:11px;background:var(--dld-news-wash);margin-bottom:16px">
+        <span style="font-size:18px">⚡</span>
+        <span style="font-size:13px;color:var(--dld-news-ink)"><strong style="font-family:var(--dld-font-display)">${org.name}</strong> is matching fan pledges this week — your $50 becomes $100 of pull.</span>
+      </div>
+      <div class="fine" style="margin-bottom:16px">Your pledge joins <strong class="tnum" style="color:#946c12">${fmtUsd(c.pledgedUsd + c.boostUsd)}</strong> already riding on this room. A slice of released pledges routes to the room's cause.</div>
+      <div class="row gap10">
+        <button class="btn btn-lg btn-gold js-pledge" style="flex:1"><span class="gleam"></span><span class="lbl">${icon("zap", 15, 2)} Pledge $50 — only if it airs</span></button>
+        <button class="btn btn-lg btn-ghost js-skip-pledge"><span class="lbl">Maybe later</span></button>
+      </div>
+    </div>`;
+
+  /* scene 4 — done */
+  function renderDone() {
+    document.getElementById("sc-done").innerHTML = `
+      <div class="card" style="padding:28px;text-align:center">
+        <div style="font-size:40px;margin-bottom:8px">🎙️</div>
+        <div class="type-h4" style="margin-bottom:6px">That's the full loop.</div>
+        <p class="type-bodyS" style="color:var(--dld-text-mute)">Signature <strong>#${fmtN(c.votes + 1)}</strong>${shared ? " · card posted" : ""}${pledgedAmt ? ` · ${fmtUsd(pledgedAmt)} conditional` : ""} — the room felt all of it.</p>
+        <div class="row gap8" style="justify-content:center;margin-top:14px">
+          <span class="badge badge-vote">${icon("check", 12, 2.4)} Voted</span>
+          ${shared ? `<span class="badge badge-live">Rallied</span>` : ""}
+          ${pledgedAmt ? `<span class="badge badge-gold">${fmtUsd(pledgedAmt)} riding</span>` : ""}
+        </div>
+      </div>
+      <div class="eyebrow" style="margin:30px 0 12px">Keep the streak — rooms you'd like</div>
+      <div class="row gap16" style="align-items:stretch;flex-wrap:wrap">
+        ${C.me.suggestions.campaigns.map(id => `<div style="flex:1;min-width:300px">${roomCard(DB.campaign(id))}</div>`).join("")}
+      </div>`;
+  }
+
+  /* scene machine */
+  const scenes = ["vote", "share", "pledge", "done"];
+  function go(name) {
+    document.querySelectorAll("[data-scene]").forEach(s => s.classList.toggle("on", s.dataset.scene === name));
+    const idx = scenes.indexOf(name);
+    document.querySelectorAll("#stepper .step").forEach((st, i) => {
+      st.classList.toggle("active", i === idx);
+      st.classList.toggle("done", i < idx || (i === 0 && signed));
+      if (st.classList.contains("done")) st.querySelector(".step-num").innerHTML = `${icon("check", 12, 3)}`;
+    });
+    window.scrollTo({ top: 0 });
+  }
+  document.getElementById("fv-go").addEventListener("click", () => document.getElementById("fv").remove());
+  document.addEventListener("click", (e) => {
+    if (e.target.closest(".js-sign")) { signed = true;
+      const b = e.target.closest(".js-sign"); b.querySelector(".lbl").innerHTML = `${icon("check", 15, 2.4)} You're #${fmtN(c.votes + 1)} — welcome to the room`;
+      b.classList.remove("btn-primary"); b.classList.add("btn-teal");
+      document.querySelectorAll(`.js-votes-${c.id}`).forEach(el => el.textContent = fmtN(c.votes + 1));
+      showToast("Signature added — now make it count twice");
+      setTimeout(() => go("share"), 1100); }
+    if (e.target.closest(".js-post")) { shared = true; showToast("Card copied — post it and watch the meter"); setTimeout(() => go("pledge"), 900); }
+    if (e.target.closest(".js-skip-share")) go("pledge");
+    if (e.target.closest(".js-pledge")) { pledgedAmt = +document.querySelector('[data-grp="amt"] .amt.on').textContent.replace("$", ""); showToast(`${fmtUsd(pledgedAmt)} pledged — charged only if it airs`); renderDone(); setTimeout(() => go("done"), 900); }
+    if (e.target.closest(".js-skip-pledge")) { renderDone(); go("done"); }
+    const chip = e.target.closest(".chip");
+    if (chip) { const grp = chip.parentElement; grp.querySelectorAll(".chip").forEach(x => x.classList.remove("on")); chip.classList.add("on");
+      if (grp.dataset.grp === "dest") document.getElementById("dest-lbl").textContent = chip.textContent;
+      if (grp.dataset.grp === "tone") document.getElementById("dc-cap").textContent = CAPTIONS[chip.textContent](c.votes + 1);
+      if (grp.dataset.grp === "tpl") {
+        const q = chip.textContent === "Quote";
+        document.getElementById("dc-num").style.display = q ? "none" : "";
+        document.getElementById("dc-cap").textContent = q ? `“${topic.text}”` : CAPTIONS.Default(c.votes + 1);
+      } }
+    const amt = e.target.closest(".amt");
+    if (amt) { amt.parentElement.querySelectorAll(".amt").forEach(x => x.classList.remove("on")); amt.classList.add("on");
+      const btn = document.querySelector(".js-pledge .lbl"); if (btn) btn.innerHTML = `${icon("zap", 15, 2)} Pledge ${amt.textContent} — only if it airs`; }
+    const step = e.target.closest("#stepper .step");
+    if (step && signed) go(step.dataset.go);
+  });
+  requestAnimationFrame(() => setTimeout(() => { const f = document.getElementById("dc-fill"); if (f) f.style.width = "67%"; }, 300));
+</script>

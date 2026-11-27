@@ -1,0 +1,134 @@
+/*
+ * The topic / question row, as short module classes.
+ *
+ * WHY: every rendered row is paid for twice (HTML + RSC payload) and "Show
+ * more" grows the list 3 at a time up to 100 rows. Written by hand because
+ * module class names are hashed: dark mode (as `:global(.dark)` ancestors),
+ * the pending state (`[data-pending]`, set by `ActionHost`) and the
+ * description's Read more toggle (`:has(:checked)`).
+ */
+
+.row {
+  @apply flex items-start gap-4 border-t border-[#342249]/[0.08] py-5 sm:gap-5;
+}
+.row:first-child {
+  @apply border-t-0 pt-2;
+}
+:global(.dark) .row {
+  @apply border-white/[0.08];
+}
+
+.rank {
+  @apply w-5 flex-none pt-0.5 font-author text-[15px] font-semibold tabular-nums text-dld-ink/30;
+}
+:global(.dark) .rank {
+  @apply text-white/30;
+}
+
+/* Content */
+
+.content {
+  @apply min-w-0 flex-1;
+}
+
+.head {
+  @apply flex items-start gap-2;
+}
+
+.iconQuestion {
+  @apply mt-1 h-4 w-4 flex-shrink-0 text-violet-500;
+}
+:global(.dark) .iconQuestion {
+  @apply text-violet-400;
+}
+
+.iconTopic {
+  @apply mt-1 h-4 w-4 flex-shrink-0 text-amber-500;
+}
+:global(.dark) .iconTopic {
+  @apply text-amber-400;
+}
+
+.title {
+  @apply min-w-0 text-[17px] leading-snug text-dld-ink;
+}
+:global(.dark) .title {
+  @apply text-white;
+}
+
+.descWrap {
+  @apply mt-1.5;
+}
+
+.desc {
+  @apply text-[15px] leading-relaxed text-dld-ink/60 line-clamp-2;
+}
+:global(.dark) .desc {
+  @apply text-white/60;
+}
+.descWrap:has(:checked) .desc {
+  @apply line-clamp-none;
+}
+
+.readMore {
+  @apply inline-block cursor-pointer mt-1 text-[13px] font-semibold text-dld-violet hover:underline;
+}
+.less {
+  @apply hidden;
+}
+.descWrap:has(:checked) .more {
+  @apply hidden;
+}
+.descWrap:has(:checked) .less {
+  @apply inline;
+}
+
+.speaker {
+  @apply mt-1.5 text-[13px] text-dld-ink/55;
+}
+:global(.dark) .speaker {
+  @apply text-white/55;
+}
+.speakerLink {
+  @apply font-medium text-dld-violet hover:underline;
+}
+
+/* Actions */
+
+.actions {
+  @apply flex flex-none items-center gap-1;
+}
+
+/* The upvote pill. Only colours change between states — no box change, so a
+   tab switch (a different mix of voted rows) never moves the list. */
+.vote {
+  @apply inline-flex items-center gap-0.5 rounded-full px-2.5 py-1 text-[13px] font-semibold tabular-nums transition-colors;
+}
+.vote[data-pending="true"] {
+  @apply opacity-50;
+}
+
+.voteOwner {
+  @apply cursor-not-allowed bg-[#342249]/[0.05] text-dld-ink/35;
+}
+:global(.dark) .voteOwner {
+  @apply bg-white/[0.05] text-white/35;
+}
+
+.voteOn {
+  @apply bg-dld-violet text-white hover:bg-dld-violet/90;
+}
+
+.voteOff {
+  @apply bg-dld-violet/10 text-[#5b41d6] hover:bg-dld-violet/20;
+}
+:global(.dark) .voteOff {
+  @apply text-[#b3a5ff];
+}
+
+.share {
+  @apply p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-lg transition-colors;
+}
+:global(.dark) .share:hover {
+  @apply bg-dld-white/[0.05];
+}

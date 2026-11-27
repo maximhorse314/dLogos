@@ -1,0 +1,522 @@
+/*
+ * The signed-out top nav's styles — a VERBATIM excerpt, not a redesign.
+ *
+ * Production mounts the landing <Nav> (prototypes/delphi-landing/components/
+ * Nav.tsx) inside a token bridge. Its classes live in
+ * landing.module.css, which is ~117KB of landing-page CSS; importing it here
+ * would ship all of it, render-blocking, on every App Router page for a bar
+ * that uses ~5% of it. So the rules the bar renders with are copied, byte for
+ * byte, with the SAME class names, from:
+ *
+ *   - the Pages nav's token bridge  .bridge (light), .inFlow
+ *   - app/(app)/(home)/_components/landing/landing.module.css  .microLabel,
+ *     .btn/.btnPrimary/.btnSecondary, the "Nav" block + its <=900px block,
+ *     the "Nav CTA fold behaviour" block, and the reduced-motion entries for
+ *     .dropdown/.mobileSheet
+ *
+ * If those move, move these with them (or swap this import for
+ * landing.module.css + the bridge: the names line up 1:1).
+ * The `:global(.dark)` overrides are left out on purpose — this bar renders
+ * only for signed-out visitors, who are pinned to light (SignedOutLightTheme /
+ * app/providers.tsx). The one dark bar is opt-in: `.bridgeDark` below, which
+ * the dark persona pages ask for with `<SiteNav tone="dark">`.
+ */
+
+.bridge {
+  --paper: #fbf6f0;
+  --surface: #f5efe7;
+  --surface2: #f0e9e0;
+  --placeholder: #e5ddd0;
+  --btn2: #efe7dc;
+  --ink: #251633;
+  --ink-muted: #7e7287;
+  --body-c: #6e6577;
+  --faint: #6f677e;
+  --accent: #826bff;
+  --accent-strong: #5b41d6;
+  --accent-soft: #a594ff;
+  --accent-glow: rgba(130, 107, 255, 0.39);
+  --gold-fill: #ffcc5f;
+  --gold-ink: #947845;
+  --hairline: rgba(52, 34, 73, 0.1);
+  --hairline-strong: rgba(52, 34, 73, 0.22);
+  /* Surfaces the landing prototype's shared Nav / SignInModal / Footer read.
+     They render inside this root (or the bridge) rather than the landing's
+     own, so the tokens have to exist here too — see the header note: this
+     palette and landing.module.css move together. */
+  --raised: #fdfaf5;
+  --raised-soft: #faf5ee;
+  --wash: rgba(52, 34, 73, 0.05);
+  --wash-strong: rgba(52, 34, 73, 0.09);
+  --field: #fff;
+  --overlay: rgba(37, 22, 51, 0.34);
+  --ok: #3d7a37;
+  --ok-line: rgba(80, 184, 72, 0.35);
+  --ok-wash: rgba(80, 184, 72, 0.08);
+  --danger: #b3261e;
+  --shadow-c: rgba(37, 22, 51, 0.1);
+  --glass: color-mix(in srgb, #fbf6f0 78%, transparent);
+  --serif: var(--font-author, "Author"), "Iowan Old Style", Georgia, serif;
+  --sans: var(--font-author, "Author"), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  font-family: var(--sans);
+  color: var(--ink);
+  color-scheme: light;
+}
+
+/*
+ * Dark tone (`<SiteNav tone="dark">`): the dark persona pages (/for-hosts,
+ * /for-guests) mount the bar on their own #0e0b16 canvas. The values are the
+ * landing's dark set, verbatim (landing.module.css `:global(.dark) .root`);
+ * the three rules that hardcode a light value get their dark twins at the end
+ * of the file.
+ */
+.bridgeDark {
+  --paper: #0e0b16;
+  --surface: #171226;
+  --surface2: #1d1730;
+  --placeholder: #251d3a;
+  --btn2: #221b33;
+  --ink: #f1ecf7;
+  --ink-muted: #a89dba;
+  --body-c: #b5abc6;
+  --faint: #9c91b0;
+  --accent: #826bff;
+  --accent-strong: #a594ff;
+  --accent-soft: #826bff;
+  --accent-glow: rgba(130, 107, 255, 0.45);
+  --gold-ink: #e3bd6a;
+  --hairline: rgba(255, 255, 255, 0.1);
+  --hairline-strong: rgba(255, 255, 255, 0.22);
+  --raised: #171226;
+  --raised-soft: #141020;
+  --wash: rgba(255, 255, 255, 0.06);
+  --wash-strong: rgba(255, 255, 255, 0.1);
+  --field: #171226;
+  --overlay: rgba(6, 4, 12, 0.62);
+  --ok: #7fd07a;
+  --ok-line: rgba(120, 200, 114, 0.4);
+  --ok-wash: rgba(120, 200, 114, 0.12);
+  --danger: #ff9c93;
+
+  color-scheme: dark;
+}
+
+/*
+ * Inline placement (`NavPlacement`, the detail pages): the bar joins the page
+ * flow and scrolls away, so the detail pages' own sticky elements keep
+ * sticking at the scrollport top. `relative`, not `static`, because the
+ * dropdown panels and the scrolled shadow inside the Nav are positioned
+ * against `.nav` as their containing block. The landing's `top/left/right: 0`
+ * are inert offsets on a relative box. No spacer — an in-flow bar pays for
+ * its own height.
+ */
+.inFlow header {
+  position: relative;
+}
+
+/*
+ * Overlay placement in the shell (the landing): fixed with no spacer, because the page's hero
+ * pads itself for the bar. The page asks for it in its own markup (`data-nav-overlay` on its
+ * root), not through the path: `NavPlacement`'s inline fallback can show before the path is
+ * read, and with this rule that fallback is already the overlay, so nothing moves.
+ */
+:global(body:has([data-nav-overlay])) .inFlow header {
+  position: fixed;
+}
+
+/*
+ * Fixed placement (`NavPlacement`, the index and content pages, and the
+ * persona pages' overlay, which has no spacer): `.nav` is position: fixed and contributes
+ * nothing to the flow, so the spacer keeps the bar off the top of the page's own hero, and the bar's
+ * height is handed to the page content that follows it as --nav-h (the
+ * browse toolbars' sticky top has to clear the bar). The `~ *` carries it to
+ * the bar's siblings (the persona pages). In the app shell the bar sits alone
+ * in its own `display: contents` wrapper, so the second selector hands it to
+ * that wrapper's siblings (the content column), and only signed out: signed
+ * in, the wrapper is hidden and `--nav-h` stays unset (no bar to clear).
+ */
+.bridge[data-nav="fixed"] ~ *,
+:global(html:not([data-auth="in"])) :has(> .bridge[data-nav="fixed"]) ~ * {
+  --nav-h: 76px;
+}
+
+@media (max-width: 900px) {
+  .bridge[data-nav="fixed"] ~ *,
+  :global(html:not([data-auth="in"])) :has(> .bridge[data-nav="fixed"]) ~ * {
+    --nav-h: 64px;
+  }
+}
+
+.spacer {
+  height: 76px;
+  background: var(--paper);
+}
+
+@media (max-width: 900px) {
+  .spacer {
+    height: 64px;
+  }
+}
+
+.microLabel {
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+/* ── Buttons ──────────────────────────────────────────────────────── */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 12px;
+  padding: 12px 18px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition-property: transform, background-color, box-shadow, color;
+  transition-duration: 0.18s;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+.btnPrimary {
+  composes: btn;
+  /* The app's own primary-button gleam (the gold sweep on hover), pulled from
+     styles/global.css rather than restated here — global.css is loaded app-wide
+     by _app.tsx, so this page gets the real thing and cannot drift from it.
+     Composing it HERE means every primary button on the page inherits it, this
+     one included, with nothing to remember at the call sites. */
+  composes: gradient-btn from global;
+  background: rgba(130, 107, 255, 0.91);
+  color: #fff;
+  box-shadow: 0 0 8px 0 var(--accent-glow);
+}
+
+.btnPrimary:hover {
+  background: rgba(109, 40, 217, 0.96);
+  box-shadow: 0 0 14px 0 var(--accent-glow);
+}
+
+.btnSecondary {
+  composes: btn;
+  background: var(--btn2);
+  color: var(--ink);
+}
+
+.btnSecondary:hover {
+  background: #e9e0d2;
+}
+
+/* ── Nav ──────────────────────────────────────────────────────────── */
+
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  background: var(--paper);
+  transition: box-shadow 0.25s ease;
+}
+
+.navScrolled {
+  box-shadow: 0 1px 0 0 var(--hairline);
+}
+
+.navInner {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  height: 76px;
+  max-width: 1512px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+.navLeft {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.navRight {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.navLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink);
+  transition-property: background-color, color;
+  transition-duration: 0.15s;
+}
+
+.navLink:hover,
+.navLinkOpen {
+  background: var(--wash);
+}
+
+.navChevron {
+  transition: transform 0.2s cubic-bezier(0.2, 0, 0, 1);
+  color: var(--faint);
+}
+
+.navChevronUp {
+  transform: rotate(180deg);
+}
+
+.wordmark {
+  font-family: var(--serif);
+  font-weight: 350;
+  font-size: 23px;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+}
+
+.dropdown {
+  position: absolute;
+  top: 64px;
+  transform-origin: top center;
+  animation: dropIn 0.22s cubic-bezier(0.2, 0, 0, 1) both;
+  background: var(--raised);
+  border-radius: 16px;
+  box-shadow:
+    0 0 1px 0 rgba(52, 34, 73, 0.2),
+    0 12px 32px -8px rgba(37, 22, 51, 0.12);
+  padding: 10px;
+  display: grid;
+  gap: 2px;
+  min-width: 290px;
+  z-index: 60;
+}
+
+.dropdownTwoCol {
+  grid-template-columns: 1fr 1fr;
+  min-width: 560px;
+}
+
+.dropdownItem {
+  display: block;
+  padding: 12px 14px;
+  border-radius: 12px;
+  transition: background-color 0.15s;
+}
+
+.dropdownItem:hover {
+  background: var(--wash);
+}
+
+.dropdownItemTitle {
+  font-size: 15px;
+  font-weight: 550;
+  color: var(--ink);
+  line-height: 1.35;
+}
+
+.dropdownItemDesc {
+  font-size: 14px;
+  color: var(--faint);
+  line-height: 1.4;
+  margin-top: 1px;
+}
+
+/* Mobile nav */
+/* Quiet icon button in the nav rail. Deliberately NOT a .navLink: those are
+   hidden at the mobile breakpoint, and search has to survive it (below md it is the
+   tab bar's instead, MobileTabBar). */
+.navSearch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  color: var(--ink);
+  flex: none;
+  transition: background-color 0.18s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.navSearch:hover {
+  background: var(--wash);
+}
+
+.navBurger {
+  display: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  align-items: center;
+  justify-content: center;
+}
+
+.mobileSheet {
+  position: fixed;
+  inset: 76px 0 0 0;
+  background: var(--paper);
+  z-index: 49;
+  padding: 12px 20px 40px;
+  overflow-y: auto;
+  animation: sheetIn 0.26s cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@keyframes dropIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes sheetIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mobileGroupLabel {
+  composes: microLabel;
+  display: block;
+  margin: 22px 0 6px 14px;
+}
+
+@media (max-width: 900px) {
+  /* Mobile nav: burger + wordmark on the left, one compact CTA right. The
+     text links live in the sheet. */
+  .navInner {
+    grid-template-columns: auto auto 1fr;
+    height: 64px;
+    padding: 0 12px 0 8px;
+  }
+
+  .navLeft {
+    display: none;
+  }
+
+  .navRight .navLink {
+    display: none;
+  }
+
+  .navRight .btnSecondary {
+    padding: 10px 14px;
+    font-size: 14px;
+  }
+
+  .navInner > .wordmark {
+    justify-self: start;
+    font-size: 21px;
+  }
+
+  .navBurger {
+    display: inline-flex;
+  }
+
+  .mobileSheet {
+    inset: 64px 0 0 0;
+  }
+}
+
+/* A phone: search is the tab bar's (MobileTabBar), so the bar keeps only Sign in on the right. */
+@media (max-width: 767.98px) {
+  .navSearch {
+    display: none;
+  }
+}
+
+/* A phone on a page whose section nav sits at the bottom: the back arrow (TopBackButton) takes a column first. */
+@media (max-width: 767.98px) {
+  :global(html:has([data-section-nav]:not([style*="display: none"] *))) .navInner {
+    grid-template-columns: auto auto auto 1fr;
+  }
+}
+
+/* ── Nav CTA fold behaviour ────────────────────────────────────────── */
+
+/* Viewport-tall strip at the document top; its exit marks "below the fold". */
+.foldSentinel {
+  position: absolute;
+  top: 0;
+  width: 1px;
+  height: 100vh;
+  height: 100dvh;
+  pointer-events: none;
+}
+
+/* Always on the nav CTA, so lighting up AND settling back both ease. */
+.navCta {
+  transition:
+    background-color 0.35s cubic-bezier(0.2, 0, 0, 1),
+    color 0.35s cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Below the fold the quiet pill becomes the accent: the page's ask stays on
+   screen after the hero's own buttons have scrolled away. */
+.navCtaLit {
+  background: var(--accent);
+  color: #fff;
+}
+
+.navCtaLit:hover {
+  background: var(--accent-strong);
+  color: #fff;
+}
+
+/* ── Dark tone: the rules a token could not carry ───────────────────── */
+
+/* The dropdown's edge is light-on-light shadow; on a dark surface it vanishes
+   (the landing's own dark rule, verbatim). */
+.bridgeDark .dropdown {
+  box-shadow:
+    0 0 0 1px var(--hairline),
+    0 18px 40px -12px rgba(0, 0, 0, 0.66);
+}
+
+.bridgeDark .btnSecondary:hover {
+  background: #2b2340;
+}
+
+/* Declared after the secondary hover it shares a specificity with, so a lit
+   Sign in stays violet under the pointer; the light hover (--accent-strong) is
+   a text ink in the dark set, too pale under white. The persona pages' own
+   primary hover. */
+.bridgeDark .navCtaLit:hover {
+  background: #8f7aff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dropdown,
+  .mobileSheet {
+    animation: none;
+  }
+}

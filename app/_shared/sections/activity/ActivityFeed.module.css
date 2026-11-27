@@ -1,0 +1,213 @@
+/*
+ * The ticker chip, as short module classes instead of inline utility strings.
+ *
+ * WHY: a server-rendered list pays for its markup twice (in the HTML and again
+ * in the RSC payload) and the ticker repeats one chip, plus its hover card,
+ * 20-40 times. The declarations are the exact utilities of
+ * `components/v3/V3ActivityFeed.tsx`. Two things are written by hand because a
+ * CSS module hashes class names: the chip's `group-hover` interplay (as
+ * `.chip:hover` rules) and dark mode (as `:global(.dark)` ancestors instead of
+ * `dark:` variants).
+ */
+
+.chip {
+  @apply relative flex items-center gap-2 pl-2 pr-3 py-1.5 rounded-full bg-white shadow-sm border border-gray-200 flex-shrink-0 transition-all duration-200 hover:bg-gray-100 hover:border-gray-300;
+}
+:global(.dark) .chip {
+  @apply backdrop-blur-sm shadow-none bg-dld-white/[0.04] border-dld-white/10;
+}
+:global(.dark) .chip:hover {
+  @apply bg-dld-white/[0.08] border-dld-white/20;
+}
+
+.avatarWrap {
+  @apply relative flex-shrink-0;
+}
+
+.badge {
+  @apply absolute -bottom-0.5 -right-1 w-3.5 h-3.5 rounded-full flex items-center justify-center ring-[1.5px] ring-white;
+}
+:global(.dark) .badge {
+  @apply ring-[#0e0b16];
+}
+
+.badgeIcon {
+  @apply w-2 h-2 text-white;
+}
+
+.text {
+  @apply text-[11px] text-gray-500 whitespace-nowrap;
+}
+:global(.dark) .text {
+  @apply text-gray-400;
+}
+
+.actor {
+  @apply font-medium text-gray-800;
+}
+:global(.dark) .actor {
+  @apply text-gray-200;
+}
+
+.target {
+  @apply text-gray-700;
+}
+:global(.dark) .target {
+  @apply text-gray-300;
+}
+
+.boosted {
+  @apply inline-flex shrink-0 items-center rounded-full bg-[#E3EEF7] px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-[#215D86];
+}
+:global(.dark) .boosted {
+  @apply bg-[rgba(56,189,248,0.14)] text-[#8FCDF0];
+}
+
+.timeWrap {
+  @apply relative flex-shrink-0 flex items-center;
+}
+
+.time {
+  @apply text-[10px] text-gray-400 whitespace-nowrap transition-opacity opacity-100;
+}
+:global(.dark) .time {
+  @apply text-gray-600;
+}
+
+.share {
+  @apply absolute inset-0 flex items-center justify-center text-gray-500 hover:text-dld-violet transition-opacity opacity-0 pointer-events-none;
+}
+:global(.dark) .share {
+  @apply text-gray-400;
+}
+:global(.dark) .share:hover {
+  @apply text-dld-violet;
+}
+
+.chip:hover .timeHides,
+.chipLive:hover .timeHides {
+  opacity: 0;
+}
+.chip:hover .share,
+.chipLive:hover .share {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* The live band's chip (`tone="live"`): the original's live classes, on the band's own card. */
+
+.chipLive {
+  @apply relative flex h-10 items-center gap-2.5 pl-1.5 pr-3.5 rounded-full bg-gray-100 border border-gray-200 flex-shrink-0 transition-colors duration-200 hover:bg-gray-200/70 hover:border-gray-300;
+}
+:global(.dark) .chipLive {
+  @apply bg-white/[0.06] border-white/[0.09];
+}
+:global(.dark) .chipLive:hover {
+  @apply bg-white/[0.12] border-white/25;
+}
+
+.badgeLive {
+  @apply absolute -bottom-0.5 -right-1 w-3.5 h-3.5 rounded-full flex items-center justify-center ring-[1.5px] ring-gray-100;
+}
+:global(.dark) .badgeLive {
+  @apply ring-gray-900;
+}
+
+.textLive {
+  @apply text-[13px] text-gray-600 whitespace-nowrap;
+}
+:global(.dark) .textLive {
+  @apply text-white/55;
+}
+
+.actorLive {
+  @apply font-semibold text-gray-900;
+}
+:global(.dark) .actorLive {
+  @apply text-white;
+}
+
+.targetLive {
+  @apply font-semibold text-dld-goldInk;
+}
+
+.timeLive {
+  @apply text-[11px] text-gray-500 tabular-nums whitespace-nowrap transition-opacity opacity-100;
+}
+:global(.dark) .timeLive {
+  @apply text-white/40;
+}
+
+/* The hover card */
+
+.popover {
+  @apply pointer-events-none absolute z-50 bottom-full mb-2 left-1/2 -translate-x-1/2 hidden;
+}
+.chip:hover .popover,
+.chipLive:hover .popover {
+  display: block;
+}
+
+.card {
+  @apply w-72 bg-white p-3.5 rounded-xl shadow-2xl border border-gray-200;
+}
+:global(.dark) .card {
+  @apply backdrop-blur-md shadow-none bg-dld-white/[0.05] border-dld-white/10;
+}
+
+.cardLive {
+  @apply w-72 bg-white p-3.5 rounded-xl shadow-[0_24px_60px_-20px_rgba(26,20,40,0.35)] border border-gray-200;
+}
+:global(.dark) .cardLive {
+  @apply bg-[#17122a] shadow-[0_24px_60px_-20px_rgba(0,0,0,0.8)] border-white/10;
+}
+
+.cardBadge {
+  @apply absolute -bottom-0.5 -right-1 w-3.5 h-3.5 rounded-full flex items-center justify-center ring-[1.5px] ring-white;
+}
+:global(.dark) .cardBadge {
+  @apply ring-gray-900;
+}
+
+.cardName {
+  @apply text-sm font-semibold text-gray-900 truncate block;
+}
+:global(.dark) .cardName {
+  @apply text-white;
+}
+
+.cardVerb {
+  @apply text-[11px] text-gray-500;
+}
+
+.cardTime {
+  @apply text-[10px] text-gray-400 flex-shrink-0;
+}
+:global(.dark) .cardTime {
+  @apply text-gray-600;
+}
+
+.moneyBoost {
+  @apply inline-flex items-center rounded-full border border-[rgba(2,132,199,0.28)] bg-[#E3EEF7] px-2 py-0.5 text-[11px] font-semibold tabular-nums text-[#215D86];
+}
+:global(.dark) .moneyBoost {
+  @apply border-[rgba(56,189,248,0.3)] bg-[rgba(56,189,248,0.14)] text-[#8FCDF0];
+}
+
+.moneyPledge {
+  @apply inline-flex items-center rounded-full border border-[rgba(148,120,69,0.4)] bg-gradient-to-r from-dld-gold1/20 via-dld-gold2/20 to-dld-gold3/20 px-2 py-0.5 text-[11px] font-semibold tabular-nums text-dld-goldInk;
+}
+
+.detail {
+  @apply pt-2 border-t border-gray-100;
+}
+:global(.dark) .detail {
+  @apply border-dld-white/5;
+}
+
+.detailText {
+  @apply text-xs leading-relaxed text-gray-700;
+}
+:global(.dark) .detailText {
+  @apply text-gray-300;
+}

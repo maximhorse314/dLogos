@@ -1,0 +1,84 @@
+<!-- @screen name="Episodes — booked by the crowd" -->
+<style>
+  .eo-wrap { max-width: 1040px; margin: 0 auto; padding: 36px 24px 90px; }
+  .loop-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .loop-strip .ls { padding: 14px 16px; }
+  .loop-strip .ls .n { font-family: var(--dld-font-display); font-weight: 700; font-size: 11px; letter-spacing: .1em; color: var(--dld-text-mute); margin-bottom: 6px; }
+  .ep-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(400px, 1fr)); gap: 18px; }
+  .ep-card { padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+  section.blk { margin-bottom: 32px; }
+  html.mobile .loop-strip { grid-template-columns: 1fr 1fr; }
+  html.mobile .ep-grid { grid-template-columns: 1fr; }
+  html.mobile .eo-wrap { padding: 22px 16px 100px; }
+  body { padding-bottom: 60px; }
+</style>
+
+<div class="app-shell">
+  <div id="rail"></div>
+  <div class="main-col">
+    <div id="top"></div>
+    <div class="eo-wrap">
+      <div class="row" style="justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;margin-bottom:20px">
+        <div>
+          <div class="eyebrow" style="margin-bottom:8px">Episodes</div>
+          <h1 class="type-h3">Booked by the crowd.<br>Receipts included.</h1>
+        </div>
+        <div class="tabs" id="tabs"><button class="tab active" data-p="all">All shows</button></div>
+      </div>
+
+      <section class="blk">
+        <div class="loop-strip">
+          <div class="card card-paper ls"><div class="n">01 · ROOM</div><div class="type-bodyS" style="color:var(--dld-text-soft)">Fans open a campaign and sign in public</div></div>
+          <div class="card card-paper ls"><div class="n">02 · CAPITAL</div><div class="type-bodyS" style="color:var(--dld-text-soft)">Conditional pledges stack up — no airing, no charge</div></div>
+          <div class="card card-paper ls"><div class="n">03 · BOOKED</div><div class="type-bodyS" style="color:var(--dld-text-soft)">The host sees demand + capital and says yes</div></div>
+          <div class="card card-paper ls"><div class="n">04 · RELEASED</div><div class="type-bodyS" style="color:var(--dld-text-soft)">Episode airs, capital releases, causes get their slice</div></div>
+        </div>
+      </section>
+
+      <section class="blk"><div class="ep-grid" id="grid"></div></section>
+    </div>
+  </div>
+</div>
+
+<script>
+  const { C, DB, fmtN, fmtUsd, icon, railNav, topNav, chiron, podMark, podShort, showToast } = window.LIB;
+  document.getElementById("rail").outerHTML = railNav("shows");
+  document.getElementById("top").outerHTML = topNav({});
+
+  const pods = [...new Set(C.episodes.map(e => e.podcast))];
+  document.getElementById("tabs").innerHTML = `<button class="tab active" data-p="all">All shows</button>` +
+    pods.map(id => `<button class="tab" data-p="${id}">${podShort(DB.podcasts[id])}</button>`).join("");
+
+  function paint(pid) {
+    const eps = C.episodes.filter(e => pid === "all" || e.podcast === pid);
+    document.getElementById("grid").innerHTML = eps.map(e => {
+      const p = DB.podcasts[e.podcast];
+      return `<div class="card card-hover ep-card">
+        <div class="row gap12">
+          ${podMark(podShort(p), 48, 12)}
+          <div style="flex:1;min-width:0">
+            <div style="font-family:var(--dld-font-display);font-weight:600;font-size:15.5px;line-height:1.3">${e.title}</div>
+            <div class="type-captionS" style="color:var(--dld-text-mute);margin-top:3px">${p.name} · ${e.durationMin} min · aired ${e.publishedAt}</div>
+          </div>
+          <span class="badge badge-gold" style="height:22px;font-size:10px">★ ${e.rating}</span>
+        </div>
+        <div class="row gap6 wrap">${e.aiTakeaways.slice(0, 2).map(t => `<span class="badge badge-news" style="height:22px;font-size:10.5px">${t}</span>`).join("")}</div>
+        <div class="capital-row">
+          <span class="cap teal"><strong>${fmtN(e.fromCampaign.votes)}</strong> votes booked it</span>
+          <span class="cap gold"><strong>${fmtUsd(e.fromCampaign.pledgedUsd)}</strong> released</span>
+          <span class="cap clay"><strong>${e.fromCampaign.daysToBook}d</strong> to book</span>
+        </div>
+        <div class="row" style="justify-content:space-between">
+          <span class="type-captionS" style="color:var(--dld-text-mute)">${fmtN(e.momentsShared)} moments shared by the room</span>
+          <button class="btn btn-sm btn-dark"><span class="lbl">Open episode →</span></button>
+        </div>
+      </div>`;
+    }).join("");
+  }
+  paint("all");
+  document.addEventListener("click", (e) => {
+    const t = e.target.closest(".tab");
+    if (t) { document.querySelectorAll(".tab").forEach(x => x.classList.remove("active")); t.classList.add("active"); paint(t.dataset.p); }
+  });
+  document.body.insertAdjacentHTML("beforeend", chiron());
+</script>

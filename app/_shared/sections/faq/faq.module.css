@@ -1,0 +1,185 @@
+/*
+ * The FAQ block (`FaqSection`): the landing's `#faq` and `/faq`. Exactly the rules it renders
+ * with, moved out of app/(app)/(home)/_components/landing/landing.module.css so `/faq` never
+ * loads the landing's stylesheet:
+ *
+ *   - the FAQ block (`.faq*`), moved verbatim (the landing no longer has it);
+ *   - byte-for-byte copies of the landing's `.section`, `.container`, `.sectionHead`,
+ *     `.sectionIntro` / `.sectionIntroIn` (first child only: the intro holds one heading), its
+ *     reduced-motion entry, and `.bodyText` (what `.faqAnswer` composes). The landing's other
+ *     sections still use those, so they stay there too: if they move, move these with them.
+ *
+ * TOKENS ONLY. Every colour and face is a var() whose NAME the host declares: the landing's
+ * `.root` on `/`, app/(app)/faq/faq.module.css `.root` on `/faq`.
+ */
+
+.section {
+  padding: 110px 0 0;
+}
+
+.container {
+  max-width: 1376px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.sectionIntro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 26px;
+  margin-bottom: 64px;
+}
+
+.sectionIntro > * {
+  opacity: 0;
+  transform: translateY(16px);
+  transition-property: opacity, transform;
+  transition-duration: 0.75s;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.sectionIntroIn > *:nth-child(1) {
+  opacity: 1;
+  transform: none;
+}
+
+.sectionHead {
+  font-family: var(--serif);
+  font-weight: 450;
+  font-size: clamp(30px, 3.4vw, 40px);
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-wrap: balance;
+  margin: 0;
+}
+
+.bodyText {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--body-c);
+  text-wrap: pretty;
+}
+
+.faqList {
+  max-width: 800px;
+  margin: 28px auto 0;
+  border-top: 1px solid var(--hairline);
+}
+
+.faqItem {
+  border-bottom: 1px solid var(--hairline);
+}
+
+.faqQuestion {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+  padding: 26px 4px;
+  text-align: left;
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(19px, 2vw, 23px);
+  letter-spacing: -0.015em;
+  line-height: 1.35;
+  color: var(--ink);
+  transition: color 0.18s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.faqQuestion:hover {
+  color: var(--accent);
+}
+
+/* A native <summary>: no disclosure triangle, a pointer like the button it replaced. */
+.faqQuestion {
+  cursor: pointer;
+  list-style: none;
+}
+
+.faqQuestion::-webkit-details-marker {
+  display: none;
+}
+
+/* The glyph is two bars in a fixed box: the vertical one rotates flat, so a
+   plus becomes a minus with no glyph swap and no font dependency. */
+.faqGlyph {
+  position: relative;
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+}
+
+.faqGlyphBar {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 18px;
+  height: 1.5px;
+  border-radius: 2px;
+  background: var(--ink-muted);
+  transform: translateY(-50%);
+  transition: transform 0.26s cubic-bezier(0.2, 0, 0, 1), background 0.18s linear;
+}
+
+.faqGlyphBarV {
+  transform: translateY(-50%) rotate(90deg);
+}
+
+.faqItem[open] .faqGlyphBar {
+  background: var(--accent);
+}
+
+/* Rotating to 180deg rather than 90deg means the bar turns a half circle on
+   the way to flat, which reads as a deliberate close instead of a snap. */
+.faqItem[open] .faqGlyphBarV {
+  transform: translateY(-50%) rotate(180deg);
+}
+
+.faqPanel {
+  padding: 0 4px 26px;
+  max-width: 680px;
+}
+
+.faqAnswer {
+  composes: bodyText;
+  font-size: 16px;
+}
+
+.faqAnswer + .faqAnswer {
+  margin-top: 14px;
+}
+
+@media (max-width: 720px) {
+  .section {
+    padding: 72px 0 0;
+  }
+
+  .container {
+    padding: 0 20px;
+  }
+
+  .sectionIntro {
+    margin-bottom: 40px;
+  }
+
+  .faqQuestion {
+    padding: 22px 2px;
+    gap: 16px;
+  }
+
+  .faqPanel {
+    padding: 0 2px 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sectionIntro > * {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

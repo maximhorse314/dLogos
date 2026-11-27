@@ -1,0 +1,74 @@
+name: ops-runner CI
+
+# Typecheck + tests + a boot smoke for the ops-runner service, in the DROPLET'S LAYOUT first:
+# ops-runner runs the app's code (`@/services/**`, `@/db/**`, ...) with ONLY its own dependencies
+# (the repo root's node_modules is a link to ops-runner/node_modules; the Next app is never installed
+# on the droplet, deploy.md). So the tests and the boot run with nothing else installed, and a
+# service that starts needing a package ops-runner does not declare fails here
+# (src/__tests__/ownDependencies.test.ts checks the import graph; the boot proves it loads).
+# The type check runs last, after the root install: it reads the app's own type packages.
+#
+# Runs on PRs into `main` only (develop -> main releases and hotfixes), with no `paths:` filter:
+# ops-runner runs most non-UI code (services, db, lib, utils, constants, schemas, mocks/demo), so a
+# change almost anywhere outside the UI can break it. Feature PRs into `develop` are checked locally
+# instead, by the Claude Code Stop hook (.claude/hooks/ops-runner-check.mjs). Jest is transpile-only
+# (tsconfig.jest.json), so the suite takes about a minute. See CI.md.
+on:
+  workflow_dispatch:
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            ops-runner/package-lock.json
+
+      - name: Install ops-runner deps
+        working-directory: ops-runner
+        run: npm ci
+
+      # The droplet's layout (deploy.sh step 3): the repo root resolves packages from ops-runner's.
+      - name: Link root node_modules to ops-runner's
+        run: ln -sfn ops-runner/node_modules node_modules
+
+      - name: Test (jest + PGlite, ops-runner's deps only)
+        working-directory: ops-runner
+        run: npm test && npm run test:pglite
+        env:
+          # Headroom above Node's ~2 GB default old-space. Bounded memory is handled by
+          # maxWorkers + workerIdleMemoryLimit in ops-runner/jest.config.js; this is the margin.
+          NODE_OPTIONS: --max-old-space-size=4096
+
+      # Boots the server exactly as PM2 does (cwd = repo root, ops-runner's tsx, its tsconfig) on
+      # the demo database (PGlite) and checks /health: the whole import graph loads with ops-runner's
+      # dependencies alone.
+      - name: Boot smoke (ops-runner's deps only)
+        run: |
+          DEMO_MODE=1 WORKER_API_KEY=ci PORT=8099 ops-runner/node_modules/.bin/tsx --tsconfig ops-runner/tsconfig.json ops-runner/src/main.ts > boot.log 2>&1 &
+          pid=$!
+          for i in $(seq 1 60); do
+            if curl -fsS http://localhost:8099/health; then echo; kill $pid; exit 0; fi
+            sleep 2
+          done
+          cat boot.log
+          exit 1
+
+      - name: Install app deps (for the type check)
+        run: rm node_modules && npm ci
+
+      - name: Typecheck
+        working-directory: ops-runner
+        # It type-checks the app's services and db with ops-runner: past Node's default heap (it ran out at 2 GB).
+        env:
+          NODE_OPTIONS: --max-old-space-size=6144
+        run: npm run typecheck

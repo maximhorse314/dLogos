@@ -1,0 +1,67 @@
+<!-- @dsCard group="Surfaces" name="Campaign Room Card" subtitle="The flagship composition — identity, capital signal, momentum, live pulse" width="880" height="620" -->
+<div class="demo-block">
+  <p class="demo-note">Room card — every element of the system in one surface (hover it)</p>
+  <div class="card card-hover" style="max-width:520px;padding:20px">
+    <div class="row gap12" style="align-items:flex-start">
+      <div class="gold-ring" style="width:54px;height:54px"><div class="ring-in"><div class="ring-fallback" style="font-size:18px">RH</div></div></div>
+      <div style="flex:1;min-width:0">
+        <div class="row gap8">
+          <span style="font-family:var(--dld-font-display);font-weight:600;font-size:17px">Richard Heart</span>
+          <span class="node-chip node-speaker">Speaker</span>
+        </div>
+        <div class="row gap6" style="margin-top:3px;font-size:13px;color:var(--dld-text-mute)">
+          on
+          <span class="row gap6" style="font-family:var(--dld-font-display);font-weight:600;color:var(--dld-text-soft)">
+            <span class="pod-border" style="width:20px;height:20px;border-radius:6px;padding:1.5px"><span class="pod-in" style="border-radius:4px;padding:1px;display:block"><span class="pod-fallback" style="border-radius:3px;font-size:6px">JRE</span></span></span>
+            The Joe Rogan Experience
+          </span>
+        </div>
+      </div>
+      <span class="heat"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg> +42/hr</span>
+    </div>
+
+    <div class="pledge-meter" style="margin:18px 0 14px">
+      <div class="pm-row">
+        <span class="pm-label">Signatures</span>
+        <span class="pm-value tnum">1,179 <span class="goal">/ 1,500</span></span>
+      </div>
+      <div class="bar pulse-bar"><div class="fill" style="width:79%"></div></div>
+      <div class="pm-row">
+        <span class="pm-label">Capital on the table</span>
+        <span class="pm-value tnum" style="color:#946c12">$24,900 <span class="goal">$6.5k boosted</span></span>
+      </div>
+      <div class="bar"><div class="fill gold" style="width:62%"></div></div>
+    </div>
+
+    <div class="row" style="justify-content:space-between;margin-bottom:14px">
+      <div class="capital-row">
+        <span class="cap teal"><strong>1,179</strong> voters</span>
+        <span class="cap gold"><strong>$24.9k</strong> pledged</span>
+        <span class="cap clay"><strong>2</strong> orgs backing</span>
+      </div>
+      <svg class="spark" width="84" height="26" viewBox="0 0 84 26"><path d="M0 24 L7.6 22.9 L15.3 21.7 L22.9 20.6 L30.5 18.3 L38.2 15.4 L45.8 13.1 L53.5 8.6 L61.1 4.3 L68.7 2 L76.4 2.9 L84 2 L84 26 L0 26 Z" fill="rgba(20,184,166,.12)" stroke="none"/><path d="M0 24 L7.6 22.9 L15.3 21.7 L22.9 20.6 L30.5 18.3 L38.2 15.4 L45.8 13.1 L53.5 8.6 L61.1 4.3 L68.7 2 L76.4 2.9 L84 2" fill="none" stroke="#14B8A6" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="84" cy="2" r="2.4" fill="#14B8A6"/></svg>
+    </div>
+
+    <div class="pulse-line" style="margin-bottom:16px"><span class="live-dot"></span><span id="pulse-msg">Jake M. pledged $500 — charged only if it airs</span></div>
+
+    <div class="row gap10">
+      <button class="btn btn-md btn-primary" style="flex:1"><span class="gleam"></span><span class="lbl">Add your signature</span></button>
+      <button class="btn btn-md btn-gold"><span class="gleam"></span><span class="lbl">Boost</span></button>
+      <button class="btn btn-md btn-ghost"><span class="lbl"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg></span></button>
+    </div>
+  </div>
+</div>
+<script>
+  const msgs = [
+    "Jake M. pledged $500 — charged only if it airs",
+    "Sound Money Collective boosted $2,500",
+    "r/JoeRogan thread hit 340 upvotes",
+    "Priya R. and 11 others signed in the last hour"
+  ];
+  let mi = 0;
+  setInterval(() => {
+    mi = (mi + 1) % msgs.length;
+    const el = document.getElementById("pulse-msg");
+    if (el) el.textContent = msgs[mi];
+  }, 2600);
+</script>

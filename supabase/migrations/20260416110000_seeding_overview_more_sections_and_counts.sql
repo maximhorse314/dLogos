@@ -1,0 +1,401 @@
+-- Extend get_admin_seeding_overview:
+--
+-- Podcasts — add 4 new section flags: description, featured_episode,
+--   latest_episode, hosts. Keep categories/social_links/similar_pods/clips/
+--   deep_dives. Total podcast sections now = 9. (Frontend will relabel
+--   "clips" → "Community Highlights".)
+-- Podcasts — emit nominations_count alongside the row for display.
+-- Nominations — add what_people_are_saying flag (has topic_comments under a
+--   topic titled "What People Are Saying" for that nomination). Keep generic
+--   comments flag too. Total nomination sections = 6.
+-- Speakers — unchanged (2 sections).
+
+BEGIN;
+
+DROP FUNCTION IF EXISTS public.get_admin_seeding_overview(TEXT, TEXT, INT, INT, TEXT);
+
+CREATE OR REPLACE FUNCTION public.get_admin_seeding_overview(
+  p_type   TEXT DEFAULT 'all',
+  p_search TEXT DEFAULT NULL,
+  p_limit  INT  DEFAULT 50,
+  p_offset INT  DEFAULT 0,
+  p_sort   TEXT DEFAULT 'recency_desc'
+)
+RETURNS TABLE (
+  page_id            UUID,
+  page_type          TEXT,
+  name               TEXT,
+  subtitle           TEXT,
+  image_url          TEXT,
+  href               TEXT,
+  section_flags      JSONB,
+  sections_seeded    INT,
+  sections_total     INT,
+  last_seeded_at     TIMESTAMPTZ,
+  nominations_count  INT,
+  total_count        BIGINT
+)
+LANGUAGE plpgsql
+STABLE
+SECURITY DEFINER
+SET search_path = public
+AS $$
+#variable_conflict use_column
+DECLARE
+  v_search TEXT := CASE
+    WHEN p_search IS NULL OR LENGTH(TRIM(p_search)) = 0 THEN NULL
+    ELSE '%' || LOWER(TRIM(p_search)) || '%'
+  END;
+  v_type TEXT := LOWER(COALESCE(p_type, 'all'));
+  v_sort TEXT := CASE
+    WHEN LOWER(COALESCE(p_sort, '')) IN ('recency_desc', 'recency_asc', 'seeded_desc', 'seeded_asc')
+      THEN LOWER(p_sort)
+    ELSE 'recency_desc'
+  END;
+BEGIN
+  RETURN QUERY
+  WITH
+  -- ========== PODCAST PAGES ==========
+  -- Podcasts with >1 nomination are the tracked universe. We keep the count
+  -- so the FE can show "N noms" on each podcast row.
+  tracked_podcast_ids AS (
+    SELECT ns.podcast_id, COUNT(*)::INT AS nominations_count
+    FROM public.nomination_signatures ns
+    WHERE ns.podcast_id IS NOT NULL
+    GROUP BY ns.podcast_id
+    HAVING COUNT(*) > 1
+  ),
+  podcast_clip_ts AS (
+    SELECT m.podcast_id, MAX(m.created_at) AS max_created_at
+    FROM public.podcast_embedded_media m
+    WHERE m.show_on_podcast = TRUE AND m.asset_type = 'media' AND m.podcast_id IS NOT NULL
+    GROUP BY m.podcast_id
+  ),
+  podcast_link_ts AS (
+    SELECT m.podcast_id, MAX(m.created_at) AS max_created_at
+    FROM public.podcast_embedded_media m
+    WHERE m.show_on_podcast = TRUE AND m.asset_type = 'link' AND m.podcast_id IS NOT NULL
+    GROUP BY m.podcast_id
+  ),
+  podcast_rows AS (
+    SELECT
+      p.id AS page_id,
+      'podcast'::TEXT AS page_type,
+      p.name AS name,
+      COALESCE(p.slug, '')::TEXT AS subtitle,
+      p.image_url AS image_url,
+      ('/podcasts/' || p.slug)::TEXT AS href,
+      tpi.nominations_count AS nominations_count,
+      -- Nine podcast flags:
+      (p.description IS NOT NULL AND LENGTH(TRIM(p.description)) > 0) AS f_description,
+      (COALESCE(array_length(p.categories, 1), 0) > 0) AS f_categories,
+      (
+        (p.host_x_handle IS NOT NULL AND LENGTH(TRIM(p.host_x_handle)) > 0)
+        OR COALESCE(jsonb_array_length(p.page_config->'additional_hosts'), 0) > 0
+      ) AS f_hosts,
+      (COALESCE(jsonb_array_length(p.social_links), 0) > 0) AS f_social_links,
+      (COALESCE(jsonb_array_length(p.page_config->'similar_pods'), 0) > 0) AS f_similar_pods,
+      (COALESCE(jsonb_array_length(p.page_config->'featured_episode_guids'), 0) > 0) AS f_featured_episode,
+      (p.newest_episode_pub_at IS NOT NULL) AS f_latest_episode,
+      (pct.max_created_at IS NOT NULL) AS f_clips,
+      (plt.max_created_at IS NOT NULL) AS f_deep_dives,
+      p.updated_at AS parent_updated_at,
+      pct.max_created_at AS clips_ts,
+      plt.max_created_at AS links_ts
+    FROM public.podcasts p
+    JOIN tracked_podcast_ids tpi ON tpi.podcast_id = p.id
+    LEFT JOIN podcast_clip_ts pct ON pct.podcast_id = p.id
+    LEFT JOIN podcast_link_ts plt ON plt.podcast_id = p.id
+  ),
+  podcast_shaped AS (
+    SELECT
+      pr.page_id,
+      pr.page_type,
+      pr.name,
+      pr.subtitle,
+      pr.image_url,
+      pr.href,
+      pr.nominations_count,
+      jsonb_build_object(
+        'description',       pr.f_description,
+        'categories',        pr.f_categories,
+        'hosts',             pr.f_hosts,
+        'social_links',      pr.f_social_links,
+        'similar_pods',      pr.f_similar_pods,
+        'featured_episode',  pr.f_featured_episode,
+        'latest_episode',    pr.f_latest_episode,
+        'clips',             pr.f_clips,
+        'deep_dives',        pr.f_deep_dives
+      ) AS section_flags,
+      (
+        (pr.f_description)::INT +
+        (pr.f_categories)::INT +
+        (pr.f_hosts)::INT +
+        (pr.f_social_links)::INT +
+        (pr.f_similar_pods)::INT +
+        (pr.f_featured_episode)::INT +
+        (pr.f_latest_episode)::INT +
+        (pr.f_clips)::INT +
+        (pr.f_deep_dives)::INT
+      ) AS sections_seeded,
+      9 AS sections_total,
+      GREATEST(
+        CASE
+          WHEN pr.f_description OR pr.f_categories OR pr.f_hosts
+            OR pr.f_social_links OR pr.f_similar_pods
+            OR pr.f_featured_episode
+            THEN pr.parent_updated_at
+        END,
+        pr.clips_ts,
+        pr.links_ts
+      ) AS last_seeded_at
+    FROM podcast_rows pr
+  ),
+
+  -- ========== NOMINATION / GUEST PAGES ==========
+  -- Canonical x_handle: lowercase, no leading "@".
+  nomination_keys AS (
+    SELECT podcast_id, LOWER(REPLACE(x_handle, '@', '')) AS x_handle
+      FROM public.podcast_nomination_metadata
+      WHERE podcast_id IS NOT NULL AND x_handle IS NOT NULL
+    UNION
+    SELECT podcast_id, LOWER(REPLACE(speaker_x_handle, '@', '')) AS x_handle
+      FROM public.topics
+      WHERE podcast_id IS NOT NULL AND speaker_x_handle IS NOT NULL
+    UNION
+    SELECT podcast_id, LOWER(REPLACE(x_handle, '@', '')) AS x_handle
+      FROM public.nomination_updates
+      WHERE podcast_id IS NOT NULL AND x_handle IS NOT NULL
+    UNION
+    SELECT podcast_id, LOWER(REPLACE(x_handle, '@', '')) AS x_handle
+      FROM public.nomination_catalysts
+      WHERE podcast_id IS NOT NULL AND x_handle IS NOT NULL
+    UNION
+    SELECT podcast_id, LOWER(REPLACE(x_handle, '@', '')) AS x_handle
+      FROM public.podcast_embedded_media
+      WHERE show_on_nomination = TRUE AND podcast_id IS NOT NULL AND x_handle IS NOT NULL
+  ),
+  nomination_wtm AS (
+    SELECT
+      nm.podcast_id,
+      LOWER(REPLACE(nm.x_handle, '@', '')) AS x_handle,
+      BOOL_OR(nm.why_this_matters IS NOT NULL AND LENGTH(TRIM(nm.why_this_matters)) > 0) AS has_wtm,
+      MAX(nm.updated_at) AS ts
+    FROM public.podcast_nomination_metadata nm
+    WHERE nm.podcast_id IS NOT NULL AND nm.x_handle IS NOT NULL
+    GROUP BY nm.podcast_id, LOWER(REPLACE(nm.x_handle, '@', ''))
+  ),
+  nomination_topics_ts AS (
+    SELECT
+      t.podcast_id,
+      LOWER(REPLACE(t.speaker_x_handle, '@', '')) AS x_handle,
+      MAX(t.created_at) AS ts
+    FROM public.topics t
+    WHERE t.podcast_id IS NOT NULL AND t.speaker_x_handle IS NOT NULL
+      -- Exclude the pinned WPAS topic from the generic topics signal so it
+      -- maps to its own flag only.
+      AND LOWER(TRIM(COALESCE(t.title, ''))) <> 'what people are saying'
+    GROUP BY t.podcast_id, LOWER(REPLACE(t.speaker_x_handle, '@', ''))
+  ),
+  nomination_comments_ts AS (
+    SELECT
+      t.podcast_id,
+      LOWER(REPLACE(t.speaker_x_handle, '@', '')) AS x_handle,
+      MAX(tc.created_at) AS ts
+    FROM public.topic_comments tc
+    JOIN public.topics t ON t.id = tc.topic_id
+    WHERE t.podcast_id IS NOT NULL AND t.speaker_x_handle IS NOT NULL
+    GROUP BY t.podcast_id, LOWER(REPLACE(t.speaker_x_handle, '@', ''))
+  ),
+  -- "What People Are Saying" = topic_comments under a topic titled
+  -- exactly "What People Are Saying" (the pinned topic the AI seeding
+  -- creates per nomination). Matches the pattern used by
+  -- pages/api/v2/admin/seed-nomination/seed-comments.ts.
+  nomination_wpas_ts AS (
+    SELECT
+      t.podcast_id,
+      LOWER(REPLACE(t.speaker_x_handle, '@', '')) AS x_handle,
+      MAX(tc.created_at) AS ts
+    FROM public.topic_comments tc
+    JOIN public.topics t ON t.id = tc.topic_id
+    WHERE t.podcast_id IS NOT NULL AND t.speaker_x_handle IS NOT NULL
+      AND LOWER(TRIM(t.title)) = 'what people are saying'
+    GROUP BY t.podcast_id, LOWER(REPLACE(t.speaker_x_handle, '@', ''))
+  ),
+  nomination_updates_ts AS (
+    SELECT
+      u.podcast_id,
+      LOWER(REPLACE(u.x_handle, '@', '')) AS x_handle,
+      MAX(u.created_at) AS ts
+    FROM public.nomination_updates u
+    WHERE u.podcast_id IS NOT NULL AND u.x_handle IS NOT NULL
+    GROUP BY u.podcast_id, LOWER(REPLACE(u.x_handle, '@', ''))
+  ),
+  nomination_catalysts_ts AS (
+    SELECT
+      c.podcast_id,
+      LOWER(REPLACE(c.x_handle, '@', '')) AS x_handle,
+      MAX(c.created_at) AS ts
+    FROM public.nomination_catalysts c
+    WHERE c.podcast_id IS NOT NULL AND c.x_handle IS NOT NULL
+    GROUP BY c.podcast_id, LOWER(REPLACE(c.x_handle, '@', ''))
+  ),
+  nomination_rows AS (
+    SELECT
+      nk.podcast_id,
+      nk.x_handle,
+      COALESCE(
+        NULLIF(TRIM(CONCAT_WS(' ', pr.first_name, pr.last_name)), ''),
+        NULLIF(TRIM(CONCAT_WS(' ', rp.first_name, rp.last_name)), ''),
+        pr.username,
+        nk.x_handle
+      )::TEXT AS display_name,
+      COALESCE(pr.image_url, rp.image_url) AS image_url,
+      p.name AS podcast_name,
+      p.slug AS podcast_slug,
+      (COALESCE(nw.has_wtm, FALSE)) AS f_wtm,
+      (nt.ts IS NOT NULL) AS f_topics,
+      (nc.ts IS NOT NULL) AS f_comments,
+      (nwpas.ts IS NOT NULL) AS f_wpas,
+      (nu.ts IS NOT NULL) AS f_updates,
+      (ncat.ts IS NOT NULL) AS f_catalysts,
+      GREATEST(
+        CASE WHEN COALESCE(nw.has_wtm, FALSE) THEN nw.ts END,
+        nt.ts, nc.ts, nwpas.ts, nu.ts, ncat.ts
+      ) AS last_seeded_at
+    FROM nomination_keys nk
+    JOIN public.podcasts p ON p.id = nk.podcast_id
+    LEFT JOIN public.profiles pr
+      ON LOWER(REPLACE(pr.x_handle, '@', '')) = nk.x_handle
+    LEFT JOIN public.reserved_profiles rp
+      ON LOWER(REPLACE(rp.x_handle, '@', '')) = nk.x_handle
+    LEFT JOIN nomination_wtm          nw    ON nw.podcast_id    = nk.podcast_id AND nw.x_handle    = nk.x_handle
+    LEFT JOIN nomination_topics_ts    nt    ON nt.podcast_id    = nk.podcast_id AND nt.x_handle    = nk.x_handle
+    LEFT JOIN nomination_comments_ts  nc    ON nc.podcast_id    = nk.podcast_id AND nc.x_handle    = nk.x_handle
+    LEFT JOIN nomination_wpas_ts      nwpas ON nwpas.podcast_id = nk.podcast_id AND nwpas.x_handle = nk.x_handle
+    LEFT JOIN nomination_updates_ts   nu    ON nu.podcast_id    = nk.podcast_id AND nu.x_handle    = nk.x_handle
+    LEFT JOIN nomination_catalysts_ts ncat  ON ncat.podcast_id  = nk.podcast_id AND ncat.x_handle  = nk.x_handle
+  ),
+  nomination_shaped AS (
+    SELECT
+      md5(nr.podcast_id::text || '::' || nr.x_handle)::uuid AS page_id,
+      'nomination'::TEXT AS page_type,
+      (nr.podcast_name || ' × ' || nr.display_name)::TEXT AS name,
+      ('@' || nr.x_handle)::TEXT AS subtitle,
+      nr.image_url AS image_url,
+      ('/podcasts/' || nr.podcast_slug || '/guests/' || nr.x_handle)::TEXT AS href,
+      NULL::INT AS nominations_count,
+      jsonb_build_object(
+        'why_this_matters',       nr.f_wtm,
+        'topics',                 nr.f_topics,
+        'comments',               nr.f_comments,
+        'what_people_are_saying', nr.f_wpas,
+        'updates',                nr.f_updates,
+        'catalysts',              nr.f_catalysts
+      ) AS section_flags,
+      (
+        (nr.f_wtm)::INT + (nr.f_topics)::INT + (nr.f_comments)::INT +
+        (nr.f_wpas)::INT + (nr.f_updates)::INT + (nr.f_catalysts)::INT
+      ) AS sections_seeded,
+      6 AS sections_total,
+      nr.last_seeded_at
+    FROM nomination_rows nr
+  ),
+
+  -- ========== SPEAKER PROFILES ==========
+  speaker_media_ts AS (
+    SELECT LOWER(REPLACE(m.x_handle, '@', '')) AS x_handle, MAX(m.created_at) AS ts
+    FROM public.podcast_embedded_media m
+    WHERE m.show_on_speaker = TRUE AND m.x_handle IS NOT NULL
+    GROUP BY LOWER(REPLACE(m.x_handle, '@', ''))
+  ),
+  speaker_rows AS (
+    SELECT
+      pr.id AS page_id,
+      'speaker'::TEXT AS page_type,
+      (COALESCE(NULLIF(TRIM(CONCAT_WS(' ', pr.first_name, pr.last_name)), ''), pr.username, pr.x_handle))::TEXT AS name,
+      ('@' || LOWER(REPLACE(COALESCE(pr.x_handle, pr.username, ''), '@', '')))::TEXT AS subtitle,
+      pr.image_url AS image_url,
+      ('/' || COALESCE(pr.username, LOWER(REPLACE(pr.x_handle, '@', ''))))::TEXT AS href,
+      (pr.bio IS NOT NULL AND LENGTH(TRIM(pr.bio)) > 0) AS f_bio,
+      (sm.ts IS NOT NULL) AS f_media,
+      pr.updated_at AS parent_updated_at,
+      sm.ts AS media_ts
+    FROM public.profiles pr
+    LEFT JOIN speaker_media_ts sm
+      ON sm.x_handle = LOWER(REPLACE(pr.x_handle, '@', ''))
+    WHERE (pr.bio IS NOT NULL AND LENGTH(TRIM(pr.bio)) > 0) OR sm.ts IS NOT NULL
+  ),
+  speaker_shaped AS (
+    SELECT
+      sr.page_id,
+      sr.page_type,
+      sr.name,
+      sr.subtitle,
+      sr.image_url,
+      sr.href,
+      NULL::INT AS nominations_count,
+      jsonb_build_object(
+        'bio',            sr.f_bio,
+        'embedded_media', sr.f_media
+      ) AS section_flags,
+      ((sr.f_bio)::INT + (sr.f_media)::INT) AS sections_seeded,
+      2 AS sections_total,
+      GREATEST(
+        CASE WHEN sr.f_bio THEN sr.parent_updated_at END,
+        sr.media_ts
+      ) AS last_seeded_at
+    FROM speaker_rows sr
+  ),
+
+  all_rows AS (
+    SELECT * FROM podcast_shaped    WHERE v_type IN ('all', 'podcast')
+    UNION ALL
+    SELECT * FROM nomination_shaped WHERE v_type IN ('all', 'nomination')
+    UNION ALL
+    SELECT * FROM speaker_shaped    WHERE v_type IN ('all', 'speaker')
+  ),
+  filtered AS (
+    SELECT *
+    FROM all_rows
+    WHERE all_rows.sections_seeded > 0
+      AND all_rows.last_seeded_at IS NOT NULL
+      AND (
+        v_search IS NULL
+        OR LOWER(all_rows.name) LIKE v_search
+        OR LOWER(all_rows.subtitle) LIKE v_search
+      )
+  )
+  SELECT
+    f.page_id,
+    f.page_type,
+    f.name,
+    f.subtitle,
+    f.image_url,
+    f.href,
+    f.section_flags,
+    f.sections_seeded,
+    f.sections_total,
+    f.last_seeded_at,
+    f.nominations_count,
+    COUNT(*) OVER () AS total_count
+  FROM filtered f
+  ORDER BY
+    CASE WHEN v_sort = 'recency_desc' THEN f.last_seeded_at END DESC NULLS LAST,
+    CASE WHEN v_sort = 'recency_asc'  THEN f.last_seeded_at END ASC  NULLS LAST,
+    CASE WHEN v_sort = 'seeded_desc'  THEN f.sections_seeded END DESC NULLS LAST,
+    CASE WHEN v_sort = 'seeded_asc'   THEN f.sections_seeded END ASC  NULLS LAST,
+    f.page_type, f.name
+  LIMIT GREATEST(1, LEAST(p_limit, 100))
+  OFFSET GREATEST(0, p_offset);
+END;
+$$;
+
+COMMENT ON FUNCTION public.get_admin_seeding_overview(TEXT, TEXT, INT, INT, TEXT) IS
+  'Admin Seeding Tracker: per-page section flags + last-seeded timestamp + podcast nominations_count. 9 podcast / 6 nomination / 2 speaker sections. Sort: recency_desc|recency_asc|seeded_desc|seeded_asc.';
+
+REVOKE ALL ON FUNCTION public.get_admin_seeding_overview(TEXT, TEXT, INT, INT, TEXT) FROM PUBLIC;
+REVOKE ALL ON FUNCTION public.get_admin_seeding_overview(TEXT, TEXT, INT, INT, TEXT) FROM anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.get_admin_seeding_overview(TEXT, TEXT, INT, INT, TEXT) TO service_role;
+
+COMMIT;

@@ -1,0 +1,616 @@
+---
+description: This rule defines the standards and best practices for writing Storybook stories in the dLogos project. Follow these guidelines to maintain consistency across all component documentation.
+alwaysApply: false
+---
+# Storybook Story Guidelines
+
+## Overview
+
+This document outlines the standards for writing Storybook stories in the dLogos project. All component stories should follow these conventions to ensure consistent, high-quality documentation.
+
+## Story File Structure
+
+### Location and Naming
+
+- **Co-location**: Place story files next to their components
+  - ✅ `components/ui/atoms/button/Button.stories.tsx`
+  - ✅ `components/ui/organisms/cards/speaker-card/SpeakerCard.stories.tsx`
+  - ❌ `stories/Button.stories.tsx` (don't separate stories)
+
+- **Naming Convention**: Use `ComponentName.stories.tsx`
+  - Match the component file name exactly
+  - Always use `.stories.tsx` extension (not `.stories.js`)
+
+### Basic Template
+
+```typescript
+import type { Meta, StoryObj } from "@storybook/nextjs";
+import { ComponentName } from "./ComponentName";
+
+const meta: Meta<typeof ComponentName> = {
+  title: "Category/SubCategory/ComponentName",
+  component: ComponentName,
+  parameters: {
+    layout: "centered", // or "padded" or "fullscreen"
+    docs: {
+      description: {
+        component: "A clear, concise description of what this component does and when to use it.",
+      },
+    },
+  },
+  tags: ["autodocs"],
+  argTypes: {
+    propName: {
+      control: { type: "select" },
+      options: ["option1", "option2"],
+      description: "Description of what this prop does",
+    },
+  },
+};
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Default: Story = {
+  args: {
+    // Default prop values
+  },
+};
+```
+
+## Required Elements
+
+### 1. Meta Configuration
+
+Every story file MUST include:
+
+#### Title
+```typescript
+title: "Category/SubCategory/ComponentName"
+```
+
+**Category Structure:**
+- `Atoms/` - Basic UI elements (Button, Text, Icon, Avatar, etc.)
+- `Molecules/` - Simple component combinations
+- `Organisms/` - Complex UI sections (Cards, Banners, Navigation, etc.)
+- `Common/` - Shared components (Hero, Navbar, Footer)
+- `Components/` - Feature-specific components
+
+**Examples:**
+- `Atoms/Button`
+- `Atoms/Typography/Text`
+- `Organisms/Cards/SpeakerCard`
+- `Organisms/Cards/SpeakerCard/Hero` (for variants)
+- `Common/Hero`
+
+#### Component Reference
+```typescript
+component: ComponentName
+```
+Always reference the actual component being documented.
+
+#### Parameters
+```typescript
+parameters: {
+  layout: "centered" | "padded" | "fullscreen",
+  docs: {
+    description: {
+      component: "Component description here",
+    },
+  },
+}
+```
+
+**Layout Options:**
+- `centered` - Centers component in canvas (best for small components like buttons, icons)
+- `padded` - Adds padding around component (best for cards, forms)
+- `fullscreen` - No padding, full width (best for navbars, heroes, layouts)
+
+#### Tags
+```typescript
+tags: ["autodocs"]
+```
+**ALWAYS** include this to enable automatic documentation generation.
+
+#### ArgTypes (Recommended)
+```typescript
+argTypes: {
+  variant: {
+    control: { type: "select" },
+    options: ["primary", "secondary"],
+    description: "Visual style variant",
+  },
+  size: {
+    control: { type: "select" },
+    options: ["sm", "md", "lg"],
+    description: "Size of the component",
+  },
+  disabled: {
+    control: { type: "boolean" },
+    description: "Disable user interaction",
+  },
+  onClick: {
+    action: "clicked",
+    description: "Callback fired when clicked",
+  },
+}
+```
+
+**Common Control Types:**
+- `select` - Dropdown with predefined options
+- `boolean` - Checkbox toggle
+- `text` - Text input field
+- `number` - Number input
+- `range` - Slider control
+- `color` - Color picker
+- `object` - JSON editor
+- `date` - Date picker
+
+### 2. Component Description
+
+Every story MUST include a clear component description:
+
+```typescript
+docs: {
+  description: {
+    component: "A [component type] that [main purpose]. [Key features]. [Use cases].",
+  },
+}
+```
+
+**Good Examples:**
+```typescript
+// Button
+"A versatile button component with multiple variants (primary, secondary, primaryDark) and sizes (sm, lg). Supports custom styling, icons, loading states, and can be rendered as a link or custom element using the `asChild` prop with Radix UI Slot."
+
+// SpeakerCard
+"A versatile speaker card component with multiple variants. Displays speaker information along with podcast/media details, vote counts, and interactive elements. Supports hero, standard, simple, trending, and live variants with customizable metrics, actions, badges, and avatar groups."
+
+// ProgressBar
+"A customizable progress bar component with multiple variants (default, gold, purple, custom) and size options. Supports percentage labels, custom colors, animated fills, and accessible ARIA attributes. Built on Radix UI Progress primitives."
+```
+
+**Bad Examples:**
+```typescript
+// ❌ Too vague
+"A button component"
+
+// ❌ Missing key features
+"Displays speaker information"
+
+// ❌ No context on when to use
+"A card with images and text"
+```
+
+**Description Template:**
+```
+"A [component type] [with/supporting] [key features]. [Additional capabilities]. [Use cases/context]."
+```
+
+### 3. Story Variants
+
+Create meaningful story variants that showcase component capabilities:
+
+```typescript
+// Basic story
+export const Default: Story = {
+  args: {
+    children: "Button",
+    variant: "primary",
+  },
+};
+
+// Variant story
+export const Secondary: Story = {
+  args: {
+    children: "Button",
+    variant: "secondary",
+  },
+};
+
+// State story
+export const Disabled: Story = {
+  args: {
+    children: "Button",
+    variant: "primary",
+    disabled: true,
+  },
+};
+
+// Complex story with render function
+export const AllVariants: Story = {
+  render: () => (
+    <div className="space-y-4">
+      <Button variant="primary">Primary</Button>
+      <Button variant="secondary">Secondary</Button>
+      <Button variant="primaryDark">Primary Dark</Button>
+    </div>
+  ),
+};
+```
+
+**Story Naming Conventions:**
+- `Default` - Standard use case with typical props
+- `[Variant]` - Named after variant prop (e.g., `Primary`, `Secondary`, `Large`)
+- `[State]` - Named after state (e.g., `Disabled`, `Loading`, `Error`)
+- `[Feature]` - Named after specific feature (e.g., `WithIcon`, `WithDescription`)
+- `All[Type]` - Comprehensive showcase (e.g., `AllVariants`, `AllSizes`)
+
+### 4. Story Descriptions (Optional but Recommended)
+
+Add descriptions to individual stories for additional context:
+
+```typescript
+export const FastAnimation: Story = {
+  args: {
+    animationConfig: fastAnimationConfig,
+  },
+  parameters: {
+    docs: {
+      description: {
+        story: "A faster scrolling animation for more dynamic presentations.",
+      },
+    },
+  },
+};
+```
+
+## Component-Specific Guidelines
+
+### Card Components
+
+```typescript
+parameters: {
+  layout: "centered", // or "padded"
+  backgrounds: {
+    default: "dark", // if designed for dark backgrounds
+  },
+}
+```
+
+### Layout Components
+
+```typescript
+parameters: {
+  layout: "fullscreen",
+  backgrounds: {
+    default: "dark",
+    values: [
+      { name: "dark", value: "#0a0a0a" },
+      { name: "light", value: "#ffffff" },
+    ],
+  },
+}
+```
+
+### Form Components
+
+```typescript
+argTypes: {
+  onChange: {
+    action: "changed",
+    description: "Callback fired when value changes",
+  },
+  onSubmit: {
+    action: "submitted",
+    description: "Callback fired on form submission",
+  },
+}
+```
+
+## Mock Data
+
+### Using Mock Data
+
+- **Import from centralized location**: `@/data/mockSpeakers`, `@/data/mockPodcasters`, etc.
+- **Use data mappers**: Always transform legacy data using mapper functions from `@/utils/cardMappers`
+
+```typescript
+import { mockSpeakers } from "@/data/mockSpeakers";
+import { mapSpeakerDataToCardProps } from "@/utils/cardMappers";
+
+export const Default: Story = {
+  args: {
+    speakers: mockSpeakers.map((speaker) => 
+      mapSpeakerDataToCardProps(speaker, undefined, "/podcasts/nominate")
+    ),
+  },
+};
+```
+
+### Image URLs
+
+Use **Unsplash images** for consistency and reliability:
+
+```typescript
+// ✅ Good - Unsplash with specific dimensions
+src: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop"
+
+// ❌ Bad - Placeholder services
+src: "https://randomuser.me/api/portraits/men/1.jpg"
+src: "https://via.placeholder.com/400"
+
+// ❌ Bad - External CDNs that may break
+src: "https://is1-ssl.mzstatic.com/image/..."
+```
+
+## Type Safety
+
+### Import Types Correctly
+
+```typescript
+import type { Meta, StoryObj } from "@storybook/nextjs";
+import type { ComponentProps } from "./ComponentName";
+
+// ✅ Good - Use type import
+type Story = StoryObj<typeof meta>;
+
+// ❌ Bad - Don't use 'any'
+type Story = any;
+```
+
+### Handle Complex Props
+
+```typescript
+// For components with complex prop types
+import type { BaseSpeakerCardProps } from "@/components/ui/organisms/cards/speaker-card/SpeakerCard.types";
+
+const mockData: BaseSpeakerCardProps = {
+  title: "Speaker Name",
+  primaryImage: {
+    src: "...",
+    alt: "...",
+  },
+  // ... other required props
+};
+```
+
+## Common Patterns
+
+### Animations and Interactions
+
+```typescript
+argTypes: {
+  animationConfig: {
+    control: { type: "select" },
+    options: ["default", "fast", "slow", "subtle", "dramatic"],
+    mapping: {
+      default: defaultAnimationConfig,
+      fast: fastAnimationConfig,
+      slow: slowAnimationConfig,
+      subtle: subtleAnimationConfig,
+      dramatic: dramaticAnimationConfig,
+    },
+  },
+}
+```
+
+### Responsive Variants
+
+```typescript
+export const Mobile: Story = {
+  parameters: {
+    viewport: {
+      defaultViewport: "mobile1",
+    },
+  },
+};
+
+export const Tablet: Story = {
+  parameters: {
+    viewport: {
+      defaultViewport: "tablet",
+    },
+  },
+};
+```
+
+### Dark/Light Theme
+
+```typescript
+export const LightTheme: Story = {
+  parameters: {
+    backgrounds: {
+      default: "light",
+    },
+  },
+};
+
+export const DarkTheme: Story = {
+  parameters: {
+    backgrounds: {
+      default: "dark",
+    },
+  },
+};
+```
+
+## Accessibility
+
+### Include ARIA Labels in Stories
+
+```typescript
+args: {
+  "aria-label": "Close dialog",
+  "aria-expanded": false,
+}
+```
+
+### Document Keyboard Navigation
+
+```typescript
+parameters: {
+  docs: {
+    description: {
+      component: "Supports keyboard navigation with Tab, Enter, and Escape keys.",
+    },
+  },
+}
+```
+
+## Best Practices
+
+### DO ✅
+
+1. **Always include `tags: ["autodocs"]`** for automatic documentation
+2. **Write clear, detailed component descriptions** with features and use cases
+3. **Add argTypes descriptions** for all major props
+4. **Use type imports** from `@storybook/nextjs`
+5. **Transform legacy data** using mapper functions
+6. **Use Unsplash images** for mock data
+7. **Create multiple story variants** to showcase different states
+8. **Co-locate stories** with components
+9. **Use consistent naming** for story variants
+10. **Test stories** in both dark and light modes if applicable
+
+### DON'T ❌
+
+1. **Don't skip component descriptions** - always explain what it does
+2. **Don't use `any` types** - maintain type safety
+3. **Don't use placeholder image services** - use Unsplash
+4. **Don't separate stories** from components in a different directory
+5. **Don't skip `tags: ["autodocs"]`** - this enables documentation
+6. **Don't use old data formats** - always use mapper functions
+7. **Don't forget layout parameter** - choose appropriate layout
+8. **Don't create stories without variants** - show different states
+9. **Don't use external CDN images** that may break
+10. **Don't skip argTypes** for important props
+
+## Examples by Component Type
+
+### Atom Component (Button)
+
+```typescript
+import type { Meta, StoryObj } from "@storybook/nextjs";
+import { Button } from "./Button";
+
+const meta: Meta<typeof Button> = {
+  title: "Atoms/Button",
+  component: Button,
+  parameters: {
+    layout: "centered",
+    docs: {
+      description: {
+        component: "A versatile button component with multiple variants and sizes. Supports icons, loading states, and custom rendering.",
+      },
+    },
+  },
+  tags: ["autodocs"],
+  argTypes: {
+    variant: {
+      control: { type: "select" },
+      options: ["primary", "secondary", "primaryDark"],
+      description: "Visual style variant",
+    },
+    size: {
+      control: { type: "select" },
+      options: ["sm", "lg"],
+      description: "Button size",
+    },
+  },
+};
+
+export default meta;
+type Story = StoryObj<typeof Button>;
+
+export const Primary: Story = {
+  args: {
+    children: "Button",
+    variant: "primary",
+  },
+};
+```
+
+### Organism Component (Card)
+
+```typescript
+import type { Meta, StoryObj } from "@storybook/nextjs";
+import { SpeakerCard } from "./SpeakerCard";
+import { mapSpeakerDataToCardProps } from "@/utils/cardMappers";
+
+const meta: Meta<typeof SpeakerCard> = {
+  title: "Organisms/Cards/SpeakerCard",
+  component: SpeakerCard,
+  parameters: {
+    layout: "centered",
+    docs: {
+      description: {
+        component: "A versatile speaker card with multiple variants for displaying speaker nominations with podcast details and voting.",
+      },
+    },
+  },
+  tags: ["autodocs"],
+  argTypes: {
+    variant: {
+      control: { type: "select" },
+      options: ["hero", "standard", "simple", "trending", "live"],
+      description: "Card layout variant",
+    },
+  },
+};
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Hero: Story = {
+  args: {
+    variant: "hero",
+    title: "Sam Altman",
+    primaryImage: {
+      src: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop",
+      alt: "Sam Altman",
+    },
+    // ... other props
+  },
+};
+```
+
+## Testing Stories
+
+### Visual Testing
+
+Run Storybook locally to verify:
+```bash
+npm run storybook
+```
+
+### Check For:
+1. All stories render without errors
+2. ArgTypes controls work correctly
+3. Component descriptions are clear and helpful
+4. Images load properly
+5. Responsive layouts work as expected
+6. Dark/light modes display correctly
+7. Documentation is generated automatically
+
+## Maintenance
+
+### When to Update Stories
+
+Update stories when:
+1. Component props change
+2. New variants are added
+3. Component behavior changes
+4. New features are implemented
+5. Visual design updates occur
+
+### Story Review Checklist
+
+Before committing story changes:
+- [ ] Component description is clear and comprehensive
+- [ ] `tags: ["autodocs"]` is included
+- [ ] ArgTypes have descriptions for major props
+- [ ] Multiple story variants showcase different states
+- [ ] Mock data uses mapper functions
+- [ ] Images use Unsplash URLs
+- [ ] Layout parameter is appropriate
+- [ ] Type safety is maintained (no `any`)
+- [ ] Stories render without errors in Storybook
+- [ ] Documentation is generated and readable
+
+## Resources
+
+- [Storybook Documentation](https://storybook.js.org/docs)
+- [Storybook Best Practices](https://storybook.js.org/docs/writing-stories/best-practices)
+- [Component Story Format (CSF)](https://storybook.js.org/docs/api/csf)
+- [Storybook Addons](https://storybook.js.org/docs/addons)

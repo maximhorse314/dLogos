@@ -1,0 +1,442 @@
+/*
+ * /links: the one link dLogos sends people (the Linktree shape). A single
+ * column of large tap targets on the delphi palette, light or dark by the
+ * visitor's system setting (the (standalone) group has no theme provider).
+ *
+ * Token values are copied verbatim from
+ * components/explore-delphi/delphiNavBridge.module.css (itself a copy of
+ * explore.module.css `.root`), so this page reads as the rest of the site.
+ * Importing that module would ship the whole explore sheet to a page that
+ * needs twelve tokens; if the delphi palette moves, move these with it.
+ *
+ * Phone: full-bleed paper, 20px gutter. From 680px: the same column sits in
+ * a paper card with an arched top (the delphi arch-card motif) on a deeper
+ * surface.
+ */
+
+.root {
+  --paper: #fbf6f0;
+  --surface2: #f0e9e0;
+  --raised: #fdfaf5;
+  --ink: #251633;
+  --ink-muted: #7e7287;
+  --body-c: #6e6577;
+  --accent: #826bff;
+  --accent-strong: #5b41d6;
+  --hairline: rgba(52, 34, 73, 0.1);
+  --hairline-strong: rgba(52, 34, 73, 0.22);
+  --shadow-c: rgba(37, 22, 51, 0.1);
+  --tile: rgba(130, 107, 255, 0.12);
+  --ring-spacer: #fdfaf5;
+  --sans: var(--font-author, "Author"), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  position: relative;
+  min-height: 100dvh;
+  overflow-x: clip;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  color-scheme: light;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-color-scheme: dark) {
+  .root {
+    --paper: #0e0b16;
+    --surface2: #1d1730;
+    --raised: #171226;
+    --ink: #f1ecf7;
+    --ink-muted: #a89dba;
+    --body-c: #b5abc6;
+    --accent-strong: #a594ff;
+    --hairline: rgba(255, 255, 255, 0.1);
+    --hairline-strong: rgba(255, 255, 255, 0.22);
+    --shadow-c: rgba(0, 0, 0, 0.45);
+    --tile: rgba(130, 107, 255, 0.18);
+    --ring-spacer: #171226;
+    color-scheme: dark;
+  }
+}
+
+/* iOS rubber-band overscroll shows the document background, not ours. */
+:global(html):has(.root) {
+  background: #fbf6f0;
+}
+
+@media (prefers-color-scheme: dark) {
+  :global(html):has(.root) {
+    background: #0e0b16;
+  }
+}
+
+/* The brand's concentric arcs, top right, behind everything. */
+.arcs {
+  position: absolute;
+  top: -150px;
+  right: -170px;
+  color: var(--accent);
+  pointer-events: none;
+}
+
+.column {
+  position: relative;
+  /* Above the desktop discourse field, which is fixed at z-index 0. */
+  z-index: 1;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 56px 20px 40px;
+}
+
+/* The field replaces the arcs as the desktop backdrop. */
+.root:has([data-links-field]) .arcs {
+  display: none;
+}
+
+/* Header ---------------------------------------------------------------- */
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.mark {
+  display: block;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  box-shadow: 0 12px 32px -14px rgba(49, 28, 131, 0.55);
+}
+
+.name {
+  margin: 18px 0 0;
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.tagline {
+  margin: 10px 0 0;
+  font-size: 18px;
+  line-height: 1.4;
+  color: var(--body-c);
+  text-wrap: balance;
+}
+
+/* Links ------------------------------------------------------------------ */
+
+.links {
+  display: grid;
+  gap: 12px;
+  margin: 36px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  animation: rise 0.5s cubic-bezier(0.2, 0, 0, 1) backwards;
+  animation-delay: calc(var(--i, 0) * 60ms + 60ms);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.link {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 20px;
+  align-items: center;
+  gap: 14px;
+  min-height: 76px;
+  padding: 14px 18px 14px 16px;
+  border: 1px solid var(--hairline);
+  border-radius: 18px;
+  background: var(--raised);
+  color: var(--ink);
+  text-decoration: none;
+  box-shadow: 0 1px 2px var(--shadow-c);
+  transition-property: transform, border-color, box-shadow;
+  transition-duration: 0.2s;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.link:hover {
+  transform: translateY(-2px);
+  border-color: rgba(130, 107, 255, 0.45);
+  box-shadow: 0 14px 28px -16px rgba(130, 107, 255, 0.55), 0 1px 2px var(--shadow-c);
+}
+
+.link:active {
+  transform: scale(0.985);
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--tile);
+  color: var(--accent-strong);
+}
+
+.icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* A person gets the house gold ring: gradient, a spacer, then the face. */
+.face {
+  display: block;
+  width: 44px;
+  height: 44px;
+  padding: 2px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, #947845, #ffcc5f, #e0c995);
+}
+
+.face img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 2px solid var(--ring-spacer);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.note {
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--body-c);
+  text-wrap: balance;
+}
+
+.lock {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  color: var(--ink-muted);
+}
+
+.arrow {
+  width: 20px;
+  height: 20px;
+  color: var(--ink-muted);
+  transition-property: transform, color;
+  transition-duration: 0.2s;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.link:hover .arrow {
+  color: var(--accent-strong);
+  transform: translateX(2px);
+}
+
+.link:hover .arrowExternal {
+  transform: translate(2px, -2px);
+}
+
+/* Socials + footer ------------------------------------------------------- */
+
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.social {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--ink-muted);
+  transition-property: color, background-color, transform;
+  transition-duration: 0.2s;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.social:hover {
+  color: var(--ink);
+  background: var(--tile);
+}
+
+.social:active {
+  transform: scale(0.94);
+}
+
+.social:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.social svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+
+/* The house brand icons paint a gold gradient as a presentation attribute; a
+   CSS fill out-ranks it, so they take this page's colour (as in the footer). */
+.social svg path {
+  fill: currentColor;
+}
+
+.footer {
+  margin: 28px 0 0;
+  text-align: center;
+  font-size: 14px;
+}
+
+.home {
+  /* --body-c, not --ink-muted: 14px text needs 4.5:1 on paper (5.2 vs 4.2). */
+  color: var(--body-c);
+  text-decoration: none;
+  border-radius: 6px;
+  padding: 4px 6px;
+}
+
+.home:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.home:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Short phones: tighter, so more of the list sits above the fold. */
+@media (max-width: 679px) and (max-height: 780px) {
+  .column {
+    padding-top: 28px;
+  }
+
+  .mark {
+    width: 64px;
+    height: 64px;
+  }
+
+  .name {
+    margin-top: 12px;
+    font-size: 26px;
+  }
+
+  .tagline {
+    font-size: 16px;
+  }
+
+  .links {
+    gap: 10px;
+    margin-top: 24px;
+  }
+
+  .link {
+    min-height: 68px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+}
+
+/* Desktop: the column becomes an arched paper card ------------------------- */
+
+@media (min-width: 680px) {
+  .root {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 56px 24px;
+    background: var(--surface2);
+  }
+
+  :global(html):has(.root) {
+    background: #f0e9e0;
+  }
+
+  .arcs {
+    top: -60px;
+    right: -60px;
+  }
+
+  .column {
+    max-width: 560px;
+    padding: 64px 48px 44px;
+    border: 1px solid var(--hairline);
+    /* Half the card width: a full arch, the delphi arch-card motif at page scale. */
+    border-radius: 280px 280px 28px 28px;
+    background: var(--paper);
+    box-shadow: 0 40px 80px -48px var(--shadow-c);
+  }
+
+  .mark {
+    width: 96px;
+    height: 96px;
+  }
+
+  .name {
+    font-size: 34px;
+  }
+}
+
+@media (min-width: 680px) and (prefers-color-scheme: dark) {
+  :global(html):has(.root) {
+    background: #1d1730;
+  }
+}
+
+/* Reduced motion: zero the delays too, or the staged items sit invisible
+   through their stagger window (a `backwards` fill holds the `from` frame). */
+@media (prefers-reduced-motion: reduce) {
+  .item {
+    animation: none;
+  }
+
+  .link,
+  .arrow,
+  .social {
+    transition-duration: 0.001ms;
+    transition-delay: 0s;
+  }
+
+  .link:hover,
+  .link:hover .arrow,
+  .link:hover .arrowExternal {
+    transform: none;
+  }
+}

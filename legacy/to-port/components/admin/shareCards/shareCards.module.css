@@ -1,0 +1,356 @@
+/*
+ * /admin/share-cards catalog: page chrome only. Reads the delphi tokens off
+ * explore-delphi's `.root` (the page wears it) and adds nothing to that
+ * stylesheet (shared with four live routes, j423). The cards themselves are
+ * canvases; nothing here paints a card.
+ */
+
+.page {
+  max-width: 1248px;
+  margin: 0 auto;
+  padding: 40px 24px 96px;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 32px;
+  margin-bottom: 20px;
+}
+
+.title {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(30px, 3.6vw, 44px);
+  letter-spacing: -0.03em;
+  line-height: 1.06;
+  margin: 0;
+}
+
+.sub {
+  color: var(--faint);
+  font-size: 15px;
+  max-width: 720px;
+  margin: 8px 0 0;
+  line-height: 1.5;
+}
+
+.notes {
+  margin: 0 0 24px;
+  padding: 14px 18px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--body-c);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.notes b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.toolbar {
+  position: sticky;
+  top: 8px;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  padding: 12px 14px;
+  margin: 0 0 24px;
+  border-radius: 16px;
+  border: 1px solid var(--hairline-strong);
+  background: var(--glass);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.seg {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 12px;
+  background: var(--wash);
+  border: 1px solid var(--hairline);
+}
+
+.segBtn {
+  border: 0;
+  background: transparent;
+  color: var(--faint);
+  font: 600 13.5px var(--sans);
+  padding: 8px 14px;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+.segBtn[aria-pressed="true"] {
+  background: var(--raised);
+  color: var(--ink);
+  box-shadow: 0 1px 2px var(--shadow-c);
+}
+
+.searchWrap {
+  position: relative;
+  flex: 1 1 380px;
+  min-width: 260px;
+}
+
+.searchInput {
+  width: 100%;
+  font: 500 15px var(--sans);
+  color: var(--ink);
+  background: var(--field);
+  border: 1px solid var(--hairline-strong);
+  border-radius: 12px;
+  padding: 11px 14px;
+  outline: none;
+}
+
+.searchInput:focus-visible {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.results {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  max-height: 460px;
+  overflow: auto;
+  border-radius: 14px;
+  border: 1px solid var(--hairline-strong);
+  background: var(--raised);
+  box-shadow: 0 18px 44px var(--shadow-c);
+  padding: 6px;
+  z-index: 10;
+}
+
+.group {
+  padding: 8px 10px 4px;
+  font: 600 11px var(--sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.result {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  padding: 8px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  color: var(--ink);
+  font: 500 14px var(--sans);
+}
+
+.result:hover,
+.result:focus-visible {
+  background: var(--wash);
+  outline: none;
+}
+
+.resultMark {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  object-fit: cover;
+  background: var(--placeholder);
+}
+
+.resultMark[data-shape="circle"] {
+  border-radius: 999px;
+}
+
+.resultMark[data-shape="plate"] {
+  border-radius: 8px;
+}
+
+.resultMeta {
+  color: var(--faint);
+  font-size: 12.5px;
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+.empty {
+  padding: 14px 12px;
+  color: var(--faint);
+  font-size: 13.5px;
+}
+
+.picked {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  font-size: 13.5px;
+  color: var(--body-c);
+}
+
+.picked b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.linkBtn {
+  border: 0;
+  background: transparent;
+  color: var(--accent-strong);
+  font: 600 13.5px var(--sans);
+  cursor: pointer;
+  padding: 0;
+}
+
+.overrides {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 10px 14px;
+  width: 100%;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font: 500 12.5px var(--sans);
+  color: var(--faint);
+}
+
+.field input {
+  font: 500 13.5px var(--sans);
+  color: var(--ink);
+  background: var(--field);
+  border: 1px solid var(--hairline-strong);
+  border-radius: 10px;
+  padding: 8px 10px;
+  outline: none;
+}
+
+.field input:focus-visible {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.family {
+  margin: 0 0 40px;
+}
+
+.familyHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 0 12px;
+}
+
+.familyTitle {
+  font-family: var(--serif);
+  font-weight: 550;
+  font-size: 22px;
+  letter-spacing: -0.015em;
+  margin: 0;
+}
+
+.familyMeta {
+  color: var(--faint);
+  font-size: 13px;
+}
+
+/* A stress variant: its label above the light + dark pair. */
+.variant + .variant {
+  margin-top: 20px;
+}
+
+.variantLabel {
+  margin: 0 0 8px;
+  color: var(--faint);
+  font-size: 13px;
+}
+
+/* Light beside dark on wide screens so the whole catalog scans in one pass;
+   stacked below that. Each render downloads at its full 1200x630 either way. */
+.pairGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  max-width: 1200px;
+}
+
+@media (min-width: 1100px) {
+  .pairGrid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+/* One heading per page kind (Nominations / Podcasts / Speakers); the jump nav
+   in the header links to these. */
+.groupTitle {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(24px, 2.6vw, 32px);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 48px 0 16px;
+  /* Clears the app navbar plus the sticky toolbar (their bottom edge sits at
+     ~129px) so a jump lands the heading below them rather than under them. */
+  scroll-margin-top: 150px;
+}
+
+.jumpNav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+/* Room for the CTA rail (ctaRail.module.css) so it sits beside the cards rather than over them. */
+@media (min-width: 900px) {
+  .page[data-rail="open"] {
+    padding-right: 400px;
+    max-width: 1648px;
+  }
+}
+
+/* A template's CTA, summarised; opens the rail on it. */
+.ctaChip {
+  margin-left: auto;
+  max-width: 60%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 999px;
+  background: var(--wash);
+  color: var(--faint);
+  font: 500 12.5px var(--sans);
+  padding: 5px 12px;
+  cursor: pointer;
+}
+
+.ctaChip b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.ctaChip:hover,
+.ctaChip:focus-visible {
+  border-color: var(--accent);
+  outline: none;
+}
+
+/* This template carries its own settings rather than the defaults. */
+.ctaChip[data-own="true"] {
+  border-color: var(--accent);
+  background: var(--accent-glow);
+}

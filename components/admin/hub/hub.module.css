@@ -1,0 +1,507 @@
+/*
+ * Admin Hub (spec §12). Reads ONLY delphi tokens from explore.module.css's
+ * `.root`, which the shell puts on the panel; this file adds the shapes a
+ * browse page does not have (overlay, rail, stat cells, gallery tiles, rows).
+ * `.btnSm.btnSm` is doubled deliberately: it must out-rank explore's `.btn`
+ * padding at equal specificity regardless of stylesheet order (g129).
+ */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--overlay, rgba(37, 22, 51, 0.34));
+  backdrop-filter: blur(2px);
+}
+
+/* Doubled, like `.inlineFrame.inlineFrame`: explore's `.root` is also a single
+   class, so at equal specificity the winner would depend on stylesheet order.
+   `.root`'s `min-height: 100vh` is the one declaration a fixed, inset-0 panel
+   must not inherit -- on mobile 100vh is taller than the visible viewport, so
+   the panel grew past the screen and took its own header with it. */
+.panel.panel {
+  min-height: 0;
+  height: 100vh;
+  height: 100dvh;
+}
+
+.panel {
+  position: fixed;
+  inset: 0;
+  z-index: 101;
+  display: grid;
+  /* The single column must be minmax(0, 1fr), not the implicit `auto`: an auto
+     track sizes to its content's min-content and grows PAST the fixed 390px box,
+     which pushed the header (and its Close button) off-screen at mobile while the
+     document itself never scrolled. Same discipline as `.body` and `.stats`. */
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  background: var(--paper);
+  color: var(--ink);
+  outline: none;
+}
+
+.inlineFrame.inlineFrame {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  min-height: 720px;
+  border-radius: 16px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 0 0 1px var(--hairline);
+  overflow: hidden;
+}
+
+/* header */
+.head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 22px;
+  border-bottom: 1px solid var(--hairline);
+  background: var(--raised);
+}
+.headMark { display: flex; align-items: center; flex: 0 0 auto; }
+.headMark > span { width: 44px; height: 44px; }
+.headPair { display: flex; align-items: center; gap: 6px; }
+.headText { min-width: 0; flex: 1 1 auto; display: flex; flex-direction: column; gap: 3px; }
+.headTitle {
+  font-family: var(--serif);
+  font-weight: 550;
+  font-size: 20px;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.headMeta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--body-c);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  white-space: nowrap;
+}
+.chipAccent { color: var(--accent-strong); background: color-mix(in srgb, var(--accent) 12%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent); }
+.chipOk { color: var(--ok); background: var(--ok-wash); box-shadow: inset 0 0 0 1px var(--ok-line); }
+.chipWarn { color: #8a5a00; background: rgba(255, 204, 95, 0.18); box-shadow: inset 0 0 0 1px rgba(148, 120, 69, 0.4); }
+/* A single ink cannot clear 4.5:1 on warm paper AND on the dark canvas (g118);
+   #8a5a00 measured ~2.1:1 in dark. --gold-ink is already theme-aware. */
+:global(.dark) .chipWarn { color: var(--gold-ink); }
+.chipDanger { color: var(--danger); background: rgba(179, 38, 30, 0.08); box-shadow: inset 0 0 0 1px rgba(179, 38, 30, 0.35); }
+.headActions { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
+.iconBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  color: var(--ink-muted);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  background: transparent;
+  cursor: pointer;
+}
+.iconBtn:hover { background: var(--wash); color: var(--ink); }
+
+/* body = rail + (main + optional footer bar) */
+.body {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  min-height: 0;
+}
+.rail {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 16px 12px;
+  border-right: 1px solid var(--hairline);
+  background: var(--raised-soft);
+  overflow-y: auto;
+}
+.railBtn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 550;
+  color: var(--body-c);
+  text-align: left;
+  cursor: pointer;
+  background: transparent;
+}
+.railBtn:hover { background: var(--wash); color: var(--ink); }
+.railBtnOn { background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent-strong); }
+/* The right grid cell: a flex column so a section's footer (below) can sit
+   OUTSIDE the scrolling area and stay pinned to the panel's bottom edge
+   regardless of content length — `position: sticky` alone only "sticks" once
+   you've scrolled past it, so on a short section it just floated after the
+   last card with empty space beneath it instead of touching bottom. */
+.bodyRight {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+.main {
+  min-width: 0;
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow-y: auto;
+  /* Horizontal only. Vertical padding lives on `.mainInner` instead: a sticky
+     card header/footer (SectionCard) sticks to THIS element's padding edge —
+     top/bottom padding here would leave a permanent gap between the stuck
+     card and the Hub's real header/footer bar instead of sitting flush
+     against them. `.mainInner`'s padding still insets the content vertically
+     at rest; it just doesn't move the sticky containing edge. */
+  padding: 0 30px;
+}
+/* A section's own footer (Seed/Manage's Save/Generate bar), reported up via
+   onFooterChange — not `.mainInner`'s children. Always full width of the
+   right column and always at its bottom, never part of the scrollable area. */
+.footerBar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid var(--hairline);
+  background: var(--raised);
+  padding: 14px 30px;
+}
+.mainInner { max-width: 1180px; margin: 0 auto; padding: 26px 0 48px; display: flex; flex-direction: column; gap: 34px; }
+
+@media (max-width: 900px) {
+  .body { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .rail {
+    flex-direction: row;
+    gap: 6px;
+    padding: 10px 12px;
+    border-right: 0;
+    border-bottom: 1px solid var(--hairline);
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+  .railBtn { flex: 0 0 auto; padding: 8px 12px; border-radius: 999px; font-size: 13px; }
+  .main { padding: 0 16px; }
+  .mainInner { padding: 18px 0 40px; }
+  .footerBar { padding: 12px 16px; }
+  .headTitle { font-size: 17px; }
+}
+
+/* section chrome */
+.section { display: flex; flex-direction: column; gap: 14px; }
+.sectionHint { margin: 0; font-size: 13.5px; color: var(--ink-muted); }
+.actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.btnSm.btnSm { padding: 8px 14px; font-size: 13px; border-radius: 10px; }
+.btnDanger.btnDanger { color: var(--danger); }
+.notice {
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  color: var(--ink);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+}
+.noticeWarn { background: rgba(255, 204, 95, 0.14); box-shadow: inset 0 0 0 1px rgba(148, 120, 69, 0.35); }
+
+/* stat rail */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+}
+@media (max-width: 1100px) { .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.statCell {
+  padding: 14px 14px 12px;
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.statValue {
+  font-family: var(--serif);
+  font-weight: 550;
+  font-size: 22px;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* A stat whose value is prose ("Votes at 500 (now 333)") clipped to "Votes at 500
+   (no..." in the numeral slot, hiding the one number that matters and leaving the
+   real value reachable only on hover -- dead on touch. Text values wrap to two
+   lines at a readable size; numbers keep the display treatment. Declared after
+   `.statValue` so it wins at equal specificity (g129). */
+.statValueText {
+  font-size: 15px;
+  line-height: 1.25;
+  white-space: normal;
+  text-overflow: clip;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.statValueUnknown { color: var(--ink-muted); font-size: 16px; }
+.statLabel { font-size: 12.5px; color: var(--ink-muted); }
+
+/* generic rows and lists */
+.list { display: flex; flex-direction: column; gap: 10px; }
+.row {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--hairline);
+}
+.rowBody { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.rowTitle { font-weight: 600; font-size: 15px; color: var(--ink); margin: 0; }
+.rowMeta { font-size: 12.5px; color: var(--ink-muted); }
+.rowText { font-size: 14px; line-height: 1.5; color: var(--ink); margin: 0; white-space: pre-line; }
+.mono { font-variant-numeric: tabular-nums; }
+
+/* fields */
+.field {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-family: var(--sans);
+  font-size: 14px;
+  color: var(--ink);
+  background: var(--field);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  outline: none;
+}
+.field:focus { box-shadow: inset 0 0 0 1px var(--accent), 0 0 0 3px var(--accent-glow); }
+.textarea { composes: field; min-height: 96px; resize: vertical; line-height: 1.5; }
+.fieldLabel { font-size: 12.5px; font-weight: 600; color: var(--ink-muted); }
+.fieldGroup { display: flex; flex-direction: column; gap: 6px; }
+.fieldGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 800px) { .fieldGrid { grid-template-columns: minmax(0, 1fr); } }
+.checkbox { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--ink); }
+/* A chip that is a real button: the CTA presets write the text they show. */
+.presetChip { composes: chip; cursor: pointer; }
+.presetChip:hover { color: var(--ink); }
+.counter { font-size: 12.5px; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+.counterOver { color: var(--danger); font-weight: 600; }
+
+/* card gallery */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+}
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--hairline);
+}
+.tileArt {
+  position: relative;
+  aspect-ratio: 1200 / 630;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--placeholder);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-muted);
+  font-size: 12.5px;
+}
+.tileArt img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* A pending line of text (the composer while its card is drawn). */
+.pulse { animation: hubPulse 1.4s ease-in-out infinite; }
+@keyframes hubPulse {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+/* An SEO tile while its image is drawn on the server and polled: the card's own
+   frame, shimmering, so the grid never shifts when the image lands. */
+.tileSkeleton {
+  background: linear-gradient(100deg, var(--placeholder) 30%, color-mix(in srgb, var(--surface) 55%, var(--placeholder)) 50%, var(--placeholder) 70%);
+  background-size: 200% 100%;
+  animation: hubShimmer 1.4s ease-in-out infinite;
+}
+@keyframes hubShimmer {
+  from { background-position: 100% 0; }
+  to { background-position: -100% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tileSkeleton, .pulse { animation: none; }
+}
+/* An SEO tile whose image never appeared: the same frame, a dashed edge, the reason. */
+.tileFailed {
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px;
+  text-align: center;
+  background: transparent;
+  border: 1px dashed var(--hairline-strong);
+}
+.tileFailed svg { color: var(--ink-muted); }
+.seoHeadControls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.tileHead { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.tileName { font-size: 13.5px; font-weight: 600; color: var(--ink); }
+.tileActions { display: flex; flex-wrap: wrap; gap: 6px; }
+/* A tile's quiet limit (a gallery card that cannot be posted): muted, never a warning. */
+.tileNote { margin: 0; padding: 0 8px; font-size: 12px; line-height: 1.4; color: var(--ink-muted); }
+.linkBtn {
+  /* inline-flex + nowrap: as a bare inline <a> the label and its trailing icon
+     wrapped onto two lines in the header at every width. */
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--accent-strong);
+  padding: 4px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  background: transparent;
+}
+.linkBtn:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.linkBtn:disabled { color: var(--ink-muted); cursor: default; background: transparent; }
+
+/* preview overlay for a large card */
+.previewBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgba(20, 10, 35, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+/* The nested dialog's content layer. Transparent and click-through so the
+   backdrop underneath still takes the dismiss click; only the image itself is a
+   target. */
+.previewContent {
+  position: fixed;
+  inset: 0;
+  z-index: 121;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  outline: none;
+  pointer-events: none;
+}
+.previewContent > img { pointer-events: auto; }
+.previewImg { max-width: min(1200px, 100%); max-height: 100%; border-radius: 12px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4); }
+
+/* tools */
+.toolGroup { display: flex; flex-direction: column; gap: 10px; }
+.toolGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+.toolBtn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--hairline);
+  text-align: left;
+  cursor: pointer;
+}
+.toolBtn:hover { box-shadow: 0 0 0 1px var(--hairline-strong); background: var(--raised); }
+.toolLabel { font-weight: 600; font-size: 14px; color: var(--ink); }
+.toolDesc { font-size: 12.5px; color: var(--ink-muted); }
+
+/* A hub-native tool that runs in place (Tools → Spin pairings): the tool tile's skin, not a button. */
+.toolPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--hairline);
+}
+.toolPanelEmpty {
+  padding: 18px 16px;
+  border-radius: 10px;
+  border: 1px dashed var(--hairline-strong);
+  font-size: 13.5px;
+  color: var(--ink-muted);
+  text-align: center;
+}
+.toolRuns { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; max-height: 40vh; overflow-y: auto; }
+.toolRun {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 0;
+  font-size: 13.5px;
+  color: var(--ink);
+  border-top: 1px solid var(--hairline);
+}
+.toolRun:first-child { border-top: 0; }
+.toolRunState { display: inline-flex; align-items: center; gap: 6px; color: var(--ink-muted); font-variant-numeric: tabular-nums; text-align: right; }
+.toolRunAdded { color: var(--ok); font-weight: 600; }
+.toolRunFailed { color: var(--danger); }
+.toolFoot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+/* composer preview */
+.postPreview {
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: var(--raised);
+  box-shadow: 0 0 0 1px var(--hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.postAuthor { font-weight: 700; font-size: 14px; }
+.postHandle { color: var(--ink-muted); font-weight: 500; margin-left: 6px; }
+.postText { font-size: 15px; line-height: 1.45; white-space: pre-wrap; margin: 0; }
+.postCard { border-radius: 12px; overflow: hidden; box-shadow: 0 0 0 1px var(--hairline); }
+.postCard img { width: 100%; display: block; }
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Auto cards + the site-wide CTA rail docked beside them (CtaRail variant="docked"). */
+.autoLayout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (min-width: 900px) {
+  .autoLayout[data-rail="open"] { grid-template-columns: minmax(0, 1fr) 340px; }
+}
+/* The tile whose template the rail is editing. */
+.tile[data-cta-editing="true"] { box-shadow: 0 0 0 2px var(--accent); }

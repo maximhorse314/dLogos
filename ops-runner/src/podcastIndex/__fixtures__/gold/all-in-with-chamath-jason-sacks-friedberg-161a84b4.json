@@ -1,0 +1,103 @@
+[
+  {
+    "podcastSlug": "all-in-with-chamath-jason-sacks-friedberg-161a84b4",
+    "episodeGuid": "16094471-70e5-4698-9bac-3958d237b7b7",
+    "title": "Trump's Super Intelligence Summit, AI Safety Accord, GDP Beats, Midterm Predictions",
+    "audioUrl": "https://dts.podtrac.com/redirect.mp3/traffic.libsyn.com/secure/allinchamathjason/ALLIN-E291_Ch.mp3?dest-id=1928300",
+    "publishedAt": "2026-10-02T22:30:00Z",
+    "format": "panel",
+    "speakers": [
+      {
+        "name": "Jason Calacanis",
+        "role": "host",
+        "profileSlug": null
+      },
+      {
+        "name": "Chamath Palihapitiya",
+        "role": "panelist",
+        "profileSlug": "chamath-palihapitiya-434b2e"
+      },
+      {
+        "name": "David Sacks",
+        "role": "panelist",
+        "profileSlug": "david-sacks-faba66"
+      },
+      {
+        "name": "David Friedberg",
+        "role": "panelist",
+        "profileSlug": "david-friedberg-6fff05"
+      }
+    ],
+    "labelledBy": "UNVERIFIED-draft (Claude from RSS + dlogos.xyz search; a person must verify every speaker and slug)",
+    "labelledAt": "2026-10-07"
+  },
+  {
+    "podcastSlug": "all-in-with-chamath-jason-sacks-friedberg-161a84b4",
+    "episodeGuid": "1c456716-c38b-472a-9dd0-9d8800f22dd8",
+    "title": "Jake Paul & The Chainsmokers: Turning Fame into Funds, Jake Enters Politics? & Venture Bubble Signs",
+    "audioUrl": "https://dts.podtrac.com/redirect.mp3/traffic.libsyn.com/secure/allinchamathjason/AUDIO_88_PaulChainsmokers_AIS26.mp3?dest-id=1928300",
+    "publishedAt": "2026-09-30T21:00:00Z",
+    "format": "panel",
+    "speakers": [
+      {
+        "name": "Jason Calacanis",
+        "role": "host",
+        "profileSlug": null
+      },
+      {
+        "name": "Chamath Palihapitiya",
+        "role": "panelist",
+        "profileSlug": "chamath-palihapitiya-434b2e"
+      },
+      {
+        "name": "Jake Paul",
+        "role": "guest",
+        "profileSlug": "jake-paul-5128de"
+      },
+      {
+        "name": "Drew Taggart",
+        "role": "guest",
+        "profileSlug": null
+      },
+      {
+        "name": "Alex Pall",
+        "role": "guest",
+        "profileSlug": null
+      }
+    ],
+    "labelledBy": "UNVERIFIED-draft (Claude from RSS + dlogos.xyz search; a person must verify every speaker and slug)",
+    "labelledAt": "2026-10-07"
+  },
+  {
+    "podcastSlug": "all-in-with-chamath-jason-sacks-friedberg-161a84b4",
+    "episodeGuid": "7b660c9d-26d0-4ff4-9205-6808ee6898d5",
+    "title": "Daniel Ek: Life After Spotify, Broken Healthcare Incentives, Catching Disease Early & AI's Potential",
+    "audioUrl": "https://dts.podtrac.com/redirect.mp3/traffic.libsyn.com/secure/allinchamathjason/AUDIO_1k_Daniel_Ek_Int.mp3?dest-id=1928300",
+    "publishedAt": "2026-09-28T22:16:00Z",
+    "format": "panel",
+    "speakers": [
+      {
+        "name": "Jason Calacanis",
+        "role": "host",
+        "profileSlug": null
+      },
+      {
+        "name": "Chamath Palihapitiya",
+        "role": "panelist",
+        "profileSlug": "chamath-palihapitiya-434b2e"
+      },
+      {
+        "name": "David Friedberg",
+        "role": "panelist",
+        "profileSlug": "david-friedberg-6fff05"
+      },
+      {
+        "name": "Daniel Ek",
+        "role": "guest",
+        "profileSlug": "daniel-ek-9d9579"
+      }
+    ],
+    "labelledBy": "UNVERIFIED-draft (Claude from RSS + dlogos.xyz search; a person must verify every speaker and slug)",
+    "labelledAt": "2026-10-07"
+  }
+]

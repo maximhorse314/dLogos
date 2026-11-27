@@ -1,0 +1,86 @@
+<!-- @screen name="Shows — podcast directory" -->
+<style>
+  .po-wrap { max-width: 1080px; margin: 0 auto; padding: 36px 24px 90px; }
+  .show-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; }
+  .show-card { padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+  .queue-mini { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 11px; background: var(--dld-surface-deep); }
+  section.blk { margin-bottom: 30px; }
+  html.mobile .po-wrap { padding: 22px 16px 100px; }
+  body { padding-bottom: 60px; }
+</style>
+
+<div class="app-shell">
+  <div id="rail"></div>
+  <div class="main-col">
+    <div id="top"></div>
+    <div class="po-wrap">
+      <div class="row" style="justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;margin-bottom:20px">
+        <div>
+          <div class="eyebrow" style="margin-bottom:8px">Shows</div>
+          <h1 class="type-h3">Every show has a queue.<br>The crowd writes it.</h1>
+        </div>
+        <div class="tabs">
+          <button class="tab active" data-sort="votes">Hottest</button>
+          <button class="tab" data-sort="nominations">Most nominated</button>
+          <button class="tab" data-sort="followers">Biggest crowd</button>
+        </div>
+      </div>
+      <section class="blk"><div class="show-grid" id="grid"></div></section>
+      <section class="blk">
+        <div class="card-ink" style="border-radius:18px;padding:26px 30px;display:flex;gap:20px;align-items:center;flex-wrap:wrap">
+          <div style="flex:1;min-width:260px">
+            <div class="eyebrow" style="color:rgba(255,255,255,.55);margin-bottom:6px">Hosts</div>
+            <div class="type-h5" style="color:#fff">Your show has a queue already. Claim it.</div>
+            <p class="type-bodyS" style="color:rgba(255,255,255,.65);margin-top:6px;max-width:460px">See who your audience wants, what they'll fund, and the questions they'd ask — in Host Studio.</p>
+          </div>
+          <button class="btn btn-lg btn-gold"><span class="gleam"></span><span class="lbl">Open Host Studio</span></button>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script>
+  const { C, DB, fmtN, fmtUsd, icon, railNav, topNav, chiron, goldRing, podMark, podShort, sourceMix, showToast } = window.LIB;
+  document.getElementById("rail").outerHTML = railNav("shows");
+  document.getElementById("top").outerHTML = topNav({});
+
+  function paint(sortKey) {
+    const shows = [...C.podcasts].sort((a, b) => b[sortKey === "votes" ? "votes" : sortKey] - a[sortKey === "votes" ? "votes" : sortKey]);
+    document.getElementById("grid").innerHTML = shows.map(p => {
+      const queue = (C.nextGuests[p.id] || []).map(id => DB.campaign(id));
+      const capital = queue.reduce((s, c) => s + c.pledgedUsd + c.boostUsd, 0);
+      const top = queue[0];
+      return `<div class="card card-hover show-card">
+        <div class="row gap12">
+          ${podMark(podShort(p), 56, 14)}
+          <div style="flex:1;min-width:0">
+            <div style="font-family:var(--dld-font-display);font-weight:600;font-size:16px;line-height:1.2">${p.name}</div>
+            <div class="type-captionS" style="color:var(--dld-text-mute);margin-top:2px">${p.host} · ${p.categories.slice(0, 2).join(" · ")}</div>
+          </div>
+          <button class="btn btn-xs btn-teal js-follow"><span class="lbl">Follow</span></button>
+        </div>
+        <div class="capital-row">
+          <span class="cap teal"><strong>${fmtN(p.votes)}</strong> signatures</span>
+          <span class="cap"><strong>${fmtN(p.nominations)}</strong> noms</span>
+          ${capital ? `<span class="cap gold"><strong>${fmtUsd(capital)}</strong> riding</span>` : ""}
+        </div>
+        ${top ? `<div class="queue-mini">
+          <span class="mono-label">Next up</span>
+          ${goldRing(top.g.initials, 26)}
+          <span style="font-family:var(--dld-font-display);font-weight:600;font-size:12.5px;flex:1">${top.g.name}</span>
+          <span class="tnum type-captionS" style="color:var(--dld-text-mute)">${fmtN(top.votes)} ✍</span>
+        </div>` : `<div class="queue-mini"><span class="mono-label">Queue open</span><span class="type-captionS" style="color:var(--dld-text-mute);flex:1">be the first to nominate</span></div>`}
+        <button class="btn btn-sm btn-dark" style="width:100%"><span class="lbl">Open the show room →</span></button>
+      </div>`;
+    }).join("");
+  }
+  paint("votes");
+  document.addEventListener("click", (e) => {
+    const t = e.target.closest(".tab");
+    if (t) { document.querySelectorAll(".tab").forEach(x => x.classList.remove("active")); t.classList.add("active"); paint(t.dataset.sort); }
+    const f = e.target.closest(".js-follow");
+    if (f) { f.querySelector(".lbl").textContent = "✓"; showToast("Following — queue changes hit your dashboard"); }
+  });
+  document.body.insertAdjacentHTML("beforeend", chiron());
+</script>

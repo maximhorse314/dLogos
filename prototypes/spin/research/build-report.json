@@ -1,0 +1,276 @@
+{
+  "builtAt": "2026-09-21T05:06:20.895Z",
+  "promptVersion": "spin-research/v2",
+  "totals": {
+    "cards": 129,
+    "speakers": 112,
+    "shows": 60
+  },
+  "byOrigin": {
+    "handwritten": 29,
+    "real": 27,
+    "researched": 73
+  },
+  "byLane": {
+    "business": 18,
+    "politics": 21,
+    "tech": 26,
+    "science": 11,
+    "comedy": 29,
+    "culture": 18,
+    "sports": 6
+  },
+  "byVerdict": {
+    "jackpot": 35,
+    "hilarious": 18,
+    "absurd": 15,
+    "timely": 27,
+    "great_pick": 34
+  },
+  "usage": {
+    "inputTokens": 1612041,
+    "outputTokens": 239007,
+    "searches": 66,
+    "calls": 11
+  },
+  "droppedLegacyPeople": [
+    "Jensen Huang",
+    "Keir Starmer",
+    "Emmanuel Mignot",
+    "Elena Rybakina",
+    "Christopher Nolan",
+    "Lionel Messi"
+  ],
+  "dropped": [
+    {
+      "name": "Alexander Zverev",
+      "showKey": "-",
+      "reason": "no matching dLogos profile"
+    },
+    {
+      "name": "Elena Rybakina",
+      "showKey": "-",
+      "reason": "no matching dLogos profile"
+    },
+    {
+      "name": "Lionel Messi",
+      "showKey": "-",
+      "reason": "no matching dLogos profile"
+    },
+    {
+      "name": "Shohei Ohtani",
+      "showKey": "-",
+      "reason": "no matching dLogos profile"
+    },
+    {
+      "name": "Carlos Mencia",
+      "showKey": "-",
+      "reason": "no matching dLogos profile"
+    },
+    {
+      "name": "Tiffany Haddish",
+      "showKey": "-",
+      "reason": "no matching dLogos profile"
+    },
+    {
+      "name": "Jensen Huang",
+      "showKey": "-",
+      "reason": "no matching dLogos profile"
+    },
+    {
+      "name": "Larry Page",
+      "showKey": "-",
+      "reason": "no matching dLogos profile"
+    },
+    {
+      "name": "Sergey Brin",
+      "showKey": "-",
+      "reason": "no matching dLogos profile"
+    },
+    {
+      "name": "Linus Torvalds",
+      "showKey": "-",
+      "reason": "no matching dLogos profile"
+    },
+    {
+      "name": "Jensen Huang",
+      "showKey": "-",
+      "reason": "no matching dLogos profile"
+    },
+    {
+      "name": "Jamie Dimon",
+      "showKey": "-",
+      "reason": "no matching dLogos profile"
+    },
+    {
+      "name": "Bernard Arnault",
+      "showKey": "-",
+      "reason": "no matching dLogos profile"
+    },
+    {
+      "name": "Rupert Murdoch",
+      "showKey": "-",
+      "reason": "no matching dLogos profile"
+    },
+    {
+      "name": "Indra Nooyi",
+      "showKey": "-",
+      "reason": "no matching dLogos profile"
+    },
+    {
+      "name": "Jennifer Doudna",
+      "showKey": "-",
+      "reason": "no matching dLogos profile"
+    },
+    {
+      "name": "Anthony Fauci",
+      "showKey": "-",
+      "reason": "no matching dLogos profile"
+    },
+    {
+      "name": "Katalin Karikó",
+      "showKey": "-",
+      "reason": "no matching dLogos profile"
+    },
+    {
+      "name": "Svante Pääbo",
+      "showKey": "-",
+      "reason": "no matching dLogos profile"
+    },
+    {
+      "name": "David Baker",
+      "showKey": "-",
+      "reason": "no matching dLogos profile"
+    },
+    {
+      "name": "Frances Arnold",
+      "showKey": "-",
+      "reason": "no matching dLogos profile"
+    },
+    {
+      "name": "Vladimir Putin",
+      "showKey": "-",
+      "reason": "no matching dLogos profile"
+    },
+    {
+      "name": "Xi Jinping",
+      "showKey": "-",
+      "reason": "no matching dLogos profile"
+    },
+    {
+      "name": "Carlos Alcaraz",
+      "showKey": "-",
+      "reason": "no matching dLogos profile"
+    },
+    {
+      "name": "Jannik Sinner",
+      "showKey": "-",
+      "reason": "no matching dLogos profile"
+    },
+    {
+      "name": "Alexander Zverev",
+      "showKey": "-",
+      "reason": "no matching dLogos profile"
+    },
+    {
+      "name": "Lionel Messi",
+      "showKey": "-",
+      "reason": "no matching dLogos profile"
+    },
+    {
+      "name": "Shohei Ohtani",
+      "showKey": "-",
+      "reason": "no matching dLogos profile"
+    },
+    {
+      "name": "Ben Shelton",
+      "showKey": "-",
+      "reason": "no matching dLogos profile"
+    },
+    {
+      "name": "Aryna Sabalenka",
+      "showKey": "-",
+      "reason": "no matching dLogos profile"
+    },
+    {
+      "name": "Taylor Fritz",
+      "showKey": "-",
+      "reason": "no matching dLogos profile"
+    },
+    {
+      "name": "Jon Rahm",
+      "showKey": "-",
+      "reason": "no matching dLogos profile"
+    },
+    {
+      "name": "Katt Williams",
+      "showKey": "-",
+      "reason": "no matching dLogos profile"
+    },
+    {
+      "name": "Jean Smart",
+      "showKey": "-",
+      "reason": "no matching dLogos profile"
+    },
+    {
+      "name": "Pete Davidson",
+      "showKey": "-",
+      "reason": "no matching dLogos profile"
+    },
+    {
+      "name": "Tiffany Haddish",
+      "showKey": "-",
+      "reason": "no matching dLogos profile"
+    },
+    {
+      "name": "Leslie Jones",
+      "showKey": "-",
+      "reason": "no matching dLogos profile"
+    },
+    {
+      "name": "Sommore",
+      "showKey": "-",
+      "reason": "no matching dLogos profile"
+    },
+    {
+      "name": "Jensen Huang",
+      "showKey": "-",
+      "reason": "no matching dLogos profile"
+    },
+    {
+      "name": "Vitalik Buterin",
+      "showKey": "-",
+      "reason": "no matching dLogos profile"
+    },
+    {
+      "name": "Andy Jassy",
+      "showKey": "-",
+      "reason": "no matching dLogos profile"
+    },
+    {
+      "name": "Jack Dorsey",
+      "showKey": "-",
+      "reason": "no matching dLogos profile"
+    },
+    {
+      "name": "Linus Torvalds",
+      "showKey": "-",
+      "reason": "no matching dLogos profile"
+    },
+    {
+      "name": "Larry Page",
+      "showKey": "-",
+      "reason": "no matching dLogos profile"
+    },
+    {
+      "name": "Sergey Brin",
+      "showKey": "-",
+      "reason": "no matching dLogos profile"
+    }
+  ],
+  "repairs": [
+    "26 hand-written cards had lost their lane on the resumed run; restored from the original domain map (2026-09-20).",
+    "11 people whose production photo 404s now use their Wikipedia lead photo (research/faces.ts)."
+  ],
+  "stoppedBecause": "Anthropic account out of credit after 129 of 250 cards; running buildPool.ts again keeps this pool and tops it up."
+}

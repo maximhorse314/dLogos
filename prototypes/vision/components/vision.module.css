@@ -1,0 +1,1020 @@
+/*
+ * dLogos vision page. Dark-locked on purpose: this is the one cinematic
+ * surface, and its canvas field only reads on a dark ground. Token NAMES and
+ * dark VALUES are copied verbatim from components/explore-delphi/explore.module.css
+ * `.root` (the ratified dark palette for the delphi family), so a retune of
+ * that register moves this page with it. Brand marks: gold (speaker), violet
+ * (show), teal (fan), green (beneficiary), and coral (sponsor), the one warm
+ * hue absent from the existing map.
+ */
+
+.root {
+  --paper: #0e0b16;
+  --surface: #171226;
+  --surface2: #1d1730;
+  --ink: #f1ecf7;
+  --ink-muted: #a89dba;
+  --body-c: #b5abc6;
+  --faint: #9c91b0;
+  --accent: #826bff;
+  --accent-strong: #a594ff;
+  --accent-glow: rgba(130, 107, 255, 0.45);
+  --gold-fill: #ffcc5f;
+  --gold-ink: #e3bd6a;
+  --hairline: rgba(255, 255, 255, 0.1);
+  --hairline-strong: rgba(255, 255, 255, 0.22);
+  --wash: rgba(255, 255, 255, 0.06);
+  --coral: #ff8a6b;
+  --sans: var(--font-author, "Author"), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+
+  position: relative;
+  font-family: var(--sans);
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  font-size: 16px;
+  line-height: 1.5;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: clip;
+  color-scheme: dark;
+}
+
+.root *,
+.root *::before,
+.root *::after {
+  box-sizing: border-box;
+}
+
+:where(.root a) {
+  color: inherit;
+  text-decoration: none;
+}
+
+:where(.root button) {
+  font: inherit;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: inherit;
+}
+
+.root a:focus-visible,
+.root button:focus-visible,
+.root [role="button"]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+.root img {
+  display: block;
+  max-width: 100%;
+}
+
+.container {
+  width: min(100% - 48px, 1180px);
+  margin-inline: auto;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ── Top bar ─────────────────────────────────────────────────────────── */
+
+.bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  z-index: 5;
+}
+
+.barInner {
+  composes: container;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.wordmark {
+  font-weight: 350;
+  font-size: 23px;
+  letter-spacing: -0.02em;
+}
+
+.barLinks {
+  display: flex;
+  gap: 28px;
+  font-size: 15px;
+  color: var(--ink-muted);
+}
+
+.barLinks a {
+  transition: color 0.18s var(--ease);
+}
+
+.barLinks a:hover {
+  color: var(--ink);
+}
+
+/* ── Hero copy (rendered inside the field) ─────────────────────────── */
+
+.h1 {
+  font-size: clamp(38px, 4.6vw, 60px);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  font-weight: 400;
+  margin: 0;
+  text-wrap: balance;
+}
+
+.lede {
+  font-size: clamp(17px, 1.35vw, 20px);
+  line-height: 1.5;
+  color: var(--body-c);
+  max-width: 46ch;
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.ctaRow {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  padding: 0 22px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition:
+    transform 0.18s var(--ease),
+    background-color 0.18s var(--ease),
+    box-shadow 0.18s var(--ease);
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+/* White on the brand violet is the app-wide CTA (3.8:1, a shipped brand
+   decision, see j509); not re-litigated here. */
+.btnPrimary {
+  composes: btn;
+  background: var(--accent);
+  color: #fff;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 10px 28px -14px var(--accent-glow);
+}
+
+.btnPrimary:hover {
+  background: #7259f2;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.1),
+    0 12px 32px -12px var(--accent-glow);
+}
+
+.btnGhost {
+  composes: btn;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--hairline-strong);
+}
+
+.btnGhost:hover {
+  background: var(--wash);
+}
+
+/* ── Marks ───────────────────────────────────────────────────────────── */
+
+.mk {
+  position: relative;
+  width: var(--mk, 48px);
+  height: var(--mk, 48px);
+  flex: none;
+  --mk-radius: 50%;
+}
+
+.mkRing {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--mk-radius);
+  padding: 2px;
+  background: var(--mk-grad);
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.35));
+}
+
+.mkInner {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--paper);
+  padding: 2px;
+}
+
+.mkImg {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+  display: block;
+  outline: 1px solid rgba(255, 255, 255, 0.1);
+  outline-offset: -1px;
+}
+
+.mkFallback {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(var(--mk, 48px) * 0.3);
+  font-weight: 600;
+  color: var(--mk-ink);
+  background: var(--mk-wash);
+}
+
+.mkGlyph {
+  width: 48%;
+  height: 48%;
+}
+
+.mkGold {
+  --mk-grad: linear-gradient(90deg, #947845, #ffcc5f, #e0c995);
+  --mk-ink: #e3bd6a;
+  --mk-wash: rgba(255, 204, 95, 0.12);
+}
+
+.mkGreen {
+  --mk-grad: linear-gradient(90deg, #6ee7b7, #34d399, #059669);
+  --mk-ink: #6ee7b7;
+  --mk-wash: rgba(52, 211, 153, 0.12);
+}
+
+.mkCoral {
+  --mk-grad: linear-gradient(90deg, #ffb199, #ff8a6b, #e0503a);
+  --mk-ink: #ff9b80;
+  --mk-wash: rgba(255, 138, 107, 0.12);
+}
+
+/* The show plate: the app's PodcastGradientBorder recipe, concentric radii. */
+.mkShow {
+  --mk-grad: linear-gradient(135deg, #a78bfa, #7c3aed, #6d28d9);
+  --mk-ink: #c4b5fd;
+  --mk-wash: rgba(130, 107, 255, 0.14);
+  --mk-radius: calc(var(--mk, 48px) * 0.26);
+}
+
+.mkShow .mkInner {
+  border-radius: calc(var(--mk, 48px) * 0.26 - 2px);
+}
+
+.mkShow .mkImg,
+.mkShow .mkFallback {
+  border-radius: calc(var(--mk, 48px) * 0.26 - 4px);
+}
+
+/* The fan hexagon: HexagonVoterAvatar's teal stroke, drawn with clip-path so
+   each nested layer insets by its padding. */
+.mkHex {
+  --mk-grad: linear-gradient(180deg, #5eead4, #14b8a6, #0d9488);
+  --mk-ink: #5eead4;
+  --mk-wash: rgba(20, 184, 166, 0.14);
+}
+
+.mkHex .mkRing,
+.mkHex .mkInner,
+.mkHex .mkImg,
+.mkHex .mkFallback {
+  border-radius: 0;
+  clip-path: polygon(50% 0, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%);
+}
+
+.mkHex .mkRing {
+  padding: 2.5px;
+  filter: none;
+}
+
+.mkHex .mkInner {
+  padding: 2.5px;
+}
+
+.mkHex .mkImg {
+  outline: none;
+}
+
+/* ── The dialogue field ──────────────────────────────────────────────── */
+
+/* lvh, not dvh: a phone's URL bar must not resize the pinned frame while the
+   reader scrolls, which would clear and rebuild the canvas on every frame. */
+.field {
+  position: relative;
+  height: 600vh;
+  height: 600lvh;
+}
+
+.fieldSticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100lvh;
+  overflow: hidden;
+  background: var(--paper);
+}
+
+.fieldCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.fieldVignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(125% 95% at 50% 45%, rgba(14, 11, 22, 0) 38%, rgba(14, 11, 22, 0.6) 76%, rgba(14, 11, 22, 0.94) 100%);
+}
+
+/* The copy scrolls over the orbs; it must not swallow their hover. Only the
+   cards themselves take the pointer, for their links. */
+.fieldSteps {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* The card lets the pointer through to an orb that drifts behind it; only
+   its links take the pointer. */
+.fieldCard a {
+  pointer-events: auto;
+}
+
+.fieldCardHero {
+  max-width: 640px;
+  gap: 20px;
+}
+
+/* The hero sits on the quiet side of the field (the cluster is centred at
+   0.66W on wide screens), so it needs no backdrop; one read as a dark box.
+   Doubled selector: `.fieldCard::before` is declared later in this file and
+   would otherwise win on source order. */
+.fieldCard.fieldCardHero::before {
+  content: none;
+}
+
+.vortexLayer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.nodeHit {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  opacity: 0;
+  will-change: transform;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity 0.4s var(--ease);
+}
+
+.nodeHit:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.nodeMark {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--mk);
+  height: var(--mk);
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.3);
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+.fieldStep {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100lvh;
+  display: flex;
+  align-items: flex-end;
+  padding-bottom: 12vh;
+}
+
+.fieldStepInner {
+  composes: container;
+  position: relative;
+}
+
+/* The copy needs a quiet ground over the field. A radial backdrop attached
+   to the card itself (instead of a block-sized scrim) has no edge to catch
+   the eye and follows the card wherever the step places it. */
+.fieldCard {
+  position: relative;
+  isolation: isolate;
+  max-width: 540px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.7s var(--ease),
+    transform 0.7s var(--ease);
+}
+
+.fieldCard::before {
+  content: "";
+  position: absolute;
+  inset: -34% -36% -38% -30%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 42% 52%, rgba(14, 11, 22, 0.92) 0%, rgba(14, 11, 22, 0.7) 42%, rgba(14, 11, 22, 0) 74%);
+}
+
+.fieldCardIn {
+  opacity: 1;
+  transform: none;
+}
+
+.legend {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 13.5px;
+  color: var(--ink-muted);
+}
+
+.legendDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 12px currentColor;
+}
+
+.legendDot + .legendDot {
+  margin-left: -2px;
+}
+
+.legendDot + span {
+  margin-left: 4px;
+}
+
+.stepTitle {
+  font-size: clamp(34px, 4.4vw, 58px);
+  line-height: 1;
+  letter-spacing: -0.025em;
+  font-weight: 300;
+  margin: 0;
+  text-wrap: balance;
+}
+
+.stepBody {
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--body-c);
+  margin: 0;
+  max-width: 46ch;
+  text-wrap: pretty;
+}
+
+/* ── Sections ────────────────────────────────────────────────────────── */
+
+.section {
+  padding: 112px 0;
+}
+
+.sectionTint {
+  background: linear-gradient(180deg, var(--surface) 0%, var(--paper) 100%);
+  border-top: 1px solid var(--hairline);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.6s var(--ease),
+    transform 0.6s var(--ease);
+}
+
+.revealIn {
+  opacity: 1;
+  transform: none;
+}
+
+.h2 {
+  font-size: clamp(32px, 4vw, 52px);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  font-weight: 400;
+  margin: 0 0 16px;
+  max-width: 20ch;
+  text-wrap: balance;
+}
+
+.h3 {
+  font-size: 24px;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  font-weight: 400;
+  margin: 0 0 18px;
+}
+
+.sub {
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--body-c);
+  max-width: 56ch;
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.source {
+  font-size: 13px;
+  color: var(--faint);
+  margin: 28px 0 0;
+}
+
+/* Money ladder */
+
+.ladder {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 56px;
+  border-top: 1px solid var(--hairline);
+}
+
+.rungGroup {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+}
+
+.rungArrow {
+  display: flex;
+  align-items: center;
+  padding: 40px 18px 0 0;
+  color: var(--gold-ink);
+}
+
+.rung {
+  padding: 32px 24px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rungName {
+  font-size: 26px;
+  letter-spacing: -0.01em;
+}
+
+.rungBody {
+  font-size: 15.5px;
+  line-height: 1.5;
+  color: var(--body-c);
+  margin: 0;
+}
+
+.rungTag {
+  font-size: 13px;
+  color: var(--gold-ink);
+}
+
+/* Traction */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px;
+  margin-top: 48px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-top: 1px solid var(--hairline);
+  padding-top: 20px;
+}
+
+.statNum {
+  font-size: clamp(40px, 4.6vw, 64px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+}
+
+.statLabel {
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--body-c);
+}
+
+.totals {
+  margin-top: 56px;
+  padding-top: 24px;
+  border-top: 1px solid var(--hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.totalsLabel {
+  font-size: 13.5px;
+  color: var(--faint);
+}
+
+.totalsRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 56px;
+}
+
+.total {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.totalNum {
+  font-size: 30px;
+  letter-spacing: -0.02em;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.totalLabel {
+  font-size: 14px;
+  color: var(--faint);
+}
+
+/* Market */
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 64px;
+  align-items: start;
+}
+
+.figures {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--hairline);
+}
+
+.figure {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 20px;
+  align-items: baseline;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.figureNum {
+  font-size: clamp(32px, 3.4vw, 46px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+}
+
+.figureLabel {
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--body-c);
+}
+
+.proof {
+  margin-top: 80px;
+  max-width: 760px;
+}
+
+.proofList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.proofRow {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: 16px;
+  align-items: baseline;
+}
+
+.proofAmount {
+  font-size: 26px;
+  letter-spacing: -0.02em;
+  font-weight: 400;
+  color: var(--gold-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.proofText {
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--body-c);
+}
+
+/* Wedge: four moats, hairline grid, two tinted cells. */
+
+.moats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--hairline);
+  border: 1px solid var(--hairline);
+  margin-top: 48px;
+}
+
+.moat {
+  background: var(--paper);
+  padding: 32px 28px 34px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.moat:nth-child(1),
+.moat:nth-child(4) {
+  background: linear-gradient(160deg, var(--surface2), var(--surface));
+}
+
+.moatTitle {
+  font-size: 22px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  font-weight: 400;
+  margin: 0;
+}
+
+.moatBody {
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: var(--body-c);
+  margin: 0;
+}
+
+/* Team */
+
+.founders {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px;
+  margin-top: 48px;
+}
+
+.founder {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.founderPhoto {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  outline: 1px solid rgba(255, 255, 255, 0.1);
+  outline-offset: -1px;
+}
+
+.founderName {
+  font-size: 22px;
+  letter-spacing: -0.01em;
+}
+
+.founderRole {
+  font-size: 14px;
+  color: var(--gold-ink);
+  margin-top: 2px;
+}
+
+.founderLines {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--body-c);
+}
+
+.crew {
+  margin-top: 36px;
+  padding-top: 22px;
+  border-top: 1px solid var(--hairline);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  font-size: 15px;
+  color: var(--ink-muted);
+}
+
+.crew b {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.crewLabel {
+  color: var(--faint);
+  min-width: 72px;
+}
+
+/* Closing band + footer */
+
+.band {
+  padding: 112px 0 96px;
+  background: linear-gradient(180deg, var(--surface) 0%, var(--paper) 100%);
+  border-top: 1px solid var(--hairline);
+}
+
+.bandTitle {
+  font-size: clamp(36px, 5vw, 64px);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  font-weight: 300;
+  margin: 0 0 18px;
+  max-width: 16ch;
+  text-wrap: balance;
+}
+
+.bandSub {
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--body-c);
+  max-width: 52ch;
+  margin: 0 0 28px;
+}
+
+.foot {
+  padding: 28px 0 40px;
+  border-top: 1px solid var(--hairline);
+  font-size: 13.5px;
+  color: var(--faint);
+  display: flex;
+  justify-content: space-between;
+  gap: 16px 32px;
+  flex-wrap: wrap;
+}
+
+.foot a:hover {
+  color: var(--ink);
+}
+
+.footSep {
+  display: inline-block;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--hairline-strong);
+  vertical-align: middle;
+  margin: 0 6px;
+}
+
+/* ── Responsive ──────────────────────────────────────────────────────── */
+
+@media (max-width: 960px) {
+  .ladder {
+    grid-template-columns: 1fr;
+    border-top: 0;
+  }
+
+  .rungGroup {
+    grid-template-columns: 1fr;
+  }
+
+  .rungArrow {
+    display: none;
+  }
+
+  .rung {
+    padding: 24px 0;
+    border-top: 1px solid var(--hairline);
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 20px;
+  }
+
+  .split {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .founders {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    width: calc(100% - 40px);
+  }
+
+  .barLinks {
+    gap: 18px;
+    font-size: 14px;
+  }
+
+  .section {
+    padding: 72px 0;
+  }
+
+  .fieldStep {
+    padding-bottom: 9vh;
+  }
+
+  .stepBody {
+    font-size: 16px;
+  }
+
+  .figure {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .proofRow {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .moats {
+    grid-template-columns: 1fr;
+  }
+
+  .founder {
+    grid-template-columns: 72px minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .founderPhoto {
+    width: 72px;
+    height: 72px;
+  }
+
+  .band {
+    padding: 80px 0 64px;
+  }
+
+  .ctaRow .btn,
+  .ctaRow a {
+    flex: 1 1 auto;
+  }
+}
+
+/* ── Reduced motion ──────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .fieldCard {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .btn,
+  .barLinks a {
+    transition: none;
+  }
+
+  .btn:active {
+    transform: none;
+  }
+}

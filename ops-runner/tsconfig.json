@@ -1,0 +1,29 @@
+{
+  "compilerOptions": {
+    // Type-checks the app's code ops-runner imports too (`@/services/**`, `@/db/**`, `@/constants/**`,
+    // `@/schemas/**`), which is written for bundler resolution (package `exports` subpaths such as
+    // drizzle-orm/pg-core). tsc only checks (no emit) and follows imports, so nothing outside `src`
+    // is listed; tsx runs the code, and jest transpiles it through tsconfig.jest.json.
+    "module": "preserve",
+    "moduleResolution": "bundler",
+    "target": "ES2022",
+    "strict": true,
+    "types": ["node", "jest"],
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    // The app's import alias (the repo root). tsx reads it at runtime; jest maps it in jest.config.js.
+    // drizzle-orm and PGlite resolve to ops-runner's copies for every file, the app's included, as on
+    // the droplet (one install). With the root installed too (CI's typecheck, a dev machine) the app's
+    // files would otherwise type against the root's copies, and two copies' classes never match
+    // (drizzle-orm's SQL, PGlite's private fields). Everything else resolves normally.
+    "paths": {
+      "@/*": ["../*"],
+      "drizzle-orm": ["./node_modules/drizzle-orm"],
+      "drizzle-orm/*": ["./node_modules/drizzle-orm/*"],
+      "@electric-sql/pglite": ["./node_modules/@electric-sql/pglite"],
+      "@electric-sql/pglite/*": ["./node_modules/@electric-sql/pglite/*"]
+    }
+  },
+  "include": ["src"]
+}

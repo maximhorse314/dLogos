@@ -1,0 +1,78 @@
+name: AEO Audit
+
+# AEO audit is temporarily disabled — it no longer runs automatically on PRs or
+# pushes. It can still be triggered manually via the Actions tab (workflow_dispatch).
+# To re-enable automatic runs, uncomment the pull_request/push triggers below.
+on:
+  workflow_dispatch:
+  # pull_request:
+  #   branches: [develop, main]
+  # push:
+  #   branches: [develop, main]
+
+jobs:
+  aeo-audit:
+    runs-on: ubuntu-latest
+    # Env at job scope so both `npm run build` (compile-time inlining of
+    # NEXT_PUBLIC_*) and `npm run start` (runtime env reads) see it. The app reads
+    # Postgres only through Drizzle and needs `DATABASE_URL_POOLER` (deploy.md), so
+    # the audit runs in DEMO_MODE: PGlite and the demo fixtures, no backend. The
+    # Supabase URL stays https-shaped because supabase-js validates it at module
+    # load; demo mode swaps the client for the in-memory fake. For a real-data
+    # audit, drop the DEMO_MODE pair and set DATABASE_URL_POOLER and the Supabase
+    # vars from repo secrets pointing at staging.
+    env:
+      DEMO_MODE: "1"
+      NEXT_PUBLIC_DEMO_MODE: "1"
+      DLOGOS_USER_COOKIE_SECRET: aeo-demo-cookie-secret-0123456789
+      NEXT_PUBLIC_SITE_URL: https://dlogos.xyz
+      NEXT_PUBLIC_SUPABASE_URL: https://placeholder.supabase.co
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: placeholder-anon-key
+      SUPABASE_SERVICE_ROLE_KEY: placeholder-service-role-key
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright (chromium)
+        run: npx playwright install --with-deps chromium
+
+      - name: Build Next.js app
+        run: npm run build
+
+      - name: Start production server
+        run: npm run start &
+
+      - name: Wait for server to be ready
+        run: |
+          for i in {1..30}; do
+            if curl -sf -o /dev/null http://localhost:3000/; then
+              echo "server up"
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "server did not start within 60s"
+          curl -v http://localhost:3000/ || true
+          exit 1
+
+      - name: Run AEO audit (strict)
+        # continue-on-error so the gate is visible but non-blocking while Phase 8
+        # follow-ups close known pre-existing failures (AppShell H1 duplication,
+        # dev SITE_URL leak, missing get_global_metrics migration on staging).
+        # Re-enable hard-fail by removing this line once Phase 8 follow-ups land.
+        continue-on-error: true
+        run: AEO_BASE_URL=http://localhost:3000 npm run aeo:audit:ci
+
+      - name: Upload audit artifacts on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: aeo-audit-output
+          path: /tmp/aeo-audit/
