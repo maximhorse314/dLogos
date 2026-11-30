@@ -1,7 +1,7 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 
 // Slack webhook URL
-const SLACK_WEBHOOK_URL = "https://hooks.slack.com/services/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";
+const SLACK_WEBHOOK_URL = "";
 
 // Define Slack block types
 type SlackBlock = HeaderBlock | SectionBlock | DividerBlock;
